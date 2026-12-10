@@ -1,0 +1,16 @@
+{
+ "G": "18 of 100 inspected (random): all are real kill-assignments (bounty / destroy / retrieve), kill X first and the giver afterwards; KEEP",
+ "M": "30 of 144 inspected over two iterations; removed gates were decline/`_not` variant selectors or already implied by the stage's setter; an early version dropped gold counts that differ between variants (fixed with min-count merge); OR-variants with no common gate (a1_sleepers_* start) now carry no gate (sound, but the reviewers' open item 'a1 sleepers start gate' stays open); KEEP",
+ "N": "all 21 changed stages inspected. First version (dead-friendly structure without a quest-level kill context, loose text words) produced 68 changes with visible regressions (mg_killnecro2, mv_outcastashlanders, bm_sadseer, mv_abusedhealer); final rule needs kill-context guard, terminal target stage and strong words; remaining changes are real failure branches (ms_adulterer, fg_dissaplamine ...); KEEP",
+ "I": "16 of 65 inspected: all finished->finished aftermath (declined optional quests, thank-you chatter, vampire aftermath); KEEP",
+ "E": "all 9 marginal changes inspected (first version had 24 incl. regressions where a no_text failure stage outranked the real path; fixed by ranking no_text targets last); newly useful: ic12_dinner_not, ic4_scrib_a, ms_bouncer_galms starts, tr_missinghand_01; doubtful: mv_slavemule/20; KEEP",
+ "K": "all 6 inspected: ids = alternatives are right semantically (any levitation potion, any brandy ...); oracle -3 because the reviewers dropped these alternatives (hr_calderadisrupt uses one master key, va_vampamulet skull); KEEP (requested)",
+ "B": "all 20 marginal changes inspected, plus 3 earlier versions rejected (parallel hortator topics, sleepers OR-variants, variant union gave AND of alternatives); Houses (hr_/ht_/tt_) chains disagree with the reviewers in ~20 starts (they wrote rank-only gates from UESP; the data chain is real); KEEP",
+ "D": "16 of 23 inspected: goto -> escort with destination, reminder ladders keep the escort, escortee kill demoted; KEEP",
+ "_rejected": [
+  "T (peaceful first: `needs dead X` ranks after `talk X`): oracle +4, 3 non-overridden changes, one regression (mg_killnecro2/40 ranks the 'Lie' choice first) -> REJECTED, code removed",
+  "C (gold shortcut last): oracle -1 -> REJECTED, code removed",
+  "N variant S3 (any `dead X` branch is failure when a sibling talks to X): oracle 29.3% vs 26.7% for the final rule, but 68 non-overridden changes with regressions in genuine kill-or-talk quests -> REJECTED",
+  "Union (instead of intersection) of journal gates over alternative INFO variants: gave AND of OR-alternatives (a1_sleepers, fg_sottilde) -> REJECTED"
+ ]
+}

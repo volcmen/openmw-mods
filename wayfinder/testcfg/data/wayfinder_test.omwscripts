@@ -1,0 +1,2 @@
+GLOBAL: scripts/wayfinder/debug_global.lua
+PLAYER: scripts/wayfinder/dbg_walk.lua

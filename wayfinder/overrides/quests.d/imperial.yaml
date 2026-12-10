@@ -1,0 +1,438 @@
+# Imperial Cult (ic*), Imperial Legion (il_*) and Blades (blades_*) overrides. See overrides/quests.yaml for the format.
+
+# ------------------------------------------------------------------ Blades trainers (level gate)
+blades_elone:
+  start:
+    why: "Dialogue 'Blades Trainers' (Elone) also needs PCLevel <= 5 (data: dialogue.json); the generated start lacked it."
+    replace:
+      - { next: 1, action: talk, targets: [elone], topic: "Blades Trainers", requires: [ { type: stat, text: "Member of Blades" }, { type: stat, text: "Level 5 or lower" } ], confidence: 2, hint: "Elone (Arrille's Tradehouse, Seyda Neen) gives a free gift to low-level Blades members." }
+blades_gildan:
+  start:
+    why: "Same level-5 gate on the 'Blades Trainers' greeting (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: [gildan], topic: "Blades Trainers", requires: [ { type: stat, text: "Member of Blades" }, { type: stat, text: "Level 5 or lower" } ], confidence: 2, hint: "Gildan (Ald'ruhn) offers a trainer tip to low-level Blades members." }
+blades_nine_toes:
+  start:
+    why: "Same level-5 gate on the 'Blades Trainers' greeting (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: [nine_toes], topic: "Blades Trainers", requires: [ { type: stat, text: "Member of Blades" }, { type: stat, text: "Level 5 or lower" } ], confidence: 2, hint: "Nine-Toes (Balmora) gives moon sugar to low-level Blades members." }
+blades_rithleen:
+  start:
+    why: "Same level-5 gate on the 'Blades Trainers' greeting (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: [rithleen], topic: "Blades Trainers", requires: [ { type: stat, text: "Member of Blades" }, { type: stat, text: "Level 5 or lower" } ], confidence: 2, hint: "Rithleen (Balmora) gives armor to sell to low-level Blades members." }
+blades_sjorvar:
+  start:
+    why: "Same level-5 gate on the 'Blades Trainers' greeting (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["sjorvar horse-mouth"], topic: "Blades Trainers", requires: [ { type: stat, text: "Member of Blades" }, { type: stat, text: "Level 5 or lower" } ], confidence: 2, hint: "Sjorvar Horse-Mouth (Balmora) gives a tip to low-level Blades members." }
+blades_surane:
+  start:
+    why: "Same level-5 gate on the 'Blades Trainers' greeting (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["surane leoriane"], topic: "Blades Trainers", requires: [ { type: stat, text: "Member of Blades" }, { type: stat, text: "Level 5 or lower" } ], confidence: 2, hint: "Surane Leoriane (Caldera) gives a tip to low-level Blades members." }
+blades_tyermaillin:
+  start:
+    why: "Same level-5 gate on the 'Blades Trainers' greeting (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: [tyermaillin], topic: "Blades Trainers", requires: [ { type: stat, text: "Member of Blades" }, { type: stat, text: "Level 5 or lower" } ], confidence: 2, hint: "Tyermaillin (Balmora) gives an alembic to low-level Blades members." }
+
+# ------------------------------------------------------------------ Imperial Cult: joining and rank tokens
+ic0_imperialcult:
+  start:
+    why: >-
+      UESP 'Morrowind:Imperial Cult' (Joining): ask Lalatia Varian, Ruccia Conician, Somutis Vunnis, Syloria Siruliulus or Ygfa, or any member of rank Adept+ (Kaye, Frik,
+      Lassinia Mussillius); 50 gold, free from Ygfa after The Silver Bowl. Generated start was Ygfa only with contradictory journal gates.
+    replace:
+      - { next: 1, action: talk, targets: [ygfa, "somutis vunnis", "syloria siruliulus", "ruccia conician", "lalatia varian", kaye, frik, "lassinia mussillius"], any: true, topic: "join the Imperial Cult", choice: "Join the Imperial Cult.", requires: [ { type: gold, count: 50 } ], confidence: 3, hint: "Ask a cult priest (Fort Pelagiad, Buckmoth, Moonmoth, Ebonheart chapels) to join; it costs 50 gold (free from Ygfa once The Silver Bowl is done)." }
+
+ic0_maran_token:
+  start:
+    why: "Data: Lalatia Varian, Kaye, Iulus Truptor and Synnolian Tunifus all give the token on greeting at rank Initiate; the generated start named only Lalatia."
+    replace:
+      - { next: 5, action: talk, targets: ["lalatia varian", kaye, "iulus truptor", "synnolian tunifus"], any: true, requires: [ { type: stat, text: "Member of Imperial Cult, rank Initiate or higher" } ], confidence: 2, hint: "Greet any senior cult member at the Ebonheart chapels for a Maran Amulet." }
+ic0_stendarr_token:
+  start:
+    why: "Same four givers as the Maran token (dialogue.json); rank Acolyte."
+    replace:
+      - { next: 5, action: talk, targets: ["lalatia varian", kaye, "iulus truptor", "synnolian tunifus"], any: true, requires: [ { type: stat, text: "Member of Imperial Cult, rank Acolyte or higher" } ], confidence: 2, hint: "Greet any senior cult member at the Ebonheart chapels for a Stendarran Belt." }
+ic0_septim_token:
+  start:
+    why: "Same four givers as the Maran token (dialogue.json); rank Disciple (pc_rank 5)."
+    replace:
+      - { next: 5, action: talk, targets: ["lalatia varian", kaye, "iulus truptor", "synnolian tunifus"], any: true, requires: [ { type: stat, text: "Member of Imperial Cult, rank Disciple or higher" } ], confidence: 2, hint: "Greet any senior cult member at the Ebonheart chapels for a Septim Ring." }
+ic0_akatosh_token:
+  start:
+    why: "Same four givers as the Maran token (dialogue.json); rank Oracle (pc_rank 6)."
+    replace:
+      - { next: 5, action: talk, targets: ["lalatia varian", kaye, "iulus truptor", "synnolian tunifus"], any: true, requires: [ { type: stat, text: "Member of Imperial Cult, rank Oracle or higher" } ], confidence: 2, hint: "Greet any senior cult member at the Ebonheart chapels for an Akatosh Ring." }
+
+# ------------------------------------------------------------------ Lay healer chain (Synnolian Tunifus): IC1..IC7
+ic1_marshmerrow:
+  10:
+    why: "Teaching by Balur Salvu is optional; the quest finishes by delivering 5 marshmerrow (dialogue.json). Generated rank 1 was the optional lesson."
+    replace:
+      - { next: 50, action: bring, targets: ["synnolian tunifus"], requires: [ { type: item, id: ingred_marshmerrow_01, count: 5 } ], confidence: 3, hint: "Pick five marshmerrow (it grows around Balur Salvu's farm south of Pelagiad and in the Ascadian Isles/Bitter Coast swamps) and take them to Synnolian Tunifus in Ebonheart." }
+      - { next: 15, action: talk, targets: ["balur salvu"], topic: "do you for", choice: "Teach me something?", confidence: 3, hint: "Optional: ask Balur Salvu to teach you about local plants." }
+  15:
+    why: "Hint only: source of the marshmerrow (journal text of stage 1, dialogue.json)."
+    replace:
+      - { next: 50, action: bring, targets: ["synnolian tunifus"], requires: [ { type: item, id: ingred_marshmerrow_01, count: 5 } ], confidence: 3, hint: "Collect five marshmerrow (swamp plants around Balur Salvu's farm south of Pelagiad) and deliver them to Synnolian Tunifus in Ebonheart." }
+ic2_muck:
+  start:
+    why: "Chain gate: Synnolian starts IC2 only after IC1 reached 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic1_marshmerrow, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+  1:
+    why: "Visiting Chaplain Ogrul with the four potions is optional training; the quest ends on delivering 5 muck (journal text). Generated rank 1 was the optional potion drop."
+    replace:
+      - { next: 50, action: bring, targets: ["synnolian tunifus"], requires: [ { type: item, id: ingred_muck_01, count: 5 } ], confidence: 3, hint: "Gather five muck from the muckspunge patch beside Abishpulu Shand's hut near Gnisis (West Gash), then bring it to Synnolian Tunifus in Ebonheart." }
+      - { next: 10, action: bring, targets: ["chaplain ogrul"], requires: [ { type: item, id: p_restore_health_b, count: 4 } ], confidence: 3, hint: "Optional: give Chaplain Ogrul in Fort Darius (Gnisis) the four Restore Health potions you were given, to learn a spell." }
+  10:
+    why: "Spell lesson from Ogrul is optional; delivering muck finishes the quest."
+    replace:
+      - { next: 50, action: bring, targets: ["synnolian tunifus"], requires: [ { type: item, id: ingred_muck_01, count: 5 } ], confidence: 3, hint: "Gather five muck from the patch beside Abishpulu Shand's hut near Gnisis and bring it to Synnolian Tunifus." }
+      - { next: 15, action: talk, targets: ["chaplain ogrul"], topic: "return your favor", confidence: 3, hint: "Optional: ask Chaplain Ogrul for the restoration spell he owes you." }
+ic3_willow:
+  start:
+    why: "Chain gate: IC3 starts after IC2 >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic2_muck, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+  1:
+    why: "Hint lacked where to find the anther (stage 1 text): flowers around Gurak gro-Bagrat's house, north of the Foreign Quarter."
+    replace:
+      - { next: 50, action: bring, targets: ["synnolian tunifus"], requires: [ { type: item, id: ingred_willow_anther_01, count: 5 } ], confidence: 3, hint: "Pick five willow anther from the flowers around Gurak gro-Bagrat's house on the mainland just north of Vivec's Foreign Quarter, then bring them to Synnolian Tunifus." }
+ic4_scrib:
+  start:
+    why: "Chain gate: IC4 starts after IC3 >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic3_willow, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+  1:
+    why: "Hint lacked the source (stage 1 text): Shulk Egg Mine southwest of Balmora."
+    replace:
+      - { next: 50, action: bring, targets: ["synnolian tunifus"], requires: [ { type: item, id: ingred_scrib_jelly_01, count: 5 } ], confidence: 3, hint: "Kill scribs (Shulk Egg Mine, southwest of Balmora, or any scrib) for five scrib jelly and bring it to Synnolian Tunifus." }
+ic5_corkbulb:
+  start:
+    why: "Chain gate: IC5 starts after IC4 >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic4_scrib, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+  1:
+    why: "Hint lacked the source (stage 1 text): Ascadian Isles plantations."
+    replace:
+      - { next: 50, action: bring, targets: ["synnolian tunifus"], requires: [ { type: item, id: ingred_corkbulb_root_01, count: 5 } ], confidence: 3, hint: "Dig five corkbulb roots at the Arvel Plantation (Ascadian Isles, east of Pelagiad; some grow west of the Suran silt strider) and bring them to Synnolian Tunifus." }
+ic6_rat:
+  start:
+    why: "Chain gate: IC6 starts after IC5 >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic5_corkbulb, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+  1:
+    why: "Hint lacked the source (stage 1 text): rats in Vivec's underworks."
+    replace:
+      - { next: 50, action: bring, targets: ["synnolian tunifus"], requires: [ { type: item, id: ingred_rat_meat_01, count: 5 } ], confidence: 3, hint: "Kill rats in the underworks of a Vivec canton for five rat meat and bring it to Synnolian Tunifus." }
+ic7_netch:
+  start:
+    why: "Chain gate: IC7 starts after IC6 >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic6_rat, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+  1:
+    why: "Hint lacked the source (stage 1 text): netch near Balur Salvu's house in the Ascadian Isles (bull netch are safer)."
+    replace:
+      - { next: 50, action: bring, targets: ["synnolian tunifus"], requires: [ { type: item, id: ingred_netch_leather_01, count: 1 } ], confidence: 3, hint: "Kill a bull netch near Balur Salvu's house (Ascadian Isles, south of Pelagiad) for netch leather and bring it to Synnolian Tunifus." }
+
+# ------------------------------------------------------------------ Almoner chain (Iulus Truptor): IC_8 .. IC14
+ic_8_nord_alms:
+  1:
+    why: >-
+      Generated rank 1 asked for 200 gold ->50. Data (Iulus greeting): the goal is 100 gold (choice 3, ->50) and 200 gold is the
+      'DOUBLED' choice (4, ->60). Heidmir alone gives 100 or 200, the other Skyrim mission members give a few coins.
+    replace:
+      - { next: false, action: talk, targets: [heidmir], topic: "alms for the poor", requires: [ { type: journal, id: ic8_heidmir, op: "<", value: 1 } ], confidence: 2, hint: "Ask Heidmir in the Skyrim Mission (Ebonheart) for alms; he gives the most." }
+      - { next: 60, action: bring, targets: ["iulus truptor"], choice: "I have DOUBLED our goal!", requires: [ { type: gold, count: 200 }, { type: journal, id: ic8_heidmir, op: ">=", value: 20 } ], confidence: 2, hint: "Hand 200 gold to Iulus Truptor for the doubled reward." }
+      - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I've reached our goal.", requires: [ { type: gold, count: 100 } ], confidence: 2, hint: "Collect 100 gold from the Skyrim Mission (Bedraflod, Briring, Eiruki, Heidmir, Ingokning) and give it to Iulus Truptor." }
+ic9_argonian_alms:
+  start:
+    why: "Chain gate: Iulus offers the Argonian mission after IC_8_Nord_alms >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic_8_nord_alms, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+  10:
+    why: "Im-Kilaya gave 100 gold (script); the goal is 100 gold ->50 (Iulus choice 3). Generated rank 1 demanded 200."
+    replace:
+      - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I've reached our goal.", requires: [ { type: gold, count: 100 } ], confidence: 3, hint: "Give the 100 gold from the Argonian Mission to Iulus Truptor." }
+  20:
+    why: "Im-Kilaya gave 200 gold; Iulus choice 4 (DOUBLED) gives ->60 for 200 gold."
+    replace:
+      - { next: 60, action: bring, targets: ["iulus truptor"], choice: "I have DOUBLED our goal!", requires: [ { type: gold, count: 200 } ], confidence: 3, hint: "Give the 200 gold from the Argonian Mission to Iulus Truptor for the doubled reward." }
+      - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I've reached our goal.", requires: [ { type: gold, count: 100 } ], confidence: 2, hint: "Fallback: hand over only the 100 gold goal." }
+ic10_buckmoth_alms:
+  start:
+    why: "Chain gate: Iulus offers Buckmoth alms after IC9_Argonian_alms >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic9_argonian_alms, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+  1:
+    why: >-
+      Generated rank 1 asked for 200 gold ->50; the goal is 100 gold (Iulus choice 3 ->50), 200 is the DOUBLED choice (->60).
+      The 100 gold is collected from Ald'ruhn residents ("alms for the poor"), 10-40 gold each.
+    replace:
+      - { next: false, action: talk, targets: ["lirielle stoine", galthragoth, "merthierry laelippe", tauryon, erranil, aengoth, estoril, "dular gro-buzga", "yak gro-skandar", tongue_toad, hoki, baradras, "persius mercius", "edwinna elbert", "malpenix blonia", "codus callonus", "cienne sintieve"], any: true, topic: "alms for the poor", confidence: 2, hint: "Ask Ald'ruhn residents for 'alms for the poor' (about 10-40 gold each) until you hold 100 gold, then return to Iulus Truptor." }
+      - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I've reached our goal.", requires: [ { type: gold, count: 100 } ], confidence: 2, hint: "With 100 gold collected, give it to Iulus Truptor at the Ebonheart chapels." }
+      - { next: 60, action: bring, targets: ["iulus truptor"], choice: "I have DOUBLED our goal!", requires: [ { type: gold, count: 200 } ], confidence: 2, hint: "With 200 gold collected, give it to Iulus Truptor for the doubled reward." }
+ic10_cienne:
+  start:
+    why: "Both Cienne Sintieve and Codus Callonus set IC10_cienne; the quest is named for Cienne, whose alms topic belongs to her (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["cienne sintieve"], topic: "alms for the poor", requires: [ { type: journal, id: ic10_buckmoth_alms, op: ">=", value: 1 }, { type: journal, id: ic11_shirt, op: "<", value: 1 } ], confidence: 2, hint: "Ask Cienne Sintieve (alchemist, Ald'ruhn) about alms for the poor." }
+ic11_shirt:
+  start:
+    why: "Chain gate: IC11 starts after IC10_buckmoth_alms >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic10_buckmoth_alms, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+  1:
+    why: "Generated rank 1 was the hand-in; the shirt and vest come from Falanaamo, the Caldera clothier (journal stage 10 text, dialogue 'shirt and vest')."
+    replace:
+      - { next: 10, action: talk, targets: [falanaamo], topic: "shirt and vest", confidence: 3, hint: "Ask Falanaamo the clothier in Caldera about a shirt and vest; he donates them." }
+      - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I have the shirt and vest for you.", requires: [ { type: item, id: common_shirt_04_c, count: 1 } ], confidence: 2, hint: "Give the red common shirt (with black vest) to Iulus Truptor." }
+ic12_dinner:
+  start:
+    why: "Chain gate: IC12 starts after IC11_shirt >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic11_shirt, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+  1:
+    why: "Generated rank 1 was only the hand-in. Per-donor quests (ic12_*) give one bottle each; gate each donor on its own journal id, then hand in 5 bottles."
+    replace:
+      - { next: false, action: talk, targets: ["bacola closcius"], topic: "donate Cyrodilic brandy", requires: [ { type: journal, id: ic12_bacola, op: "<", value: 1 } ], confidence: 2, hint: "Ask Bacola Closcius (South Wall Cornerclub, Balmora) to donate Cyrodilic brandy." }
+      - { next: false, action: talk, targets: ["banor seran"], topic: "donate Cyrodilic brandy", requires: [ { type: journal, id: ic12_banor, op: "<", value: 1 } ], confidence: 2, hint: "Ask Banor Seran (Council Club, Balmora) to donate Cyrodilic brandy." }
+      - { next: false, action: talk, targets: ["benunius agrudilius"], topic: "donate Cyrodilic brandy", requires: [ { type: journal, id: ic12_benunius, op: "<", value: 5 } ], confidence: 2, hint: "Ask Benunius Agrudilius (Lucky Lockup, Balmora) for brandy; press him if he offers greef instead." }
+      - { next: false, action: talk, targets: ["dulnea ralaal"], topic: "donate Cyrodilic brandy", requires: [ { type: journal, id: ic12_dulnea, op: "<", value: 1 } ], confidence: 2, hint: "Ask Dulnea Ralaal (Eight Plates, Balmora) to donate Cyrodilic brandy." }
+      - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I have the Cyrodilic brandy for you.", requires: [ { type: item, id: potion_cyro_brandy_01, count: 5 } ], confidence: 3, hint: "Deliver five bottles of Cyrodilic brandy to Iulus Truptor at Fort Moonmoth (the donors give four; buy the fifth from a Balmora publican or alchemist)." }
+ic13_rich:
+  start:
+    why: "Chain gate: IC13 starts after IC12_dinner >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic12_dinner, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+  1: &cunius
+    why: >-
+      UESP 'Morrowind:Donation from Cunius Pelelius': Cunius will not pay on request; blackmail him with the slaves' testimony (Caldera Mine; Olumba gro-Boglar's rumour is optional) or the
+      Secret Caldera Ledger (chest upstairs in Odral Helvi's rooms, Governor's Hall), then confront him. Generated rank-1 options were gated on ic13_slave >= 1 and showed nothing at stage 1.
+    replace:
+      - { next: false, action: talk, targets: [inorra, khazura], any: true, topic: "smuggling raw ebony", requires: [ { type: journal, id: ic13_slave, op: "<", value: 1 } ], confidence: 3, hint: "Ask a slave in the Caldera Mine (southwest of Caldera) about 'smuggling raw ebony' to get leverage on Cunius (Olumba gro-Boglar in the Governor's Hall has the rumour)." }
+      - { next: 40, action: talk, targets: ["cunius pelelius"], topic: "donate 500 drakes", choice: "Threaten with slave's testimony about stolen ebony.", requires: [ { type: journal, id: ic13_slave, op: ">=", value: 1 } ], confidence: 3, hint: "Confront Cunius Pelelius in the Caldera Governor's Hall with the slave's testimony." }
+      - { next: 42, action: talk, targets: ["cunius pelelius"], topic: "donate 500 drakes", choice: "Show him the Secret Caldera Ledger.", requires: [ { type: item, id: bk_calderarecordbook2, count: 1 } ], confidence: 3, hint: "Alternative: show Cunius the Secret Caldera Ledger (locked chest in Odral Helvi's rooms upstairs in the Governor's Hall)." }
+  10: *cunius
+  15: *cunius
+  40:
+    why: "Cunius gives three raw ebony, not gold (dialogue.json, journal 40): sell them to raise the 500 gold, then deliver."
+    replace:
+      - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I have the 500-drake donation.", requires: [ { type: gold, count: 500 } ], confidence: 3, hint: "Sell the three raw ebony Cunius gave you to a merchant to raise 500 gold, then give it to Iulus Truptor." }
+  42:
+    why: "Same as stage 40 (ledger route also pays in raw ebony)."
+    replace:
+      - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I have the 500-drake donation.", requires: [ { type: gold, count: 500 } ], confidence: 3, hint: "Sell the three raw ebony Cunius gave you to a merchant to raise 500 gold, then give it to Iulus Truptor." }
+ic14_ponius:
+  start:
+    why: "Chain gate: IC14 starts after IC13_rich >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic13_rich, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+  1:
+    why: "UESP 'Morrowind:Pledge from Canctunian Ponius': Ponius never pays at once; he asks you to recover the embezzled gold. Generated rank 1 was the gold hand-in."
+    replace:
+      - { next: 15, action: talk, targets: ["canctunian ponius"], topic: "1000-drake pledge", choice: "Offer to track down the clerk and recover the gold.", confidence: 3, hint: "Go to Canctunian Ponius in the East Empire Company Hall (Ebonheart) and offer to recover the embezzled gold." }
+  15: &ponius_hunt
+    why: "UESP 'Morrowind:Pledge from Canctunian Ponius': find Mossanon in Volmyni Dral's house in Sadrith Mora, get the 2500 gold, take it to Ponius (journal ids ic14_demand/ic14_promise record the result). Generated rank 1 was an optional clue topic or the give-up branch."
+    replace:
+      - { next: false, action: talk, targets: [mossanon], topic: "embezzled funds", choice: "Promise secrecy, and take the gold.", requires: [ { type: journal, id: ic14_promise, op: "<", value: 5 }, { type: journal, id: ic14_demand, op: "<", value: 5 } ], confidence: 3, hint: "Mossanon is upstairs in Volmyni Dral's house near Wolverine Hall, Sadrith Mora (hints: Shazgob, Okan-Shei, Flacassia, Iniel, any Dunmer woman there). Promise secrecy to get 2500 gold." }
+      - { next: false, action: talk, targets: [mossanon], topic: "embezzled funds", choice: "Demand the gold, and make no promises.", requires: [ { type: journal, id: ic14_promise, op: "<", value: 5 }, { type: journal, id: ic14_demand, op: "<", value: 5 } ], confidence: 3, hint: "Alternative with a good disposition: demand the gold without promising secrecy." }
+      - { next: 30, action: bring, targets: ["canctunian ponius"], topic: "embezzled funds", choice: "No. Here's 2500 drakes... all I could recover.", requires: [ { type: gold, count: 2500 }, { type: journal, id: ic14_promise, op: ">=", value: 5 } ], confidence: 3, hint: "Take Mossanon's 2500 gold to Canctunian Ponius (East Empire Company Hall, Ebonheart)." }
+      - { next: 30, action: bring, targets: ["canctunian ponius"], topic: "embezzled funds", choice: "No. Here's 2500 drakes... all I could recover.", requires: [ { type: gold, count: 2500 }, { type: journal, id: ic14_demand, op: ">=", value: 5 } ], confidence: 3, hint: "Take Mossanon's 2500 gold to Canctunian Ponius (East Empire Company Hall, Ebonheart)." }
+      - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I have the generous pledge.", requires: [ { type: gold, count: 1000 } ], confidence: 2, hint: "Shortcut: keep Mossanon's gold and give Iulus Truptor 1000 gold yourself." }
+  18: *ponius_hunt
+  20: *ponius_hunt
+  25: *ponius_hunt
+
+# ------------------------------------------------------------------ Shrine sergeant chain (Kaye): IC15 .. IC19
+ic16_haunting:
+  start:
+    why: "Chain gate: Kaye offers the haunting after IC15_Missing_Limeware >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic15_missing_limeware, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
+  1:
+    why: "Journal text: talk to Nedhelas first. Generated rank 1 was the Kaye report gated on the dead ghost."
+    replace:
+      - { next: 12, action: talk, targets: [nedhelas], confidence: 3, hint: "Find Nedhelas, whose house stands just right of Caldera's south gate." }
+  12:
+    why: "Nedhelas gave the trapdoor key (stage 12); the ghost below must die before anyone is told. Generated rank 1 was a report to Nedhelas gated on the dead ghost."
+    replace:
+      - { next: 15, action: kill, targets: [ancestor_guardian_heler], confidence: 3, hint: "Open the trapdoor in Nedhelas' house and destroy the ghost below (enchanted or silver weapon, or spells)." }
+      - { next: 50, action: talk, targets: [kaye], choice: "Yes, I took care of the haunted house.", requires: [ { type: dead, id: ancestor_guardian_heler, count: 1 } ], confidence: 3, hint: "With the ghost gone, report to Kaye in Ebonheart." }
+ic17_witch:
+  start:
+    why: "Chain gate: Kaye offers the witch hunt after IC16_Haunting >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic16_haunting, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
+  1: &witch
+    why: "Thelsa Dral must be killed first; generated rank 1 was the report to Kaye gated only on 'dead' (the runtime ignores it). Journal 1/10/15 texts, UESP-free data."
+    replace:
+      - { next: 50, action: kill, targets: ["thelsa dral"], confidence: 3, hint: "Hunt Thelsa Dral in Asha-Ahhe Egg Mine (ask in Khuul for directions; the lake in the mine)." }
+      - { next: 50, action: talk, targets: [kaye], choice: "The witch Thelsa Dral is dead.", requires: [ { type: dead, id: "thelsa dral", count: 1 } ], confidence: 3, hint: "Report to Kaye once the witch is dead." }
+  10: *witch
+  15: *witch
+ic18_silver_staff:
+  start:
+    why: "Chain gate: Kaye offers the staff hunt after IC17_Witch >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic17_witch, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
+ic19_restless_spirit:
+  start:
+    why: "Chain gate: Kaye offers the restless spirit after IC18_Silver_Staff >= 50 (dialogue.json)."
+    replace:
+      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic18_silver_staff, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
+  10: &spirit
+    why: "Journal 10/15: the four smugglers must die in Yasamsi and the amulet (on Ralos Othrenim) be returned; generated rank 1 was the Okur hand-in with 'dead' gates only."
+    replace:
+      - { next: 40, action: kill, targets: [dudley, "larisus dergius", "ralos othrenim", "thervam drelas"], any: true, confidence: 3, hint: "Kill all four smugglers (Dudley, Larisus Dergius, Ralos Othrenim, Thervam Drelas) in Yasamsi cave, south along the road from Hla Oad." }
+      - { next: 40, action: bring, targets: [okur], requires: [ { type: item, id: julielle_aumines_amulet, count: 1 } ], confidence: 3, hint: "Return Julielle Aumine's amulet (carried by Ralos Othrenim) to Okur in Hla Oad." }
+  15: *spirit
+
+# ------------------------------------------------------------------ Oracle's quests (Lalatia Varian)
+ic25_jonhawker:
+  5: &ring
+    why: "Generated rank 1 asked a second informant, and the hand-in was gated on ic25_jonhawker_free (Jon Hawker freed), which is optional (dialogue.json: Choice 1 has no such gate). Ring is carried by Galmis Dren in Nammu."
+    replace:
+      - { next: 50, action: talk, targets: ["lalatia varian"], topic: "Ring in Darkness", requires: [ { type: item, id: ring_wind_unique, count: 1 } ], confidence: 3, hint: "Take the Ring of the Wind from Galmis Dren in the cavern Nammu (west of Tel Aruhn, Sunna Guradan) and bring it to Lalatia Varian." }
+  10: *ring
+  1:
+    why: "Add the direct goal: ring from Galmis Dren in Nammu to Lalatia (the scout/savant only supply the location)."
+    append:
+      - { next: 50, action: talk, targets: ["lalatia varian"], topic: "Ring in Darkness", requires: [ { type: item, id: ring_wind_unique, count: 1 } ], confidence: 2, hint: "Once you know it is Nammu, take the Ring of the Wind from Galmis Dren and bring it to Lalatia Varian." }
+ic27_oracle:
+  1:
+    why: "Generated rank 1 was the hand-in gated on ic27_oracle_a >= 40, so nothing showed at stage 1. Path (journal + dialogue): talk to Adusamsi in Rotheran, get her ring from Llaren Terano, return it, then report."
+    replace:
+      - { next: false, action: talk, targets: ["adusamsi assurnarairan"], requires: [ { type: journal, id: ic27_oracle_a, op: "<", value: 10 } ], confidence: 3, hint: "Go to Rotheran (arena) and speak to Adusamsi Assurnarairan." }
+      - { next: false, action: bring, targets: ["adusamsi assurnarairan"], requires: [ { type: item, id: "adusamsi's_ring", count: 1 }, { type: journal, id: ic27_oracle_a, op: ">=", value: 10 }, { type: journal, id: ic27_oracle_a, op: "<", value: 40 } ], confidence: 3, hint: "Take Adusamsi's ring from Llaren Terano (Rotheran arena; he also carries the Ice Blade) and give it back to her." }
+      - { next: 50, action: talk, targets: ["lalatia varian"], requires: [ { type: journal, id: ic27_oracle_a, op: ">=", value: 40 } ], confidence: 3, hint: "Report to Lalatia Varian in Ebonheart (keep the Ice Blade if you found it)." }
+ic27_oracle_a:
+  40: &report27
+    why: "Adusamsi vanishes after taking the ring (script Disable); generated rank 1 re-gave the ring. Next is the report to Lalatia (dialogue.json, journal 40/45/50)."
+    replace:
+      - { next: false, action: talk, targets: ["lalatia varian"], confidence: 3, hint: "Return to Lalatia Varian in the Ebonheart chapels." }
+  45: *report27
+  50: *report27
+ic28_urjorad:
+  start:
+    why: "Data: Lalatia offers Urjorad once IC27_Oracle >= 50 (also reached via ic27_oracle_a >= 50 with the other two quests done)."
+    replace:
+      - { next: 1, action: talk, targets: ["lalatia varian"], requires: [ { type: stat, text: "Member of Imperial Cult, rank Acolyte or higher" }, { type: journal, id: ic27_oracle, op: ">=", value: 50 } ], confidence: 2, hint: "Greet Lalatia Varian in the Ebonheart chapels." }
+  1:
+    why: "UESP 'Morrowind:The Scroll of Fiercely Roasting': scroll lies on Urjorad's body on a ledge in the shrine; killing Carecalmo and Meryaran is the optional harder route (stage 55)."
+    replace:
+      - { next: 50, action: bring, targets: ["lalatia varian"], requires: [ { type: item, id: sc_fiercelyroastthyenemy_unique, count: 1 } ], confidence: 3, hint: "Fetch the Scroll of Fiercely Roasting from Urjorad's body on a ledge in the Ashalmimilkala shrine (levitate; skip Carecalmo via the right-hand tunnel) and bring it to Lalatia Varian." }
+      - { next: 55, action: kill, targets: [carecalmo, meryaran], any: true, confidence: 2, hint: "Optional harder route: kill Carecalmo and his bodyguard Meryaran in the shrine, then report to Lalatia." }
+ic29_crusher:
+  start:
+    why: "UESP 'Morrowind:Skull-Crusher' (rank Acolyte; follows the Scroll of Fiercely Roasting); dialogue: Lalatia greets about Skull-Crusher at IC28_Urjorad >= 50."
+    replace:
+      - { next: 1, action: talk, targets: ["lalatia varian"], topic: "Skull-Crusher", choice: "Continue > Continue > Continue", requires: [ { type: stat, text: "Member of Imperial Cult, rank Acolyte or higher" }, { type: journal, id: ic28_urjorad, op: ">=", value: 50 } ], confidence: 3, hint: "Ask Lalatia Varian about Skull-Crusher." }
+  1: &crusher
+    why: "UESP 'Morrowind:Skull-Crusher': hammer is in a chest over the forge in the Forgotten Vaults of Anudnabia, entered through Omaren Ancestral Tomb. Generated hint did not say where."
+    replace:
+      - { next: 50, action: talk, targets: ["lalatia varian"], requires: [ { type: item, id: warhammer_crusher_unique, count: 1 } ], confidence: 3, hint: "Fetch Skull-Crusher: enter Omaren Ancestral Tomb (east of Sadrith Mora), pass into the Forgotten Vaults of Anudnabia, take it from the chest over the forge, then show it to Lalatia Varian." }
+  10: *crusher
+  15: *crusher
+
+# ------------------------------------------------------------------ Imperial Legion
+il_falseordinator:
+  10:
+    why: "Suryn Athones must die first; generated rank 1 was the report to Frald gated only on 'dead' (ignored by the runtime resolver)."
+    replace:
+      - { next: 100, action: kill, targets: ["suryn athones"], confidence: 3, hint: "Kill Suryn Athones in the Vivec Justice Offices." }
+      - { next: 100, action: talk, targets: ["frald the white"], topic: "slander", requires: [ { type: dead, id: "suryn athones", count: 1 } ], confidence: 3, hint: "Report to Frald the White in the Ebonheart Hawkmoth garrison." }
+il_giantnetch:
+  10:
+    why: "Both netch (breeding pair near Gnaar Mok) must die first; the generated rank 1 was the report gated only on 'dead'."
+    replace:
+      - { next: 100, action: kill, targets: [netch_betty_ilgn], confidence: 3, hint: "Kill the giant betty netch near Gnaar Mok." }
+      - { next: 100, action: kill, targets: [netch_bull_ilgn], confidence: 3, hint: "Kill the giant bull netch near Gnaar Mok." }
+      - { next: 100, action: talk, targets: ["radd hard-heart"], topic: "breeding netch", requires: [ { type: dead, id: netch_betty_ilgn, count: 1 }, { type: dead, id: netch_bull_ilgn, count: 1 } ], confidence: 3, hint: "Report to Radd Hard-Heart at Fort Moonmoth." }
+il_necromancer:
+  10:
+    why: "Sorkvild must die first; generated rank 1 was the report gated only on 'dead'."
+    replace:
+      - { next: 100, action: kill, targets: ["sorkvild the raven"], confidence: 3, hint: "Kill Sorkvild the Raven in his tower in the Dwemer ruins near Dagon Fel." }
+      - { next: 100, action: talk, targets: ["radd hard-heart"], topic: "Sorkvild the Raven", requires: [ { type: dead, id: "sorkvild the raven", count: 1 } ], confidence: 3, hint: "Report to Radd Hard-Heart at Fort Moonmoth." }
+il_traitorwarrior:
+  10:
+    why: "Honthjolf must die first; generated rank 1 was the report gated only on 'dead'."
+    replace:
+      - { next: 100, action: kill, targets: [honthjolf], confidence: 3, hint: "Kill Honthjolf in Aharnabi." }
+      - { next: 100, action: talk, targets: ["frald the white"], topic: "Honthjolf", requires: [ { type: dead, id: honthjolf, count: 1 } ], confidence: 3, hint: "Report to Frald the White in the Ebonheart Hawkmoth garrison." }
+il_widowland:
+  70:
+    why: "Lugrub must die first; generated rank 1 was the report gated only on 'dead'."
+    replace:
+      - { next: 120, action: kill, targets: ["lugrub gro-ogdum"], confidence: 3, hint: "Kill Lugrub gro-Ogdum in the Gnisis Eggmine lower levels." }
+      - { next: 120, action: talk, targets: ["general darius"], topic: "Lugrub gro-Ogdum", requires: [ { type: dead, id: "lugrub gro-ogdum", count: 1 } ], confidence: 3, hint: "Report to General Darius in the Madach Tradehouse, Gnisis." }
+il_gnisisblight:
+  10:
+    why: "Darius wants the blighted queen cured (script kwamaQueenGnisis sets 50 when her blight is gone). Generated rank 1 was the 'queen is dead' report (->200)."
+    replace:
+      - { next: 50, action: goto, targets: ["kwama queen_gnisis"], confidence: 3, hint: "Cure the blighted Kwama Queen in the Gnisis lower eggmine with a Cure Blight spell or potion; do not kill her." }
+il_rescueknight:
+  10:
+    why: "Joncis' captors must die first (greeting condition); generated rank 1 was a talk to Joncis gated only on 'dead'."
+    replace:
+      - { next: 50, action: kill, targets: ["rolfish gra-dugul"], confidence: 3, hint: "Kill Rolfish gra-Dugul in the Ashurnibibi shrine (island northwest of Hla Oad)." }
+      - { next: 50, action: kill, targets: ["durgash gro-rushub"], confidence: 3, hint: "Kill Durgash gro-Rushub in the Ashurnibibi shrine." }
+      - { next: 50, action: talk, targets: ["joncis dalomax"], requires: [ { type: dead, id: "rolfish gra-dugul", count: 1 }, { type: dead, id: "durgash gro-rushub", count: 1 } ], confidence: 3, hint: "Speak to Joncis Dalomax once both captors are dead." }
+il_talostreason:
+  10:
+    why: "Dialogue: Oritius Maro ('Talos Cult') gives the shrine key (->20), then Arius (->30), then the note. Generated rank 1 jumped to the note hand-in."
+    replace:
+      - { next: 20, action: talk, targets: ["oritius maro"], topic: "Talos Cult", confidence: 3, hint: "Talk to Oritius Maro in the Gnisis barracks about the Talos Cult to get the shrine key." }
+      - { next: 50, action: bring, targets: ["general darius"], topic: "conspiracy against the Emperor", requires: [ { type: item, id: bk_talostreason, count: 1 } ], confidence: 2, hint: "Bring the Talos conspiracy note from the shrine basement chest to General Darius." }
+  50:
+    why: "Darius ordered both traitors executed (they turn hostile); generated rank 1 was the report gated only on 'dead'."
+    replace:
+      - { next: 100, action: kill, targets: ["arius rulician"], confidence: 3, hint: "Kill Arius Rulician in the Gnisis barracks shrine." }
+      - { next: 100, action: kill, targets: ["oritius maro"], confidence: 3, hint: "Kill Oritius Maro in the Gnisis barracks." }
+      - { next: 100, action: talk, targets: ["general darius"], topic: "conspiracy against the Emperor", requires: [ { type: dead, id: "arius rulician", count: 1 }, { type: dead, id: "oritius maro", count: 1 } ], confidence: 3, hint: "Report to General Darius in the Madach Tradehouse, Gnisis." }
+il_rescuehermit:
+  10:
+    why: "Generated rank 1 was the 'Jocien is dead' report (->200). Dialogue: ask Zennammu about Jocien (->20); she wants Assaba-Bentus brought."
+    replace:
+      - { next: 20, action: talk, targets: [zennammu], topic: "Jocien Ancois", confidence: 3, hint: "Go to the Shashurari (Mabrigash) camp and ask Zennammu about Jocien Ancois." }
+il_rescuepilgrim:
+  10: &pilgrim
+    why: "Generated rank 1 was the 'Madura is dead' report (->200). Dialogue: Madura follows you (angering the camp) or Abassel frees her for 500 gold (->40)."
+    replace:
+      - { next: 40, action: bring, targets: ["abassel asserbassalit"], topic: "Madura Seran", choice: "Pay 500 drakes.", requires: [ { type: gold, count: 500 } ], confidence: 3, hint: "UESP Rescue Madura Seran: persuade Abassel (disposition 60+) and pay the 500 gold ransom in his yurt, Aidanat camp south of Ald Velothi." }
+      - { next: 50, action: talk, targets: ["madura seran"], topic: "travel together", choice: "Follow me.", confidence: 3, hint: "Alternative: kill Abassel and his guards, or enter Abassel's yurt in the Aidanat camp (south of Ald Velothi) and lead Madura out; the camp turns hostile." }
+  30: *pilgrim
+  50:
+    why: "Generated rank 1 was the 'Madura is dead' report. She follows you to the Ald Velothi Outpost (->70 on arrival)."
+    replace:
+      - { next: 70, action: escort, targets: ["madura seran"], space: "ald velothi, outpost", confidence: 3, hint: "Escort Madura Seran to the Ald Velothi Outpost." }
+il_rescueragash:
+  10:
+    why: "Generated rank 1 was the 'Ragash is dead' report (->200). Dialogue: Baladas Demnevanni (Arvs-Drelen) agrees to release Ragash (->40)."
+    replace:
+      - { next: 40, action: talk, targets: ["baladas demnevanni"], topic: "Ragash gra-Shuzgub", confidence: 3, hint: "Speak to Baladas Demnevanni at the top of Arvs-Drelen, Gnisis, and persuade him to free Ragash." }
+  50:
+    why: "Script ragashscript: arrival (->70) fires when the player leaves the Arvs-Drelen cell, i.e. outside the tower door; generated target was the interior cell itself."
+    replace:
+      - { next: 70, action: escort, targets: ["ragash gra-shuzgub"], space: "@ext", pos: [-87845, 95615, 1412], confidence: 3, hint: "Lead Ragash out of Arvs-Drelen through the tower door in Gnisis." }
+il_damsel:
+  50:
+    why: "Script dandsascript: arrival (->70) fires when the player leaves the Abernanit cell; generated target was the interior cell itself. Door position from cells.json (ex_cave_door_01, grid -7,2)."
+    replace:
+      - { next: 70, action: escort, targets: [dandsa], space: "@ext", pos: [-52455, 22839, 108], confidence: 3, hint: "Lead Dandsa out of Abernanit by the cave entrance on the coast near Gnaar Mok." }
+
+ic30_imperial_veteran:
+  start:
+    why: "UESP 'Morrowind:A Lucky Coin': Wulf appears at the Ghostgate Tower of Dusk only after you got Wraithguard from Vivec (script: B8_MeetVivec 50 enables him, C3_DestroyDagoth 50 disables him)."
+    replace:
+      - { next: 1, action: talk, targets: [wulf], topic: "Ghostgate", choice: "I am the Nerevarine, and I go to confront Dagoth Ur in his citadel. > I'll take your old lucky coin to Dagoth Ur with me.", requires: [ { type: journal, id: b8_meetvivec, op: ">=", value: 50 }, { type: journal, id: c3_destroydagoth, op: "<", value: 50 } ], confidence: 3, hint: "After Vivec gives you Wraithguard, an old veteran called Wulf waits in the Tower of Dusk at Ghostgate; take his lucky coin." }
+il_grandmaster:
+  start:
+    why: "UESP 'Morrowind:Grandmaster Duel': Varus offers the duel only at rank Knight of the Garland (after Lord's Mail)."
+    replace:
+      - { next: 10, action: talk, targets: ["varus vatinius"], topic: "duel", requires: [ { type: stat, text: "Member of Imperial Legion, rank Knight of the Garland" }, { type: journal, id: il_knightshield, op: ">=", value: 100 } ], confidence: 3, hint: "Ask Varus Vatinius (Ebonheart, Grand Council Chambers) about a duel." }

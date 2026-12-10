@@ -1,0 +1,9 @@
+# Manual EN -> active-locale pairs for strings the automatic matching (tools/locale_map.py) cannot decide
+# (topics whose INFO ids are shared with sibling topics, or topics merged in the localisation).
+# topics:  { "<english topic, lower case>": "<topic name in the Russian game data>" }
+# choices: { "<english choice text>": "<Russian choice text>" }
+topics:
+  "join the mages guild": "вступить в гильдию магов"
+  "join house hlaalu": "присоединиться к дому хлаалу"
+  "requirements": "требования"
+choices: {}

@@ -1,0 +1,379 @@
+# Review ledger for the "temple" slice (tt_, mt_, da_, va_). Pass 2: every named quest below was compared with its own UESP page
+# (walkthrough + Journal Entries table) via the live browser; evidence names that page. Quests with no UESP page (cut content) say so.
+# Daedric shrines: Azura's, Boethiah's, Mephala's, Sheogorath's, Mehrunes Dagon's, Malacath's, Molag Bal's Quest.
+- quests: [da_azura]
+  evidence: "UESP Morrowind:Azura's Quest"
+  verdict: correct
+- quests: [da_boethiah]
+  evidence: "UESP Morrowind:Boethiah's Quest"
+  verdict: correct
+- quests: [da_malacath]
+  evidence: "UESP Morrowind:Malacath's Quest"
+  verdict: correct
+- quests: [da_mehrunes]
+  evidence: "UESP Morrowind:Mehrunes Dagon's Quest"
+  verdict: correct
+- quests: [da_mephala]
+  evidence: "UESP Morrowind:Mephala's Quest"
+  verdict: correct
+- quests: [da_molagbal]
+  evidence: "UESP Morrowind:Molag Bal's Quest"
+  verdict: correct
+- quests: [da_sheogorath]
+  evidence: "UESP Morrowind:Sheogorath's Quest"
+  verdict: correct
+- quests: [mt_db_aldsotha]
+  evidence: "UESP Morrowind:Execute Severa Magia"
+  verdict: correct
+- quests: [mt_db_assernerairan]
+  evidence: "UESP Morrowind:Execute Durus Marius"
+  verdict: correct
+- quests: [mt_db_carecalmo]
+  evidence: "UESP Morrowind:Ultimatum for Carecalmo"
+  verdict: correct
+- quests: [mt_db_contact]
+  evidence: "UESP Morrowind:A Contact in the Dark Brotherhood"
+  verdict: correct
+- quests: [mt_db_darys]
+  evidence: "UESP Morrowind:Ultimatum for Movis Darys"
+  verdict: correct
+- quests: [mt_grandmaster]
+  evidence: "UESP Morrowind:Grandmaster"
+  verdict: correct
+- quests: [mt_s_balancedarmor]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_deepbiting]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_denial]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_fleetness]
+  evidence: "UESP Morrowind:Belt of Sanguine Fleetness (quest)"
+  verdict: correct
+- quests: [mt_s_fluidevasion]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_glibspeech]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_golden]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_green]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_hewing]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_hornyfist]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_impaling]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_leaping]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_martialcraft]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_nimblearmor]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_red]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_safekeeping]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_silver]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_smiting]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_stalking]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_stolidarmor]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_sublime]
+  evidence: "UESP Morrowind:Ring of Sanguine Sublime Wisdom (quest)"
+  verdict: correct
+- quests: [mt_s_sureflight]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_swiftblade]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_transcendent]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_transfiguring]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_s_unseen]
+  evidence: "UESP Morrowind:Threads of the Webspinner"
+  verdict: correct
+- quests: [mt_writbaladas]
+  evidence: "UESP Morrowind:Writ for Baladas Demnevanni"
+  verdict: correct
+- quests: [mt_writbelvayn]
+  evidence: "UESP Morrowind:Writ for Tirer Belvayn"
+  verdict: correct
+- quests: [mt_writbemis]
+  evidence: "UESP Morrowind:Writ for Mathyn Bemis"
+  verdict: correct
+- quests: [mt_writbero]
+  evidence: "UESP Morrowind:Writ for Dram Bero"
+  verdict: correct
+- quests: [mt_writbrilnosu]
+  evidence: "UESP Morrowind:Writ for Brilnosu Llarys"
+  verdict: correct
+- quests: [mt_writgalasa]
+  evidence: "UESP Morrowind:Writ for Galasa Uvayn"
+  verdict: correct
+- quests: [mt_writguril]
+  evidence: "UESP Morrowind:Writ for Guril Retheran"
+  verdict: correct
+- quests: [mt_writmavon]
+  evidence: "UESP Morrowind:Writ for Mavon Drenim"
+  verdict: correct
+- quests: [mt_writnavil]
+  evidence: "UESP Morrowind:Writ for Navil and Ranes Ienith"
+  verdict: correct
+- quests: [mt_writoran]
+  evidence: "UESP Morrowind:Writ for Feruren Oran"
+  verdict: correct
+- quests: [mt_writsadus]
+  evidence: "UESP Morrowind:Writ for Sarayn Sadus"
+  verdict: correct
+- quests: [mt_writsaren]
+  evidence: "UESP Morrowind:Writ for Toris Saren"
+  verdict: correct
+- quests: [mt_writtherana]
+  evidence: "UESP Morrowind:Writ for Mistress Therana"
+  verdict: correct
+- quests: [mt_writvarro]
+  evidence: "UESP Morrowind:Writ for Larrius Varro"
+  verdict: correct
+- quests: [mt_writvendu]
+  evidence: "UESP Morrowind:Writ for Ethal Seloth and Idroso Vendu"
+  verdict: correct
+- quests: [mt_writyasalmibaal]
+  evidence: "UESP Morrowind:Writ for Odaishah Yasalmibaal"
+  verdict: correct
+- quests: [tt_alddaedroth]
+  evidence: "UESP Morrowind:Sheogorath of the House of Troubles"
+  verdict: correct
+- quests: [tt_aldsotha]
+  evidence: "UESP Morrowind:Mehrunes Dagon of the House of Troubles"
+  verdict: correct
+- quests: [tt_assarnibibi]
+  evidence: "UESP Morrowind:Ebony Mail (quest)"
+  verdict: correct
+- quests: [tt_balur]
+  evidence: "UESP Morrowind:Molag Bal of the House of Troubles"
+  verdict: correct
+- quests: [tt_compassion]
+  evidence: "UESP Morrowind:Compassion"
+  verdict: correct
+- quests: [tt_curingtouch]
+  evidence: "UESP Morrowind:Cure Lette"
+  verdict: correct
+- quests: [tt_dagonfel]
+  evidence: "UESP Morrowind:Malacath of the House of Troubles"
+  verdict: correct
+- quests: [tt_diseasecarrier]
+  evidence: "UESP Morrowind:Disease Carrier"
+  verdict: correct
+- quests: [tt_falseincarnate]
+  evidence: "UESP Morrowind:False Incarnate"
+  verdict: correct
+- quests: [tt_felmscleaver]
+  evidence: "UESP Morrowind:Cleaver of St. Felms (quest)"
+  verdict: correct
+- quests: [tt_fieldskummu]
+  evidence: "UESP Morrowind:Pilgrimages of the Seven Graces"
+  verdict: correct
+- quests: [tt_galomdeus]
+  evidence: "UESP Morrowind:Slay Raxle Berne"
+  verdict: correct
+- quests: [tt_ghostgate]
+  evidence: "UESP Morrowind:Pilgrimages of the Seven Graces"
+  verdict: correct
+- quests: [tt_hairshirt]
+  evidence: "UESP Morrowind:Hair Shirt of St. Aralor"
+  verdict: correct
+- quests: [tt_hassour]
+  evidence: "UESP Morrowind:Dark Cult in Hassour"
+  verdict: correct
+- quests: [tt_llothiscrosier]
+  evidence: "UESP Morrowind:Crosier of St. Llothis the Pious"
+  verdict: correct
+- quests: [tt_maargan]
+  evidence: "UESP Morrowind:Pilgrimage to Maar Gan"
+  verdict: correct
+- quests: [tt_maskvivec]
+  evidence: "UESP Morrowind:Pilgrimages of the Seven Graces"
+  verdict: correct
+- quests: [tt_mawia]
+  evidence: "UESP Morrowind:Necromancer in Mawia"
+  verdict: correct
+- quests: [tt_ministryheathen]
+  evidence: "UESP Morrowind:Cure the Outcast Outlander"
+  verdict: correct
+- quests: [tt_mountkand]
+  evidence: "UESP Morrowind:Pilgrimage to Mount Kand"
+  verdict: correct
+- quests: [tt_palacevivec]
+  evidence: "UESP Morrowind:Pilgrimages of the Seven Graces"
+  verdict: correct
+- quests: [tt_pilgrimspath]
+  evidence: "UESP Morrowind:Pilgrimages of the Seven Graces"
+  verdict: correct
+- quests: [tt_puzzlecanal]
+  evidence: "UESP Morrowind:Pilgrimages of the Seven Graces"
+  verdict: correct
+- quests: [tt_rilmsshoes]
+  evidence: "UESP Morrowind:Shoes of St. Rilms"
+  verdict: correct
+- quests: [tt_ruddyman]
+  evidence: "UESP Morrowind:Pilgrimages of the Seven Graces"
+  verdict: correct
+- quests: [tt_sanctusshrine]
+  evidence: "UESP Morrowind:Silent Pilgrimage"
+  verdict: correct
+- quests: [tt_sevengraces]
+  evidence: "UESP Morrowind:Pilgrimages of the Seven Graces"
+  verdict: correct
+- quests: [tt_staralor]
+  evidence: "UESP Morrowind:Foul Cult Beneath St. Delyn Canton"
+  verdict: correct
+- quests: [tt_stopmoon]
+  evidence: "UESP Morrowind:Pilgrimages of the Seven Graces"
+  verdict: correct
+- quests: [tt_supplymonk]
+  evidence: "UESP Morrowind:Food and Drink for the Hermit"
+  verdict: correct
+- quests: [va_rimintil]
+  evidence: "UESP Morrowind:Murder Rimintil"
+  verdict: correct
+- quests: [va_shashev]
+  evidence: "UESP Morrowind:Shashev's Key"
+  verdict: correct
+- quests: [va_vampamulet]
+  evidence: "UESP Morrowind:The Quarra Amulet"
+  verdict: correct
+- quests: [va_vampblood]
+  evidence: "UESP Morrowind:The Blood of the Quarra"
+  verdict: correct
+- quests: [va_vampblood2]
+  evidence: "UESP Morrowind:Blood for Mistress Dratha"
+  verdict: correct
+- quests: [va_vampchild]
+  evidence: "UESP Morrowind:Blood Ties"
+  verdict: correct
+- quests: [va_vampcountess]
+  evidence: "UESP Morrowind:The Vampire Merta"
+  verdict: correct
+- quests: [va_vampcult]
+  evidence: "UESP Morrowind:The Cult of Lord Irarak"
+  verdict: correct
+- quests: [va_vampcurse]
+  evidence: "UESP Morrowind:The Imprisonment of Mastrius"
+  verdict: correct
+- quests: [va_vampdust]
+  evidence: "UESP Morrowind:Dust of the Vampire"
+  verdict: correct
+- quests: [va_vamphunter]
+  evidence: "UESP Morrowind:The Vampire Hunter"
+  verdict: correct
+- quests: [va_vampmarara]
+  evidence: "UESP Morrowind:The Weary Vampire"
+  verdict: correct
+- quests: [va_vamprich]
+  evidence: "UESP Morrowind:The Boy Who Would Be Undead"
+  verdict: correct
+- quests: [mt_writneloth]
+  evidence: "data-only (cut content, no UESP page)"
+  verdict: correct
+# ---- unresolved: no setter in the data (cut content / unreachable) ----
+- quests: [da_azura]
+  stages: [40]
+  evidence: "UESP Morrowind:Azura's Quest"
+  verdict: unresolved
+  note: "no setter (cut): script DaedraAzura only speaks the failure line at 25; nothing sets 40"
+- quests: [da_mephala]
+  stages: [20]
+  evidence: "UESP Morrowind:Mephala's Quest"
+  verdict: unresolved
+  note: "no setter (cut); rank-1 copies stage 10"
+- quests: [da_mephala]
+  stages: [30]
+  evidence: "UESP Morrowind:Mephala's Quest"
+  verdict: unresolved
+  note: "declined; the quest has no further objective by design (empty override)"
+- quests: [mt_grandmaster]
+  stages: [10, 100]
+  evidence: "UESP Morrowind:Grandmaster"
+  verdict: unresolved
+  note: "no setter (cut): the 'Slay him.' choice sets no journal entry in the data"
+- quests: [mt_writneloth]
+  stages: [all]
+  evidence: "UESP Morrowind:Morag Tong Quests"
+  verdict: unresolved
+  note: "no setter (cut): the Neloth writ was removed before release (not on UESP's list of writs)"
+- quests: [mt_writ*]
+  stages: [110]
+  evidence: "UESP Morrowind:Writ for Navil and Ranes Ienith (journal table)"
+  verdict: unresolved
+  note: "no setter (cut): duplicate of 100; UESP lists 110 text but the data has no setter"
+- quests: [mt_writnavil]
+  stages: [10, 75, 80, 85, 90]
+  evidence: "UESP Morrowind:Writ for Navil and Ranes Ienith"
+  verdict: unresolved
+  note: "Ranes Ienith has no placement (UESP: he does not exist until Navil or Galos Farethi is attacked, then appears behind the player); markers use Navil's basement position in Dren's villa; Navil-first/Ranes-first entries are swapped in the GOTY data"
+- quests: [tt_falseincarnate]
+  stages: [55]
+  evidence: "UESP Morrowind:False Incarnate"
+  verdict: unresolved
+  note: "no setter (cut): the Moon-and-Star choice writes TT_Compassion 55 by mistake in the ESM (UESP bug note: showing the ring does nothing)"
+- quests: [tt_hassour]
+  stages: [50]
+  evidence: "UESP Morrowind:Dark Cult in Hassour"
+  verdict: unresolved
+  note: "no setter: script BILL_TT_Dagoth_Fovon is unused; UESP: killing Dagoth Fovon never updates the journal (kill has next=false, then report)"
+- quests: [tt_mawia]
+  stages: [50]
+  evidence: "UESP Morrowind:Necromancer in Mawia"
+  verdict: unresolved
+  note: "no setter: script BILL_TT_Delvam_Andarys is 'not used anymore'; kill has next=false, then report"
+- quests: [va_vampblood]
+  stages: [30, 40]
+  evidence: "UESP Morrowind:The Blood of the Quarra"
+  verdict: unresolved
+  note: "no setter (cut): UESP table lists them but only the Choice dialogue text exists"
+- quests: [va_vampchild]
+  stages: [0, 110]
+  evidence: "UESP Morrowind:Blood Ties"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [va_vampcult]
+  stages: [100]
+  evidence: "UESP Morrowind:The Cult of Lord Irarak"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [va_vampcurse]
+  stages: [100]
+  evidence: "UESP Morrowind:The Imprisonment of Mastrius"
+  verdict: unresolved
+  note: "no setter: killing Mastrius never writes 100 (UESP bug note: use console Journal VA_VampCurse 100)"
+- quests: [va_vamprich]
+  stages: [10]
+  evidence: "UESP Morrowind:The Boy Who Would Be Undead"
+  verdict: unresolved
+  note: "no setter (cut)"

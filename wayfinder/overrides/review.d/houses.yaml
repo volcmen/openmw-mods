@@ -1,0 +1,670 @@
+# House Hlaalu/Redoran/Telvanni review ledger (agent "houses"). UESP pass: one quest page per entry (walkthrough + stage table) compared with the generated/overridden chains.
+
+- quests: [hh_ashlanderebony]
+  evidence: "UESP Morrowind:Ashlander Ebony"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_bankcourier]
+  evidence: "UESP Morrowind:Bank Courier"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_bankfraud]
+  evidence: "UESP Morrowind:Sealed Orders"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_berosupport]
+  evidence: "UESP Morrowind:Bero's Support"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_buriedtreasure]
+  evidence: "UESP Morrowind:Murudius Flaeus's Debt"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_capturespy]
+  evidence: "UESP Morrowind:The Caldera Spy"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_crassius]
+  evidence: "UESP Morrowind:An Admiring Sponsor"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_destroyindarysmanor]
+  evidence: "UESP Morrowind:Kill Banden Indarys (Hlaalu)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_destroyteluvirith]
+  evidence: "UESP Morrowind:Kill Reynel Uvirith"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_disguisedarmor]
+  evidence: "UESP Morrowind:Disguise"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_ebonydelivery]
+  evidence: "UESP Morrowind:Shipment of Ebony"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_eggmine]
+  evidence: "UESP Morrowind:Inanius Egg Mine (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_escortmerchant]
+  evidence: "UESP Morrowind:Escort Tarvyn Faren"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_guardmerchant]
+  evidence: "UESP Morrowind:Guard Ralen Tilvur"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_indesp1]
+  evidence: "UESP Morrowind:Alchemical Formulas"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_indesp2]
+  evidence: "UESP Morrowind:Guar Hide Squeeze"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_indesp3]
+  evidence: "UESP Morrowind:Delivery for Bivale Teneran"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_indesp4]
+  evidence: "UESP Morrowind:Epony Trade"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_literacycampaign]
+  evidence: "UESP Morrowind:Literacy Campaign"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_nordsmugglers]
+  evidence: "UESP Morrowind:Velfred the Outlaw (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_odirniran]
+  evidence: "UESP Morrowind:Telvanni at Odirniran"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_rentcollector]
+  evidence: "UESP Morrowind:Rent and Taxes"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_replacedocs]
+  evidence: "UESP Morrowind:Erroneous Documents"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_retaliation]
+  evidence: "UESP Morrowind:The Death of Ralen Hlaalo"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_stronghold]
+  evidence: "UESP Morrowind:Stronghold (Hlaalu)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_sunkentreasure]
+  evidence: "UESP Morrowind:The Shipwreck 'Prelude'"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_theexterminator]
+  evidence: "UESP Morrowind:Exterminator (Hlaalu)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_twinlamps1]
+  evidence: "UESP Morrowind:The Twin Lamps"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_twinlamps3]
+  evidence: "UESP Morrowind:Free Hides-His-Foot"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_wincamonna]
+  evidence: "UESP Morrowind:Dealing with Orvas Dren"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_winsaryoni]
+  evidence: "UESP Morrowind:Control the Ordinators"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_archmaster]
+  evidence: "UESP Morrowind:Duel with Bolvyn Venim"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_arobarkidnap]
+  evidence: "UESP Morrowind:Miner Arobar's Support"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_ashimanumine]
+  evidence: "UESP Morrowind:Ashimanu Mine"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_attackrethan]
+  evidence: "UESP Morrowind:Slay Raynasa Rethan"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_attackuvirith]
+  evidence: "UESP Morrowind:Slay Reynel Uvirith"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_billcollect]
+  evidence: "UESP Morrowind:Armor Repair Debts"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_calderacorrupt]
+  evidence: "UESP Morrowind:Evidence of Corruption"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_calderadisrupt]
+  evidence: "UESP Morrowind:Shut the Mines Down"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_clearsarethi]
+  evidence: "UESP Morrowind:Clear Varvur Sarethi's Name"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_courier]
+  evidence: "UESP Morrowind:Deliver Cure Disease Potion"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_cowarddisgrace]
+  evidence: "UESP Morrowind:Duel of Honor"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_cultelimination]
+  evidence: "UESP Morrowind:Kill Gordol"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_dagothtanis]
+  evidence: "UESP Morrowind:Slay Dagoth Tanis"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_finddalobar]
+  evidence: "UESP Morrowind:Find Mathis Dalobar"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_findgiladren]
+  evidence: "UESP Morrowind:Find Beden Giladren"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_findtharen]
+  evidence: "UESP Morrowind:Find Fedris Tharen"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_foundershelm]
+  evidence: "UESP Morrowind:Founder's Helm"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_guardguarherds]
+  evidence: "UESP Morrowind:Trouble with Bandits"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_guardmanor]
+  stages: all
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut); UESP has no quest page (hr_orethisisters: NPC page only, ht_killneloth: page missing, hr_guardmanor: unnamed)"
+
+- quests: [hr_guardsarethi]
+  evidence: "UESP Morrowind:Guard Sarethi Manor"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_hlaanoslanders]
+  evidence: "UESP Morrowind:Meril Hlaano's Slanders"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_honorchallenge]
+  evidence: "UESP Morrowind:Ondres Nerano's Slanders"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_kagouti]
+  evidence: "UESP Morrowind:Kagouti Den"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_koalcave]
+  evidence: "UESP Morrowind:Escort to Koal Cave"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_lostbanner]
+  evidence: "UESP Morrowind:Recover Shields from Andasreth"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_madmilk]
+  evidence: "UESP Morrowind:The Mad Lord of Milk"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_morvaynmanor]
+  evidence: "UESP Morrowind:Mission to Morvayn Manor"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_mudcrabnest]
+  evidence: "UESP Morrowind:Mudcrab Pests"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_oldbluefin]
+  evidence: "UESP Morrowind:Old Blue Fin"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_oldflame]
+  evidence: "UESP Morrowind:Nalvilie Saren (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_orethisisters]
+  stages: all
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut); UESP has no quest page (hr_orethisisters: NPC page only, ht_killneloth: page missing, hr_guardmanor: unnamed)"
+
+- quests: [hr_ransommandas]
+  evidence: "UESP Morrowind:The Mad Lord of Milk"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_redastomb]
+  evidence: "UESP Morrowind:Redas Tomb"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_rescuesarethi]
+  evidence: "UESP Morrowind:Rescue Varvur Sarethi"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_shishireport]
+  evidence: "UESP Morrowind:Shishi Report (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_shurinbaal]
+  evidence: "UESP Morrowind:Shurinbaal (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_sixthhousebase]
+  evidence: "UESP Morrowind:Ash Statue"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_stronghold]
+  evidence: "UESP Morrowind:Stronghold (Redoran)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hr_taxcollector]
+  evidence: "UESP Morrowind:Taxes from Gnisis"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_archmagister]
+  evidence: "UESP Morrowind:Archmagister Gothren"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_attackindarys]
+  evidence: "UESP Morrowind:Kill Banden Indarys (Telvanni)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_attackrethan]
+  evidence: "UESP Morrowind:Kill Raynasa Rethan"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_aurielbow]
+  evidence: "UESP Morrowind:Auriel's Bow (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_baladasally]
+  evidence: "UESP Morrowind:Baladas Demnevanni (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_blackjinx]
+  evidence: "UESP Morrowind:Black Jinx"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_chroniclesnchuleft]
+  evidence: "UESP Morrowind:Dwemer Books"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_cureblight]
+  evidence: "UESP Morrowind:Cure Blight"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_daedraskin]
+  evidence: "UESP Morrowind:Daedra Skin (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_dahrkmezalf]
+  evidence: "UESP Morrowind:Dahrk Mezalf (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_drakepride]
+  evidence: "UESP Morrowind:Drake's Pride"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_dwemerlaw]
+  evidence: "UESP Morrowind:Dwemer Books"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_eddieamulet]
+  evidence: "UESP Morrowind:Amulet of Unity (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_eddiering]
+  evidence: "UESP Morrowind:Ring of Equity (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_fireandfaith]
+  evidence: "UESP Morrowind:Dwemer Books"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_fleshamulet]
+  evidence: "UESP Morrowind:Flesh Made Whole"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_fyrmessage]
+  evidence: "UESP Morrowind:Coded Message"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_killneloth]
+  stages: all
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut); UESP has no quest page (hr_orethisisters: NPC page only, ht_killneloth: page missing, hr_guardmanor: unnamed)"
+
+- quests: [ht_minecure]
+  evidence: "UESP Morrowind:Mudan-Mul Egg Mine (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_monopoly]
+  evidence: "UESP Morrowind:Mages Guild Monopoly"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_muck]
+  evidence: "UESP Morrowind:Muck (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_nchuleftkey]
+  evidence: "UESP Morrowind:Mission to Nchuleft"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_odirniran]
+  evidence: "UESP Morrowind:Odirniran (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_recruiteddie]
+  evidence: "UESP Morrowind:Recruit a Mouth"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_shishi]
+  evidence: "UESP Morrowind:Shishi (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_silverdawn]
+  evidence: "UESP Morrowind:Staff of the Silver Dawn (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_slaverebellion]
+  evidence: "UESP Morrowind:Slave Rebellion"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_sloadsoap]
+  evidence: "UESP Morrowind:Sload Soap (quest)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_spybaladas]
+  evidence: "UESP Morrowind:Three Questions for Baladas Demnevanni"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_stronghold]
+  evidence: "UESP Morrowind:Stronghold (Telvanni)"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_theranaclothes]
+  evidence: "UESP Morrowind:New Clothes"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [ht_wizardspells]
+  evidence: "UESP Morrowind:Wizard Spells"
+  verdict: correct
+  note: "walkthrough and stage table compared; overrides in quests.d/houses.yaml where they differed"
+
+- quests: [hh_berosupport]
+  stages: [30, 40]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hh_capturespy]
+  stages: [20]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hh_indesp2]
+  stages: [200]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hh_retaliation]
+  stages: [40]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hh_stronghold]
+  stages: [5, 105]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hh_wincamonna]
+  stages: [5]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_archmaster]
+  stages: [10, 100]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_arobarkidnap]
+  stages: [20, 45]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_calderadisrupt]
+  stages: [30, 35]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_courier]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_finddalobar]
+  stages: [20, 30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_findgiladren]
+  stages: [50]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_foundershelm]
+  stages: [200]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_guardsarethi]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_madmilk]
+  stages: [30, 90]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_sixthhousebase]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [hr_stronghold]
+  stages: [140]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [ht_blackjinx]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [ht_dwemerlaw]
+  stages: [30, 31, 32]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [ht_monopoly]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [ht_stronghold]
+  stages: [5, 105]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [ht_theranaclothes]
+  stages: [50]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+
+- quests: [ht_monopoly]
+  stages: [30, 31, 32, 33, 34]
+  evidence: "UESP Morrowind:Mages Guild Monopoly"
+  verdict: unresolved
+  note: "index only records the latest councillor; the 3-vote count (MonopolyVotes) is not visible; rank-1 any councillor, Aryon rank 2"
+
+- quests: [hr_taxcollector]
+  stages: [70]
+  evidence: "UESP Taxes from Gnisis"
+  verdict: unresolved
+  note: "failure branch (50 gold instead of 60): UESP says no way back, no objective"
+
+- quests: [hr_archmaster]
+  stages: [100]
+  evidence: "UESP Duel with Bolvyn Venim"
+  verdict: unresolved
+  note: "no vanilla setter (bug fixed by the Morrowind Patch Project); the rank is granted by bolvynScript on Bolvyn death"
+
+- quests: [hr_guardsarethi]
+  stages: [10]
+  evidence: "UESP Guard Sarethi Manor"
+  verdict: unresolved
+  note: "the two assassins spawn after talking to Athyn and have no placement, so rank-1 stays the talk with Athyn"

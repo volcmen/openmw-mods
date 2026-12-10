@@ -1,0 +1,87 @@
+-- Lazy, fault-tolerant loader for the generated data modules (see docs/DATA_CONTRACT.md).
+-- Pure Lua 5.1. Every accessor tolerates missing modules / ids.
+local Data = {}
+Data.__index = Data
+
+function Data.new(opts)
+  opts = opts or {}
+  local self = setmetatable({}, Data)
+  self.prefix = opts.prefix or 'scripts.wayfinder.data.en.'
+  self.live = opts.live            -- function(id) -> live engine name (used when preferLive)
+  self.preferLive = opts.preferLive
+  self.require = opts.require or require
+  self.cache = {}
+  self.errors = {}
+  return self
+end
+
+function Data:load(name)
+  local c = self.cache[name]
+  if c ~= nil then return c or nil end
+  local ok, mod = pcall(self.require, self.prefix .. name)
+  if ok and type(mod) == 'table' then
+    self.cache[name] = mod
+    return mod
+  end
+  self.cache[name] = false
+  if not ok then self.errors[name] = tostring(mod) end
+  return nil
+end
+
+function Data:index()
+  return self:load('quests_index') or { groups = {}, quest_group = {} }
+end
+
+function Data:world() return self:load('world') end
+--- Quest discovery modules (docs/DATA_CONTRACT.md); nil when the data was built without them.
+function Data:places() return self:load('places') end
+function Data:starts() return self:load('starts') end
+
+function Data:groupOf(questId)
+  local idx = self:index()
+  return idx.quest_group and idx.quest_group[questId]
+end
+
+function Data:groupInfo(gid)
+  local idx = self:index()
+  return idx.groups and idx.groups[gid]
+end
+
+function Data:groupCount()
+  local n = 0
+  for _ in pairs(self:index().groups or {}) do n = n + 1 end
+  return n
+end
+
+--- Quest data for one journal id: { stages = {...}, start = {...} } or nil.
+function Data:quest(questId)
+  local gid = self:groupOf(questId)
+  local info = gid and self:groupInfo(gid)
+  local file = info and info.file or gid
+  if not file then return nil end
+  local mod = self:load('quests.' .. file)
+  return mod and mod[questId] or nil
+end
+
+--- Where a base record id can be found: array of { space, x, y, z [, holder] } or nil.
+function Data:locations(id)
+  local L = self:load('locations')
+  if not L then return nil end
+  local g = rawget(L, 'get')
+  if type(g) == 'function' then
+    local ok, r = pcall(g, id)
+    return ok and r or nil
+  end
+  return L[id]
+end
+
+function Data:name(id)
+  if self.preferLive and self.live then
+    local ok, lv = pcall(self.live, id)
+    if ok and type(lv) == 'string' and lv ~= '' then return lv end
+  end
+  local N = self:load('names')
+  return N and N[id] or nil
+end
+
+return Data

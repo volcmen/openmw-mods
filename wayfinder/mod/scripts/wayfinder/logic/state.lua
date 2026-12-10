@@ -1,0 +1,348 @@
+-- Tracked quest state (pure Lua 5.1).
+--
+-- Source of truth is the engine (types.Player.quests). The player script feeds a plain table
+-- `{ [questId] = { stage = n, started = bool, finished = bool } }` into `resync`.
+--
+-- Group rule (documented choice):
+--   * a group is ACTIVE if at least one of its journal ids is started and the group is not finished;
+--   * a group is FINISHED when its most recently advanced started id is finished
+--     ("most recently advanced" = highest advance sequence number; the sequence is seeded from the order of the
+--     player's journal entries on load and then incremented whenever a stage change is observed).
+--   * groups flagged `hidden` in quests_index (unnamed ids) or hidden by the user are not listed.
+-- Persisted: selected group, tracked and hidden flags. Everything else is rebuilt from the engine.
+local Text = require('scripts.wayfinder.logic.text')
+local U = require('scripts.wayfinder.logic.utf8x')
+
+local State = {}
+State.__index = State
+
+function State.new(opts)
+  opts = opts or {}
+  local self = setmetatable({}, State)
+  self.data = opts.data
+  self.autoSwitch = opts.autoSwitch or function() return true end
+  self.known = {}      -- id -> { stage, started, finished }
+  self.seq = {}        -- id -> advance sequence
+  self.counter = 0
+  self.groups = {}     -- gid -> group
+  self.selected = nil
+  self.tracked = {}
+  self.hiddenByUser = {}
+  self.kills = {}      -- recordId -> kills observed (persisted)
+  self.deadRefs = {}   -- object id -> true; dedups Died events and corpse sightings (persisted)
+  self.manual = {}     -- objective key -> true: requirements marked done by the player (persisted)
+  self.synced = false
+  self.rev = 0         -- bumped whenever anything nav/ui relevant changes
+  return self
+end
+
+local function bump(self) self.rev = self.rev + 1 end
+
+--- Seed recency from journal order (array of quest ids, oldest first).
+function State:seed(order)
+  for _, id in ipairs(order or {}) do
+    if id then
+      id = id:lower()
+      self.counter = self.counter + 1
+      self.seq[id] = self.counter
+    end
+  end
+end
+
+function State:_groupInfo(gid)
+  return self.data and self.data:groupInfo(gid) or nil
+end
+
+function State:_rebuild()
+  local groups = {}
+  for id, q in pairs(self.known) do
+    if q.started then
+      local gid = (self.data and self.data:groupOf(id)) or id
+      local g = groups[gid]
+      if not g then
+        local info = self:_groupInfo(gid)
+        local name = info and info.name
+        if not name or name == '' then name = Text.humanize(gid) end
+        g = { id = gid, name = name, started = {}, hidden = info and info.hidden or false, unobtainable = info and info.unobtainable or false }
+        groups[gid] = g
+      end
+      g.started[#g.started + 1] = id
+    end
+  end
+  for gid, g in pairs(groups) do
+    local seq = self.seq
+    table.sort(g.started, function(a, b)
+      local sa, sb = seq[a] or 0, seq[b] or 0
+      if sa ~= sb then return sa > sb end
+      return a < b
+    end)
+    g.last = g.started[1]
+    g.recency = seq[g.last] or 0
+    g.finished = self.known[g.last].finished and true or false
+    g.stage = self.known[g.last].stage
+    if self.hiddenByUser[gid] then g.hidden = true end
+  end
+  self.groups = groups
+end
+
+--- Feed the engine's quest table. Returns changed(bool), changedIds(array).
+function State:resync(quests)
+  local changed, ids = false, {}
+  local sorted = {}
+  for id in pairs(quests) do sorted[#sorted + 1] = id end
+  table.sort(sorted)
+  for _, id in ipairs(sorted) do
+    local q = quests[id]
+    local lid = id:lower()
+    local old = self.known[lid]
+    local started = q.started and true or false
+    local finished = q.finished and true or false
+    local stage = q.stage or 0
+    if not old or old.stage ~= stage or old.started ~= started or old.finished ~= finished then
+      if started and (not old or old.stage ~= stage or not old.started) then
+        if not old and self.seq[lid] then
+          -- seeded from journal order: keep
+        else
+          self.counter = self.counter + 1
+          self.seq[lid] = self.counter
+        end
+      end
+      self.known[lid] = { stage = stage, started = started, finished = finished }
+      changed = true
+      ids[#ids + 1] = lid
+    end
+  end
+  -- quests that vanished (e.g. console reset)
+  for id in pairs(self.known) do
+    local present = false
+    if quests[id] then present = true else
+      for k in pairs(quests) do if k:lower() == id then present = true break end end
+    end
+    if not present then self.known[id] = nil changed = true end
+  end
+  if changed or not self.synced then
+    self:_rebuild()
+    self.synced = true
+    self:_fixSelection()
+    bump(self)
+  end
+  return changed, ids
+end
+
+--- Record an observed death. `objId` (unique per actor reference) dedups the Died event and corpse sightings.
+-- @return true when it was new
+function State:noteDeath(recordId, objId)
+  recordId = recordId and recordId:lower()
+  if not recordId then return false end
+  if objId then
+    local k = recordId .. '#' .. tostring(objId)
+    if self.deadRefs[k] then return false end
+    self.deadRefs[k] = true
+  end
+  self.kills[recordId] = (self.kills[recordId] or 0) + 1
+  return true
+end
+
+function State:killCount(recordId) return recordId and self.kills[recordId:lower()] or 0 end
+
+function State:setManual(key, v)
+  self.manual[key] = v and true or nil
+  bump(self)
+end
+function State:isManual(key) return self.manual[key] and true or false end
+
+function State:isActive(g)
+  return g and not g.unstarted and not g.finished and not g.hidden
+end
+
+function State:_sortedGroups(pred)
+  local list = {}
+  for _, g in pairs(self.groups) do
+    if pred(g) then list[#list + 1] = g end
+  end
+  table.sort(list, function(a, b)
+    if a.recency ~= b.recency then return a.recency > b.recency end
+    local la, lb = U.lowerMemo(a.name or ''), U.lowerMemo(b.name or '')
+    if la ~= lb then return la < lb end
+    return a.id < b.id
+  end)
+  return list
+end
+
+function State:activeGroups()
+  return self:_sortedGroups(function(g) return not g.finished and not g.hidden end)
+end
+
+function State:finishedGroups()
+  return self:_sortedGroups(function(g) return g.finished and not g.hidden end)
+end
+
+--- Groups the user hid (not those hidden by the index), started ones only.
+function State:hiddenGroups()
+  return self:_sortedGroups(function(g) return self.hiddenByUser[g.id] and true or false end)
+end
+
+--- Started group, else the pseudo-group of an unstarted quest (see unstartedGroups).
+function State:group(gid)
+  if not gid then return nil end
+  return self.groups[gid] or self:unstartedGroup(gid)
+end
+
+-- ------------------------------------------------------------------ quests nobody started yet (starts.lua)
+--- gid -> start info from the generated starts.lua, or nil when the data has none.
+function State:startsMap()
+  return self.data and self.data.starts and self.data:starts() or nil
+end
+
+local function gateName(self, id)
+  local gid = self.data and self.data:groupOf(id)
+  local info = gid and self:_groupInfo(gid)
+  local n = info and info.name
+  if not n or n == '' then n = Text.humanize(id) end
+  return n
+end
+
+--- Pseudo-groups `{ id, name, started = <all ids>, unstarted = true, status = 'available'|'locked', locked = { {id,name} } }`
+-- for every group of starts.lua with no started id. Sorted by name; rebuilt when the state revision changes.
+function State:unstartedGroups()
+  if self._unst and self._unstRev == self.rev then return self._unst end
+  local list, map = {}, {}
+  local starts = self:startsMap()
+  for gid, s in pairs(starts or {}) do
+    if not self.groups[gid] then
+      local info = self:_groupInfo(gid)
+      local name = info and info.name
+      if not name or name == '' then name = Text.humanize(gid) end
+      local ids = {}
+      for _, id in ipairs(info and info.ids or { gid }) do ids[#ids + 1] = id end
+      local locked, seen = {}, {}
+      for _, gate in ipairs(s.gates or {}) do
+        if (self:stageOf(gate.id)) < (gate.value or 0) then
+          local n = gateName(self, gate.id)
+          if not seen[n] then seen[n] = true; locked[#locked + 1] = { id = gate.id, name = n } end
+        end
+      end
+      local g = { id = gid, name = name, started = ids, unstarted = true, hidden = false, finished = false,
+                  unobtainable = false, recency = 0, status = #locked > 0 and 'locked' or 'available', locked = locked }
+      list[#list + 1] = g
+      map[gid] = g
+    end
+  end
+  table.sort(list, function(a, b)
+    local la, lb = U.lowerMemo(a.name or ''), U.lowerMemo(b.name or '')
+    if la ~= lb then return la < lb end
+    return a.id < b.id
+  end)
+  self._unst, self._unstMap, self._unstRev = list, map, self.rev
+  return list
+end
+
+function State:unstartedGroup(gid)
+  self:unstartedGroups()
+  return self._unstMap[gid]
+end
+
+function State:selectedGroup()
+  local g = self.selected and self.groups[self.selected]
+  if g and self:isActive(g) then return g end
+  if self.selected and not g then
+    local u = self:unstartedGroup(self.selected)
+    if u and u.status == 'available' then return u end
+  end
+  return nil
+end
+
+function State:_fixSelection()
+  if not self.synced then return end
+  if self:selectedGroup() then return end
+  local prev = self.selected
+  self.selected = nil
+  if self.autoSwitch() then
+    for _, g in ipairs(self:activeGroups()) do
+      if not g.unobtainable then self.selected = g.id break end
+    end
+  end
+  if prev ~= self.selected then bump(self) end
+end
+
+function State:select(gid)
+  local g = self.groups[gid]
+  if not g then
+    local u = self:unstartedGroup(gid)
+    if u and u.status == 'available' then g = u end
+  end
+  if not g or g.hidden then return false end
+  if self.selected ~= gid then self.selected = gid bump(self) end
+  return true
+end
+
+--- Select the next/previous active group; returns the newly selected group or nil.
+function State:cycle(dir)
+  local list = {}
+  for _, g in ipairs(self:activeGroups()) do if not g.unobtainable then list[#list + 1] = g end end
+  if #list == 0 then return nil end
+  local idx = 0
+  for i, g in ipairs(list) do if g.id == self.selected then idx = i break end end
+  local n
+  if idx == 0 then n = (dir >= 0) and 1 or #list
+  else n = ((idx - 1 + (dir >= 0 and 1 or -1)) % #list) + 1 end
+  self.selected = list[n].id
+  bump(self)
+  return list[n]
+end
+
+function State:isTracked(gid) return self.tracked[gid] and true or false end
+
+function State:toggleTracked(gid)
+  if self.tracked[gid] then self.tracked[gid] = nil else self.tracked[gid] = true end
+  bump(self)
+  return self.tracked[gid] and true or false
+end
+
+function State:setHidden(gid, v)
+  self.hiddenByUser[gid] = v and true or nil
+  self:_rebuild()
+  self:_fixSelection()
+  bump(self)
+end
+
+--- Groups shown as additional (secondary) markers: tracked, active, not the selected one.
+function State:trackedGroups()
+  local out = {}
+  for _, g in ipairs(self:activeGroups()) do
+    if self.tracked[g.id] and g.id ~= self.selected then out[#out + 1] = g end
+  end
+  return out
+end
+
+function State:stageOf(id)
+  local q = self.known[id]
+  return q and q.stage or 0, q and q.started or false, q and q.finished or false
+end
+
+function State:save()
+  local tracked, hidden = {}, {}
+  for k in pairs(self.tracked) do tracked[#tracked + 1] = k end
+  for k in pairs(self.hiddenByUser) do hidden[#hidden + 1] = k end
+  table.sort(tracked) table.sort(hidden)
+  local manual, refs = {}, {}
+  for k in pairs(self.manual) do manual[#manual + 1] = k end
+  for k in pairs(self.deadRefs) do refs[#refs + 1] = k end
+  table.sort(manual) table.sort(refs)
+  return { selected = self.selected, tracked = tracked, hidden = hidden, kills = self.kills, manual = manual, deadRefs = refs }
+end
+
+function State:load(t)
+  if type(t) ~= 'table' then return end
+  self.selected = type(t.selected) == 'string' and t.selected or nil
+  self.tracked, self.hiddenByUser = {}, {}
+  for _, k in ipairs(type(t.tracked) == 'table' and t.tracked or {}) do self.tracked[k] = true end
+  for _, k in ipairs(type(t.hidden) == 'table' and t.hidden or {}) do self.hiddenByUser[k] = true end
+  self.kills, self.deadRefs, self.manual = {}, {}, {}
+  for k, n in pairs(type(t.kills) == 'table' and t.kills or {}) do if type(k) == 'string' and type(n) == 'number' then self.kills[k] = n end end
+  if type(t.deadRefs) == 'table' then for _, k in ipairs(t.deadRefs) do self.deadRefs[k] = true end end
+  if type(t.manual) == 'table' then for _, k in ipairs(t.manual) do self.manual[k] = true end end
+  bump(self)
+end
+
+return State

@@ -1,0 +1,903 @@
+# Hand-written corrections, merged LAST by tools/build_quests.py.
+#
+#   <quest id, lower case>:
+#     <stage index | start>:
+#       why: "required, one line: what the generator got wrong and what the source of the fix is"
+#       suppress: [ {field: value, ...} ]   # drop generated objectives whose fields all equal these
+#       replace:  [ objective, ... ]        # discard everything generated for this stage, use these
+#       append:   [ objective, ... ]        # add after the (filtered) generated objectives
+#
+# objective = same fields as the data contract (next, action, targets, space, pos, topic, choice, any,
+# requires, hint, confidence).  Missing fields default to: next=false, space=false, topic=false,
+# choice=false, any=false, requires=[], confidence=3.  Overridden objectives carry src="override".
+
+c3_destroydagoth:
+  5:
+    why: >-
+      Generated rank-1 was a conf-0 fallback ("go to the dagoth destroy detector": the global script EndGame has no
+      guard, it is started by script DagothDoorDetector). Stage 10 ("defeated but not destroyed") has no setter in the
+      data (cut content), so after the "final questions" dialogue the player stays at 5 until the Heart is struck.
+      Placements from objects/cells: dagoth_ur_1 = Facility Cavern, dagoth_ur_2 + heart_akulakhan = Akulakhan's
+      Chamber. The two-form fight and the Sunder/Keening strike are from the standard walkthrough (author's memory,
+      not verified in-game).
+    replace:
+      - { next: false, action: kill, targets: [dagoth_ur_1], confidence: 2, hint: "Defeat Dagoth Ur in the Facility Cavern." }
+      - { next: false, action: kill, targets: [dagoth_ur_2], confidence: 2, hint: "Defeat Dagoth Ur's second form in Akulakhan's Chamber." }
+      - { next: 20, action: goto, targets: [heart_akulakhan], confidence: 2, hint: "Strike the Heart of Lorkhan with Sunder, then with Keening." }
+
+  20:
+    why: "UESP 'Morrowind:Destroy Dagoth Ur': return to the Facility Cavern where Azura appears."
+    replace:
+      - { next: 50, action: goto, targets: ["azura spirit"], confidence: 2, hint: "Return to the Facility Cavern; Azura will appear." }
+
+  10:
+    why: "Same as stage 5 (stage 10 has no setter in the data; kept in case a save sits there). UESP 'Morrowind:Destroy Dagoth Ur'."
+    replace:
+      - { next: false, action: kill, targets: [dagoth_ur_2], confidence: 2, hint: "Defeat Dagoth Ur's second form in Akulakhan's Chamber." }
+      - { next: 20, action: goto, targets: [heart_akulakhan], confidence: 2, hint: "Strike the Heart of Lorkhan with Sunder, then with Keening." }
+
+a2_6_incarnate:
+  29:
+    why: >-
+      Generated rank-1 was the right target (item moon_and_star, lying in the Cavern of the Incarnate; script
+      moonandstar sets 50) but only an ungated conf-1 guess with a bare hint. Stage text 29 says the cave mouth is
+      hidden at dawn/dusk in the Valley of the Wind, so raise confidence to 2 and say where.
+    suppress:
+      - { action: activate, next: 50 }
+    append:
+      - { next: 50, action: activate, targets: [moon_and_star], confidence: 2, hint: "Find the Cavern of the Incarnate in the Valley of the Wind at dawn or dusk and take the Moon-and-Star." }
+
+a1_1_findspymaster:
+  2:
+    why: >-
+      Generated rank-1 was the "Yes > No" report branch. Caius's "Yes > Yes" report (->14) is the normal continuation
+      and the cornerclub detour (Bacola) is optional; UESP "Morrowind:Report to Caius Cosades" says to go straight to Caius.
+    suppress:
+      - { next: 12 }
+      - { next: 11 }
+      - { next: 5 }
+    append:
+      - { next: 14, action: talk, targets: ["caius cosades"], topic: "Report to Caius Cosades", choice: "Yes > Yes", confidence: 2, hint: "Go to Caius Cosades' house in Balmora and report to him." }
+  5:
+    why: >-
+      Bacola's tip is optional (UESP "Morrowind:Report to Caius Cosades"); the quest can go straight to Caius.
+    suppress:
+      - { next: 10 }
+      - { next: 12 }
+    append:
+      - { next: 14, action: talk, targets: ["caius cosades"], topic: "Report to Caius Cosades", choice: "Yes > Yes", confidence: 2, hint: "Go to Caius Cosades' house in Balmora and report to him." }
+
+a2_3_corpruscure:
+  25:
+    why: >-
+      Generated rank-1 asks Divayth for the potion, which needs Dwemer boots that are only placed in an unrelated
+      dungeon. Yagrum Bagarn gives the boots (UESP "Morrowind:Corprus Cure"), then Divayth (stage 40).
+    replace:
+      - { next: 40, action: talk, targets: ["yagrum bagarn"], topic: "Dwemer boots", confidence: 2, hint: "Ask Yagrum Bagarn in the Corprusarium for the Dwemer boots." }
+
+  1:
+    why: >-
+      Generated rank-1 asked Caius about the Tel Fyr marker (optional). UESP "Morrowind:Corprus Cure": go to Tel Fyr and
+      give Divayth Fyr the Dwemer artifact Caius hands over together with the orders (same step as stage 5).
+    replace:
+      - { next: 15, action: bring, targets: ["divayth fyr"], topic: "Dwemer piece", requires: [ { type: item, id: misc_dwrv_artifact50, count: 1 } ], confidence: 2, hint: "Take the Dwemer artifact to Divayth Fyr at Tel Fyr (southwest of Sadrith Mora)." }
+      - { next: 5, action: talk, targets: ["caius cosades"], topic: "Tel Fyr", confidence: 2, hint: "Ask Caius Cosades about Tel Fyr to get it marked on your map." }
+
+c0_act_c:
+  1: &c0_remaining
+    why: >-
+      Stages 1-7 ("slain Ash Vampire X") have no setter in the data and the generated rank-1 was "equip keening" (conf 1).
+      The two required items are Sunder (Vemynal) and Keening (Odrosal); UESP "Morrowind:The Citadels of the Sixth House".
+    replace:
+      - { next: 15, action: get, targets: [sunder], confidence: 2, hint: "Take Sunder from Dagoth Vemyn in Gate Citadel Vemynal." }
+      - { next: 10, action: get, targets: [keening], confidence: 2, hint: "Take Keening from Dagoth Odros in Gate Citadel Odrosal." }
+  2: *c0_remaining
+  3: *c0_remaining
+  4: *c0_remaining
+  5: *c0_remaining
+  6: *c0_remaining
+  7: *c0_remaining
+  10:
+    why: >-
+      The stage-15 setter (script ouch_sunder) fires when Sunder is picked up from Vemynal, so the action is "get",
+      not "equip". Sunder is carried by Dagoth Vemyn. Data-only; UESP "Morrowind:The Citadels of the Sixth House" agrees on the two citadels.
+    replace:
+      - { next: 15, action: get, targets: [sunder], confidence: 2, hint: "Take Sunder from Dagoth Vemyn in Citadel Vemynal." }
+  15:
+    why: >-
+      Stage 15 is the "Sunder found" entry; the remaining piece is Keening in Odrosal (script-set stages 20+ are for
+      the false Sunder). Data-only.
+    replace:
+      - { next: false, action: get, targets: [keening], confidence: 2, hint: "Take Keening from Dagoth Odros in Citadel Odrosal." }
+
+  start:
+    why: >-
+      Generated start was "equip keening". The quest opens with the first Ash Vampire kill, Sunder or Keening;
+      UESP "Morrowind:The Citadels of the Sixth House": Vemynal (Sunder) and Odrosal (Keening) are the required citadels.
+    replace:
+      - { next: 15, action: get, targets: [sunder], confidence: 2, hint: "Take Sunder from Dagoth Vemyn in Gate Citadel Vemynal." }
+      - { next: 10, action: get, targets: [keening], confidence: 2, hint: "Take Keening from Dagoth Odros in Gate Citadel Odrosal." }
+
+tr_showpower:
+  90:
+    why: >-
+      Generated rank-1 was a conf-0 fallback to the weather machine. Script tr_weathmachine sets 95 when the player
+      leaves; levers act_dwe_lever_a/b/c are in the Skybreak Gallery. Data-only.
+    replace:
+      - { next: 95, action: goto, targets: [act_dwe_weather00], confidence: 2, hint: "Leave the Karstangz-Bcharn and go back to Mournhold." }
+
+  10: &find_eno
+    why: >-
+      Generated rank-1 was Almalexia's optional "End of Times" / "found dead" chats. Data: Eno Romari's replies (stage < 55 -> 55,
+      == 55 -> 60) unlock the topic "lesson in power" (Almalexia, stage 70); UESP "Tribunal:A Show of Power" goes
+      Almalexia -> Meralyn Othan (optional) -> Eno Romari -> Almalexia.
+    replace:
+      - { next: 55, action: talk, targets: ["eno romari"], topic: "End of Times", confidence: 2, hint: "Find Eno Romari outside the Winged Guar in Godsreach and ask about the End of Times." }
+  20: *find_eno
+
+tr_champion:
+  20:
+    why: "Stage text says return tomorrow and face Karrod; the fight is started by Helseth ('fight my champion'). Data-only."
+    replace:
+      - { next: 70, action: talk, targets: ["king hlaalu helseth"], topic: "fight my champion", confidence: 2, hint: "Wait a day, then return to the throne room and talk to Helseth." }
+
+tr_bamz:
+  10:
+    why: "Generated rank-1 was a conf-0 fallback; script-spawned scene is at the Bamz-Amschend watcher in Hearthfire Hall. Data-only."
+    replace:
+      - { next: 50, action: goto, targets: [fab_cent_fight_watcher], confidence: 2, hint: "Enter Bamz-Amschend and witness the scene." }
+  15:
+    why: "Same as stage 10."
+    replace:
+      - { next: 50, action: goto, targets: [fab_cent_fight_watcher], confidence: 2, hint: "Enter Bamz-Amschend and witness the scene." }
+
+  12: &bamz_watch
+    why: "Same as stages 10/15 (the scene watcher fires stage 50). UESP 'Tribunal:Investigate Bamz-Amschend': just enter the ruins and witness the scene."
+    replace:
+      - { next: 50, action: goto, targets: [fab_cent_fight_watcher], confidence: 2, hint: "Enter Bamz-Amschend beneath the Plaza Brindisi Dorom and witness the scene." }
+  17: *bamz_watch
+
+tr_sothasil:
+  50:
+    why: "Wait/note fallback; Almalexia confronts the player when leaving the Dome of Sotha Sil (almalexia_warrior). Data-only."
+    replace:
+      - { next: 70, action: goto, targets: [almalexia_warrior], confidence: 2, hint: "Try to leave the dome; Almalexia will confront you." }
+
+bm_rumors:
+  10:
+    why: >-
+      Generated rank-1 sent the player to guards at Fort Frostmoth. UESP "Bloodmoon:An Island to the North": talk to
+      S'virr at the Khuul docks, then Basks-In-The-Sun.
+    suppress:
+      - { next: 100, action: talk }
+    append:
+      - { next: 100, action: talk, targets: ["s'virr"], confidence: 2, hint: "Go to Khuul and ask S'virr on the docks about Solstheim." }
+
+bm_stones:
+  50:
+    why: "Generated rank-1 was a single stone; any of the six stones may be done in any order (script stone*script). Data-only."
+    replace:
+      - { next: false, action: activate, any: true, targets: [act_bm_stone_water_01, act_bm_stone_earth_01, act_bm_stone_tree_01, act_bm_stone_beast_01, act_bm_stone_sun_01, act_bm_stone_wind_01], confidence: 2, hint: "Visit the Skaal standing stones." }
+
+bm_ceremony2:
+  10:
+    why: "Script hunterScript spawns skaal_hunter at the activators active_bm_hunter1/2/3 (PlaceAtMe) in the Tombs of Skaalara while bm_ceremony2 >= 10; 12 hunters must die (stage 50). UESP 'Bloodmoon:Dream of Hircine'."
+    replace:
+      - { next: 50, action: kill, any: true, targets: [active_bm_hunter1, active_bm_hunter2, active_bm_hunter3], confidence: 2, hint: "Defend the Totem of Claw and Fang: Skaal hunters keep arriving at the Tombs of Skaalara; kill twelve of them." }
+  50:
+    why: "Generated rank-1 escorted a hunter; Hircine contacts the player on his own (script werechange2script). Data-only."
+    replace:
+      - { next: 100, action: wait, targets: [], confidence: 2, hint: "Rest or wait; Hircine will contact you." }
+
+bm_earth:
+  start:
+    why: "Generated start offered two conf-0/1 reset activators next to the Earth Stone. UESP 'Bloodmoon:The Ritual of Earth': the ritual starts by activating the Earth Stone."
+    suppress:
+      - { next: 40 }
+      - { next: 50 }
+  30:
+    why: "Generated rank-1 was a conf-0 fallback to a reset activator; the puzzle is striking the stalagmites. Data-only."
+    replace:
+      - { next: 40, action: activate, any: true, targets: [act_bm_pipe_05], confidence: 1, hint: "Strike the hollow stalagmites to repeat the notes." }
+
+tr_killgoblins:
+  30:
+    why: "The guard talk is optional; the required step is killing both warchiefs (scripts goblinchiefscript1/2). Data-only."
+    replace:
+      - { next: 50, action: kill, any: true, targets: [goblin_warchief1, goblin_warchief2], confidence: 2, hint: "Kill the goblin warchiefs in the Tears of Amun-Shae." }
+
+  10: &kill_chiefs
+    why: >-
+      Generated rank-1 was a chain of optional Fedris Hler chats. UESP "Tribunal:The Goblin Army": the job is to kill the two
+      warchiefs in the Tears of Amun-Shae (scripts goblinchiefscript1/2 set 50); the Altmer trainers are optional.
+    replace:
+      - { next: 50, action: kill, any: true, targets: [goblin_warchief1, goblin_warchief2], confidence: 2, hint: "Kill the goblin warchiefs in the Tears of Amun-Shae (Godsreach sewers)." }
+  20: *kill_chiefs
+  40: *kill_chiefs
+
+tr_dbhunt:
+  1:
+    why: "Dandras Vules is the hideout leader to kill; the contract pickup is a side effect. Data-only."
+    replace:
+      - { next: 100, action: kill, targets: ["dandras vules"], confidence: 2, hint: "Kill Dandras Vules in the Dark Brotherhood hideout." }
+
+tr_shrinedead:
+  40:
+    why: "profaneScript sets 50 when five lich_profane_unique are dead; escorting comes after. Data-only."
+    replace:
+      - { next: 50, action: kill, any: true, targets: [lich_profane_unique], confidence: 2, hint: "Clear the shrine of the Profane." }
+
+bm_bearhunt2:
+  50:
+    why: "Conf-0 note; Hircine contacts the player on his own (script werechange2script). Data-only."
+    replace:
+      - { next: 100, action: wait, targets: [], confidence: 2, hint: "Rest or wait; Hircine will contact you." }
+
+bm_frostgiant2:
+  70:
+    why: "Conf-0 note; Hircine contacts the player on his own (script werechange2script). Data-only."
+    replace:
+      - { next: 100, action: wait, targets: [], confidence: 2, hint: "Rest or wait; Hircine will contact you." }
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Main quest, UESP-checked pass 2
+# ---------------------------------------------------------------------------------------------------------------------
+
+a1_sleepersawake:
+  5: &sleepers_wait
+    why: >-
+      Generated rank-1 was "goto azura spirit" (conf 1): the only setter of the next stage is the death of Dagoth Ur.
+      UESP "Morrowind:Sleepers Awake": the quest simply stays open for the whole main quest; Caius's "search for a base"
+      line is flavour for Sixth House Base. Nothing to walk to, so a note.
+    replace:
+      - { next: 50, action: note, targets: [], confidence: 2, hint: "Nothing to do here; carry on with the main quest. This entry closes when Dagoth Ur falls." }
+  7: *sleepers_wait
+
+a2_2_6thhouse:
+  10: &kill_gares
+    why: >-
+      Generated rank-1 was the optional lore chat with Dagoth Gares. UESP "Morrowind:Sixth House Base": the quest is
+      done by finding Ilunibi and killing Gares (he talks first on his own, then attacks); stage 50 is set by his death.
+      Gares is placed in the Ilunibi shrine, so the compass can lead there directly.
+    replace:
+      - { next: 50, action: kill, targets: ["dagoth gares"], confidence: 2, hint: "Find the Ilunibi caverns (Khartag Point, north end of the Gnaar Mok island) and kill Dagoth Gares in the shrine." }
+  20: *kill_gares
+  40: *kill_gares
+  42: *kill_gares
+  44: *kill_gares
+  46: *kill_gares
+  48: *kill_gares
+
+a2_4_milogone:
+  20:
+    why: >-
+      Generated rank-1 was Vevrana Aryon on Holamayan, which the player cannot reach directly. UESP "Morrowind:Mehra Milo
+      and the Lost Prophecies": Blatta Hateria on the Ebonheart east docks ferries you to Holamayan ("go fishing",
+      quest a2_4_milo_hola_go). Data confirms the topic.
+    replace:
+      - { next: 22, action: talk, targets: ["blatta hateria"], topic: "go fishing", confidence: 2, hint: "Find Blatta Hateria on the Ebonheart east docks and ask to go fishing; she takes you to Holamayan." }
+      - { next: 22, action: talk, targets: ["vevrana aryon"], confidence: 2, hint: "On Holamayan, speak to Vevrana Aryon." }
+
+b2_ahemmusasafe:
+  1: &ahemmusa_start
+    why: >-
+      Generated rank-1 was the optional chat with the Ald Daedroth priestess (Hlireni). UESP "Morrowind:Ahemmusa
+      Nerevarine": the shrine counts as safe regardless, the journal only needs Sinnammu to accompany you (dialogue
+      "accompany you", then the follow script mirpalfollow sets 40 inside the Inner Shrine, 50 on her naming you). Data:
+      the "accompany you" topic needs only A2_6_Incarnate >= 50 (stages 1-5) or B2_AhemmusaSafe >= 10 (later).
+    replace:
+      - { next: 10, action: talk, targets: ["sinnammu mirpal"], topic: "accompany you", confidence: 2, hint: "Return to Sinnammu Mirpal in the Ahemmusa camp and ask her to accompany you to Ald Daedroth." }
+  4: *ahemmusa_start
+  5: *ahemmusa_start
+  10: &ahemmusa_follow
+    why: "Same source as stage 1: ask Sinnammu to come with you (choice 'Yes'), then walk her into the Inner Shrine (script mirpalfollow -> 40)."
+    replace:
+      - { next: 40, action: talk, targets: ["sinnammu mirpal"], topic: "accompany you", choice: "Yes, please accompany me to Ald Daedroth.", confidence: 2, hint: "Ask Sinnammu Mirpal to accompany you to Ald Daedroth." }
+      - { next: 40, action: escort, targets: ["sinnammu mirpal"], space: "ald daedroth, inner shrine", pos: [4471, 3620, -22], confidence: 2, hint: "Escort Sinnammu Mirpal to the statue in the Ald Daedroth Inner Shrine." }
+  15: *ahemmusa_follow
+  20: *ahemmusa_follow
+  25: *ahemmusa_follow
+  30: *ahemmusa_follow
+  35: *ahemmusa_follow
+
+b7_gothrenhort:
+  30: &kill_gothren
+    why: >-
+      Script CountTelvanniHortator counts Gothren's vote only if he is dead; talking never gives it (stages 50/60 are
+      "he admits he will not vote"). UESP "Morrowind:Telvanni Hortator": kill Gothren in Tel Aruhn's Upper Tower.
+    replace:
+      - { next: false, action: kill, targets: [gothren], confidence: 3, hint: "Kill Archmagister Gothren in the Upper Tower of Tel Aruhn; he will never give his vote." }
+  50: *kill_gothren
+  60: *kill_gothren
+
+b7_telvannihort:
+  start:
+    why: "Generated start was Baladas; Aryon announces the vote count (dialogue gate HortatorVotes > 5 in his info) and names you Hortator. UESP 'Morrowind:Telvanni Hortator'."
+    replace:
+      - { next: 50, action: talk, targets: [aryon], topic: "Telvanni Hortator", confidence: 2, hint: "Return to Master Aryon in Tel Vos to be named Hortator of House Telvanni." }
+
+b8_meetvivec:
+  1:
+    why: >-
+      Generated rank-1 was the Saryoni "apologize" reply, which only exists after killing a High Fane Ordinator.
+      Data (Danso infos): topic "meet the archcanon" sets B8_All_Hortator/B8_All_Nerevarine once all three Houses and four
+      tribes have named you, then sets stage 5. Until then the remaining Hortator/Nerevarine steps are the objectives.
+      UESP "Morrowind:Hortator and Nerevarine" agrees. Level 20 + Reputation 50 skips the trials (Saryoni's own infos).
+    replace:
+      - { next: 5, action: talk, targets: ["crassius curio"], topic: "Hlaalu Hortator", requires: [ { type: journal, id: b6_hlaaluhort, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: become Hortator of House Hlaalu (start with Crassius Curio in Vivec)." }
+      - { next: 5, action: talk, targets: [aryon], topic: "Telvanni Hortator", requires: [ { type: journal, id: b7_telvannihort, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: become Hortator of House Telvanni (Master Aryon in Tel Vos)." }
+      - { next: 5, action: talk, targets: ["sul-matuul"], topic: "counsel of Sul-Matuul", requires: [ { type: journal, id: b1_unifyurshilaku, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: be named Nerevarine by the Urshilaku (Sul-Matuul)." }
+      - { next: 5, action: talk, targets: ["sinnammu mirpal"], topic: "safe place", requires: [ { type: journal, id: b2_ahemmusasafe, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: be named Nerevarine by the Ahemmusa (Sinnammu Mirpal)." }
+      - { next: 5, action: talk, targets: [kaushad], topic: "Nerevarine", requires: [ { type: journal, id: b3_zainabbride, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: be named Nerevarine by the Zainab (Ashkhan Kaushad)." }
+      - { next: 5, action: talk, targets: [manirai], topic: "Nerevarine prophecies", requires: [ { type: journal, id: b4_killwarlovers, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: be named Nerevarine by the Erabenimsun (Manirai)." }
+      - { next: 5, action: talk, targets: ["danso indules"], topic: "meet the archcanon", requires: [ { type: journal, id: b5_redoranhort, op: ">=", value: 50 }, { type: journal, id: b6_hlaaluhort, op: ">=", value: 50 }, { type: journal, id: b7_telvannihort, op: ">=", value: 50 }, { type: journal, id: b1_unifyurshilaku, op: ">=", value: 50 }, { type: journal, id: b2_ahemmusasafe, op: ">=", value: 50 }, { type: journal, id: b3_zainabbride, op: ">=", value: 50 }, { type: journal, id: b4_killwarlovers, op: ">=", value: 50 } ], confidence: 3, hint: "Talk to Danso Indules in the Vivec Temple canton about meeting the archcanon." }
+      - { next: 30, action: talk, targets: ["tholer saryoni"], topic: "Temple's doctrine", choice: "Continue > Continue > Yes, I will meet with Vivec", confidence: 2, hint: "With Level 20 and Reputation 50 you can skip the trials and speak to Archcanon Saryoni directly." }
+  5: &meet_saryoni
+    why: >-
+      Generated rank-1 was the Ordinator chat ("your plan"), which only warns you off. Data (Saryoni infos): topic
+      "Temple's doctrine" -> Continue -> "Yes, I will meet with Vivec" gives the keys and stage 30. UESP says use the
+      back door from the Hall of Wisdom to reach him.
+    replace:
+      - { next: 30, action: talk, targets: ["tholer saryoni"], topic: "Temple's doctrine", choice: "Continue > Continue > Yes, I will meet with Vivec", confidence: 3, hint: "Speak to Archcanon Saryoni in his quarters (back door from the Hall of Wisdom in the Vivec Temple canton) about the Temple's doctrine." }
+  20: *meet_saryoni
+  25: *meet_saryoni
+
+cx_backpath:
+  start:
+    why: >-
+      Generated start also demanded bk_vivecs_plan/bk_dagoth_urs_plans, which are only the alternative to Reputation >= 20
+      (UESP "Morrowind:Yagrum Bagarn and Wraithguard"). The real prerequisite is the Wraithguard taken from Vivec's body.
+    replace:
+      - { next: 1, action: talk, targets: ["yagrum bagarn"], topic: "mythopoeic enchantments", requires: [ { type: item, id: misc_wraithguard_no_equip, count: 1 } ], confidence: 2, hint: "Take Wraithguard from Vivec's body to Yagrum Bagarn in the Tel Fyr Corprusarium." }
+
+c0_act_c_expo:
+  start:
+    why: >-
+      Generated start had no target (speaker is a class, Buoyant Armiger). Placed Buoyant Armigers at Ghostgate
+      (Tower of Dusk) from the NPC records; UESP says ask a Buoyant Armiger at the Ghostgate towers (not an Ordinator).
+    replace:
+      - { next: 1, action: talk, any: true, targets: ["galdal omayn", "drelyne llenim", "enar dralor", "salyn sarethi", "buoyant armiger_wander"], topic: "inside the Ghostfence", requires: [ { type: journal, id: b8_meetvivec, op: ">=", value: 50 } ], confidence: 2, hint: "Ask a Buoyant Armiger at Ghostgate about the Ghostfence interior to get a map of Red Mountain." }
+
+# Council-vote lines (expanded by tools/build_quests.py: expand_vote_group). For every "voted" stage of every member
+# the objectives become: each councillor still to persuade (hidden once that councillor's quest is running or the
+# previous tier has not voted), then the final step once all votes are in.
+_vote_groups:
+  - id: redoran
+    why: >-
+      Redoran Hortator has one journal quest per councillor and no parent stage for the vote count, so voted stages
+      were dead ends. UESP "Morrowind:Redoran Hortator": Sarethi first (rescue Varvur if not a member), then Arobar,
+      Llethri, Ramoran, Morvayn, then duel Bolvyn Venim, then back to Sarethi. Data: Sarethi's final info needs
+      Morvayn, Llethri, Ramoran, Venim and Sarethi >= 50 (Arobar is listed on the wiki but not checked by the info).
+    tiers:
+      - - { quest: b5_sarethihort, npc: "athyn sarethi", topic: "Redoran Hortator", voted: [50], hint: "Talk to Athyn Sarethi in Sarethi Manor, Ald'ruhn (rescue his son Varvur from Venim Manor if you are not a Redoran)." }
+      - - { quest: b5_arobarhort, npc: "miner arobar", topic: "Redoran Hortator", voted: [50, 60], optional: true, hint: "Ask Miner Arobar in Arobar Manor, Ald'ruhn, for his vote." }
+        - { quest: b5_llethrihort, npc: "garisa llethri", topic: "Redoran Hortator", voted: [50, 60], hint: "Ask Garisa Llethri in Llethri Manor, Ald'ruhn, for his vote." }
+        - { quest: b5_ramoranhort, npc: "hlaren ramoran", topic: "Redoran Hortator", voted: [50, 60], hint: "Ask Hlaren Ramoran in Ramoran Manor, Ald'ruhn, for his vote." }
+        - { quest: b5_morvaynhort, npc: "brara morvayn", topic: "Redoran Hortator", voted: [50, 60], hint: "Ask Brara Morvayn in the Morvayn quarters (Redoran Council Hall, Ald'ruhn) for her vote." }
+      - - { quest: b5_venimhort, npc: "bolvyn venim", topic: "Redoran Hortator", voted: [50], hint: "Talk to Bolvyn Venim in Venim Manor; he will challenge you to a duel in the Vivec Arena." }
+    final: { action: talk, targets: ["athyn sarethi"], topic: "Redoran Hortator", hint: "Return to Athyn Sarethi in Ald'ruhn to be named Hortator of House Redoran." }
+    book_stages: [ { quest: b5_redoranbook, stage: 1 } ]
+
+  - id: hlaalu
+    why: >-
+      Same dead-end class as Redoran. UESP "Morrowind:Hlaalu Hortator" and the Curio info conditions: Bero, Yngling,
+      Omani and Ules must have voted (Omani and Ules follow Orvas Dren), then Crassius Curio last (gold or a kiss).
+    tiers:
+      - - { quest: b6_berohort, npc: "dram bero", topic: "Hlaalu Hortator", voted: [50], hint: "Find Dram Bero in the Haunted Manor basement (St. Olms, Vivec) for his vote." }
+        - { quest: b6_ynglinghort, npc: "yngling half-troll", topic: "Hlaalu Hortator", voted: [50, 70], hint: "Ask Yngling Half-Troll in Yngling Manor (St. Olms, Vivec) for his vote; it costs gold." }
+        - { quest: b6_drenhortator, npc: "orvas dren druglord", topic: "Hlaalu Hortator", voted: [50], optional: true, hint: "Deal with Orvas Dren at the Dren Plantation; Omani and Ules follow his lead." }
+      - - { quest: b6_omanihort, npc: "velanda omani", topic: "Hlaalu Hortator", voted: [50], hint: "Ask Velanda Omani in Omani Manor (Elmas island) for her vote." }
+        - { quest: b6_uleshort, npc: "nevena ules", topic: "Hlaalu Hortator", voted: [50], hint: "Ask Nevena Ules in Ules Manor (near Suran) for her vote." }
+    final: { action: talk, targets: ["crassius curio"], topic: "Hlaalu Hortator", hint: "Return to Crassius Curio in Vivec (Hlaalu Plaza) with gold or a kiss for his vote; he then names you Hortator." }
+    book_stages: [ { quest: b6_hlaalubook, stage: 1 }, { quest: b6_hlaalubook, stage: 30 } ]
+
+  - id: telvanni
+    why: >-
+      Same dead-end class. Script CountTelvanniHortator: Aryon, Dratha, Neloth and Therana must be dead or have voted
+      (>= 50); Gothren counts only when dead; Baladas counts automatically. Aryon announces the total and names you
+      Hortator (info gated by HortatorVotes > 5). UESP "Morrowind:Telvanni Hortator".
+    tiers:
+      - - { quest: b7_aryonhort, npc: aryon, topic: "Telvanni Hortator", voted: [50, 55], hint: "Talk to Master Aryon in Tel Vos (levitate to his chambers)." }
+      - - { quest: b7_drathahort, npc: dratha, topic: "Telvanni Hortator", voted: [50, 60], hint: "Ask Mistress Dratha in the Tel Mora upper tower for her vote." }
+        - { quest: b7_nelothhort, npc: neloth, topic: "Telvanni Hortator", voted: [50], hint: "Ask Master Neloth in the Tel Naga upper tower (Sadrith Mora) for his vote." }
+        - { quest: b7_theranahort, npc: therana, topic: "Telvanni Hortator", voted: [50], hint: "Ask Mistress Therana in the Tel Branora upper tower for her vote." }
+        - { quest: b7_gothrenhort, npc: gothren, action: kill, voted: [], optional: true, hint: "Kill Archmagister Gothren in the Tel Aruhn upper tower; he never gives a vote." }
+    final: { action: talk, targets: [aryon], topic: "Telvanni Hortator", hint: "Return to Master Aryon in Tel Vos to be named Hortator of House Telvanni." }
+    book_stages: [ { quest: b7_telvannibook, stage: 1 } ]
+
+a1_v_vivecinformants:
+  1:
+    why: >-
+      Stage 1 is the parent of three separate informant quests (a1_6, a1_7, a1_10); the generated rank-1 (report to Caius)
+      is gated on all three, so until they are started nothing was shown. UESP "Morrowind:Vivec Informants": meet
+      Addhiranirr (St. Olms Underworks), Huleeya (Black Shalk Cornerclub), Mehra Milo (Hall of Wisdom), then report.
+      Each child is offered while its own quest is not started (journal < 1).
+    replace:
+      - { next: 50, action: talk, targets: ["caius cosades"], topic: "Orders", requires: [ { type: journal, id: a1_6_addhiranirrinformant, op: ">=", value: 45 }, { type: journal, id: a1_7huleeyainformant, op: ">=", value: 50 }, { type: journal, id: a1_10_mehramilo, op: ">=", value: 50 } ], confidence: 2, hint: "Report to Caius Cosades in Balmora with the three informants' notes." }
+      - { next: 50, action: talk, targets: ["addhiranirr"], topic: "Census and Excise agent", requires: [ { type: journal, id: a1_6_addhiranirrinformant, op: "<", value: 1 } ], confidence: 2, hint: "Find Addhiranirr, hiding in the Underworks of St. Olms canton, Vivec." }
+      - { next: 50, action: talk, targets: [huleeya], topic: "friend's bookstore", requires: [ { type: journal, id: a1_7huleeyainformant, op: "<", value: 1 } ], confidence: 2, hint: "Find Huleeya, the Argonian in the Black Shalk Cornerclub (Foreign Quarter, Vivec)." }
+      - { next: 50, action: talk, targets: ["mehra milo"], requires: [ { type: journal, id: a1_10_mehramilo, op: "<", value: 1 } ], confidence: 2, hint: "Find Mehra Milo in the Library of Vivec (Hall of Wisdom)." }
+
+a1_6_addhiranirrinformant:
+  5:
+    why: "UESP 'Morrowind:Vivec Informants': the rumours only say she hides in the Underworks; the useful step is Addhiranirr herself (generated rank-1 was the intermediate rumour NPC)."
+    replace:
+      - { next: 12, action: talk, targets: ["addhiranirr"], topic: "Census and Excise agent", confidence: 2, hint: "Find Addhiranirr in the Underworks of St. Olms canton (northeast part)." }
+      - { next: 10, action: talk, targets: ["aldyne arenim"], topic: "Addhiranirr", confidence: 2, hint: "Aldyne Arenim can tell you where Addhiranirr hides." }
+
+a1_7huleeyainformant:
+  15:
+    why: >-
+      Generated rank-1 required all three thugs dead: the INFO conditions were merged from a sibling prompt
+      ("Dead x3 >= 1" variant). Data: the choice reply 'travel together' (journal >= 15) needs only A1_V_VivecInformants;
+      with the thugs persuaded they do not attack. UESP "Morrowind:Vivec Informants".
+    replace:
+      - { next: 18, action: talk, targets: [huleeya], topic: "travel together", choice: "Yes, please follow me to Jobasha's Rare Books.", confidence: 3, hint: "Ask Huleeya to follow you to Jobasha's Rare Books." }
+
+b6_omanihort:
+  20: &dren_first
+    why: >-
+      Generated rank-1 was Velanda/Nevena with a `dead orvas dren` requirement that the runtime does not enforce, so the
+      compass pointed at a councillor who refuses until Orvas Dren is dealt with. UESP "Morrowind:Hlaalu Hortator": deal
+      with Orvas Dren at Dren Plantation (persuade, blackmail, camonna takeover or kill) first.
+    replace:
+      - { next: false, action: talk, targets: ["orvas dren druglord"], topic: "Hlaalu Hortator", requires: [ { type: journal, id: b6_drenhortator, op: "<", value: 50 } ], confidence: 2, hint: "Deal with Orvas Dren at the Dren Plantation (north of Vivec) first; his two councillors follow him." }
+      - { next: 50, action: talk, targets: ["velanda omani"], topic: "Hlaalu Hortator", confidence: 2, hint: "Return to Velanda Omani in Omani Manor (Elmas island) once Orvas Dren is dealt with." }
+
+b6_uleshort:
+  20:
+    why: "Same as b6_omanihort stage 20 (Nevena Ules is Dren's other puppet councillor)."
+    replace:
+      - { next: false, action: talk, targets: ["orvas dren druglord"], topic: "Hlaalu Hortator", requires: [ { type: journal, id: b6_drenhortator, op: "<", value: 50 } ], confidence: 2, hint: "Deal with Orvas Dren at the Dren Plantation (north of Vivec) first; his two councillors follow him." }
+      - { next: 50, action: talk, targets: ["nevena ules"], topic: "Hlaalu Hortator", confidence: 2, hint: "Return to Nevena Ules in Ules Manor (near Suran) once Orvas Dren is dealt with." }
+
+a1_sleeperdreamer02:
+  1:
+    why: >-
+      Generated rank-1 was the thank-you talk with Gindrala, gated on `dead dreamer_talker02`, which the runtime does not
+      enforce. The step is killing the strange man (placed in Gindrala Hleran's house), then reporting back.
+    replace:
+      - { next: 50, action: kill, targets: [dreamer_talker02], confidence: 2, hint: "Kill the strange man in Gindrala Hleran's house in Ald'ruhn." }
+      - { next: 50, action: talk, targets: ["gindrala hleran"], topic: "strange man", confidence: 2, hint: "Tell Gindrala Hleran the strange man is gone." }
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Tribunal main line, UESP-checked
+# ---------------------------------------------------------------------------------------------------------------------
+tr_dbattack:
+  start:
+    why: >-
+      Generated rank-1 was "kill Assassin x5" (a script-spawned ambush). UESP "Tribunal:Dark Brotherhood Attacks": the
+      expansion starts by resting (not waiting) anywhere except the Seyda Neen Census office; the assassin appears at
+      random during sleep (script db_assassinscript).
+    replace:
+      - { next: 10, action: wait, targets: [], confidence: 2, hint: "Sleep (rest) in a bed or camp anywhere except the Seyda Neen census office; a Dark Brotherhood assassin may ambush you." }
+  10:
+    why: >-
+      Generated rank-1 was picking up the assassin's dart (stage 20, optional). Data: the guard greeting (global DBAttack
+      == 1, journal < 30) fires with or without the dart; UESP says talk to any guard after an attack.
+    suppress:
+      - { action: get, next: 20 }
+
+tr06_temple:
+  1:
+    why: >-
+      Generated rank-1 inherited `Journal A1_10_MehraMilo >= 50` from the prompt variant that offers the Mehra Milo choice.
+      Galsa Andrano's plain prompt offers "Ask about the Temple and King Helseth" (-> stage 50) to everyone.
+      UESP "Tribunal:A Temple Informant".
+    replace:
+      - { next: 50, action: talk, targets: ["galsa andrano"], topic: "discontent in the Temple", choice: "Ask about the Temple and King Helseth", confidence: 3, hint: "Speak to Galsa Andrano, a healer in Almalexia's Temple, about discontent in the Temple." }
+
+tr_assassins:
+  80:
+    why: >-
+      Generated rank-1 was "kill the assassins" directly, but they only appear (script) after you wait inside Barenziah's
+      chambers with both doors closed and it is about 9 pm the next evening. UESP "Tribunal:An Assassination Attempt".
+    replace:
+      - { next: 85, action: goto, targets: [], space: "mournhold, royal palace: barenziah's chambers", confidence: 2, hint: "Go to Queen Barenziah's chambers in the Royal Palace, close the door to her bedroom and the door to Imperial Cult services, and hide." }
+  85:
+    why: "Same source as stage 80: wait hidden until about 9 pm the next evening, then kill the three assassins."
+    replace:
+      - { next: 90, action: wait, targets: [], confidence: 2, hint: "Wait hidden in Barenziah's chambers until about 9 pm the next evening; three assassins will appear." }
+      - { next: 90, action: kill, targets: [hels_assassin1, hels_assassin2, hels_assassin3], confidence: 2, hint: "Kill the three assassins." }
+
+tr_mhattack:
+  start:
+    why: >-
+      Generated start was "goto guard_helseth_attack". Script TribFabAttackCheck sets FabAttack one day after
+      TR_MazedBand reaches 100 (when the player is not in Plaza Brindisi Dorom); the guards are already placed but
+      initially disabled. UESP "Tribunal:An Attack on Mournhold": wait 24 hours after the Mazed Band.
+    replace:
+      - { next: 10, action: wait, targets: [], confidence: 2, hint: "Wait a day (rest) after giving Almalexia the Mazed Band, then talk to anyone in Mournhold; creatures attack the Plaza Brindisi Dorom." }
+  20: &fab_kill
+    why: >-
+      Generated rank-1 was the High Ordinator guard (stage 25 is the alternative). Both stages end the same way:
+      TribFabAttackCheck sets 30 when 4 fabricant_hulkin_attack and 4 fabricant_verm_attack are dead.
+    replace:
+      - { next: 30, action: kill, any: true, targets: [fabricant_hulkin_attack, fabricant_verm_attack], confidence: 2, hint: "Help defend the Plaza Brindisi Dorom: kill the attacking fabricants (4 hulkins and 4 vermai)." }
+  25: *fab_kill
+
+tr_blade:
+  25: &blade_karrod
+    why: >-
+      Generated rank-1 jumped to Torasa Aram, skipping Karrod's piece (data: Barenziah's reply sets 25 only while
+      TR_Champion is 0; her stage-30 reply needs TR_Champion >= 100, Karrod gives the piece after the duel). UESP
+      "Tribunal:The Blade of Nerevar": Barenziah, then Karrod (second piece), Torasa Aram (shield), then Yagak.
+    replace:
+      - { next: 30, action: talk, targets: ["king hlaalu helseth"], topic: "Karrod", requires: [ { type: journal, id: tr_champion, op: "<", value: 10 } ], confidence: 2, hint: "Duel Helseth's champion Karrod: ask King Helseth about Karrod in the Royal Palace (quest Helseth's Champion)." }
+      - { next: 35, action: talk, targets: [karrod], confidence: 2, requires: [ { type: journal, id: tr_champion, op: ">=", value: 80 } ], hint: "Speak to Karrod (Winged Guar or Royal Palace) for his piece of the blade." }
+      - { next: 40, action: talk, targets: ["torasa aram"], topic: "compensation", confidence: 2, hint: "Meanwhile ask Torasa Aram at the Museum of Artifacts (Godsreach) about compensation for the shield." }
+  30: *blade_karrod
+
+tr08_hlaalu:
+  60:
+    why: "Generated rank-1 still required bk_alen_note, which was handed over at stage 50->60; the reply 'I'll take care of it' (->70) needs only the stage. UESP 'Tribunal:Evidence of Conspiracy'."
+    replace:
+      - { next: 70, action: talk, targets: ["tienius delitian"], topic: "evidence of conspiracy", choice: "I'll take care of it.", confidence: 3, hint: "Tell Tienius Delitian you will deal with the conspirators." }
+  70:
+    why: >-
+      Every generated objective was the report to Tienius gated on each conspirator having been warned or executed, so
+      nothing was shown until all three were dealt with. UESP "Tribunal:Evidence of Conspiracy": find and kill (or warn)
+      Forven Berano, Hloggar the Bloody and Bedal Alen, then report.
+    append:
+      - { next: 100, action: kill, targets: ["forven berano"], requires: [ { type: journal, id: tr08_hlaalu_berano, op: "<", value: 1 }, { type: journal, id: tr08_hlaalu_berano_a, op: "<", value: 1 } ], confidence: 2, hint: "Execute Forven Berano with the royal writ (or warn him)." }
+      - { next: 100, action: kill, targets: ["hloggar the bloody"], requires: [ { type: journal, id: tr08_hlaalu_hloggar, op: "<", value: 1 }, { type: journal, id: tr08_hlaalu_hloggar_a, op: "<", value: 1 } ], confidence: 2, hint: "Execute Hloggar the Bloody with the royal writ (or warn him)." }
+      - { next: 100, action: kill, targets: ["bedal alen"], requires: [ { type: journal, id: tr08_hlaalu_alen, op: "<", value: 1 }, { type: journal, id: tr08_hlaalu_alen_a, op: "<", value: 1 } ], confidence: 2, hint: "Execute Bedal Alen with the royal writ (or warn him)." }
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Bloodmoon main line, UESP-checked
+# ---------------------------------------------------------------------------------------------------------------------
+bm_frostgiant1:
+  75:
+    why: >-
+      Generated rank-1 was "talk to Krish". Script karstaagtrollScript counts dead Grahls (trollsdead == 8), then Krish
+      greets you and stage 80 is set. UESP "Bloodmoon:The Castle Karstaag": kill all the grahl in the caverns.
+    replace:
+      - { next: 80, action: kill, targets: [bm_icetroll_fg_uni], confidence: 2, hint: "Kill all eight grahls in the Caverns of Karstaag; then talk to Krish." }
+      - { next: 80, action: talk, targets: [bm_riekling_krish_uniqu], confidence: 2, hint: "Krish will let you into the castle once the grahls are dead." }
+  80: &fg1_escort
+    why: >-
+      Generated rank-1 was "kill Krish" (stage 85, a side branch from krishscript OnDeath). UESP: escort Krish through the
+      Banquet Room to the Throne Room and talk to Dulk. Stage 80/81 are both "enter with Krish".
+    replace:
+      - { next: 90, action: talk, targets: [bm_riekling_dulk_unique], topic: "death of the horkers", confidence: 2, hint: "Lead Krish (he follows you) through the castle to the throne room and ask Dulk about the dead horkers." }
+  81: *fg1_escort
+
+bm_trial:
+  80:
+    why: >-
+      Generated rank-1 required Halfhand dead (stage 200, a failure branch). Heart-Fang's choice prompt (exile / feed him
+      to the wolves) ends the quest (100/105). UESP "Bloodmoon:The Skaal Test of Wisdom".
+    replace:
+      - { next: 100, action: talk, targets: ["tharsten heart-fang"], topic: "investigate a crime", choice: "I choose exile.", confidence: 2, hint: "Tell Tharsten Heart-Fang your verdict for Rigmor Halfhand: exile or feed him to the wolves." }
+
+bm_wildhunt:
+  15: &wh_sleep
+    why: >-
+      Generated rank-1 was "kill Heart-Fang" (stage 69, far ahead). Script wildhuntStartScript spawns werewolves with
+      PlaceAtPC when you sleep at journal >= 15, then teleports you to Mortrag Glacier. UESP "Bloodmoon:Hircine's Hunt".
+    replace:
+      - { next: 20, action: wait, targets: [], confidence: 2, hint: "Sleep (rest) in a bed; werewolves will carry you to Hircine's Hunt." }
+  20: &wh_glacier
+    why: "You are already teleported into Mortrag Glacier; Hircine speaks, then Carius is the first ally. Generated rank-1 skipped ahead to Heart-Fang (script wildhuntStartScript, UESP 'Bloodmoon:Hircine's Hunt')."
+    replace:
+      - { next: 30, action: wait, targets: [], confidence: 2, hint: "You wake in the Mortrag Glacier; Hircine speaks to you. Explore the entry cave and wait for his voice." }
+  25: *wh_glacier
+  30: &wh_carius
+    why: "Carius is in the maze beyond the entry; stage 40/42 come from talking to him. Same source."
+    replace:
+      - { next: 42, action: talk, targets: [falx carius2], topic: "find our way", confidence: 2, hint: "Find Captain Carius in the glacier maze and ask how to find your way out." }
+
+  90:
+    why: "Generated rank-1 was only the Aspect of Strength; the aspect depends on the choice made at stage 85 (87 strength, 88 speed, 89 guile), so any of the three. UESP 'Bloodmoon:Hircine's Hunt'."
+    replace:
+      - { next: 92, action: kill, any: true, targets: [bm_hircine_straspect, bm_hircine_spdaspect, bm_hircine_huntaspect], confidence: 2, hint: "Defeat the aspect of Hircine you chose (Strength, Speed or Guile), then leave through the gate." }
+bm_wolfgiver:
+  50: &wg_items
+    why: >-
+      Stage 60 listed wolfsbane again (generated), but the wolfsbane and belladonna errands are independent; bm_wolfgiver_a
+      records the belladonna delivery to Isobel. UESP "Bloodmoon:Rite of the Wolf Giver": petals from Hvitkald Peak to
+      Fallaise, berries to Isobel in the Gloomy Cave.
+    replace:
+      - { next: 70, action: bring, targets: [glenmoril_witch_cave_2], requires: [ { type: item, id: ingred_wolfsbane_01, count: 1 } ], confidence: 2, hint: "Give wolfsbane petals to Fallaise in the Gloomy Cave." }
+      - { next: 70, action: bring, targets: [glenmoril_witch_cave_3], requires: [ { type: item, id: ingred_belladonna_01, count: 1 }, { type: journal, id: bm_wolfgiver_a, op: "<", value: 10 } ], confidence: 2, hint: "Give ripened belladonna berries to Isobel in the Gloomy Cave." }
+  60: *wg_items
+
+  100:
+    why: "Generated rank-1 'get Heart of the Wolf' (conf 1, script-created item). Script WolfenderInnocent sets 105 once the innocent's body holds ingred_wolf_heart: place the heart (given by Ettiene) into the innocent's corpse. UESP 'Bloodmoon:Rite of the Wolf Giver'."
+    replace:
+      - { next: 105, action: activate, any: true, targets: [wolfgiver_f_nord], confidence: 2, hint: "Put the Heart of the Wolf into the body of the innocent (open the corpse and place it inside), then talk to Ettiene." }
+  20:
+    why: "Generated alternative 'get Heart of the Wolf' (script-created item, no placement); the heart is handed over by Ettiene in dialogue at stage 100, so it is not a place to walk to. Script WolfenderInnocent."
+    suppress:
+      - { action: get, targets: [ingred_wolf_heart] }
+  30:
+    why: "Generated alternative 'get Heart of the Wolf' (script-created item, no placement); the heart is handed over by Ettiene in dialogue at stage 100, so it is not a place to walk to. Script WolfenderInnocent."
+    suppress:
+      - { action: get, targets: [ingred_wolf_heart] }
+      - { action: kill, targets: [bm_werewolf_ritual] }
+  40:
+    why: "Generated alternative 'get Heart of the Wolf' (script-created item, no placement); the heart is handed over by Ettiene in dialogue at stage 100, so it is not a place to walk to. Script WolfenderInnocent."
+    suppress:
+      - { action: get, targets: [ingred_wolf_heart] }
+  70:
+    why: "Generated alternative 'get Heart of the Wolf' (script-created item, no placement); the heart is handed over by Ettiene in dialogue at stage 100, so it is not a place to walk to. Script WolfenderInnocent."
+    suppress:
+      - { action: get, targets: [ingred_wolf_heart] }
+  80:
+    why: "Generated alternative 'get Heart of the Wolf' (script-created item, no placement); the heart is handed over by Ettiene in dialogue at stage 100, so it is not a place to walk to. Script WolfenderInnocent."
+    suppress:
+      - { action: get, targets: [ingred_wolf_heart] }
+  90:
+    why: "Generated alternative 'get Heart of the Wolf' (script-created item, no placement); the heart is handed over by Ettiene in dialogue at stage 100, so it is not a place to walk to. Script WolfenderInnocent."
+    suppress:
+      - { action: get, targets: [ingred_wolf_heart] }
+  105:
+    why: "Generated alternative 'kill the werewolf innocent' (bm_werewolf_ritual) has no placement; the transformed innocent only exists after Ettiene's final incantation (stage 110)."
+    suppress:
+      - { action: kill, targets: [bm_werewolf_ritual] }
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Bloodmoon, UESP-checked pass 3 (Skaal rituals and miscellaneous quests)
+# ---------------------------------------------------------------------------------------------------------------------
+
+bm_water:
+  start:
+    why: "Generated start also offered 'get Waters of Life' (->70). UESP 'Bloodmoon:The Ritual of Water': the quest begins at the Water Stone."
+    suppress:
+      - { next: 70 }
+  70:
+    why: "Generated rank-1 was 'get the Waters of Life' again, but stage 70 means the bottle is in hand; script stonewaterscript sets 100 when the Water Stone is activated. UESP 'Bloodmoon:The Ritual of Water'."
+    replace:
+      - { next: 100, action: activate, targets: [act_bm_stone_water_01], confidence: 2, hint: "Take the Waters of Life back to the Water Stone and activate it." }
+
+bm_wind:
+  50:
+    why: "Stage 50 has no objective although the quest is not finished (flag from the data). UESP 'Bloodmoon:The Ritual of the Winds': return to the Wind Stone and activate it (stage 100)."
+    replace:
+      - { next: 100, action: activate, targets: [act_bm_stone_wind_01], confidence: 2, hint: "Return to the Wind Stone beside the Harstrad River and activate it." }
+
+bm_beasts:
+  start:
+    why: "Generated start offered 'kill The Good Beast' and 'get Chitin Arrow' as ways to start. UESP 'Bloodmoon:The Ritual of Beasts': it starts at the Beast Stone."
+    suppress:
+      - { next: 30 }
+      - { next: 40 }
+      - { next: 105 }
+  10:
+    why: "Generated alternatives 'kill the Good Beast' are the failure branch (stage 105). UESP: travel south to the bear."
+    suppress:
+      - { next: 30 }
+      - { next: 40 }
+      - { next: 105 }
+  20:
+    why: "Generated rank-1 was 'kill the Good Beast' (the failure branch). Script beastbearscript sets 30 when five rieklings (bm_riekling_be_unique, 1-5) are dead. UESP 'Bloodmoon:The Ritual of Beasts'."
+    replace:
+      - { next: 30, action: kill, targets: [bm_riekling_be_unique1, bm_riekling_be_unique2, bm_riekling_be_unique3, bm_riekling_be_unique4, bm_riekling_be_unique5], confidence: 2, hint: "Kill the rieklings that are attacking the bear, but do not hurt the bear." }
+  30:
+    why: "Generated rank-1 was 'kill the Good Beast'. Script beastbearscript sets 40 once the player carries the riekling arrow (taken from the wounded bear). UESP: remove the arrow from the bear."
+    replace:
+      - { next: 40, action: activate, targets: [bm_bear_be_unique], confidence: 2, hint: "Talk to the wounded bear and pull the riekling arrow from its neck." }
+  40:
+    why: "Generated rank-1 was 'kill the Good Beast'. Script beastbearscript sets 50 when the bear's health is above 800: it has to be healed (spell, potion) or left to recover. UESP 'Bloodmoon:The Ritual of Beasts'."
+    replace:
+      - { next: 50, action: wait, targets: [bm_bear_be_unique], confidence: 2, hint: "Heal the bear with a restore-health spell or potion, or stay with it until it has recovered." }
+  50:
+    why: "Drop the failure-branch alternative (kill the Good Beast, stage 105); the bear must be brought alive to the Beast Stone."
+    suppress:
+      - { next: 105 }
+
+bm_airship_a:
+  start:
+    why: "Generated rank-1 led to stage 10 (the wrong code word seals the barrow). UESP 'Bloodmoon:The Patchwork Airship': say 'Ondjage' at the wolf-eye door (stage 20)."
+    replace:
+      - { next: 20, action: activate, targets: [bm_ic_door_pelt_wolf], any: true, confidence: 2, hint: "At the wolf-eye door of Hrothmund's Bane, say the code word 'Ondjage' (Louis Beauchamp gives it; any other word seals the barrow)." }
+
+bm_brodirgrove:
+  60:
+    why: "Generated rank-1 was 'talk to the ghost' (stage 100), which only exists after Ulfgar is dead (stage 90). UESP 'Bloodmoon:Betrayal at Brodir Grove': kill Ulfgar at his dwelling."
+    replace:
+      - { next: 90, action: kill, targets: ["ulfgar the unending"], confidence: 2, hint: "Return to Ulfgar in Brodir Grove when ready and fight him; his death sends him to Sovngarde." }
+
+bm_sadseer:
+  start:
+    why: "Generated rank-1 carried a bogus gate 'bm_cursedcaptain >= 30'. Geilir's topic 'my only friend' has two infos (cursedcaptain < 30 and == 30), so it is open either way (data: dialogue). UESP 'Bloodmoon:The Sad Seer'."
+    replace:
+      - { next: 10, action: talk, targets: ["geilir the mumbling"], topic: "my only friend", confidence: 3, hint: "Visit Geilir the Mumbling in his hut south of Thormoor's Watch and ask about his only friend." }
+  10:
+    why: "Same bogus cursedcaptain gate as the start; the choice is made in the same conversation."
+    replace:
+      - { next: 30, action: talk, targets: ["geilir the mumbling"], topic: "my only friend", choice: "I'll rescue Oddfrid for you, Geilir.", confidence: 3, hint: "Tell Geilir you will rescue Oddfrid from Kolbjorn Barrow." }
+  20:
+    why: "After refusing, the generated rank-1 jumped to 'find Oddfrid' (stage 37) which is not yet set; the offer is repeated by Geilir (UESP 'Bloodmoon:The Sad Seer')."
+    replace:
+      - { next: 30, action: talk, targets: ["geilir the mumbling"], topic: "my only friend", choice: "I'll rescue Oddfrid for you, Geilir.", confidence: 3, hint: "Go back to Geilir and accept; Oddfrid is held in Kolbjorn Barrow." }
+  40:
+    why: "Geilir's 'tell your future' has two infos (Journal bm_wildhunt < 100 -> stage 100, >= 100 -> 110), so the wildhunt gate on rank-1 was wrong. UESP 'Bloodmoon:The Sad Seer'."
+    replace:
+      - { next: 100, action: talk, targets: ["geilir the mumbling"], topic: "tell your future", confidence: 3, hint: "Ask Geilir to tell your future." }
+
+bm_ingmar:
+  start:
+    why: "Generated alternative 'kill Ingmar' is not a way to start. UESP 'Bloodmoon:Ingmar in a Bind'."
+    suppress:
+      - { action: kill }
+  10:
+    why: "Stage 10 is the offer. Ingmar's topic 'Valbrandr draugr' presents Choice 1 (refuse -> 20) and 2 (help -> 30). UESP 'Bloodmoon:Ingmar in a Bind'."
+    replace:
+      - { next: 30, action: talk, targets: [ingmar], topic: "Valbrandr draugr", choice: "All right, I'll help.  No sense letting you get killed.", confidence: 3, hint: "Tell Ingmar you will help him against the Valbrandr draugr." }
+  30:
+    why: "Generated rank-1 was 'kill Ingmar'. UESP: enter Valbrandr Barrow with Ingmar and distract the draugr; stage 40 is set when you attack it."
+    replace:
+      - { next: 50, action: kill, targets: [draugr_valbrandr], confidence: 2, hint: "Enter Valbrandr Barrow with Ingmar and distract the draugr; let Ingmar land the blows." }
+  40:
+    why: "Generated rank-1 was 'talk to Ingmar' (stage 45, the bad ending). Stage 50 is set when the draugr is dead (UESP 'Bloodmoon:Ingmar in a Bind')."
+    replace:
+      - { next: 50, action: kill, targets: [draugr_valbrandr], confidence: 2, hint: "Finish the fight in Valbrandr Barrow and let Ingmar land the killing blow." }
+
+bm_tymvaul:
+  30:
+    why: "Generated rank-1 was 'kill Lassnr'. UESP 'Bloodmoon:Tymvaul in the Well': go down the well to Rimhull and talk to Tymvaul."
+    replace:
+      - { next: 40, action: talk, targets: [tymvaul], topic: "Mantle of Woe", confidence: 3, hint: "Use Lassnr's well key, follow the tunnel into Rimhull and find Tymvaul." }
+  40:
+    why: "Generated rank-1 was 'kill Tymvaul'; the peaceful route (stage 50) is the one UESP walks first."
+    replace:
+      - { next: 50, action: talk, targets: [tymvaul], topic: "Mantle of Woe", choice: "I've been sent your father. Take", confidence: 3, hint: "Persuade Tymvaul to give you the Mantle of Woe." }
+      - { next: 60, action: kill, targets: [tymvaul], confidence: 2, hint: "Or kill Tymvaul." }
+  60:
+    why: "Drop the generated 'kill Lassnr' alternative (stage 110 is a separate ending reached by attacking him, not a reporting step)."
+    suppress:
+      - { next: 110 }
+
+bm_womanscorned:
+  40:
+    why: "Generated rank-1 was 'kill Brandr' (stage 45, a mishap). The step is to find and kill Erna the Quiet by the river (UESP 'Bloodmoon:A Woman Scorned')."
+    suppress:
+      - { action: kill, next: 45 }
+
+bm_bloodskal01:
+  start:
+    why: "Generated start was a conf-0 'goto' the sword. The entry is a pickup note (script bm_bloodskal_sword sets 10 on picking up Bloodskal); the quest has no steps."
+    replace:
+      - { next: 10, action: get, targets: [bm_nordic_silver_lgswd_bloodska], confidence: 2, hint: "Take the sword Bloodskal from the barrow (optional, just a journal note)." }
+
+bm_missionary:
+  30:
+    why: "Generated rank-1 was 'kill Erich' (gated on bm_trial). Mirisa's 'held prisoner' topic is open from stage 0-59; she is behind the level-50 door of Erich's room in Thirsk (UESP 'Bloodmoon:The Missing Missionary')."
+    replace:
+      - { next: 50, action: talk, targets: [mirisa], topic: "held prisoner", confidence: 3, hint: "In the Thirsk mead hall, unlock the upstairs door (lock 50) or deal with Erich, and talk to Mirisa." }
+  40:
+    why: "Drop the generated 'kill Mirisa' alternative (it is only a stage 120 dead end)."
+    suppress:
+      - { action: kill, next: 120 }
+  50:
+    why: "Generated rank-1 was 'kill Mirisa'. Mirisa's 'travel together' topic (choice Follow me) sets 60; UESP 'Bloodmoon:The Missing Missionary'."
+    replace:
+      - { next: 60, action: talk, targets: [mirisa], topic: "travel together", choice: "Follow me.", confidence: 3, hint: "Ask Mirisa to follow you." }
+  60:
+    why: "Generated rank-1 was 'kill Mirisa'. She follows you to the Imperial Cult shrine at Fort Frostmoth (stage 100)."
+    replace:
+      - { next: 100, action: escort, targets: [mirisa], space: "fort frostmoth, imperial cult shrine", confidence: 3, hint: "Escort Mirisa to the Imperial Cult shrine in Fort Frostmoth." }
+
+bm_retribution:
+  10:
+    why: "Generated rank-1 was 'bring Pinetear to Kolfinna' (stage 100) at the offer stage. The offer is accepted through Kolfinna's topic 'wergild' choice (-> 30); UESP 'Bloodmoon:A Wife's Retribution'."
+    replace:
+      - { next: 30, action: talk, targets: [kolfinna], topic: "wergild", choice: "You will have your retribution, Kolfinna. I will bring you the gem Pinetear.", confidence: 3, hint: "Tell Kolfinna you will get her wergild from Sigvatr the Strong." }
+  20:
+    why: "After refusing, the generated rank-1 skipped ahead; Kolfinna repeats the offer (UESP 'Bloodmoon:A Wife's Retribution')."
+    replace:
+      - { next: 30, action: talk, targets: [kolfinna], topic: "wergild", choice: "You will have your retribution, Kolfinna. I will bring you the gem Pinetear.", confidence: 3, hint: "Go back to Kolfinna and accept." }
+
+bm_morale:
+  90:
+    why: "Generated rank-1 was gated on Antonius being dead (stage 200). Stage 90 is set in the middle of Antonius' conversation; the choice (tell Carius -> 95, keep the secret -> 93) is made there, after which Carius closes the quest (UESP 'Bloodmoon:Rebellion at Frostmoth', data: dialogue 'shipments stopped arriving')."
+    replace:
+      - { next: 95, action: talk, targets: ["antonius nuncius"], topic: "shipments stopped arriving", choice: "I'll need to report this to Carius.", confidence: 2, hint: "Finish talking to Antonius: say you will report him (or promise to keep his secret), then see Captain Carius." }
+      - { next: 93, action: talk, targets: ["antonius nuncius"], topic: "shipments stopped arriving", choice: "Your secret is safe with me.", confidence: 2, hint: "Or keep Antonius' secret." }
+
+# ---------------------------------------------------------------------------------------------------------------------
+# East Empire Company (Raven Rock), UESP-checked pass 3
+# ---------------------------------------------------------------------------------------------------------------------
+
+co_1:
+  10:
+    why: "Generated rank-1 was 'kill Gidar' (the failure branch, stage 300). UESP 'Bloodmoon:Establish the Mine': find Gidar Verothan on the dock south of the fort and agree to escort the miners."
+    replace:
+      - { next: 20, action: talk, targets: ["gidar verothan"], topic: "ready to go", choice: "I'm ready. Let's go.", confidence: 3, hint: "Meet Gidar Verothan on the dock south of Fort Frostmoth and tell him you are ready to go." }
+
+co_3a:
+  start:
+    why: "Generated alternative 2 was gated on a test journal ('11111 test journal'), not obtainable. UESP 'Bloodmoon:Missing Supply Ship': talk to Falco about pick axes."
+    suppress:
+      - { next: 20 }
+
+co_7:
+  40:
+    why: "Generated rank-1 was 'kill Seler' (stage 70). Seler's info chain: after he tires (50) the topic 'fight me' offers choices; 'Why would you want to die' -> 'What about your wife' -> 'This isn't your only option' -> 'No, I won't' sets 60. UESP 'Bloodmoon:Bar Brawl' walks that route."
+    replace:
+      - { next: 60, action: talk, targets: ["seler favelnim"], topic: "fight me", confidence: 3, hint: "Do not fight back; once Seler tires, talk him out of dying (ask why, mention his wife, tell him it is not his only option)." }
+      - { next: 70, action: kill, targets: ["seler favelnim"], confidence: 2, hint: "Or kill him (no reward from Falco)." }
+  50:
+    why: "Same as stage 40: Seler's 'fight me' topic at stage 50 offers the talk-down route (choice 'Why would you want to die?')."
+    replace:
+      - { next: 60, action: talk, targets: ["seler favelnim"], topic: "fight me", choice: "Why would you want to die?", confidence: 3, hint: "Ask Seler why he wants to die and talk him out of it." }
+      - { next: 70, action: kill, targets: ["seler favelnim"], confidence: 2, hint: "Or kill him (no reward from Falco)." }
+
+co_8:
+  10:
+    why: "Generated rank-1 was 'kill Graring' (stage 100, failure). Stage 20 is set when Graring and his companions are found under attack in the burial cavern and the attacker is dead (UESP 'Bloodmoon:Discovery in the Mine')."
+    replace:
+      - { next: 20, action: goto, targets: [graring], confidence: 2, hint: "Go into the burial cavern in the ebony mine and help Graring and his companions against whatever attacks them." }
+
+co_9a:
+  20:
+    why: "Generated rank-1 was 'kill Hroldar'. UESP 'Bloodmoon:Stop the Messenger': follow Hroldar out of the fort to the ambush spot (stage 30)."
+    replace:
+      - { next: 30, action: escort, targets: ["hroldar the strange_b"], confidence: 2, hint: "Follow Hroldar out of Fort Frostmoth to the ambush spot." }
+  40:
+    why: "Generated rank-1 was a conf-0 'go to Chappy's Test guy' (a debug object). Script sets 50 when the messenger dies to Hroldar's wolves; UESP: lead the messenger to Hroldar."
+    replace:
+      - { next: 50, action: escort, targets: ["tirvel balen", "hroldar the strange_b"], confidence: 2, hint: "Pretend to escort the messenger, but lead him to Hroldar, whose wolves will kill him." }
+  50:
+    why: "Generated rank-1 skipped Hroldar's package. UESP: read the letter Hroldar gives you (stage 70), then kill Hroldar as ordered (80), then Carnius."
+    replace:
+      - { next: 70, action: talk, targets: ["hroldar the strange_b"], confidence: 2, hint: "Talk to Hroldar; he hands you a letter from Carnius." }
+
+co_11:
+  10: &co_guards
+    why: "Generated rank-1 was the final report to Carnius (stage 70) without any guard having volunteered. UESP 'Bloodmoon:Hiring Guards': speak to the colonists (Afer Flaccus, Gratian Caerellius, Garnas Uvalen) about hiring guards; stages 30/40/50 record each volunteer."
+    replace:
+      - { next: 30, action: talk, any: true, targets: ["afer flaccus", "gratian caerellius", "garnas uvalen"], topic: "hire guards", confidence: 2, hint: "Ask the colonists (Afer Flaccus, Gratian Caerellius, Garnas Uvalen) whether they will serve as guards." }
+  20: *co_guards
+
+co_12:
+  20:
+    why: "Generated rank-1 was 'kill Falco' (stage 200, failure). Stage 100 is set when the attackers (Capiton Popillius and Cimber Valerius) are dead. UESP 'Bloodmoon:Protect Falco'."
+    replace:
+      - { next: 100, action: kill, targets: ["capiton popillius", "cimber valerius"], confidence: 2, hint: "Hunt down the assailants who attacked Falco and kill them." }
+
+co_12a:
+  20:
+    why: "Generated rank-1 was 'kill Capiton/Cimber' (they are the attackers of the Falco-protection quest). UESP 'Bloodmoon:The Assassin': after drawing the bow, wait for Baslod to attack Falco and lure the guards away (stage 30)."
+    replace:
+      - { next: 30, action: wait, targets: [], confidence: 2, hint: "Stay in the tower with the bow readied; Baslod will attack Falco and draw the guards off." }
+  30:
+    why: "Generated rank-1 was 'go to Falco' (stage 150, failure). UESP: fire the poison arrow at Falco while the guards are away (stage 40)."
+    replace:
+      - { next: 40, action: kill, targets: ["falco galenus"], confidence: 2, hint: "Shoot Falco with the poisoned arrow before the guards return." }
+
+co_13:
+  40:
+    why: "Generated rank-1 carried a bogus gate 'co_13a >= 40'. Script ColonyCarnius: on Carnius' death, journal CO_13 == 40 sets CO_13 60 (the 13a branch is the elseif)."
+    replace:
+      - { next: 60, action: kill, targets: ["carnius magius"], confidence: 3, hint: "Carnius turns on you; kill him." }
+
+co_13a:
+  20:
+    why: "Generated rank-1 was a conf-0 note (unknown trigger). Script colonynordequip sets 25 when all five henchmen (Alfbrand, Audmund, Bryngrim, Ormvard, Valgeir) have their equipment. UESP 'Bloodmoon:Drastic Measures'."
+    replace:
+      - { next: 25, action: talk, targets: [alfbrand, audmund, bryngrim, ormvard, valgeir], confidence: 2, hint: "Talk to each of Toralf's five men and hand over their armor and weapons (everyone but Toralf)." }
+
+co_estate:
+  40:
+    why: "Generated rank-1 was a conf-1 'go to the location' with no target. Stage 50 is set when the construction time has passed (UESP 'Bloodmoon:The Factor's Estate': return after a few days)."
+    replace:
+      - { next: 50, action: wait, targets: [], confidence: 2, hint: "Wait a few days (rest or travel) for the Factor's Estate to be built." }
+
+co_5:
+  20:
+    why: "Generated rank-1 jumped to Falco's 'Elberoth' topic (stage 55). Baro's own topic 'extra payment' sets 30 and has to be asked first (data: dialogue; UESP 'Bloodmoon:Supply Route Problems')."
+    replace:
+      - { next: 30, action: talk, targets: ["baro egnatius"], topic: "extra payment", confidence: 3, hint: "Go to the supply ship and ask Captain Baro Egnatius about the extra payment." }
+  40:
+    why: "Generated rank-1 repeated Falco's Elberoth chat (stage 55); the step at stage 40 is to get Elberoth's saber from Apronia (stage 50). Data: dialogue; UESP 'Bloodmoon:Supply Route Problems'."
+    replace:
+      - { next: 50, action: talk, targets: ["apronia alfena"], topic: "his saber", confidence: 3, hint: "Ask Apronia Alfena about Elberoth's saber." }
+
+co_10:
+  10: &co_spriggans
+    why: "Generated rank-1 was Unel Lloran's 'grove' topic (stage 40) before the Spriggans were dealt with. Script ColonySpriggan4 sets 30 when BM_Spriggan_co1-4 are dead. UESP 'Bloodmoon:Razing the Forest'."
+    replace:
+      - { next: 30, action: kill, targets: [bm_spriggan_co1, bm_spriggan_co2, bm_spriggan_co3, bm_spriggan_co4], confidence: 2, hint: "Kill the four Spriggans at the grove at the east end of the colony." }
+  20: *co_spriggans

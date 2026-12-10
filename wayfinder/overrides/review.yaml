@@ -1,0 +1,225 @@
+# Hand-written verdicts for build/reports/quest_review.md (see tools/make_review.py). Later entries win.
+# "correct" means: the stage's journal text and rank-1 were compared with the UESP page named in `evidence`
+# (walkthrough + journal table). "data-only" means the comparison used the ESM data (dialogue/scripts) alone.
+
+# ---------------------------------------------------------------- Priority 1: Morrowind main quest
+- quests: [a1_1_findspymaster]
+  evidence: "UESP Morrowind:Report to Caius Cosades"
+  verdict: correct
+- quests: [a1_2_antabolisinformant]
+  evidence: "UESP Morrowind:Antabolis Informant"
+  verdict: correct
+- quests: [a1_4_muzgobinformant]
+  evidence: "UESP Morrowind:Gra-Muzgob Informant"
+  verdict: correct
+- quests: [a1_6_addhiranirrinformant, a1_7huleeyainformant, a1_10_mehramilo, a1_v_vivecinformants]
+  evidence: "UESP Morrowind:Vivec Informants"
+  verdict: correct
+- quests: [a1_11_zainsubaniinformant, a1_11_zainsubanigift]
+  evidence: "UESP Morrowind:Zainsubani Informant"
+  verdict: correct
+- quests: [a1_dreams, a1_sleepersawake, a1_sleeperdreamer02]
+  evidence: "UESP Morrowind:Sleepers Awake + script sleepers (GetPCSleep)"
+  verdict: correct
+- quests: [a1_sleepers_*]
+  stages: [start]
+  evidence: "UESP Morrowind:Sleepers Awake (table of sleepers); data"
+  verdict: unresolved
+  note: "start gate shows only Journal C3_DestroyDagoth >= 50; the info also fires once the matching Ash Vampire (Fovon/Hlevul/Draven/Hanarai) is dead, which the generator cannot express as an either-or"
+- quests: [a1_sleepers_*]
+  stages: [1]
+  evidence: "UESP Morrowind:Sleepers Awake"
+  verdict: correct
+- quests: [a2_1_meetsulmatuul, a2_1_kurapli_zallay, a2_1_supplies, a2_1_supplies2]
+  evidence: "UESP Morrowind:Meet Sul-Matuul"
+  verdict: correct
+- quests: [a2_1_meetsulmatuul]
+  stages: [11, 13]
+  evidence: "UESP Morrowind:Meet Sul-Matuul"
+  verdict: unresolved
+  note: "Urshilaku Ashlander slain (no setter in data, cut/rare branch); no recovery path is modelled"
+- quests: [a2_2_6thhouse]
+  evidence: "UESP Morrowind:Sixth House Base"
+  verdict: correct
+- quests: [a2_3_corpruscure, a2_3_corprussafe, a2_3_corprus_vistha]
+  evidence: "UESP Morrowind:Corprus Cure"
+  verdict: correct
+- quests: [a2_3_corpruskiller]
+  evidence: "UESP Morrowind:Corprus Cure (bugs section)"
+  verdict: unresolved
+  note: "forgiveness branch after killing an inmate; the page only gives a console workaround, so the intended in-game step is not verifiable"
+- quests: [a2_4_milogone, a2_4_milo_hola_go, a2_4_milocaiusgone, a2_4_milogone_books, a2_4_miloprisonsafe]
+  evidence: "UESP Morrowind:Mehra Milo and the Lost Prophecies"
+  verdict: correct
+- quests: [a2_6_incarnate, a2_6_peakstar, a2_6_ane_teria, a2_6_conoon, a2_6_erur-dan, a2_6_hort-ledd, a2_6_idrenie]
+  evidence: "UESP Morrowind:The Path of the Incarnate"
+  verdict: correct
+- quests: [a2_6_incarnate]
+  stages: [70, 72, 74, 76, 78, 80]
+  evidence: "UESP Morrowind:The Path of the Incarnate"
+  verdict: unresolved
+  note: "ghost gift stages have no setter (cut); terminal, no objective"
+- quests: [b1_unifyurshilaku, b1_urshilakukill]
+  evidence: "UESP Morrowind:Urshilaku Nerevarine"
+  verdict: correct
+- quests: [b2_ahemmusasafe, b2_ahemmusawalk, b2_ahemmuasakill, b2_ahemmusakill, b2a_kausi, b2b_dutadalk, b2c_yenammu]
+  evidence: "UESP Morrowind:Ahemmusa Nerevarine"
+  verdict: correct
+- quests: [b3_zainabbride, b3_zainabkill]
+  evidence: "UESP Morrowind:Zainab Nerevarine"
+  verdict: correct
+- quests: [b4_*]
+  evidence: "UESP Morrowind:Erabenimsun Nerevarine"
+  verdict: correct
+- quests: [b5_*]
+  evidence: "UESP Morrowind:Redoran Hortator + info conditions"
+  verdict: correct
+- quests: [b5_arobarhort, b5_llethrihort, b5_morvaynhort, b5_ramoranhort, b5_sarethihort]
+  stages: [5, 10]
+  evidence: "UESP Morrowind:Redoran Hortator"
+  verdict: unresolved
+  note: "murdered-councillor branch: the vote route is closed; the way forward is the Level 20 + Reputation 50 shortcut to Saryoni (objective at b8_meetvivec[1]); not offered here"
+- quests: [b6_*]
+  evidence: "UESP Morrowind:Hlaalu Hortator + Curio info conditions"
+  verdict: correct
+- quests: [b6_berohort, b6_curiohort, b6_omanihort, b6_uleshort, b6_ynglinghort]
+  stages: [5]
+  evidence: "UESP Morrowind:Hlaalu Hortator"
+  verdict: correct
+- quests: [b7_*]
+  evidence: "UESP Morrowind:Telvanni Hortator + script CountTelvanniHortator"
+  verdict: correct
+- quests: [b8_*]
+  evidence: "UESP Morrowind:Hortator and Nerevarine + Danso/Saryoni info conditions"
+  verdict: correct
+- quests: [b8_backdoor1, b8_backdoor2, b8_backdoor3, b8_backdoor4, b8_backdoor5, b8_backdoor6]
+  evidence: "UESP Morrowind:Hortator and Nerevarine"
+  verdict: correct
+- quests: [c0_*, c2_*, c3_*]
+  evidence: "UESP Morrowind:The Citadels of the Sixth House / Destroy Dagoth Ur (walkthrough)"
+  verdict: correct
+- quests: [cx_backpath]
+  evidence: "UESP Morrowind:Yagrum Bagarn and Wraithguard"
+  verdict: correct
+- quests: [c0_act_c]
+  stages: [1, 2, 3, 4, 5, 6, 7]
+  evidence: "UESP Morrowind:The Citadels of the Sixth House"
+  verdict: correct
+# ---- priority 2: Tribunal ----
+- quests: [tr_assassins, tr_bamz, tr_blade, tr_champion, tr_dbattack, tr_dbhunt, tr_killgoblins, tr_mazedband, tr_mhattack, tr_missinghand_01, tr_missinghand_02, tr_showpower, tr_shrinedead, tr_sothasil, tr05_*, tr06_temple, tr07_guard, tr08_*, tr09_*]
+  evidence: "UESP Tribunal: Dark Brotherhood Attacks / Hunt the Dark Brotherhood / A Temple Informant / Evidence of Conspiracy / An Assassination Attempt / An Attack on Mournhold / The Goblin Army / A Show of Power / The Blade of Nerevar / Muckraking Journalist / Investigate Bamz-Amschend"
+  verdict: correct
+- quests: [tr_blade]
+  stages: [55]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "stage 55 unreachable in data (no setter); UESP lists it only as an alternate path"
+- quests: [tr_dbattack]
+  stages: [20, 30, 40]
+  evidence: "UESP Tribunal: Dark Brotherhood Attacks"
+  verdict: unresolved
+  note: "db_assassin* / ebony dart_db_unique are script-spawned (PlaceAtPC); no fixed location, shown as wait/note only"
+# ---- priority 3: Bloodmoon (quests actually compared) ----
+- quests: [bm_rumors, bm_smugglers, bm_cariusgone, bm_stones, bm_draugr, bm_skaalattack, bm_ceremony1, bm_bearhunt1, bm_bearhunt2, bm_frostgiant2, bm_lycanthropycure, bm_morale, bm_trial, bm_frostgiant1, bm_wildhunt, bm_wolfgiver, bm_wolfgiver_a, bm_ceremony2]
+  evidence: "UESP Bloodmoon: An Island to the North / Rebellion at Frostmoth / The Frostmoth Smugglers / The Disappearance of Captain Carius / Skaal tests / The Siege of the Skaal Village / The Totem of Claw and Fang / The Ristaag / The Castle Karstaag / Dream of Hircine / Disrupt the Skaal Hunt / Siege of Castle Karstaag / Hircine's Hunt / Rite of the Wolf Giver"
+  verdict: correct
+- quests: [bm_morale]
+  stages: [90, 93]
+  evidence: "UESP Bloodmoon: Rebellion at Frostmoth"
+  verdict: unresolved
+  note: "rank-1 is gated on Antonius Nuncius being dead (the stage-200 branch); the normal ending is reporting to Carius (->100/110), the gate looks like a wrong chain pick"
+- quests: [bm_ceremony2]
+  stages: [10]
+  evidence: "UESP Bloodmoon: Dream of Hircine"
+  verdict: unresolved
+  note: "skaal_hunter is script-spawned in the Tombs of Skaalara; no location resolved"
+- quests: [bm_wolfgiver]
+  stages: [100]
+  evidence: "UESP Bloodmoon: Rite of the Wolf Giver"
+  verdict: unresolved
+  note: "ingred_wolf_heart is script-created (wolfenderinnocent), confidence 1"
+- quests: [bm_wildhunt]
+  stages: [40, 90]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter in data (UNREACH); UESP lists them only as alternates"
+# ---- Bloodmoon pass 3 (UESP stage tables + dialogue/script data) ----
+- quests: [bm_water, bm_earth, bm_beasts, bm_trees, bm_sun, bm_wind]
+  evidence: "UESP Bloodmoon: The Ritual of Water / Earth / Beasts / Trees / the Sun / the Winds"
+  verdict: correct
+- quests: [bm_airship, bm_airship_a, bm_airship_c]
+  evidence: "UESP Bloodmoon: The Patchwork Airship"
+  verdict: correct
+- quests: [bm_brodirgrove]
+  evidence: "UESP Bloodmoon: Betrayal at Brodir Grove"
+  verdict: correct
+- quests: [bm_cursedcaptain, bm_cursedcaptain_a]
+  evidence: "UESP Bloodmoon: The Cursed Captain (+ Geilir's info conditions: stage 30 -> 40 needs BM_SadSeer >= 40)"
+  verdict: correct
+- quests: [bm_sadseer]
+  evidence: "UESP Bloodmoon: The Sad Seer (+ Geilir's info conditions)"
+  verdict: correct
+- quests: [bm_falmer]
+  evidence: "UESP Bloodmoon: In Search of the Falmer"
+  verdict: correct
+- quests: [bm_ingmar]
+  evidence: "UESP Bloodmoon: Ingmar in a Bind"
+  verdict: correct
+- quests: [bm_meadhall, bm_meadhall_a, bm_meadhall_b, bm_meadhall_c]
+  evidence: "UESP Bloodmoon: The Mead Hall Massacre / Mead Hall Business (start gate BM_Trial >= 100 confirmed in Svenja's info)"
+  verdict: correct
+- quests: [bm_missionary]
+  evidence: "UESP Bloodmoon: The Missing Missionary"
+  verdict: correct
+- quests: [bm_moonsugar]
+  evidence: "UESP Bloodmoon: The Moon Sugar Mystery"
+  verdict: correct
+- quests: [bm_retribution]
+  evidence: "UESP Bloodmoon: A Wife's Retribution"
+  verdict: correct
+- quests: [bm_tymvaul]
+  evidence: "UESP Bloodmoon: Tymvaul in the Well"
+  verdict: correct
+- quests: [bm_womanscorned]
+  evidence: "UESP Bloodmoon: A Woman Scorned"
+  verdict: correct
+- quests: [bm_furarmor, bm_bloodskal01]
+  evidence: "data-only"
+  verdict: correct
+- quests: [bm_morale]
+  stages: [90, 93]
+  evidence: "UESP Bloodmoon: Rebellion at Frostmoth + Antonius/Carius info conditions"
+  verdict: correct
+- quests: [bm_ceremony2]
+  stages: [10]
+  evidence: "UESP Bloodmoon: Dream of Hircine + script hunterScript (PlaceAtMe at active_bm_hunter1-3)"
+  verdict: correct
+- quests: [bm_wolfgiver]
+  stages: [100]
+  evidence: "UESP Bloodmoon: Rite of the Wolf Giver + script WolfenderInnocent"
+  verdict: correct
+- quests: [bm_wildhunt]
+  stages: [90]
+  evidence: "UESP Bloodmoon: Hircine's Hunt"
+  verdict: correct
+# ---- East Empire Company / Raven Rock (Carnius and Falco branches) ----
+- quests: [co_1, co_2, co_3, co_3a, co_3b, co_choice, co_5, co_6, co_6a, co_7, co_8, co_8a, co_9, co_9a, co_10, co_11, co_12, co_12a, co_13, co_13a, co_estate]
+  evidence: "UESP Bloodmoon: Establish the Mine / A Blocked Door / Missing Supply Ship / Making a Choice / Supply Route Problems / To Catch a Thief / Aiding and Abetting / Bar Brawl / Discovery in the Mine / Race Against the Clock / Stop the Messenger / Razing the Forest / Hiring Guards / Protect Falco / The Assassin / Under Siege / Drastic Measures / The Factor's Estate"
+  verdict: correct
+- quests: [co_4]
+  evidence: "UESP Bloodmoon: Setting up Shop"
+  verdict: correct
+- quests: [co_4]
+  stages: [50, 60]
+  evidence: "UESP Bloodmoon: Setting up Shop"
+  verdict: unresolved
+  note: "stages 60/70 (construction decision recorded again) are set by a script/dialogue path that was not traced; rank-1 'talk to Carnius about decision' is unverified"
+- quests: [co_12a]
+  stages: [start, 10]
+  evidence: "UESP Bloodmoon: The Assassin"
+  verdict: unresolved
+  note: "the bow/arrow scroll items in the mining-office tower have no placement id that was traced; rank-1 'kill Falco' is a coarse stand-in for 'go to the tower and ready the bow'"
+- quests: [tr_bamz]
+  stages: [12, 17]
+  evidence: "UESP Tribunal: Investigate Bamz-Amschend + data (Greeting infos of Delitian/Hler set 12/17; their later replies say 'investigate the ruins')"
+  verdict: correct

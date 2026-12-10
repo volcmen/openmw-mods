@@ -1,0 +1,2020 @@
+- quests:
+  - book_history
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - book_onmorrowind
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - colony_update
+  stages:
+  - 10
+  - 20
+  - 30
+  - 40
+  - 60
+  verdict: correct
+  evidence: data-only
+  note: compared with journal text, dialogue and script setters only (no UESP page found/read)
+- quests:
+  - colony_update
+  stages:
+  - start
+  - 0
+  - 50
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - dwarvenmystery
+  stages:
+  - start
+  - 0
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - eb_actor
+  stages:
+  - start
+  - 20
+  - 30
+  - 35
+  - 40
+  - 50
+  - 55
+  - 60
+  - 70
+  - 80
+  - 90
+  verdict: correct
+  evidence: UESP Morrowind:The Bad Actor
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_actor
+  stages:
+  - 10
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - eb_bone
+  stages:
+  - start
+  - 15
+  - 20
+  - 30
+  - 40
+  - 50
+  - 55
+  - 60
+  - 70
+  - 80
+  - 90
+  - 100
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:The Dwemer's Bone
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_bone
+  stages:
+  - 10
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - eb_clients
+  stages:
+  - start
+  - 10
+  - 30
+  - 40
+  - 50
+  verdict: correct
+  evidence: UESP Morrowind:The Client List
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_clients
+  stages:
+  - 20
+  verdict: unresolved
+  evidence: UESP Morrowind:The Client List
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - eb_deadmen
+  stages:
+  - start
+  - 10
+  - 30
+  - 40
+  - 50
+  - 60
+  verdict: correct
+  evidence: UESP Morrowind:The Short Unhappy Life of Danar Uvelas
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_deadmen
+  stages:
+  - 20
+  verdict: unresolved
+  evidence: UESP Morrowind:The Short Unhappy Life of Danar Uvelas
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - eb_deed
+  stages:
+  - start
+  - 15
+  - 30
+  - 40
+  - 50
+  verdict: correct
+  evidence: UESP Morrowind:A Friend in Deed
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_deed
+  stages:
+  - 10
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - eb_deed
+  stages:
+  - 20
+  verdict: unresolved
+  evidence: UESP Morrowind:A Friend in Deed
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - eb_express
+  stages:
+  - start
+  - 20
+  - 30
+  - 40
+  - 50
+  verdict: correct
+  evidence: UESP Morrowind:Dredil's Delivery
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_express
+  stages:
+  - 10
+  verdict: unresolved
+  evidence: UESP Morrowind:Dredil's Delivery
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - eb_false
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 50
+  - 55
+  - 56
+  - 60
+  verdict: correct
+  evidence: UESP Morrowind:An Apothecary Slandered
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_false
+  stages:
+  - 35
+  - 40
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - eb_invisible
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 70
+  - 80
+  - 90
+  - 100
+  - 120
+  - 140
+  verdict: correct
+  evidence: UESP Morrowind:An Invisible Son
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_invisible
+  stages:
+  - 130
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - eb_pest
+  stages:
+  - start
+  - 10
+  - 20
+  - 25
+  - 26
+  - 30
+  - 35
+  - 40
+  verdict: correct
+  evidence: UESP Morrowind:The Enchanter's Rats
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_shipment
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 35
+  - 40
+  - 50
+  verdict: correct
+  evidence: UESP Morrowind:Liberate the Limeware
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_tradespy
+  stages:
+  - start
+  - 10
+  - 30
+  - 40
+  - 50
+  verdict: correct
+  evidence: UESP Morrowind:The Price List
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - eb_tradespy
+  stages:
+  - 35
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - eb_tradespy
+  stages:
+  - 20
+  verdict: unresolved
+  evidence: UESP Morrowind:The Price List
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - eb_unrequited
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 70
+  - 80
+  - 90
+  - 95
+  - 100
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:For the Love of a Bosmer
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - fast_eddie
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - hospitality_papers
+  stages:
+  - start
+  - 1
+  - 50
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - merc_calvus
+  stages:
+  - 1
+  - 10
+  - 11
+  verdict: correct
+  evidence: data-only
+  note: compared with journal text, dialogue and script setters only (no UESP page found/read)
+- quests:
+  - merc_calvus
+  stages:
+  - start
+  - 20
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - merc_calvus_quit
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - ms_adulterer
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 100
+  - 110
+  - 120
+  - 130
+  - 150
+  - 160
+  - 170
+  - 180
+  verdict: correct
+  evidence: UESP Tribunal:Infidelities
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_apologies
+  stages:
+  - start
+  - 5
+  - 7
+  - 10
+  - 100
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:A Rash of Insults
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_apologies
+  stages:
+  - 1
+  verdict: unresolved
+  evidence: UESP Morrowind:A Rash of Insults
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - ms_arenimtomb
+  stages:
+  - start
+  - 10
+  - 50
+  - 100
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:Search for Her Father's Amulet
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_armor_crafter
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - ms_badpets
+  stages:
+  - start
+  - 10
+  - 100
+  - 110
+  - 150
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - ms_barbarianbook
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 100
+  - 110
+  - 140
+  - 150
+  - 160
+  - 200
+  verdict: correct
+  evidence: UESP Tribunal:The Barbarian and the Book
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_barbarianbook_b
+  stages:
+  - start
+  - 1
+  - 100
+  verdict: correct
+  evidence: UESP Tribunal:The Barbarian and the Book
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_barbarianbookc
+  stages:
+  - start
+  - 1
+  verdict: correct
+  evidence: UESP Tribunal:The Barbarian and the Book
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_barbarianbooks
+  stages:
+  - start
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - ms_battlebots1
+  stages:
+  - start
+  - 1
+  - 10
+  - 20
+  - 60
+  - 70
+  - 80
+  - 90
+  - 100
+  verdict: correct
+  evidence: UESP Tribunal:Dwemer Warbots
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_battlebots2
+  stages:
+  - start
+  - 1
+  - 10
+  - 20
+  verdict: correct
+  evidence: UESP Tribunal:Robot Arena
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_blackdart
+  stages:
+  - start
+  - 1
+  - 5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+  - 35
+  - 100
+  verdict: correct
+  evidence: UESP Tribunal:The Black Dart Gang
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_blackdart
+  stages:
+  - 50
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_blackdart_b
+  stages:
+  - start
+  - 1
+  verdict: correct
+  evidence: UESP Tribunal:The Black Dart Gang
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_bouncer
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 110
+  - 120
+  - 130
+  verdict: correct
+  evidence: UESP Tribunal:Bouncer
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_bouncer
+  stages:
+  - 50
+  - 60
+  - 70
+  - 80
+  - 100
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_bouncer_galms
+  stages:
+  - 0
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_bouncer_galms
+  stages:
+  - start
+  verdict: unresolved
+  evidence: UESP Tribunal:Bouncer
+  note: rank-1 low confidence (cnone), cannot verify without UESP
+- quests:
+  - ms_cluttercollector
+  stages:
+  - start
+  - 1
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 80
+  - 90
+  - 100
+  verdict: correct
+  evidence: UESP Tribunal:The Champion of Clutter
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_crimsonplague
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 80
+  - 100
+  - 110
+  - 120
+  - 130
+  - 140
+  - 150
+  - 160
+  - 170
+  - 200
+  verdict: correct
+  evidence: UESP Tribunal:Crimson Plague
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_crimsonplague
+  stages:
+  - 70
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_estatesale
+  stages:
+  - start
+  - 10
+  - 20
+  - 25
+  - 30
+  - 40
+  - 50
+  - 60
+  - 70
+  - 90
+  - 100
+  verdict: correct
+  evidence: UESP Tribunal:Estate Sale
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_fargothring
+  stages:
+  - start
+  - 10
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:Fargoth's Ring
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_gold_kanet_flower
+  stages:
+  - start
+  - 5
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:Roland's Tear (quest)
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_gold_kanet_flower
+  stages:
+  - 10
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_gold_kanet_flower
+  stages:
+  - 1
+  verdict: unresolved
+  evidence: UESP Morrowind:Roland's Tear (quest)
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - ms_hannat
+  stages:
+  - start
+  - 1
+  - 50
+  - 60
+  - 70
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:Hannat Zainsubani (quest)
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_hatandskirt
+  stages:
+  - start
+  - 1
+  - 50
+  - 55
+  - 60
+  - 65
+  verdict: correct
+  evidence: UESP Morrowind:The Sad Sorcerer
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_hentuspants
+  stages:
+  - start
+  - 10
+  - 50
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:Hentus Needs Pants
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_holyelf
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 100
+  - 110
+  - 120
+  - 130
+  - 140
+  - 150
+  - 160
+  - 200
+  verdict: correct
+  evidence: UESP Tribunal:Wood Elf with a Grievance
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_holyelf
+  stages:
+  - 40
+  - 50
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_jobashaabolitionist
+  stages:
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:Free the Slaves
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_jobashaabolitionist
+  stages:
+  - 10
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_jobashaabolitionist
+  stages:
+  - start
+  verdict: unresolved
+  evidence: UESP Morrowind:Free the Slaves
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - ms_jobhunt
+  stages:
+  - start
+  - 1
+  - 20
+  - 30
+  verdict: correct
+  evidence: UESP Tribunal:The Smith's Apprentice
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_jobhunt
+  stages:
+  - 10
+  verdict: unresolved
+  evidence: UESP Tribunal:The Smith's Apprentice
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - ms_liar
+  stages:
+  - start
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - ms_lookout
+  stages:
+  - start
+  - 20
+  - 30
+  - 40
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:Fargoth's Hiding Place
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_lookout
+  stages:
+  - 10
+  verdict: unresolved
+  evidence: UESP Morrowind:Fargoth's Hiding Place
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - ms_matchmaker
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 50
+  - 60
+  - 70
+  - 80
+  - 90
+  - 100
+  - 110
+  - 120
+  - 150
+  - 200
+  verdict: correct
+  evidence: UESP Tribunal:The MatchMaker
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_matchmaker
+  stages:
+  - 40
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_museum
+  stages:
+  - start
+  - 10
+  verdict: correct
+  evidence: UESP Tribunal:The Museum
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_natural
+  stages:
+  - start
+  - 10
+  - 20
+  - 40
+  verdict: correct
+  evidence: UESP Tribunal:The Natural
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_natural
+  stages:
+  - 30
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_nord_burial
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - ms_nuccius
+  stages:
+  - start
+  - 1
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:Vodunius Nuccius (quest)
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_performers
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 50
+  - 100
+  - 120
+  - 150
+  - 160
+  verdict: correct
+  evidence: UESP Tribunal:A Star is Born
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_piernette
+  stages:
+  - start
+  - 1
+  - 10
+  - 90
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:The Silver Bowl
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_propylon
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - ms_ragruzgob
+  stages:
+  - start
+  - 10
+  - 30
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - ms_scrollsales
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 100
+  verdict: correct
+  evidence: UESP Tribunal:Scroll Sales
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_summoner
+  stages:
+  - start
+  - 1
+  - 20
+  - 30
+  verdict: correct
+  evidence: UESP Tribunal:The Summoner
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_summoner
+  stages:
+  - 10
+  verdict: unresolved
+  evidence: UESP Tribunal:The Summoner
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - ms_thief
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 80
+  - 90
+  verdict: correct
+  evidence: UESP Tribunal:The Thief
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_thief
+  stages:
+  - 70
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_trerayna_bounty
+  stages:
+  - start
+  - 1
+  - 50
+  verdict: correct
+  evidence: UESP Morrowind:A Bounty for Trerayna Dalen
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_umbra
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  verdict: correct
+  evidence: UESP Morrowind:Umbra (quest)
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_umbra
+  stages:
+  - 60
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - ms_vampirecure
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  verdict: correct
+  evidence: UESP Morrowind:A Cure for Vampirism
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_vassirdidanat
+  stages:
+  - start
+  - 100
+  - 110
+  - 120
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - ms_warlords
+  stages:
+  - start
+  - 10
+  - 30
+  - 40
+  - 50
+  - 60
+  - 70
+  - 80
+  - 90
+  - 100
+  - 110
+  - 120
+  - 200
+  - 210
+  verdict: correct
+  evidence: UESP Tribunal:The Warlords
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_warlords_a
+  stages:
+  - start
+  - 10
+  - 30
+  - 40
+  - 50
+  verdict: correct
+  evidence: UESP Tribunal:The Warlords
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - ms_warlords_a
+  stages:
+  - 20
+  verdict: unresolved
+  evidence: UESP Tribunal:The Warlords
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - ms_whiteguar
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 65
+  - 70
+  - 80
+  verdict: correct
+  evidence: UESP Morrowind:Dreams of a White Guar
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_3_charming
+  stages:
+  - start
+  - 90
+  - 100
+  - 120
+  - 130
+  - 140
+  verdict: correct
+  evidence: data-only
+  note: compared with journal text, dialogue and script setters only (no UESP page found/read)
+- quests:
+  - mv_abusedhealer
+  stages:
+  - start
+  - 10
+  - 30
+  - 35
+  - 40
+  - 50
+  - 60
+  - 70
+  - 75
+  - 80
+  - 85
+  verdict: correct
+  evidence: UESP Morrowind:Recovering Cloudcleaver
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_angrytrader
+  stages:
+  - start
+  - 5
+  - 10
+  - 20
+  - 23
+  - 25
+  - 100
+  - 105
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:The Angry Trader
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_angrytrader
+  stages:
+  - 30
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_banditvictim
+  stages:
+  - start
+  - 10
+  - 20
+  - 25
+  - 30
+  - 40
+  - 50
+  - 100
+  - 105
+  - 110
+  - 120
+  verdict: correct
+  evidence: UESP Morrowind:Aeta Wave-Breaker's Jewels
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_banditvictim
+  stages:
+  - 60
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_bastard
+  stages:
+  - start
+  - 10
+  - 100
+  - 105
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:Fjol the Outlaw
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_bountyhunter
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 70
+  - 80
+  - 90
+  - 100
+  - 110
+  - 120
+  - 130
+  - 140
+  verdict: correct
+  evidence: UESP Morrowind:The Drunken Bounty Hunter
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_bountyhunter
+  stages:
+  - 65
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_bugrol
+  stages:
+  - start
+  - 10
+  - 20
+  - 25
+  - 30
+  - 35
+  - 40
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:Favors for Orcs
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_cultistvictim
+  stages:
+  - start
+  - 10
+  - 15
+  - 20
+  - 40
+  - 45
+  - 46
+  - 50
+  - 100
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:Kidnapped by Cultists
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_cultistvictim
+  stages:
+  - 30
+  verdict: unresolved
+  evidence: UESP Morrowind:Kidnapped by Cultists
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - mv_cultistvictim
+  stages:
+  - 35
+  verdict: unresolved
+  evidence: UESP Morrowind:Kidnapped by Cultists
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - mv_deadtaxman
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 45
+  - 46
+  - 48
+  - 50
+  - 60
+  - 70
+  - 80
+  - 85
+  - 90
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:Death of a Taxman
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_fakeslave
+  stages:
+  - start
+  - 10
+  - 20
+  - 25
+  - 40
+  - 45
+  - 50
+  - 55
+  - 60
+  - 70
+  - 80
+  - 90
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:Tul's Escape
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_fakeslave
+  stages:
+  - 110
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_innocentashlanders
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 45
+  - 46
+  - 47
+  - 50
+  - 60
+  - 70
+  - 75
+  - 80
+  - 85
+  - 100
+  - 105
+  - 110
+  - 115
+  verdict: correct
+  evidence: UESP Morrowind:Marsus Tullius' Missing Hides
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_lostring
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  verdict: correct
+  evidence: UESP Morrowind:The Lady's Ring
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_missingcompanion
+  stages:
+  - start
+  - 10
+  - 15
+  - 20
+  - 30
+  - 31
+  - 35
+  - 36
+  - 40
+  - 50
+  - 60
+  - 70
+  verdict: correct
+  evidence: UESP Morrowind:Divided by Nix Hounds
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_missingcompanion
+  stages:
+  - 25
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_monsterdisease
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 60
+  - 70
+  verdict: correct
+  evidence: UESP Morrowind:The Man Who Spoke to Slaughterfish
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_outcastashlanders
+  stages:
+  - start
+  - 10
+  - 20
+  - 25
+  - 30
+  - 40
+  - 60
+  - 100
+  - 102
+  - 105
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:Girith's Stolen Hides
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_outcastashlanders
+  stages:
+  - 70
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_paralyzedbarbarian
+  stages:
+  - start
+  - 10
+  - 20
+  - 40
+  - 50
+  - 60
+  - 65
+  - 100
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:The Paralyzed Barbarian
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_poorpilgrim
+  stages:
+  - start
+  - 10
+  - 20
+  - 23
+  - 24
+  - 25
+  - 30
+  - 35
+  - 90
+  - 100
+  - 110
+  - 120
+  verdict: correct
+  evidence: UESP Morrowind:Lead the Pilgrim to Koal Cave
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_recoverwidowmaker
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 80
+  - 90
+  verdict: correct
+  evidence: UESP Morrowind:Widowmaker (quest)
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_recoverwidowmaker
+  stages:
+  - 70
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_richpilgrim
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 95
+  - 100
+  - 120
+  - 130
+  verdict: correct
+  evidence: UESP Morrowind:Viatrix, The Annoying Pilgrim
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_richtrader
+  stages:
+  - start
+  - 10
+  - 20
+  - 25
+  - 80
+  - 90
+  - 100
+  - 105
+  - 110
+  - 120
+  verdict: correct
+  evidence: UESP Morrowind:A Man and His Guar
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_runawayslave
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 35
+  - 36
+  - 97
+  - 100
+  - 103
+  - 105
+  - 140
+  verdict: correct
+  evidence: UESP Morrowind:The Runaway Slave
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_runawayslave
+  stages:
+  - 120
+  - 130
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_runawayslave
+  stages:
+  - 90
+  verdict: unresolved
+  evidence: UESP Morrowind:The Runaway Slave
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - mv_skoomacorpse
+  stages:
+  - start
+  - 15
+  - 20
+  - 30
+  verdict: correct
+  evidence: UESP Morrowind:The Corpse and the Skooma Pipe
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_skoomacorpse
+  stages:
+  - 10
+  verdict: unresolved
+  evidence: UESP Morrowind:The Corpse and the Skooma Pipe
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - mv_slavemule
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 65
+  - 75
+  - 95
+  - 100
+  - 101
+  - 102
+  - 103
+  - 108
+  - 109
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  verdict: correct
+  evidence: UESP Morrowind:Rabinna's Inner Beauty
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_slavemule
+  stages:
+  - 105
+  - 110
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_strayedpilgrim
+  stages:
+  - start
+  - 10
+  - 15
+  - 20
+  - 21
+  - 24
+  - 25
+  - 26
+  - 27
+  - 29
+  - 30
+  - 40
+  - 43
+  - 45
+  - 48
+  - 90
+  - 100
+  - 110
+  - 115
+  verdict: correct
+  evidence: UESP Morrowind:The Scholars and the Mating Kagouti
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_strayedpilgrim
+  stages:
+  - 28
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_thieftrader
+  stages:
+  - start
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+  - 35
+  - 90
+  - 100
+  - 105
+  verdict: correct
+  evidence: UESP Morrowind:The Weapon Delivery
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_traderabandoned
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 70
+  - 90
+  - 100
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:Pemenie and the Boots of Blinding Speed
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_traderlate
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 100
+  verdict: correct
+  evidence: UESP Morrowind:The Shirt of His Back
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_tradermissed
+  stages:
+  - start
+  - 10
+  - 15
+  - 20
+  - 30
+  - 40
+  - 90
+  - 95
+  - 100
+  - 130
+  verdict: correct
+  evidence: UESP Morrowind:An Escort to Molag Mar
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_tradermissed
+  stages:
+  - 110
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - mv_victimromance
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 50
+  - 60
+  - 100
+  - 105
+  - 110
+  - 115
+  verdict: correct
+  evidence: UESP Morrowind:The Beauty and the Bandit
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - mv_wanderingpilgrim
+  stages:
+  - start
+  - 10
+  - 20
+  - 30
+  - 40
+  - 90
+  - 100
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:To the Fields of Kummu
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - romance_ahnassi
+  stages:
+  - start
+  - 1
+  - 30
+  - 32
+  - 33
+  - 37
+  - 40
+  - 42
+  - 45
+  - 50
+  - 60
+  - 65
+  - 70
+  - 75
+  - 80
+  - 81
+  - 82
+  - 83
+  - 85
+  - 87
+  - 90
+  - 95
+  verdict: correct
+  evidence: UESP Morrowind:Ahnassi, a Special Friend
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - romance_ahnassi_a
+  stages:
+  - start
+  - 1
+  verdict: correct
+  evidence: UESP Morrowind:Ahnassi, a Special Friend
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - rules_blades
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - rules_fighters
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - rules_hlaalu
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - rules_legion
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - rules_mages
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - rules_morag
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - rules_redoran
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - rules_telvanni
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - rules_temple
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - rules_thieves
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - town_ald_bevene
+  stages:
+  - start
+  - 1
+  - 3
+  - 5
+  - 10
+  verdict: correct
+  evidence: UESP Morrowind:Ienas Sarandas (quest)
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_ald_bivale
+  stages:
+  - start
+  - 1
+  - 3
+  - 5
+  - 10
+  verdict: correct
+  evidence: UESP Morrowind:Ienas Sarandas (quest)
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_ald_daynes
+  stages:
+  - start
+  - 1
+  - 3
+  - 5
+  - 10
+  verdict: correct
+  evidence: UESP Morrowind:Ienas Sarandas (quest)
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_ald_ienas
+  stages:
+  - start
+  - 1
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - town_ald_llethri
+  stages:
+  - start
+  - 1
+  - 3
+  - 5
+  - 10
+  verdict: correct
+  evidence: UESP Morrowind:Ienas Sarandas (quest)
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_ald_tiras
+  stages:
+  - start
+  - 1
+  - 3
+  - 5
+  - 10
+  verdict: correct
+  evidence: UESP Morrowind:Ienas Sarandas (quest)
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_aldruhn
+  stages:
+  - start
+  - 5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 35
+  - 40
+  - 45
+  - 50
+  - 52
+  - 55
+  - 57
+  - 60
+  - 62
+  - 65
+  - 67
+  - 70
+  - 72
+  - 75
+  - 76
+  - 77
+  - 78
+  - 79
+  verdict: unresolved
+  evidence: data-only
+  note: hidden tracker
+- quests:
+  - town_balmora
+  stages:
+  - start
+  - 1
+  - 3
+  - 5
+  - 10
+  - 15
+  - 20
+  - 27
+  - 29
+  - 30
+  - 35
+  verdict: correct
+  evidence: UESP Morrowind:Larrius Varro Tells a Little Story
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_sadrith
+  stages:
+  - start
+  - 1
+  - 5
+  - 6
+  - 8
+  - 10
+  - 15
+  - 20
+  - 30
+  - 35
+  - 50
+  - 55
+  - 60
+  - 65
+  - 70
+  - 75
+  - 80
+  - 85
+  - 90
+  - 100
+  - 105
+  - 110
+  verdict: correct
+  evidence: UESP Morrowind:Gateway Ghost
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_sadrith_expert
+  stages:
+  - 1
+  verdict: correct
+  evidence: UESP Morrowind:Gateway Ghost
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_sadrith_expert
+  stages:
+  - start
+  verdict: unresolved
+  evidence: UESP Morrowind:Gateway Ghost
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - town_tel_vos
+  stages:
+  - 10
+  - 35
+  verdict: correct
+  evidence: UESP Morrowind:Trade Mission to the Zainab
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_tel_vos
+  stages:
+  - 1
+  - 5
+  - 13
+  - 15
+  - 20
+  - 25
+  - 30
+  verdict: unresolved
+  evidence: data-only
+  note: no setter (cut)
+- quests:
+  - town_tel_vos
+  stages:
+  - start
+  verdict: unresolved
+  evidence: UESP Morrowind:Trade Mission to the Zainab
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - town_tel_vos_ashur
+  stages:
+  - start
+  - 1
+  - 5
+  verdict: correct
+  evidence: UESP Morrowind:Trade Mission to the Zainab
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_tel_vos_he
+  stages:
+  - start
+  - 1
+  verdict: correct
+  evidence: UESP Morrowind:Trade Mission to the Zainab
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_tel_vos_she
+  stages:
+  - start
+  - 1
+  verdict: correct
+  evidence: UESP Morrowind:Trade Mission to the Zainab
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_tel_vos_wise
+  stages:
+  - start
+  - 1
+  verdict: correct
+  evidence: UESP Morrowind:Trade Mission to the Zainab
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_vivec
+  stages:
+  - start
+  - 1
+  - 5
+  - 10
+  - 15
+  - 20
+  - 50
+  - 55
+  verdict: correct
+  evidence: UESP Morrowind:Mysterious Killings in Vivec
+  note: rank-1 compared with the UESP walkthrough plus journal text, dialogue and script setters
+- quests:
+  - town_vivec
+  stages:
+  - 25
+  verdict: unresolved
+  evidence: UESP Morrowind:Mysterious Killings in Vivec
+  note: rank-1 low confidence (c1), cannot verify without UESP
+- quests:
+  - ms_crimsonplague
+  stages:
+  - 110
+  verdict: unresolved
+  evidence: data-only
+  note: 'curing Shunari needs a spell or scroll; no tracked step beyond Nerile (UESP: she gives a scroll)'
+- quests:
+  - mv_slavemule
+  stages:
+  - 101
+  verdict: unresolved
+  evidence: data-only
+  note: Rabinna died; no follow-up setter
+- quests:
+  - eb_bone
+  stages:
+  - 55
+  verdict: unresolved
+  evidence: data-only
+  note: dead end in data (Balen reply needs journal==50)
+- quests:
+  - mv_outcastashlanders
+  stages:
+  - 20
+  - 25
+  - 30
+  - 60
+  verdict: unresolved
+  evidence: data-only
+  note: rank-1 requires killing Emul-Ran and Kashtes Ilabael; UESP only says recover the 10 hides, so the kill requirement may be too strict
+- quests:
+  - mv_richtrader
+  stages:
+  - 80
+  verdict: unresolved
+  evidence: data-only
+  note: door-of-Agrippina goto verified against UESP text; exact trigger distance not tested

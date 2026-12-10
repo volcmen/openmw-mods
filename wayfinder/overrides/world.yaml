@@ -1,0 +1,37 @@
+# Hand-written corrections for tools/build_world.py.
+#
+# Format: a strict YAML subset that is also readable without PyYAML (none is installed): top-level keys, and list
+# items that are single-line JSON flow mappings / strings. Comments start with '#'.
+#
+# teleports: extra directed edges the generator cannot derive from scripts/dialogue.
+#   from_ref   base record id of an NPC/activator/door placed in the world (one node per placement), OR
+#   from_space + from_pos [x,y,z]   an explicit standing point
+#   to_space + to_pos [x,y,z]       arrival point ("@ext" for the exterior, lowercase cell name for an interior)
+#   kind       "teleport" (default) | "travel" | "door"
+#   label      text shown to the player
+#   cost       optional, walking-unit equivalent (default 1500)
+#   requires_item   optional base item id; the edge is only used when opts.has_item(id) is true
+#   from_space (optional with from_ref)  restrict to placements in this space
+#
+# exclude_cells: interior cells (lowercase name) whose doors, and every door leading into them, are dropped.
+# exclude_door_ids: base DOOR record ids that are not real doors (they only carry a destination).
+
+exclude_door_ids:
+  - "prisonmarker"      # 8 refs: jail release points (Imperial/Redoran/... prisons), never walked through
+
+exclude_cells:
+  # (removed "todd's interior wonderland": no cell of that name exists in either language, the entry never matched anything)
+  - "toddtest"                          # developer test cell (travel NPC "Todd's Super Tester Guy")
+  - "draugr test"
+  - "ken's test hole"
+  - "mark's script testing cell"
+  - "mark's vampire test cell"
+  - "clutter warehouse - everything must go!"   # developer item-dump cell, no door leads there
+
+# exclude_teleport_scripts: dialogue-started teleport scripts that are one-off story events, not transport.
+exclude_teleport_scripts:
+  - "sothasilteleport"        # Almalexia sends the player to Sotha Sil: one-way, main-quest only
+  - "glenmorilcaveteleport"   # Bloodmoon werewolf-cure ritual
+  - "wildhuntstartscript"     # Bloodmoon finale abduction
+
+teleports: []

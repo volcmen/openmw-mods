@@ -1,0 +1,451 @@
+# misc slice overrides (escort quests, bone/estate/warlords chains, colony timer). Reviewer: misc.
+
+colony_update:
+  10:
+    why: "Generated rank-1 was a wait on script colonytimer; stage text says to check in with Carnius Magius (data: journal text, colonytimer only sets later stages)."
+    replace:
+      - { next: false, action: talk, targets: ["carnius magius"], confidence: 2, hint: "Check in with Carnius Magius to see if he has an assignment." }
+  20:
+    why: "Same as stage 10: text says go see Carnius Magius."
+    replace:
+      - { next: false, action: talk, targets: ["carnius magius"], confidence: 2, hint: "Go see Carnius Magius about the colony's next assignment." }
+  30:
+    why: "Same as stage 10: text says check in at the colony (Carnius Magius gives the assignments)."
+    replace:
+      - { next: false, action: talk, targets: ["carnius magius"], confidence: 2, hint: "Check in with Carnius Magius at the colony." }
+  40:
+    why: "Same as stage 10: text says check in at the colony."
+    replace:
+      - { next: false, action: talk, targets: ["carnius magius"], confidence: 2, hint: "Check in with Carnius Magius at the colony." }
+  60:
+    why: "Same as stage 10: text says check in for a new assignment."
+    replace:
+      - { next: false, action: talk, targets: ["carnius magius"], confidence: 2, hint: "Check in with Carnius Magius for a new assignment." }
+
+eb_bone:
+  15:
+    why: "Generated rank-1 was a conf-0 note (bonescript). Dialogue: Balen Andrano topic 'change her luck' (choice 1 accepts) sets 20."
+    replace:
+      - { next: 20, action: talk, targets: ["balen andrano"], topic: "change her luck", confidence: 2, hint: "Tell Balen Andrano you will place the bone in Jeanne's shop." }
+  20:
+    why: "Generated next was 50 (caught); chest script jeannechestscript/bonescript set 40 when the bone is in com_chest_02_jeanne_u unseen."
+    replace:
+      - { next: 40, action: activate, targets: [com_chest_02_jeanne_u], requires: [ { type: item, id: misc_dwarfbone_unique, count: 1 } ], confidence: 2, hint: "Sneak into Jeanne's bedroom in her Vivec shop and put the Dwemer bone in the chest without being seen." }
+  30:
+    why: "Declined branch: bonescript only reacts when the bone is in the chest, so no useful next step (generated conf-0 note removed)."
+    replace: []
+  50:
+    why: "Dialogue: Balen Andrano topic 'change her luck' fires only while the journal is exactly 50 (sets 70); generated rank-1 sent the player to Jeanne (sets 55, a dead end)."
+    replace:
+      - { next: 70, action: talk, targets: ["balen andrano"], topic: "change her luck", confidence: 3, hint: "Report the failure to Balen Andrano." }
+  55:
+    why: "Dead end: Balen's reply needs journal == 50 and nothing sets 60/70 from 55 (no setter); generated conf-0 note removed."
+    replace: []
+  80:
+    why: "Generated conf-0 note. bonescript: taking the bone out of the chest sets 100, killing the ghost sets 90; Jeanne then pays (topic 'terrible haunting', 90-100)."
+    replace:
+      - { next: 100, action: activate, targets: [com_chest_02_jeanne_u], confidence: 3, hint: "Take the Dwemer bone back out of the chest in Jeanne's bedroom; the ghost vanishes." }
+      - { next: 90, action: kill, targets: ["dwarven ghost_jeanne_u"], confidence: 3, hint: "Or kill the dwarven spirit haunting Jeanne's shop." }
+  90:
+    why: "Dialogue: Jeanne topic 'terrible haunting' (journal 90-100) sets 110; generated conf-0 note replaced."
+    replace:
+      - { next: 110, action: talk, targets: [jeanne], topic: "terrible haunting", confidence: 3, hint: "Tell Jeanne the haunting is over." }
+  100:
+    why: "Same as 90."
+    replace:
+      - { next: 110, action: talk, targets: [jeanne], topic: "terrible haunting", confidence: 3, hint: "Tell Jeanne the haunting is over." }
+
+eb_shipment:
+  10:
+    why: "Generated rank-1 was Bolrin's 'I must be mistaken' branch (needs the limeware first). Alarvyne's topic 'dwarven limeware' choice 1 accepts the job and sets 20."
+    replace:
+      - { next: 20, action: talk, targets: ["alarvyne indalas"], topic: "dwarven limeware", confidence: 2, hint: "Agree to steal the limeware shipment for Alarvyne Indalas." }
+
+eb_pest:
+  20:
+    why: "Generated talk objective carried a bogus 'rats already dead' requirement; Valius's choice 1 simply accepts the job (sets 25)."
+    replace:
+      - { next: 25, action: talk, targets: ["audenian valius"], topic: "rat infestation", choice: "I can get rid of those rats for you.", confidence: 3, hint: "Tell Audenian Valius you will clear out his rats." }
+
+merc_calvus:
+  1:
+    why: "Hired for 30 days (stage 1): rank-1 offered a re-hire at once; nothing to do until the contract ends (script mercenary_calvus sets 10)."
+    replace: []
+  10:
+    why: "Generated rank-1 was 'kill Calvus' via script; dialogue 'available for hire' choice 4 re-hires him (sets 11)."
+    replace:
+      - { next: 11, action: bring, targets: ["calvus horatius"], topic: "available for hire", choice: "Sounds good. Here's your 250 gold.", requires: [ { type: item, id: gold_001, count: 250 } ], confidence: 2, hint: "Pay Calvus Horatius 250 gold again to renew the 30-day contract." }
+  11:
+    why: "Re-hired (stage 11): no action needed until the contract ends; generated 'kill Calvus' removed."
+    replace: []
+
+ms_adulterer:
+  10:
+    why: "Generated rank-1 was talking to Taren (the 'caught spying' branch). Journal text: tail Taren Andoren in Godsreach unseen (script velnyawalkscript/ stage 20 then 30)."
+    replace:
+      - { next: 30, action: goto, targets: ["taren andoren"], space: "mournhold, godsreach", confidence: 2, hint: "Find Taren Andoren in Godsreach and follow him without being noticed." }
+  20:
+    why: "Same as stage 10: the player must keep following, not talk to him."
+    replace:
+      - { next: 30, action: goto, targets: ["taren andoren"], space: "mournhold, godsreach", confidence: 2, hint: "Keep following Taren Andoren at a distance." }
+  100:
+    why: "Declined branch; generated 'kill Velyna' (script velnyawalkscript) is not a continuation of this refusal."
+    replace: []
+
+ms_apologies:
+  5:
+    why: "Generated rank-1 jumped to the Trebonius-dead ending; stage text says deliver the book to Trebonius Artorius (Mages Guild, Vivec); dialogue 'Apologies' with the book sets 10."
+    replace:
+      - { next: 10, action: bring, targets: ["trebonius artorius"], topic: "Apologies", requires: [ { type: item, id: bk_aedra_tarer_unique, count: 1 } ], confidence: 3, hint: "Take Tarer's book to Trebonius Artorius in the Vivec Mages Guild." }
+  7:
+    why: "Declined branch; generated rank-1 still pushed the delivery."
+    replace: []
+
+ms_crimsonplague:
+  20:
+    why: "Generated rank-1 was 'talk to Nerile'; journal text and dialogue (Geon Auline, topic 'Cure Disease potion', needs p_cure_common_s) say deliver the potion to Geon Auline."
+    replace:
+      - { next: 30, action: bring, targets: ["geon auline"], topic: "Cure Disease potion", requires: [ { type: item, id: p_cure_common_s, count: 1 } ], confidence: 3, hint: "Deliver the Cure Disease potion to Geon Auline at his house in Godsreach." }
+  50:
+    why: "Generated rank-1 skipped ahead; dialogue (Athelyn Malas, topic 'Cure Disease potion') sets 60."
+    replace:
+      - { next: 60, action: bring, targets: ["athelyn malas"], topic: "Cure Disease potion", requires: [ { type: item, id: p_cure_common_s, count: 1 } ], confidence: 3, hint: "Deliver the Cure Disease potion to Athelyn Malas in the Temple Courtyard." }
+  80:
+    why: "Generated rank-1 was a conf-1 'kill the target'; dialogue 'help Shunari' (Shunari Eye-Fly, Temple Gardens of Old Mournhold) sets 100."
+    replace:
+      - { next: 100, action: talk, targets: ["shunari eye-fly"], topic: "help Shunari", confidence: 2, hint: "Look into the rats: find the Khajiit Shunari Eye-Fly in the Temple Gardens of Old Mournhold." }
+  100:
+    why: "UESP Tribunal:Crimson Plague + journal text: consult Nerile Andaren (she supplies a cure scroll), then cure Shunari in the Temple Gardens. Generated rank-1 skipped to the secret-passage talk."
+    replace:
+      - { next: 110, action: talk, targets: ["nerile andaren"], confidence: 2, hint: "Consult Nerile Andaren about curing Shunari, then use the cure on Shunari Eye-Fly." }
+
+ms_estatesale:
+  10:
+    why: "Generated rank-1 was 'kill Geon Auline' (script drothgeon). Dialogue: Geon, topic 'Droth Dagger' choice 1 accepts the job and sets 20."
+    replace:
+      - { next: 20, action: talk, targets: ["geon auline"], topic: "Droth Dagger", confidence: 2, hint: "Tell Geon Auline you will get the Droth Dagger for him." }
+  20:
+    why: "Generated 'kill Geon'. Journal text: go to Thendas Manor; dialogue Arnsa Thendas topic 'know my husband' (lie, 35) or buy/steal the dagger."
+    replace:
+      - { next: 35, action: talk, targets: ["arnsa thendas"], topic: "know my husband", confidence: 2, hint: "Visit Arnsa Thendas at Thendas Manor and talk your way into the dagger (or buy or steal it)." }
+  25:
+    why: "Caught lying: Arnsa won't talk, so the dagger has to be stolen from Thendas Manor (journal text 25/30)."
+    replace:
+      - { next: 30, action: goto, targets: [], space: "mournhold, thendas manor", confidence: 2, hint: "Steal the Droth Dagger from Thendas Manor." }
+  30:
+    why: "Generated 'kill Geon'. Dialogue Geon topic 'Droth Dagger' choice 3 with the dagger sets 70."
+    replace:
+      - { next: 70, action: bring, targets: ["geon auline"], topic: "Droth Dagger", requires: [ { type: item, id: "silver dagger_droth_unique", count: 1 } ], confidence: 3, hint: "Bring the Droth Dagger to Geon Auline." }
+  40:
+    why: "Same as stage 30 (Arnsa gave the dagger)."
+    replace:
+      - { next: 70, action: bring, targets: ["geon auline"], topic: "Droth Dagger", requires: [ { type: item, id: "silver dagger_droth_unique", count: 1 } ], confidence: 3, hint: "Bring the Droth Dagger to Geon Auline." }
+  50:
+    why: "Same as stage 30 (dagger was bought)."
+    replace:
+      - { next: 70, action: bring, targets: ["geon auline"], topic: "Droth Dagger", requires: [ { type: item, id: "silver dagger_droth_unique", count: 1 } ], confidence: 3, hint: "Bring the Droth Dagger to Geon Auline." }
+  60:
+    why: "Finished (sold the dagger); generated 'kill Geon' is not a quest step."
+    replace: []
+
+ms_hannat:
+  1:
+    why: "Generated escort next was 110 (death). hannatscript sets 50 once Hannat is outside the three Mamaea cave cells; the exterior door is at the listed position."
+    replace:
+      - { next: 50, action: escort, targets: ["hannat zainsubani"], space: "@ext", pos: [-58189, 79905, 1831], confidence: 2, hint: "Lead Hannat Zainsubani out of the Mamaea caverns to the exterior door." }
+
+ms_scrollsales:
+  10:
+    why: "Generated rank-1 was 'kill Ahnia'. Dialogue Weerhat, topic 'Special Offers' choice 3, sets 20; Ahnia is only revealed at 30."
+    replace:
+      - { next: 20, action: talk, targets: ["ten-tongues_weerhat"], topic: "Special Offers", confidence: 2, hint: "Press 'Ten-Tongues' Weerhat about his scroll offers." }
+  20:
+    why: "Dialogue Weerhat, topic 'Ahnia', sets 30 and reveals where she meets him."
+    replace:
+      - { next: 30, action: talk, targets: ["ten-tongues_weerhat"], topic: "Ahnia", confidence: 2, hint: "Ask Weerhat about Ahnia." }
+
+ms_thief:
+  50:
+    why: "Generated 'kill Tadera Andules' but stage 60 text says she is already a corpse (script sadritadera triggers by proximity)."
+    replace:
+      - { next: 60, action: goto, targets: ["tadera andules"], confidence: 2, hint: "Search Sadri Manor below the trap door; Tadera Andules' body lies there." }
+
+ms_warlords:
+  10:
+    why: "Generated rank-1 'kill Dovor Oren' (warlordoren script). Dialogue Dovor, topic 'Soscean' choice 1 starts the Soscean task (30)."
+    replace:
+      - { next: 30, action: talk, targets: ["dovor oren"], topic: "Soscean", confidence: 2, hint: "Ask Dovor Oren about Soscean and take the job." }
+  30:
+    why: "Dialogue Dovor, topic 'Soscean' choice 3 with Soscean's sword and cuirass sets 40."
+    replace:
+      - { next: 40, action: bring, targets: ["dovor oren"], topic: "Soscean", requires: [ { type: item, id: "ebony shortsword_soscean", count: 1 }, { type: item, id: ebony_cuirass_soscean, count: 1 } ], confidence: 2, hint: "Kill Soscean in the Winged Guar, take his sword and cuirass to Dovor Oren." }
+  60:
+    why: "Dialogue Felvan Ienith, topic 'Elanande' with her axe and robe sets 70."
+    replace:
+      - { next: 70, action: bring, targets: ["felvan ienith"], topic: "Elanande", requires: [ { type: item, id: "ebony war axe_elanande", count: 1 }, { type: item, id: extravagant_robe_02_elanande, count: 1 } ], confidence: 2, hint: "Kill Elanande in Godsreach, bring her axe and robe to Felvan Ienith." }
+  90:
+    why: "Dialogue Olvyne Dobar, topic 'Bels Uvenim' with his spear and helmet sets 100."
+    replace:
+      - { next: 100, action: bring, targets: ["olvyne dobar"], topic: "Bels Uvenim", requires: [ { type: item, id: "silver spear_uvenim", count: 1 }, { type: item, id: silver_helm_uvenim, count: 1 } ], confidence: 2, hint: "Kill Bels Uvenim (Temple Courtyard area), bring his spear and helm to Olvyne Dobar." }
+  100:
+    why: "Dialogue Dovor, topic 'Suldreni Salandas' sets 110."
+    replace:
+      - { next: 110, action: talk, targets: ["dovor oren"], topic: "Suldreni Salandas", confidence: 2, hint: "Report to Dovor Oren about Suldreni Salandas." }
+  110:
+    why: "Dialogue Dovor, topic 'Suldreni Salandas' choice 1 with the amulet and mace sets 120."
+    replace:
+      - { next: 120, action: bring, targets: ["dovor oren"], topic: "Suldreni Salandas", choice: "Continue", requires: [ { type: item, id: amulet_salandas, count: 1 }, { type: item, id: "dwarven mace_salandas", count: 1 } ], confidence: 2, hint: "Get Suldreni Salandas' amulet and mace (Great Bazaar) and bring them to Dovor Oren." }
+
+ms_performers:
+  30:
+    why: "UESP Tribunal:A Star is Born: walk to the rug on the stage and deliver the lines; script playscript triggers within 100 units of Script_PlayScript (sets 50) or fails after 15 s (150)."
+    replace:
+      - { next: 50, action: goto, targets: [script_playscript], confidence: 2, hint: "Go to the rug on the stage at once and perform the play." }
+
+mv_poorpilgrim:
+  10:
+    why: "Generated rank-1 was 'kill Fonus' (host_is_setter on his death script). Dialogue topic 'help a poor pilgrim' choice 'I can escort you to Koal Cave.' accepts (24)."
+    replace:
+      - { next: 24, action: talk, targets: ["fonus rathryon"], topic: "help a poor pilgrim", choice: "I can escort you to Koal Cave.", confidence: 2, hint: "Agree to escort Fonus Rathryon to Koal Cave." }
+  20:
+    why: "Generated stage reminder talk; fonus_rathryon script sets 90 when he is within 400 units of Ex_Cave_Door_01_Koal."
+    replace:
+      - { next: 90, action: escort, targets: ["fonus rathryon"], space: "@ext", pos: [-87671, 79496, 110], confidence: 2, hint: "Escort Fonus Rathryon to the Koal Cave door before the deadline." }
+  24:
+    why: "Escort destination from script fonus_rathryon (Ex_Cave_Door_01_Koal)."
+    replace:
+      - { next: 90, action: escort, targets: ["fonus rathryon"], space: "@ext", pos: [-87671, 79496, 110], confidence: 2, hint: "Escort Fonus Rathryon to the Koal Cave door before the deadline." }
+  25:
+    why: "Reminder stage (timer greeting); the task is still the escort (script fonus_rathryon)."
+    replace:
+      - { next: 90, action: escort, targets: ["fonus rathryon"], space: "@ext", pos: [-87671, 79496, 110], confidence: 2, hint: "Hurry: escort Fonus Rathryon to the Koal Cave door." }
+  30:
+    why: "Same as stage 25."
+    replace:
+      - { next: 90, action: escort, targets: ["fonus rathryon"], space: "@ext", pos: [-87671, 79496, 110], confidence: 2, hint: "Hurry: escort Fonus Rathryon to the Koal Cave door." }
+  35:
+    why: "Same as stage 25."
+    replace:
+      - { next: 90, action: escort, targets: ["fonus rathryon"], space: "@ext", pos: [-87671, 79496, 110], confidence: 2, hint: "Hurry: escort Fonus Rathryon to the Koal Cave door." }
+
+mv_richpilgrim:
+  10:
+    why: "Generated rank-1 jumped to the Ghostgate destination without accepting; dialogue topic 'escort' with Viatrix starts it (20)."
+    replace:
+      - { next: 20, action: talk, targets: ["viatrix petilia"], topic: "escort", confidence: 2, hint: "Agree to escort Viatrix Petilia to Ghostgate." }
+  20:
+    why: "Generated 'go to Viatrix' (timer reminder). viatrix_petilia script sets 95 within 512 units of Furn_shrine_Vivec_cure_03 (Ghostgate Shrine)."
+    replace:
+      - { next: 95, action: escort, targets: ["viatrix petilia"], space: "@ext", pos: [24439, 45303, 4575], confidence: 2, hint: "Escort Viatrix Petilia to the Ghostgate shrine before her deadline." }
+  30:
+    why: "Declined branch; no further step."
+    replace: []
+  40:
+    why: "Reminder stage; destination from viatrix_petilia script (Ghostgate Shrine)."
+    replace:
+      - { next: 95, action: escort, targets: ["viatrix petilia"], space: "@ext", pos: [24439, 45303, 4575], confidence: 2, hint: "Hurry: escort Viatrix Petilia to the Ghostgate shrine." }
+  50:
+    why: "Same as stage 40."
+    replace:
+      - { next: 95, action: escort, targets: ["viatrix petilia"], space: "@ext", pos: [24439, 45303, 4575], confidence: 2, hint: "Hurry: escort Viatrix Petilia to the Ghostgate shrine." }
+  60:
+    why: "Same as stage 40."
+    replace:
+      - { next: 95, action: escort, targets: ["viatrix petilia"], space: "@ext", pos: [24439, 45303, 4575], confidence: 2, hint: "Hurry: escort Viatrix Petilia to the Ghostgate shrine." }
+
+mv_strayedpilgrim:
+  45:
+    why: "Generated 'talk to Edras' with a bogus Thoronor-dead requirement. Script edras_oril: within 512 of Thoronor sets 90 while Edras follows."
+    replace:
+      - { next: 90, action: escort, targets: ["edras oril"], space: "@ext", pos: [17079, -31064, 806], confidence: 2, hint: "Lead Edras Oril to Thoronor." }
+  48:
+    why: "Same: kagouti dead, Edras follows; destination Thoronor (script edras_oril)."
+    replace:
+      - { next: 90, action: escort, targets: ["edras oril"], space: "@ext", pos: [17079, -31064, 806], confidence: 2, hint: "Lead Edras Oril to Thoronor." }
+  43:
+    why: "Same as stage 45."
+    replace:
+      - { next: 90, action: escort, targets: ["edras oril"], space: "@ext", pos: [17079, -31064, 806], confidence: 2, hint: "Lead Edras Oril to Thoronor." }
+
+mv_missingcompanion:
+  15:
+    why: "Generated rank-1 'kill Drerel'. Dialogue Drerel, topic 'wild nix hounds' choice 3 agrees to travel (35)."
+    replace:
+      - { next: 35, action: talk, targets: ["drerel indaren"], topic: "wild nix hounds", confidence: 2, hint: "Talk to Drerel Indaren and offer to take him to his wife." }
+  20:
+    why: "Generated 'kill Drerel'. Dialogue Falanu, topic 'wild nix hounds' choice 1 agrees to search (30)."
+    replace:
+      - { next: 30, action: talk, targets: ["falanu indaren"], topic: "wild nix hounds", confidence: 2, hint: "Tell Falanu Indaren you will look for her husband." }
+  35:
+    why: "Escort destination from script drerel_indaren (Falanu within 512 sets 50)."
+    replace:
+      - { next: 50, action: escort, targets: ["drerel indaren"], space: "@ext", pos: [-20253, 57431, 1609], confidence: 2, hint: "Lead Drerel Indaren back to his wife Falanu." }
+  40:
+    why: "Same as stage 35."
+    replace:
+      - { next: 50, action: escort, targets: ["drerel indaren"], space: "@ext", pos: [-20253, 57431, 1609], confidence: 2, hint: "Lead Drerel Indaren back to his wife Falanu." }
+
+mv_monsterdisease:
+  20:
+    why: "Generated 'goto Din' with next 49 (cure outcome). Dialogue Din topic 'muddled' choice 1 agrees to follow to Gnisis (40)."
+    replace:
+      - { next: 40, action: talk, targets: [din], topic: "muddled", choice: "Perhaps you'd better follow me to the healer.", confidence: 2, hint: "Persuade Din to follow you to the healer in Gnisis." }
+  30:
+    why: "Same as stage 20."
+    replace:
+      - { next: 40, action: talk, targets: [din], topic: "muddled", choice: "Perhaps you'd better follow me to the healer.", confidence: 2, hint: "Persuade Din to follow you to the healer in Gnisis." }
+  40:
+    why: "Escort destination from dinscript (Din within 256 of Mehra Drora, Gnisis Temple, sets 50)."
+    replace:
+      - { next: 50, action: escort, targets: [din], space: "gnisis, temple", pos: [948, 2145, -631], confidence: 2, hint: "Lead Din to Mehra Drora in the Gnisis temple." }
+  47:
+    why: "Same as stage 40."
+    replace:
+      - { next: 50, action: escort, targets: [din], space: "gnisis, temple", pos: [948, 2145, -631], confidence: 2, hint: "Lead Din to Mehra Drora in the Gnisis temple." }
+  48:
+    why: "Declined branch; nothing further."
+    replace: []
+
+mv_slavemule:
+  75:
+    why: "Generated 'kill Rabinna' (death script). Dialogue Rabinna topic 'hope of escape' choice agrees to take her to Ebonheart (95)."
+    replace:
+      - { next: 95, action: talk, targets: [rabinna], topic: "hope of escape", confidence: 2, hint: "Decide Rabinna's fate: offer to take her to the Argonian Mission, or deliver her to Vorar Helas." }
+  95:
+    why: "Generated 'kill Rabinna'. Script rabinna_death: in the Ebonheart Argonian Mission with Rabinna sets 114."
+    replace:
+      - { next: 114, action: escort, targets: [rabinna], space: "ebonheart, argonian mission", confidence: 2, hint: "Escort Rabinna to the Argonian Mission in Ebonheart." }
+  100:
+    why: "Generated 'kill Rabinna'. Stage text: deliver her to Vorar Helas in Balmora (attack_slave sets 102 on arrival)."
+    replace:
+      - { next: 102, action: escort, targets: [rabinna], space: "balmora, vorar helas' house", confidence: 2, hint: "Escort Rabinna to Vorar Helas' house in Balmora." }
+  101:
+    why: "Rabinna died on the way; the generated 'go to Rabinna' cannot be done (no setter for a follow-up)."
+    replace: []
+
+mv_traderabandoned:
+  10:
+    why: "Generated rank-1 'kill Pemenie'. Journal text: she wants an escort to Gnaar Mok; accept by talking to her."
+    replace:
+      - { next: 20, action: talk, targets: [pemenie], topic: "making a deal", confidence: 2, hint: "Talk to Pemenie and agree to escort her to Gnaar Mok." }
+  20:
+    why: "Generated 'kill Pemenie'. Script pemeniescript: with her in the Gnaar Mok exterior cell and near the player sets 90."
+    replace:
+      - { next: 90, action: escort, targets: [pemenie], space: "@ext", pos: [-60500, 27000, 300], confidence: 2, hint: "Escort Pemenie to Gnaar Mok." }
+  30:
+    why: "Declined branch; generated 'kill Pemenie' is only the death trigger."
+    replace: []
+
+mv_tradermissed:
+  30:
+    why: "Generated 'kill Paur Maston'. Script paur_maston: arriving in Molag Mar with him next to Vanjirra sets 95."
+    replace:
+      - { next: 95, action: escort, targets: ["paur maston"], space: "@ext", pos: [106968, -62028, 780], confidence: 2, hint: "Escort Paur Maston to his partner Vanjirra in Molag Mar." }
+
+mv_wanderingpilgrim:
+  30:
+    why: "Generated 'kill Nevrasa'. Script nevrasa_dralor: within 512 of Furn_shrine_vivec_cure_02 (Fields of Kummu Shrine) sets 90."
+    replace:
+      - { next: 90, action: escort, targets: ["nevrasa dralor"], space: "@ext", pos: [14595, -33400, 772], confidence: 2, hint: "Escort Nevrasa Dralor to the Fields of Kummu shrine." }
+  40:
+    why: "Declined branch; nothing further."
+    replace: []
+
+mv_lostring:
+  20:
+    why: "Generated conf-0 'go to Synette'. Script bill_synette_jeline: at >=20 the trap springs (40) once the player holds expensive_ring_01_bill from the pond."
+    replace:
+      - { next: 40, action: get, targets: [expensive_ring_01_bill], confidence: 2, hint: "Dive in the pond and fetch Synette Jeline's ring (it is a trap, expect an ambush)." }
+  30:
+    why: "Declined branch; generated conf-0 objective removed."
+    replace: []
+
+town_sadrith:
+  10:
+    why: "Generated rank-1 was the 'Fighter Ring' ending requiring Uleni dead. Dialogue 'Conjuration expert' asked of locals at Wolverine Hall sets 15, leading to Uleni."
+    replace:
+      - { next: 15, action: talk, targets: ["uleni heleran"], topic: "Conjuration expert", confidence: 2, hint: "Ask someone else in Wolverine Hall (not Uleni) about a Conjuration expert, then speak to Uleni Heleran." }
+
+mv_banditvictim:
+  25:
+    why: "UESP Aeta Wave-Breaker's Jewels + dialogue: Aeta's topic 'some notorious thieves' choice 1 agrees to help (30); generated rank-1 was Dro'Zhirr (c1)."
+    replace:
+      - { next: 30, action: talk, targets: ["aeta wave-breaker"], topic: "some notorious thieves", confidence: 3, hint: "Tell Aeta Wave-Breaker you will recover her jewels." }
+
+mv_cultistvictim:
+  45:
+    why: "UESP Kidnapped by Cultists: escort Malexa back to Sason (dialogue sets 100 when Sason greets her at stage 50). Generated rank-1 was the Malexa-dead branch."
+    replace:
+      - { next: 50, action: escort, targets: [malexa], space: "@ext", pos: [-57527, 125066, 1129], confidence: 2, hint: "Lead Malexa out of the shrine and back to her husband Sason." }
+  50:
+    why: "Same as 45: Malexa is following; deliver her to Sason (Greeting sets 100)."
+    replace:
+      - { next: 100, action: escort, targets: [malexa], space: "@ext", pos: [-57527, 125066, 1129], confidence: 2, hint: "Lead Malexa to her husband Sason." }
+
+town_vivec:
+  5:
+    why: "UESP Mysterious Killings in Vivec: talk to Elam Andas (Office of the Watch) about work; dialogue Elam 'work' choice 1 sets 10. Generated rank-1 jumped to 'seven victims' (15)."
+    replace:
+      - { next: 10, action: talk, targets: ["elam andas"], topic: "work", confidence: 2, hint: "Ask Elam Andas in the Office of the Watch about work." }
+
+ms_blackdart:
+  1:
+    why: "UESP Tribunal:The Black Dart Gang: speak to Variner's ghost in the Temple Sewers first (sets 25 and the flooding trick). Generated rank-1 was 'kill the four gang members' only."
+    replace:
+      - { next: 25, action: talk, targets: [ancestor_ghost_variner], confidence: 2, hint: "Find Variner's Ghost in the Temple Sewers and hear his message (or kill the gang yourself)." }
+  5:
+    why: "Same as stage 1."
+    replace:
+      - { next: 25, action: talk, targets: [ancestor_ghost_variner], confidence: 2, hint: "Find Variner's Ghost in the Temple Sewers and hear his message (or kill the gang yourself)." }
+  10:
+    why: "Same as stage 1."
+    replace:
+      - { next: 25, action: talk, targets: [ancestor_ghost_variner], confidence: 2, hint: "Find Variner's Ghost in the Temple Sewers and hear his message (or kill the gang yourself)." }
+  15:
+    why: "Same as stage 1."
+    replace:
+      - { next: 25, action: talk, targets: [ancestor_ghost_variner], confidence: 2, hint: "Find Variner's Ghost in the Temple Sewers and hear his message (or kill the gang yourself)." }
+  20:
+    why: "Same as stage 1."
+    replace:
+      - { next: 25, action: talk, targets: [ancestor_ghost_variner], confidence: 2, hint: "Find Variner's Ghost in the Temple Sewers and hear his message." }
+
+ms_matchmaker:
+  start:
+    why: "UESP Tribunal:The MatchMaker: first step is Marena Gilnith (Great Bazaar), 'Meet someone new' choice 3 sets 50; generated start was Fons Beren (male PCs only)."
+    replace:
+      - { next: 50, action: talk, targets: ["marena gilnith"], topic: "Meet someone new", confidence: 2, hint: "Talk to Marena Gilnith in the Great Bazaar and offer to find her someone." }
+  10:
+    why: "UESP Tribunal:The MatchMaker: bachelors are only matched through Marena; generated rank-1 jumped to arranging the date (90)."
+    replace:
+      - { next: 50, action: talk, targets: ["marena gilnith"], topic: "Meet someone new", confidence: 2, hint: "Go to Marena Gilnith and offer to find her someone." }
+  20:
+    why: "Same as stage 10."
+    replace:
+      - { next: 50, action: talk, targets: ["marena gilnith"], topic: "Meet someone new", confidence: 2, hint: "Go to Marena Gilnith and offer to find her someone." }
+  30:
+    why: "Same as stage 10."
+    replace:
+      - { next: 50, action: talk, targets: ["marena gilnith"], topic: "Meet someone new", confidence: 2, hint: "Go to Marena Gilnith and offer to find her someone." }
+  60:
+    why: "UESP Tribunal:The MatchMaker: after Marena agrees, return to the man and set up the meeting (Fons topic 'Marena Gilnith' sets 90)."
+    replace:
+      - { next: 90, action: talk, targets: ["fons beren"], topic: "Marena Gilnith", confidence: 3, hint: "Tell Fons Beren about Marena and arrange the meeting." }
+  70:
+    why: "Same as stage 60 (Sunel Hlas sets 100)."
+    replace:
+      - { next: 100, action: talk, targets: ["sunel hlas"], topic: "Marena Gilnith", confidence: 3, hint: "Tell Sunel Hlas about Marena and arrange the meeting." }
+  80:
+    why: "Same as stage 60 (Goval Ralen sets 110)."
+    replace:
+      - { next: 110, action: talk, targets: ["goval ralen"], topic: "Marena Gilnith", confidence: 3, hint: "Tell Goval Ralen about Marena and arrange the meeting." }
+
+ms_natural:
+  10:
+    why: "UESP Tribunal:The Natural: Gaenor vanishes for two days and then returns hostile to the same spot in the Temple Courtyard; kill him then."
+    replace:
+      - { next: 40, action: kill, targets: [gaenor], confidence: 3, hint: "Wait two days, then return to the Temple Courtyard and kill the hostile Gaenor." }
+  20:
+    why: "Same as stage 10."
+    replace:
+      - { next: 40, action: kill, targets: [gaenor], confidence: 3, hint: "Wait two days, then return to the Temple Courtyard and kill the hostile Gaenor." }

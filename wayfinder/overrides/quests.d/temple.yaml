@@ -1,0 +1,561 @@
+# Slice "temple": tt_ (Temple + pilgrimages), mt_ (Morag Tong), da_ (Daedric shrines), va_ (vampires).
+# Note: the runtime only evaluates `item` and `journal` requires; `dead`/`stat` requires are inert, so
+# "kill X, then report" stages list the kill as its own objective before the report.
+
+# ------------------------------------------------------------------ Daedric shrines
+da_azura:
+  20:
+    why: "Generated rank-1 was 'get Sheogorath's Signet Ring' (already carried from Staada); the step is to return to the statue in the Shrine of Azura (script DaedraAzura, UESP 'Morrowind:Azura's Quest')."
+    replace:
+      - { next: 30, action: activate, targets: [active_dae_azura], requires: [ { type: item, id: "sheogorath's signet ring", count: 1 } ], confidence: 3, hint: "Take Sheogorath's Signet Ring back to the Statue of Azura in her shrine." }
+  25:
+    why: "No objective was generated; script DaedraAzura (index 25) makes Azura deliver the failure speech when the statue is activated, which sets 40 (UESP 'Morrowind:Azura's Quest')."
+    replace:
+      - { next: 40, action: activate, targets: [active_dae_azura], confidence: 3, hint: "Return to the Statue of Azura and hear her out." }
+
+da_boethiah:
+  start:
+    why: "Generated start was 'talk to Duma gro-Lag' (needs the topic that only exists after the shrine). UESP 'Morrowind:Boethiah's Quest': activate the toppled head of Boethiah's sunken shrine (script DaedraBoethiah gives 20+30) or hear of it from M'aiq."
+    replace:
+      - { next: 20, action: activate, targets: [active_dae_b_bo_head], confidence: 2, hint: "Find Boethiah's sunken shrine on the sea floor west-northwest of Ashurnibibi (near Hla Oad) and activate the toppled head." }
+  10:
+    why: "Same as start: after M'Aiq's rumour the player still has to speak to Boethiah at the sunken shrine; the 'sculptor' topic only appears there (script DaedraBoethiah). UESP 'Morrowind:Boethiah's Quest'."
+    replace:
+      - { next: 20, action: activate, targets: [active_dae_b_bo_head], confidence: 2, hint: "Dive to the sunken shrine of Boethiah off the coast near Hla Oad and activate the toppled head." }
+  60:
+    why: "Generated rank-1 was the finished shrine, which only appears ~20 days later (global script ShrineBoethiah). Duma gro-Lag (duma gro-lag2, at the building site) greets the player with stage 61 once the work is done. UESP 'Morrowind:Boethiah's Quest' (after 21 days)."
+    replace:
+      - { next: 61, action: talk, targets: ["duma gro-lag2"], confidence: 2, hint: "Wait about three weeks (rest or travel; stay out of Caldera and Khartag Point), then talk to Duma gro-Lag at the building site." }
+  61:
+    why: "Statue active_dae_boethiah has no placement; the rebuilt shrine Ex_DAE_Boethiah_fixed carries the same script (DaedraBoethiah2) and is placed. UESP 'Morrowind:Boethiah's Quest' (Khartag Point)."
+    replace:
+      - { next: 70, action: activate, targets: [ex_dae_boethiah_fixed], confidence: 3, hint: "Activate the rebuilt Shrine of Boethiah at Khartag Point." }
+
+da_mehrunes:
+  20:
+    why: "Generated rank-1 was 'activate the statue' (script needs the Rusty Dagger first, UESP 'Morrowind:Mehrunes Dagon's Quest'): fetch the dagger from Alas Ancestral Tomb, then return."
+    replace:
+      - { next: 30, action: activate, targets: [active_dae_mehrunes], requires: [ { type: item, id: rusty_dagger_unique, count: 1 } ], confidence: 3, hint: "Bring the Rusty Dagger from Varner Hleras's corpse in Alas Ancestral Tomb to the statue in Yasammidan." }
+  30:
+    why: "Generated rank-1 was 'get A Rusty Dagger' (already in the inventory at 30); script DaedraMehrunes: activate the statue holding the dagger to get 40."
+    replace:
+      - { next: 40, action: activate, targets: [active_dae_mehrunes], requires: [ { type: item, id: rusty_dagger_unique, count: 1 } ], confidence: 3, hint: "Activate the Statue of Mehrunes Dagon again with the Rusty Dagger." }
+
+da_mephala:
+  10:
+    why: "Generated rank-1 was 'talk to Taros Dral about sensitive matters' leading to 57 (needs Balyn dead). Dialogue info (Choice 1 'I would like to help.') gives 40 and the poison; UESP 'Morrowind:Mephala's Quest'."
+    replace:
+      - { next: 40, action: talk, targets: ["taros dral"], topic: "sensitive matters", choice: "I would like to help.", confidence: 3, hint: "Ask Taros Dral about sensitive matters and offer to help; he hands over the poison." }
+  20:
+    why: "Same as stage 10 (stage 20 has no setter in the data; the choice info gives 40). UESP 'Morrowind:Mephala's Quest'."
+    replace:
+      - { next: 40, action: talk, targets: ["taros dral"], topic: "sensitive matters", choice: "I would like to help.", confidence: 2, hint: "Ask Taros Dral about sensitive matters and offer to help; he hands over the poison." }
+  30:
+    why: "Player declined; no info moves the quest on except killing Balyn (generated rank-1 sent them to Taros as if that were the plan). Nothing to do; UESP 'Morrowind:Mephala's Quest' (declining ends it)."
+    replace: []
+  40:
+    why: "Generated rank-1 was 'talk to Taros Dral' (needs Balyn dead). Script poisonfoodScript (cauldron active_cauldron_balyn, needs the 5 treated bittergreen petals, stage ==40) sets 50. UESP 'Morrowind:Mephala's Quest'."
+    replace:
+      - { next: 50, action: activate, targets: [active_cauldron_balyn], requires: [ { type: item, id: ingred_treated_bittergreen_uniq, count: 5 } ], confidence: 3, hint: "Slip into Balyn Omavel's house in Balmora unseen (trapdoor on the roof) and put the poison in his cauldron." }
+  50:
+    why: "Generated targets included active_dae_mephala, which has no placement; the altar (same script DaedraMephala) in the Vivec arena hidden area is placed. UESP 'Morrowind:Mephala's Quest'."
+    replace:
+      - { next: 60, action: activate, targets: [active_velothi_altar_mephala], confidence: 3, hint: "Return to the Altar to Mephala in the Morag Tong hideout under the Vivec arena." }
+  55:
+    why: "Generated rank-1 was 'talk to Taros Dral' with an inert 'dead balyn' requirement. Taros's topic (->57) only works once Balyn is dead (dialogue), so kill him first."
+    replace:
+      - { next: false, action: kill, targets: ["balyn omavel"], confidence: 3, hint: "Balyn Omavel saw you; kill him in Balmora." }
+      - { next: 57, action: talk, targets: ["taros dral"], topic: "sensitive matters", confidence: 3, hint: "Tell Taros Dral in the Vivec arena hideout that Balyn is dead." }
+
+da_sheogorath:
+  50:
+    why: "Generated rank-1 'kill Giant Bull Netch' led to 55 (the FAILURE ending). Script da_forkScript: kill it with the Fork equipped for 60, otherwise 55. Fork lies in Big Head's shack (UESP 'Morrowind:Sheogorath's Quest')."
+    replace:
+      - { next: 60, action: kill, targets: [netch_giant_unique], requires: [ { type: item, id: fork_horripilation_unique, count: 1 } ], confidence: 3, hint: "Take the Fork of Horripilation from Big Head's table, then land the killing blow on the giant bull netch (island east of the shack) with the Fork equipped." }
+  60:
+    why: "Generated rank-1 was 'get Fork' (already held); script DaedraSheogorath: activate the statue while carrying the Fork for 70. UESP 'Morrowind:Sheogorath's Quest'."
+    replace:
+      - { next: 70, action: activate, targets: [active_dae_sheogorath], requires: [ { type: item, id: fork_horripilation_unique, count: 1 } ], confidence: 3, hint: "Take the Fork of Horripilation back to the Statue of Sheogorath in the Ihinipalit shrine (St. Delyn underworks, Vivec)." }
+
+# ------------------------------------------------------------------ Temple: Four Corners and pilgrimages
+tt_dagonfel:
+  10:
+    why: "Generated rank-1 was a conf-1 'get Daedra's Heart' with no count and no target statue. Script shrineDagonFel: activate active_dae_malacath_df carrying 4 Daedra's hearts."
+    replace:
+      - { next: 100, action: activate, targets: [active_dae_malacath_df], requires: [ { type: item, id: ingred_daedras_heart_01, count: 4 } ], confidence: 3, hint: "Offer four Daedra's Hearts at the Statue of Malacath in the Dagon Fel shrine." }
+
+tt_alddaedroth:
+  10:
+    why: "Generated rank-1 was a conf-1 'get Gambolpuddy'. Script shrineAldDaedroth: needs the three other corners done and extravagant_rt_art_wild (lies in Ald Daedroth antechamber); activate the Sheogorath statue (active_dae_sheogorath_ad)."
+    replace:
+      - { next: 100, action: activate, targets: [active_dae_sheogorath_ad], requires: [ { type: item, id: extravagant_rt_art_wild, count: 1 }, { type: journal, id: tt_dagonfel, op: ">=", value: 100 }, { type: journal, id: tt_aldsotha, op: ">=", value: 100 }, { type: journal, id: tt_balur, op: ">=", value: 100 } ], confidence: 3, hint: "Take Gambolpuddy from the antechamber of Ald Daedroth to the Statue of Sheogorath in the inner shrine." }
+
+tt_assarnibibi:
+  10:
+    why: "Script shrineAssarnibibi gives the Ebony Mail only once all four Corners (tt_dagonfel, tt_aldsotha, tt_balur, tt_alddaedroth) are done; the generated objective lacked that gate."
+    replace:
+      - { next: 100, action: activate, targets: [ac_shrine_assarnibibi], requires: [ { type: journal, id: tt_dagonfel, op: ">=", value: 100 }, { type: journal, id: tt_aldsotha, op: ">=", value: 100 }, { type: journal, id: tt_balur, op: ">=", value: 100 }, { type: journal, id: tt_alddaedroth, op: ">=", value: 100 } ], confidence: 3, hint: "Climb Mount Assarnibibi and activate the shrine at the top." }
+
+tt_fieldskummu:
+  start:
+    why: "UESP 'Pilgrimages of the Seven Graces' (Kummu: muck from the Muckspunge island in Lake Amaya). Script shrineKummu only completes the pilgrimage if the player carries muck (ingred_muck_01); generated objective lacked the offering."
+    replace:
+      - { next: 100, action: activate, targets: [furn_shrine_vivec_cure_02], requires: [ { type: item, id: ingred_muck_01, count: 1 } ], confidence: 3, hint: "Offer muck at the Fields of Kummu shrine." }
+tt_ghostgate:
+  start:
+    why: "Generated rank-1 was 'get Petty Soul Gem'; script shrineGhostgate: activate the Ghostgate shrine (furn_shrine_vivec_cure_03) carrying a soul gem (any size)."
+    replace:
+      - { next: 100, action: activate, targets: [furn_shrine_vivec_cure_03], requires: [ { type: item, id: misc_soulgem_petty, ids: [misc_soulgem_petty, misc_soulgem_lesser, misc_soulgem_common, misc_soulgem_greater, misc_soulgem_grand], count: 1 } ], confidence: 3, hint: "Donate a soul gem (any size) at the Ghostgate shrine." }
+tt_maskvivec:
+  start:
+    why: "Script shrineGnisis needs a Cure Common Disease potion (P_Cure_Common_S) to donate; generated objective lacked it."
+    replace:
+      - { next: 100, action: activate, targets: [ac_shrine_gnisis], requires: [ { type: item, id: p_cure_common_s, count: 1 } ], confidence: 3, hint: "Donate a Cure Common Disease potion at the Shrine of the Mask in the Gnisis temple." }
+tt_palacevivec:
+  start:
+    why: "Script shrinePalace needs 100 gold to donate; generated objective lacked it."
+    replace:
+      - { next: 100, action: activate, targets: [ac_shrine_palace], requires: [ { type: gold, count: 100 } ], confidence: 3, hint: "Leave a 100 gold donation at the Palace shrine in Vivec." }
+tt_stopmoon:
+  start:
+    why: "Script shrineStopMoon needs a Potion of Levitation (any grade, P_Levitation_B/C/S/Q/E) to donate; generated objective lacked it."
+    replace:
+      - { next: 100, action: activate, targets: [ac_shrine_stopmoon], requires: [ { type: item, id: p_levitation_b, ids: [p_levitation_b, p_levitation_c, p_levitation_s, p_levitation_q, p_levitation_e], count: 1 } ], confidence: 3, hint: "Donate a Potion of Levitation (any grade) at the Shrine to Stop the Moon in Vivec." }
+tt_ruddyman:
+  start:
+    why: "Generated rank-1 was 'kill Dreugh Warlord'. Script shrineKoalCave: activate ac_shrine_koalcave carrying Dreugh wax (killing the warlord only adds an optional cuirass)."
+    replace:
+      - { next: 100, action: activate, targets: [ac_shrine_koalcave], requires: [ { type: item, id: ingred_dreugh_wax_01, count: 1 } ], confidence: 3, hint: "Donate Dreugh wax at the shrine inside Koal Cave." }
+tt_sevengraces:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["tholer saryoni", "endryn llethan", "tuls valen", "tharer rotheloth", "uvoo llaren"], "topic": "Seven Graces", "any": true, "requires": [{"type": "stat", "text": "Member of Temple"}], "confidence": 2, "hint": "Ask any Temple quest giver (Tholer Saryoni or Endryn Llethan in Vivec, Tuls Valen in Ald'ruhn, Tharer Rotheloth in Molag Mar, Uvoo Llaren in Ghostgate) about the \"Seven Graces\", or read The Pilgrim's Path."}
+  10:
+    why: "Generated rank-1 was 'talk to a Temple member' although the seven pilgrimage quests (each finished only at the shrine) must be done first. One gated objective per shrine, plus the report once all are done. UESP 'Pilgrimages of the Seven Graces': any Temple Master accepts the report, not just the quest givers."
+    replace:
+      - { next: false, action: activate, targets: [ac_shrine_palace], requires: [ { type: journal, id: tt_palacevivec, op: "<", value: 100 } ], confidence: 2, hint: "Pilgrimage of Generosity: Palace shrine in Vivec (100 gold)." }
+      - { next: false, action: activate, targets: [furn_shrine_vivec_cure_02], requires: [ { type: journal, id: tt_fieldskummu, op: "<", value: 100 } ], confidence: 2, hint: "Pilgrimage of Humility: Fields of Kummu shrine (muck)." }
+      - { next: false, action: activate, targets: [furn_shrine_vivec_cure_03], requires: [ { type: journal, id: tt_ghostgate, op: "<", value: 100 } ], confidence: 2, hint: "Pilgrimage of Pride: Ghostgate shrine (soul gem)." }
+      - { next: false, action: activate, targets: [ac_shrine_gnisis], requires: [ { type: journal, id: tt_maskvivec, op: "<", value: 100 } ], confidence: 2, hint: "Pilgrimage of Justice: Shrine of the Mask in Gnisis (Cure Common Disease potion)." }
+      - { next: false, action: activate, targets: [ac_shrine_puzzlecanal], requires: [ { type: journal, id: tt_puzzlecanal, op: "<", value: 100 } ], confidence: 2, hint: "Pilgrimage of Courtesy: Puzzle Canal shrine in Vivec (give Krazzt a silver longsword first)." }
+      - { next: false, action: activate, targets: [ac_shrine_koalcave], requires: [ { type: journal, id: tt_ruddyman, op: "<", value: 100 } ], confidence: 2, hint: "Pilgrimage of Valor: Koal Cave shrine (Dreugh wax)." }
+      - { next: false, action: activate, targets: [ac_shrine_stopmoon], requires: [ { type: journal, id: tt_stopmoon, op: "<", value: 100 } ], confidence: 2, hint: "Pilgrimage of Daring: Shrine to Stop the Moon in Vivec (levitation potion)." }
+      - { next: 100, action: talk, any: true, targets: ["tholer saryoni", "endryn llethan", "tuls valen", "uvoo llaren", "tharer rotheloth", "feldrelo sadri", "gavas drin"], topic: "Seven Graces", requires: [ { type: journal, id: tt_palacevivec, op: ">=", value: 100 }, { type: journal, id: tt_fieldskummu, op: ">=", value: 100 }, { type: journal, id: tt_ghostgate, op: ">=", value: 100 }, { type: journal, id: tt_maskvivec, op: ">=", value: 100 }, { type: journal, id: tt_puzzlecanal, op: ">=", value: 100 }, { type: journal, id: tt_ruddyman, op: ">=", value: 100 }, { type: journal, id: tt_stopmoon, op: ">=", value: 100 } ], confidence: 2, hint: "All seven pilgrimages are done: report to any Tribunal Temple Master (not only the quest givers; Feldrelo Sadri in Balmora is the nearest to the start) and pick the \"Seven Graces\" topic." }
+
+tt_maargan:
+  10:
+    why: "Generated rank-1 was 'talk to Tuls Valen about duties' (-> 110, another quest's branch). UESP 'Morrowind:Pilgrimage to Maar Gan': read the Magic Rock, then taunt the Dremora Anhaedra (topic added by shrineMaarGan, index 20 has no journal text) until he attacks (30)."
+    replace:
+      - { next: 30, action: talk, targets: [dremora_ttmg], topic: "taunt the Daedra", confidence: 2, hint: "In the Maar Gan shrine read the Magic Rock first, then taunt the Dremora Anhaedra until he attacks." }
+      - { next: false, action: activate, targets: [ac_maar_gan_magic_rock], confidence: 2, hint: "Activate the Magic Rock in the Maar Gan shrine." }
+  30:
+    why: "Generated rank-1 was to report to Tuls; UESP 'Morrowind:Pilgrimage to Maar Gan' and script shrineMaarGan: activate the Magic Rock again after provoking the Dremora (->60) and only then report."
+    replace:
+      - { next: 60, action: activate, targets: [ac_maar_gan_magic_rock], confidence: 3, hint: "Activate the Magic Rock again to receive the blessing." }
+
+tt_mountkand:
+  10:
+    why: "Generated rank-1 was 'activate the Mount Kand shrine', which only shows a message until stage 75. The riddles must be answered first; dialogue (atronach_flame_ttmk, answer 'Lead.') sets 25."
+    replace:
+      - { next: 25, action: talk, targets: [atronach_flame_ttmk], topic: "riddle", choice: "Lead.", confidence: 3, hint: "In the Mount Kand cavern answer the Flame Atronach's riddle." }
+
+tt_falseincarnate:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["tuls valen"], "topic": "False Incarnate", "requires": [{"type": "journal", "id": "tt_sevengraces", "op": ">=", "value": 100}], "confidence": 2, "hint": "Talk to Tuls Valen about \"False Incarnate\"."}
+  10:
+    why: "Generated rank-1 required the Moon-and-Star ring for choice 2. Dialogue: choice 'Yes. But you are not the one I envisioned.' is always offered and sets 50; the ring only adds choice 3, which the data wires to TT_Compassion by mistake (stage 55 has no working setter)."
+    replace:
+      - { next: 50, action: talk, targets: ["elvil vidron"], topic: "False Incarnate", choice: "Yes. But you are not the one I envisioned.", confidence: 3, hint: "Talk Elvil Vidron out of his claim in Suran (persuasion may take several tries), or kill him." }
+      - { next: 60, action: kill, targets: ["elvil vidron"], confidence: 2, hint: "Kill Elvil Vidron in Suran if he cannot be persuaded." }
+  50:
+    why: "Generated rank-1 was 'kill Elvil Vidron' although stage 50 means he was convinced; dialogue (Tuls Valen topic, Journal >= 50) ends the quest."
+    replace:
+      - { next: 100, action: talk, targets: ["tuls valen"], topic: "False Incarnate", confidence: 3, hint: "Report to Tuls Valen in the Ald'ruhn temple." }
+
+tt_diseasecarrier:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["endryn llethan"], "topic": "leave Vivec City", "requires": [{"type": "journal", "id": "tt_sevengraces", "op": ">=", "value": 100}], "confidence": 2, "hint": "Talk to Endryn Llethan about \"leave Vivec City\"."}
+  10:
+    why: "Generated rank-1 was 'kill Tanusea Veloth'. Dialogue: quoting Saryoni's Sermons (needs the book) or persuading her sets 50; killing is the fallback (40)."
+    replace:
+      - { next: 50, action: talk, targets: ["tanusea veloth"], topic: "leave Vivec City", choice: "Quote from Saryoni's Sermons.", requires: [ { type: item, id: bk_saryonissermons, count: 1 } ], confidence: 3, hint: "Persuade Tanusea Veloth in the Vivec arena pit to go to the Corprusarium (quote Saryoni's Sermons)." }
+      - { next: 40, action: kill, targets: ["tanusea veloth"], confidence: 2, hint: "Or kill her if she will not leave." }
+  30:
+    why: "Same as stage 10: after her refusal the Sermons quote still works (dialogue), killing is the alternative."
+    replace:
+      - { next: 50, action: talk, targets: ["tanusea veloth"], topic: "leave Vivec City", choice: "Quote from Saryoni's Sermons.", requires: [ { type: item, id: bk_saryonissermons, count: 1 } ], confidence: 3, hint: "Quote Saryoni's Sermons to Tanusea Veloth in the Vivec arena pit." }
+      - { next: 40, action: kill, targets: ["tanusea veloth"], confidence: 2, hint: "Or kill her if she will not leave." }
+
+tt_compassion:
+  50:
+    why: "Generated rank-1 picked the choice 'Yes, I have it right here.', whose dialogue sets nonexistent stage 110 and never completes the quest. UESP 'Morrowind:Compassion' (Bugs): tell Tuls the potion was used; that choice sets 100."
+    replace:
+      - { next: 100, action: talk, targets: ["tuls valen"], topic: "compassion", choice: "No. I had to use it.", confidence: 3, hint: "Report to Tuls Valen in the Ald'ruhn temple and choose 'No. I had to use it.' (the other answer is bugged and never completes the quest)." }
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["tuls valen"], "topic": "compassion", "requires": [{"type": "journal", "id": "tt_sevengraces", "op": ">=", "value": 100}], "confidence": 2, "hint": "Talk to Tuls Valen about \"compassion\"."}
+  10:
+    why: "Generated rank-1 was 'talk to Tuls Valen' with an inert 'dead bulfim' requirement (that is the report-death branch). Script bulfimScript sets 50 when his Rust Chancre is cured (Cure Blight potion given by Tuls)."
+    replace:
+      - { next: 50, action: goto, targets: [bulfim_gra_shugarz], confidence: 2, hint: "Cure Bulfim gra-Shugharz's Rust Chancre in the Maelkashishi shrine (the Cure Blight potion Tuls Valen gave you, or the Rilm's Gift spell)." }
+tt_curingtouch:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["tharer rotheloth"], "topic": "Lette", "requires": [{"type": "journal", "id": "tt_sevengraces", "op": ">=", "value": 100}], "confidence": 2, "hint": "Talk to Tharer Rotheloth about \"Lette\"."}
+  10:
+    why: "Generated rank-1 was the report-death branch (dead lette requirement is inert). Script letteScript sets 50 once Lette's Swamp Fever is cured."
+    replace:
+      - { next: 50, action: goto, targets: [lette], confidence: 2, hint: "Cure Lette's swamp fever in Tel Mora (Cure Common Disease potion or spell)." }
+tt_ministryheathen:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["uvoo llaren"], "topic": "Assantus Hansar", "requires": [{"type": "stat", "text": "Member of Temple, rank Curate or higher"}, {"type": "journal", "id": "tt_sevengraces", "op": ">=", "value": 100}], "confidence": 2, "hint": "Talk to Uvoo Llaren about \"Assantus Hansar\"."}
+  10:
+    why: "Generated rank-1 was the report-death branch. Script assantusScript sets 50 once Assantus Hansar's common disease is cured."
+    replace:
+      - { next: 50, action: goto, targets: [assantushansar], confidence: 2, hint: "Cure Assantus Hansar's common disease in the outcast Ashlander camp south of Ghostgate (Cure Common Disease potion or spell)." }
+
+tt_galomdeus:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["tharer rotheloth"], "topic": "Galom Daeus", "requires": [{"type": "stat", "text": "Member of Temple, rank Curate or higher"}], "confidence": 2, "hint": "Talk to Tharer Rotheloth about \"Galom Daeus\"."}
+  10:
+    why: "Generated rank-1 was 'talk to Tharer Rotheloth' (the dead-raxle requirement is inert at runtime); the kill has to come first (UESP 'Morrowind:Slay Raxle Berne')."
+    replace:
+      - { next: false, action: kill, targets: ["raxle berne"], confidence: 3, hint: "Kill the vampire Raxle Berne in the Galom Daeus observatory." }
+      - { next: 100, action: talk, targets: ["tharer rotheloth"], topic: "Galom Daeus", confidence: 3, hint: "Report to Tharer Rotheloth in the Molag Mar temple." }
+tt_hassour:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["tuls valen"], "topic": "Hassour", "requires": [{"type": "journal", "id": "tt_maargan", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Temple, rank Disciple or higher"}], "confidence": 2, "hint": "Talk to Tuls Valen about \"Hassour\"."}
+  10:
+    why: "Generated rank-1 was the report to Tuls Valen (dead requirement is inert); the kill of Dagoth Fovon in Hassour comes first. UESP 'Morrowind:Dark Cult in Hassour' (Bugs): killing him does not update the journal (script BILL_TT_Dagoth_Fovon is unused), so stage 50 is never set and the kill has next=false."
+    replace:
+      - { next: false, action: kill, targets: ["dagoth fovon"], confidence: 3, hint: "Kill Dagoth Fovon in the Hassour shrine cave." }
+      - { next: 100, action: talk, targets: ["tuls valen"], topic: "Hassour", confidence: 3, hint: "Report to Tuls Valen in the Ald'ruhn temple." }
+tt_mawia:
+  10:
+    why: "Generated rank-1 was the report to Tharer Rotheloth (dead requirement is inert); the kill of Delvam Andarys in Mawia comes first. Script BILL_TT_Delvam_Andarys ('not used anymore') is the only setter of stage 50, so the kill has next=false (UESP 'Morrowind:Necromancer in Mawia')."
+    replace:
+      - { next: false, action: kill, targets: ["delvam andarys"], confidence: 3, hint: "Kill the necromancer Delvam Andarys in Mawia." }
+      - { next: 100, action: talk, targets: ["tharer rotheloth"], topic: "Delvam Andarys", confidence: 3, hint: "Report to Tharer Rotheloth in the Molag Mar temple." }
+tt_staralor:
+  10:
+    why: "Generated rank-1 was the report to Endryn Llethan (dead requirement is inert); Bjadmund in Ihinipalit must be killed first (script sets 60)."
+    replace:
+      - { next: 60, action: kill, targets: [bjadmund], confidence: 3, hint: "Kill Bjadmund, the cult leader in the Ihinipalit shrine under St. Delyn Canton." }
+      - { next: 100, action: talk, targets: ["endryn llethan"], topic: "Ihinipalit", confidence: 3, hint: "Report to Endryn Llethan in the Vivec High Fane." }
+
+# ------------------------------------------------------------------ Morag Tong
+mt_db_assernerairan:
+  10:
+    why: "Generated rank-1 was 'talk to Eno Hlaalu' (dead requirement inert); kill Durus Marius in Assernerairan first (UESP 'Morrowind:Execute Durus Marius')."
+    replace:
+      - { next: false, action: kill, targets: ["durus marius"], confidence: 3, hint: "Kill Durus Marius in the Assernerairan shrine beneath St. Olms Canton." }
+      - { next: 100, action: talk, targets: ["eno hlaalu"], topic: "Assernerairan", confidence: 3, hint: "Report to Eno Hlaalu in the Vivec arena hideout." }
+mt_db_aldsotha:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["eno hlaalu"], "topic": "Ald Sotha", "requires": [{"type": "journal", "id": "mt_db_assernerairan", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Master or higher"}], "confidence": 2, "hint": "Talk to Eno Hlaalu about \"Ald Sotha\"."}
+  10:
+    why: "Generated rank-1 was 'talk to Eno Hlaalu' (dead requirement inert); kill Severa Magia in Ald Sotha first (UESP Morag Tong Quests: 'Execute Severa Magia')."
+    replace:
+      - { next: false, action: kill, targets: ["severa magia"], confidence: 3, hint: "Kill Severa Magia in the lower level of Ald Sotha." }
+      - { next: 100, action: talk, targets: ["eno hlaalu"], topic: "Ald Sotha", confidence: 3, hint: "Report to Eno Hlaalu in the Vivec arena hideout." }
+mt_db_contact:
+  10:
+    why: "Generated rank-1 was to report to Eno; the task is to ask Miun-Gei (dialogue: miun_gei topic 'Dark Brotherhood' sets 50), then report. Miun-Gei's real id is miun_gei."
+    replace:
+      - { next: 50, action: talk, targets: [miun_gei], topic: "Dark Brotherhood", confidence: 3, hint: "Ask the enchanter Miun-Gei in the Foreign Quarter waistworks about the Dark Brotherhood." }
+mt_grandmaster:
+  start:
+    why: "Generated start jumped to the final choice (c1). Eno's 'Grandmaster' topic (high rank) first gives 20, where the choice is made."
+    replace:
+      - { next: 20, action: talk, targets: ["eno hlaalu"], topic: "Grandmaster", requires: [ { type: stat, text: "Member of Morag Tong, rank Exalted Master or higher" } ], confidence: 2, hint: "Ask Eno Hlaalu about becoming Grandmaster (needs the top rank below Grandmaster)." }
+mt_writnavil:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Ienith", "any": true, "requires": [{"type": "journal", "id": "mt_writbrilnosu", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writbemis", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Ienith\"."}
+  75:
+    why: "Generated rank-1 was 'kill Ranes Ienith', who has no placement (PlaceAtPC when Navil is hit). Both scripts write 75 for whichever brother dies first, so target Navil (placed) and Ranes with any=true. UESP 'Writ for Navil and Ranes Ienith': Ranes has no placement, he spawns behind the player in the villa basement once Navil (or Galos Farethi) is attacked, so the marker uses Navil's basement position (space/pos)."
+    replace:
+      - { next: 80, action: kill, any: true, targets: ["navil ienith", "ranes ienith"], space: "dren plantation, dren's villa", pos: [3807, 3409, 15448], confidence: 3, hint: "Kill the other Ienith brother in the basement of Dren's Villa (Ranes does not exist until you attack Navil or Galos Farethi, then appears behind you)." }
+  85:
+    why: "Same as stage 75 (unreported variant)."
+    replace:
+      - { next: 90, action: kill, any: true, targets: ["navil ienith", "ranes ienith"], space: "dren plantation, dren's villa", pos: [3807, 3409, 15448], confidence: 3, hint: "Kill the other Ienith brother in the basement of Dren's Villa (Ranes does not exist until you attack Navil or Galos Farethi, then appears behind you)." }
+mt_writvendu:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Idroso Vendu", "any": true, "requires": [{"type": "journal", "id": "mt_writyasalmibaal", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writsaren", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Idroso Vendu\"."}
+  75:
+    why: "Scripts write 75 for whichever of the pair dies first; generated rank-1 always said 'kill Ethal Seloth' even if he is the one already dead. Either target, any=true."
+    replace:
+      - { next: 80, action: kill, any: true, targets: ["idroso vendu", "ethal seloth"], confidence: 2, hint: "Kill the other one of the pair in the temporary Telvanni housing in Vivec." }
+  85:
+    why: "Same as stage 75 (unreported variant)."
+    replace:
+      - { next: 90, action: kill, any: true, targets: ["idroso vendu", "ethal seloth"], confidence: 2, hint: "Kill the other one of the pair in the temporary Telvanni housing in Vivec." }
+
+mt_db_carecalmo:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["eno hlaalu"], "topic": "ultimatum", "requires": [{"type": "journal", "id": "mt_db_darys", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Thrall or higher"}], "confidence": 2, "hint": "Talk to Eno Hlaalu about \"ultimatum\"."}
+  50:
+    why: "Generated rank-1 was 'talk to Eno Hlaalu' (dead requirement inert); Carecalmo attacks after the ultimatum and must be killed first (UESP 'Morrowind:Ultimatum for Carecalmo': kill him, take the Belt of Sanguine Martial Craft, report to Eno)."
+    replace:
+      - { next: false, action: kill, targets: [carecalmo], confidence: 3, hint: "Kill Carecalmo in the Ashalmimilkala shrine (he carries the Belt of Sanguine Martial Craft)." }
+      - { next: 100, action: talk, targets: ["eno hlaalu"], topic: "ultimatum", confidence: 3, hint: "Report to Eno Hlaalu in the Vivec arena hideout." }
+
+# ------------------------------------------------------------------ Vampires
+va_rimintil:
+  10:
+    why: "Generated rank-1 was to talk to Raven Omayn (dead requirement inert); Rimintil in Tel Vos must be killed first (dialogue 'Rimintil' needs Dead rimintil)."
+    replace:
+      - { next: false, action: kill, targets: [rimintil], confidence: 3, hint: "Kill Rimintil in the central tower of Tel Vos." }
+      - { next: 100, action: talk, targets: ["raven omayn"], topic: "Rimintil", confidence: 3, hint: "Report to Raven Omayn in the Sadrith Mora council house." }
+va_shashev:
+  10:
+    why: "Generated rank-1 was 'bring Shashev's Key to Sirilonwe' with the kill only as an inert requirement; kill Shashev in the Ald Skar Inn (he carries the key) first."
+    replace:
+      - { next: false, action: kill, targets: [shashev], confidence: 3, hint: "Kill Shashev in the Ald Skar Inn, Ald'ruhn, and take his key." }
+      - { next: 100, action: bring, targets: [sirilonwe], topic: "someone killed", requires: [ { type: item, id: key_shashev, count: 1 } ], confidence: 3, hint: "Bring Shashev's Key to Sirilonwe in the Vivec Guild of Mages." }
+va_vampamulet:
+  20:
+    why: "Generated hint dropped the fifth ingredient: the dialogue also demands a skull (misc_skull00 or misc_skull10), UESP 'Morrowind:The Quarra Amulet'."
+    replace:
+      - { next: 30, action: bring, targets: ["volrina quarra"], topic: "raw materials", requires: [ { type: item, id: extravagant_amulet_01, count: 5 }, { type: item, id: ingred_void_salts_01, count: 2 }, { type: item, id: ingred_daedras_heart_01, count: 1 }, { type: item, id: ingred_vampire_dust_01, count: 1 } ], confidence: 3, hint: "Bring Volrina Quarra five extravagant sapphire amulets, two Void Salts, a Daedra's Heart, a Vampire Dust and a skull." }
+  40:
+    why: "Generated rank-1 was 'kill Cattle' (the stage text says killing the clan's cattle loses a privilege). Quest is done; nothing to do. UESP 'Morrowind:The Quarra Amulet'."
+    replace: []
+va_vampcountess:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["raxle berne"], "topic": "an errand for you", "requires": [{"type": "stat", "text": "Vampire == 1"}, {"type": "stat", "text": "Clan Berne vampire (global VampClan == 2)"}], "confidence": 2, "hint": "Talk to Raxle Berne about \"an errand for you\"."}
+  60:
+    why: "Generated rank-1 was 'kill Cattle' (a penalty branch); the quest is complete."
+    replace: []
+va_vamphunter:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["dhaunayne aundae"], "topic": "vampire hunter", "requires": [{"type": "stat", "text": "Vampire == 1"}, {"type": "journal", "id": "va_vampchild", "op": ">=", "value": 120}, {"type": "stat", "text": "Clan Aundae vampire (global VampClan == 1)"}], "confidence": 2, "hint": "Talk to Dhaunayne Aundae about \"vampire hunter\"."}
+  10:
+    why: "Generated rank-1 asked around Ald'ruhn before accepting; dialogue (Dhaunayne 'vampire hunter', Choice 1) gives 20."
+    replace:
+      - { next: 20, action: talk, targets: ["dhaunayne aundae"], topic: "vampire hunter", choice: "I will kill this vampire hunter for all to see.", confidence: 3, hint: "Accept the job from Dhaunayne Aundae in Ashmelech." }
+  100:
+    why: "Generated rank-1 was 'kill Cattle' (a penalty branch); the quest is complete."
+    replace: []
+va_vampchild:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["dhaunayne aundae"], "topic": "plan to serve me", "requires": [{"type": "stat", "text": "Vampire == 1"}, {"type": "stat", "text": "Clan Aundae vampire (global VampClan == 1)"}], "confidence": 2, "hint": "Talk to Dhaunayne Aundae about \"plan to serve me\"."}
+  20:
+    why: "Generated rank-1 was 'bring Sinyaramen's potion' (stage 20 only means the offer was made). Dialogue (Dhaunayne 'about my family', Choice 1) gives 30 and the ring."
+    replace:
+      - { next: 30, action: talk, targets: ["dhaunayne aundae"], topic: "about my family", choice: "I will find out about your child.", confidence: 3, hint: "Accept the task from Dhaunayne Aundae in Ashmelech (she gives you a family ring)." }
+  60:
+    why: "Generated rank-1 picked the choice that declines the potion (65). Choice 'I'll take it to him.' gives the potion (66)."
+    replace:
+      - { next: 66, action: talk, targets: [tusamircil], topic: "family crest", choice: "I'll take it to him.", requires: [ { type: item, id: extravagant_ring_aund_uni, count: 1 } ], confidence: 3, hint: "Accept the potion for Sinyaramen from Tusamircil in Wolverine Hall, Sadrith Mora." }
+  100:
+    why: "Generated rank-1 was to report to Dhaunayne (dead kjeld requirement inert); Kjeld in Druscashti must be killed first (dialogue 'Kjeld' needs Dead kjeld)."
+    replace:
+      - { next: false, action: kill, targets: [kjeld], confidence: 3, hint: "Kill Kjeld in the upper level of Druscashti." }
+      - { next: 120, action: talk, targets: ["dhaunayne aundae"], topic: "Kjeld", confidence: 3, hint: "Report to Dhaunayne Aundae in Ashmelech." }
+  110:
+    why: "Same as stage 100 (stage 110 has no setter in the data)."
+    replace:
+      - { next: false, action: kill, targets: [kjeld], confidence: 2, hint: "Kill Kjeld in the upper level of Druscashti." }
+      - { next: 120, action: talk, targets: ["dhaunayne aundae"], topic: "Kjeld", confidence: 2, hint: "Report to Dhaunayne Aundae in Ashmelech." }
+va_vampcult:
+  10:
+    why: "Generated rank-1 was 'Brood of Lord Irarak' (->120, needs Irarak dead). Dialogue (Volrina 'use to me', Choice 1) accepts the job and gives 20."
+    replace:
+      - { next: 20, action: talk, targets: ["volrina quarra"], topic: "use to me", choice: "I will kill him.", confidence: 3, hint: "Accept the job from Volrina Quarra in Druscashti." }
+va_vampcurse:
+  30:
+    why: "Generated rank-1 skipped ahead to the final drain choice. Dialogue (Mastrius 'way to escape', Choice 1) agrees to help and gives 40."
+    replace:
+      - { next: 40, action: talk, targets: [mastrius], topic: "way to escape", choice: "I will help to free you.", confidence: 3, hint: "Tell Mastrius you will help him escape." }
+  90:
+    why: "Stage 90 had no objective: after draining the player Mastrius attacks, and killing him ends the quest (UESP 'Morrowind:The Imprisonment of Mastrius'). Stage 100 has no setter, so next=false."
+    replace:
+      - { next: false, action: kill, targets: [mastrius], confidence: 3, hint: "Kill Mastrius when he attacks you." }
+  55:
+    why: "Generated rank-1 was just to talk to Mastrius; dialogue gives 60 whenever asked, but the hint needs the two items first. Spell Breaker lies in Bthuand (north of the tomb, enabled by the way-to-escape info) and a Daedra's Heart."
+    replace:
+      - { next: 60, action: talk, targets: [mastrius], topic: "one thing further", requires: [ { type: item, id: spell_breaker_unique, count: 1 }, { type: item, id: ingred_daedras_heart_01, count: 1 } ], confidence: 2, hint: "Bring the Spell Breaker from Bthuand and a Daedra's Heart to Mastrius." }
+va_vamprich:
+  start:
+    why: "Quest starts with Fathasa Llethri (dialogue 'because of my son' sets 20); generated start was a choice inside Sanvyn's topic (stage 50)."
+    replace:
+      - { next: 20, action: talk, targets: ["fathasa llethri"], topic: "because of my son", confidence: 3, hint: "Talk to Fathasa Llethri in Llethri Manor, Ald'ruhn." }
+  10:
+    why: "Stage 10 has no setter (cut); Fathasa's 'because of my son' topic is the real entry point."
+    replace:
+      - { next: 20, action: talk, targets: ["fathasa llethri"], topic: "because of my son", confidence: 2, hint: "Talk to Fathasa Llethri in Llethri Manor, Ald'ruhn." }
+  20:
+    why: "Generated rank-1 was to talk to Sanvyn; first the offer must be accepted: dialogue (Fathasa 'because of my son', Choice 1) gives 30."
+    replace:
+      - { next: 30, action: talk, targets: ["fathasa llethri"], topic: "because of my son", choice: "I will attempt to convince your son.", confidence: 3, hint: "Agree to Fathasa Llethri's request." }
+  30:
+    why: "Generated rank-1 was 'kill Sanvyn' (the bad ending, 90). Dialogue 'submit myself' with Sanvyn moves the quest on (50)."
+    replace:
+      - { next: 50, action: talk, targets: ["sanvyn llethri"], topic: "submit myself", confidence: 3, hint: "Try to talk Sanvyn Llethri out of it (Llethri Manor bedrooms)." }
+  40:
+    why: "Player declined; generated rank-1 was 'kill Sanvyn'. Fathasa's topic is still available, so the sensible step is to accept after all."
+    replace:
+      - { next: 30, action: talk, targets: ["fathasa llethri"], topic: "because of my son", choice: "I will attempt to convince your son.", confidence: 1, hint: "Change your mind and agree to Fathasa Llethri's request." }
+  50:
+    why: "Generated rank-1 was 'kill Sanvyn' (bad ending). Continue the 'submit myself' conversation (->60)."
+    replace:
+      - { next: 60, action: talk, targets: ["sanvyn llethri"], topic: "submit myself", confidence: 3, hint: "Keep arguing with Sanvyn Llethri." }
+  60:
+    why: "Generated rank-1 was 'kill Sanvyn' (90). Script sanvynScript: 65 is set when Sanvyn defeats the player, which is what convinces him; do not kill him."
+    replace:
+      - { next: 65, action: goto, targets: ["sanvyn llethri"], confidence: 2, hint: "Let Sanvyn Llethri fight you and beat you; do not kill him." }
+
+# ------------------------------------------------------------------ start objectives added in UESP pass 2
+tt_rilmsshoes:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["endryn llethan"], "topic": "Shoes of St. Rilms", "requires": [{"type": "stat", "text": "Member of Temple, rank Curate or higher"}], "confidence": 2, "hint": "Talk to Endryn Llethan about \"Shoes of St. Rilms\"."}
+tt_supplymonk:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["uvoo llaren"], "topic": "food and drink", "requires": [{"type": "stat", "text": "Member of Temple, rank Adept or higher"}], "confidence": 2, "hint": "Talk to Uvoo Llaren about \"food and drink\"."}
+tt_hairshirt:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["uvoo llaren"], "topic": "Lost Kogoruhn", "requires": [{"type": "stat", "text": "Member of Temple, rank Adept or higher"}], "confidence": 2, "hint": "Talk to Uvoo Llaren about \"Lost Kogoruhn\"."}
+tt_llothiscrosier:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["uvoo llaren"], "topic": "Crosier of St. Llothis", "requires": [{"type": "stat", "text": "Member of Temple, rank Adept or higher"}], "confidence": 2, "hint": "Talk to Uvoo Llaren about \"Crosier of St. Llothis\"."}
+tt_puzzlecanal:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 50, "action": "bring", "targets": ["dremora_ttpc"], "topic": "silver longsword", "choice": "Yes, take it.", "requires": [{"type": "item", "id": "silver longsword", "count": 1}], "confidence": 2, "hint": "Go to the Puzzle Canal shrine (level 3 of the Puzzle Canal in the Palace Canton), drown/black out underwater to open the bridge, take the silver longsword from the chest beside Krazzt and give it to him (ask about \"silver longsword\"), then read the shrine."}
+mt_db_darys:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["eno hlaalu"], "topic": "Movis Darys", "requires": [{"type": "journal", "id": "mt_s_fleetness", "op": "==", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Thrall or higher"}], "confidence": 2, "hint": "Talk to Eno Hlaalu about \"Movis Darys\"."}
+mt_s_sublime:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["eno hlaalu"], "topic": "Sanguine Sublime Wisdom", "requires": [{"type": "journal", "id": "mt_s_fleetness", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_db_carecalmo", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Thrall or higher"}], "confidence": 2, "hint": "Talk to Eno Hlaalu about \"Sanguine Sublime Wisdom\"."}
+mt_s_fleetness:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["eno hlaalu"], "topic": "Sanguine Fleetness", "requires": [{"type": "journal", "id": "mt_db_contact", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Thrall or higher"}], "confidence": 2, "hint": "Talk to Eno Hlaalu about \"Sanguine Fleetness\"."}
+mt_writyasalmibaal:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Odaishah Yasalmibaal", "any": true, "requires": [{"type": "journal", "id": "mt_writoran", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Odaishah Yasalmibaal\"."}
+mt_writsaren:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Toris Saren", "any": true, "requires": [{"type": "journal", "id": "mt_writoran", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Toris Saren\"."}
+mt_writsadus:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Sarayn Sadus", "any": true, "requires": [{"type": "journal", "id": "mt_writyasalmibaal", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writsaren", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Sarayn Sadus\"."}
+mt_writguril:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Guril Retheran", "any": true, "requires": [{"type": "journal", "id": "mt_writsadus", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writvendu", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Guril Retheran\"."}
+mt_writgalasa:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Galasa Uvayn", "any": true, "requires": [{"type": "journal", "id": "mt_writsadus", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writvendu", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Galasa Uvayn\"."}
+mt_writmavon:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Mavon Drenim", "any": true, "requires": [{"type": "journal", "id": "mt_writguril", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writgalasa", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Mavon Drenim\"."}
+mt_writbelvayn:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Tirer Belvayn", "any": true, "requires": [{"type": "journal", "id": "mt_writguril", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writgalasa", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Tirer Belvayn\"."}
+mt_writbrilnosu:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Brilnosu Llarys", "any": true, "requires": [{"type": "journal", "id": "mt_writmavon", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writbelvayn", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Brilnosu Llarys\"."}
+mt_writbemis:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Mathyn Bemis", "any": true, "requires": [{"type": "journal", "id": "mt_writmavon", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writbelvayn", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Mathyn Bemis\"."}
+mt_writbaladas:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Baladas", "any": true, "requires": [{"type": "journal", "id": "c3_destroydagoth", "op": ">=", "value": 50}, {"type": "journal", "id": "mt_writbemis", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writbrilnosu", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writnavil", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Grandmaster or higher"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Baladas\"."}
+mt_writbero:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Dram Bero", "any": true, "requires": [{"type": "journal", "id": "c3_destroydagoth", "op": ">=", "value": 50}, {"type": "journal", "id": "mt_writnavil", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writbemis", "op": ">=", "value": 50}, {"type": "journal", "id": "mt_writbrilnosu", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Grandmaster or higher"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Dram Bero\"."}
+mt_writtherana:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Mistress Therana", "any": true, "requires": [{"type": "journal", "id": "c3_destroydagoth", "op": ">=", "value": 50}, {"type": "journal", "id": "mt_writbemis", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writbrilnosu", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writnavil", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Grandmaster or higher"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Mistress Therana\"."}
+mt_writvarro:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ethasi rilvayn", "goren andarys", "dunsalipal dun-ahhe", "eno hlaalu"], "topic": "Larrius Varro", "any": true, "requires": [{"type": "journal", "id": "c3_destroydagoth", "op": ">=", "value": 50}, {"type": "journal", "id": "mt_writbemis", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writbrilnosu", "op": ">=", "value": 100}, {"type": "journal", "id": "mt_writnavil", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Grandmaster or higher"}], "confidence": 2, "hint": "Ask any Morag Tong Master for the writ (Ethasi Rilvayn in Balmora, Goren Andarys in Ald'ruhn, Dunsalipal Dun-Ahhe in Sadrith Mora or Eno Hlaalu in Vivec): topic \"Larrius Varro\"."}
+va_vampdust:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["sirilonwe"], "topic": "Vampire dust", "requires": [{"type": "stat", "text": "Vampire == 1"}, {"type": "journal", "id": "va_shashev", "op": ">=", "value": 100}], "confidence": 2, "hint": "Talk to Sirilonwe about \"Vampire dust\"."}
+va_vampblood2:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["raven omayn"], "topic": "Quarra Blood Potion", "requires": [{"type": "stat", "text": "Vampire == 1"}, {"type": "journal", "id": "va_rimintil", "op": ">=", "value": 100}], "confidence": 2, "hint": "Talk to Raven Omayn about \"Quarra Blood Potion\"."}
+va_vampblood:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["raxle berne"], "requires": [{"type": "stat", "text": "Vampire == 1"}, {"type": "stat", "text": "Clan Berne vampire (global VampClan == 2)"}], "confidence": 2, "hint": "Talk to Raxle Berne."}
+va_vampmarara:
+  start:
+    why: "UESP pass 2: start objective now carries the giver, rank requirement or previous-quest gate stated on the quest page (generated start lacked or mis-stated it)."
+    replace:
+      - {"next": 20, "action": "talk", "targets": ["marara"], "topic": "rid me of this unlife", "any": true, "requires": [{"type": "stat", "text": "Vampire == 1"}], "confidence": 2, "hint": "Find the vampire Marara in the Drethan Ancestral Tomb (southwest of Ald Daedroth) and talk to her about \"rid me of this unlife\"."}

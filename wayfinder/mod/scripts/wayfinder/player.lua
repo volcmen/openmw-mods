@@ -1,0 +1,873 @@
+-- Wayfinder player script: engine glue only. Logic lives in scripts/wayfinder/logic, UI in scripts/wayfinder/ui.
+local core = require('openmw.core')
+local self = require('openmw.self')
+local types = require('openmw.types')
+local nearby = require('openmw.nearby')
+local util = require('openmw.util')
+local storage = require('openmw.storage')
+local async = require('openmw.async')
+local input = require('openmw.input')
+local ui = require('openmw.ui')
+local I = require('openmw.interfaces')
+
+local Data = require('scripts.wayfinder.logic.data')
+local State = require('scripts.wayfinder.logic.state')
+local Resolver = require('scripts.wayfinder.logic.resolver')
+local Places = require('scripts.wayfinder.logic.places')
+local Discover = require('scripts.wayfinder.logic.discover')
+local Nav = require('scripts.wayfinder.logic.nav')
+local Path = require('scripts.wayfinder.logic.path')
+local PathMode = require('scripts.wayfinder.logic.pathmode')
+local Compass = require('scripts.wayfinder.logic.compass')
+local Hud = require('scripts.wayfinder.ui.hud')
+local QuestLog = require('scripts.wayfinder.ui.questlog')
+
+local L10N = 'Wayfinder'
+local I18n = require('scripts.wayfinder.logic.i18n')
+local U8 = require('scripts.wayfinder.logic.utf8x')
+local Locale = require('scripts.wayfinder.logic.locale')
+local okLoc, locales = pcall(require, 'scripts.wayfinder.data.locales')
+if not okLoc or type(locales) ~= 'table' then locales = { default = 'en', available = { 'en' } } end
+local function l10n(key, args) return I18n.get(key, args) end
+
+--- Live engine name of a record id (any record type that carries a name), for probing and for the live-name fallback.
+local RECORD_TYPES = { 'NPC', 'Creature', 'Miscellaneous', 'Potion', 'Clothing', 'Armor', 'Weapon', 'Book', 'Ingredient',
+  'Light', 'Container', 'Activator', 'Door' }
+local function liveName(id)
+  for _, tn in ipairs(RECORD_TYPES) do
+    local T = types[tn]
+    if T and T.record then
+      local ok, r = pcall(T.record, id)
+      if ok and r and type(r.name) == 'string' and r.name ~= '' then return r.name end
+    end
+  end
+  return nil
+end
+
+--- Data locale: explicit setting, else probed from the game (see logic/locale.lua). Decided once per session.
+local dataChoice, meta = nil, {}
+local dataPrefix = Locale.prefix(locales.default)
+local function chooseData(pref)
+  if dataChoice then return dataChoice end
+  local avail, default = locales.available, locales.default
+  local okG, gmst = pcall(core.getGMST, 'sMonthMorningstar')
+  local function loadNames(l)
+    return require(Locale.prefix(l) .. 'names')
+  end
+  dataChoice = Locale.detect({ available = avail, default = default, pref = pref, loadNames = loadNames, live = liveName,
+    gmst = okG and type(gmst) == 'string' and gmst or nil })
+  dataChoice.gmst = okG and gmst or ''
+  dataPrefix = Locale.prefix(dataChoice.locale)
+  local okM, m = pcall(require, dataPrefix .. 'meta')
+  meta = okM and type(m) == 'table' and m or {}
+  return dataChoice
+end
+
+local v3 = util.vector3
+local SPELL_ID = 'wayfinders_sight'
+
+-- ------------------------------------------------------------------ logging / guards
+local debugFlag = false
+local testHooks = nil -- optional test-only module (not shipped), see testcfg/
+do
+  local ok, mod = pcall(require, 'scripts.wayfinder.debug_on')
+  if ok and type(mod) == 'table' then testHooks = mod; debugFlag = true
+  elseif not ok and not tostring(mod):find('not found', 1, true) and not tostring(mod):find('Module not found', 1, true) then
+    print('[Wayfinder] test hook module error: ' .. tostring(mod))
+  end
+end
+
+local function log(msg) print('[Wayfinder] ' .. tostring(msg)) end
+local function dbg(msg) if debugFlag then print('[Wayfinder][debug] ' .. tostring(msg)) end end
+
+local seenErrors = {}
+local function guarded(name, fn, ...)
+  local ok, err = pcall(fn, ...)
+  if not ok then
+    local key = name .. ':' .. tostring(err)
+    if not seenErrors[key] then
+      seenErrors[key] = true
+      log('ERROR in ' .. name .. ' (logged once): ' .. tostring(err))
+    end
+  end
+  return ok
+end
+
+-- ------------------------------------------------------------------ settings
+local GROUP_DISPLAY, GROUP_BEHAVIOR, GROUP_CONTROLS = 'SettingsWayfinderDisplay', 'SettingsWayfinderBehavior', 'SettingsWayfinderControls'
+
+local function boolSetting(key, default)
+  return { key = key, renderer = 'checkbox', name = key, description = key .. '_desc', default = default,
+           argument = { l10n = 'Interface', trueLabel = 'Yes', falseLabel = 'No' } }
+end
+
+local TRIGGERS = {
+  { key = 'WayfinderToggleLog', setting = 'bindToggleLog', button = input.KEY.K },
+  { key = 'WayfinderNextQuest', setting = 'bindNextQuest', button = input.KEY.RightBracket },
+  { key = 'WayfinderPrevQuest', setting = 'bindPrevQuest', button = input.KEY.LeftBracket },
+  { key = 'WayfinderHere', setting = 'bindHere', button = input.KEY.N, since = 2 },
+}
+
+local DEFAULTS = {
+  enableCompass = true, enableMarker = true, pathMode = 'spell', giveSpell = true, showSecondary = true, compassWidth = 45,
+  distanceUnits = 'meters', language = 'auto', dataLanguage = 'auto', autoSwitch = true, allowTravel = true, allowTeleport = true, debug = false, notifyHere = true,
+}
+
+guarded('register settings', function()
+  I.Settings.registerPage({ key = 'Wayfinder', l10n = L10N, name = 'page_name', description = 'page_desc' })
+  I.Settings.registerGroup({
+    key = GROUP_DISPLAY, page = 'Wayfinder', l10n = L10N, name = 'group_display', permanentStorage = true, order = 0,
+    settings = {
+      { key = 'language', renderer = 'select', name = 'language', description = 'language_desc',
+        default = DEFAULTS.language, argument = { l10n = L10N, items = { 'auto', 'en', 'ru' } } },
+      { key = 'dataLanguage', renderer = 'select', name = 'dataLanguage', description = 'dataLanguage_desc',
+        default = DEFAULTS.dataLanguage, argument = { l10n = L10N, items = (function()
+          local t = { 'auto' }
+          for _, l in ipairs(locales.available) do t[#t + 1] = l end
+          return t
+        end)() } },
+      boolSetting('enableCompass', DEFAULTS.enableCompass),
+      boolSetting('enableMarker', DEFAULTS.enableMarker),
+      { key = 'pathMode', renderer = 'select', name = 'pathMode', description = 'pathMode_desc',
+        default = DEFAULTS.pathMode, argument = { l10n = L10N, items = { 'spell', 'always', 'off' } } },
+      boolSetting('showSecondary', DEFAULTS.showSecondary),
+      { key = 'compassWidth', renderer = 'number', name = 'compassWidth', description = 'compassWidth_desc',
+        default = DEFAULTS.compassWidth, argument = { integer = true, min = 20, max = 90 } },
+      { key = 'distanceUnits', renderer = 'select', name = 'distanceUnits', description = 'distanceUnits_desc',
+        default = DEFAULTS.distanceUnits, argument = { l10n = L10N, items = { 'meters', 'feet', 'units' } } },
+    },
+  })
+  I.Settings.registerGroup({
+    key = GROUP_BEHAVIOR, page = 'Wayfinder', l10n = L10N, name = 'group_behavior', permanentStorage = true, order = 1,
+    settings = {
+      boolSetting('autoSwitch', DEFAULTS.autoSwitch),
+      boolSetting('giveSpell', DEFAULTS.giveSpell),
+      boolSetting('allowTravel', DEFAULTS.allowTravel),
+      boolSetting('allowTeleport', DEFAULTS.allowTeleport),
+      boolSetting('notifyHere', DEFAULTS.notifyHere),
+      boolSetting('debug', DEFAULTS.debug),
+    },
+  })
+  local controls = {}
+  for _, t in ipairs(TRIGGERS) do
+    controls[#controls + 1] = {
+      key = t.setting, renderer = 'inputBinding', name = t.setting, description = t.setting .. '_desc',
+      default = t.key, argument = { type = 'trigger', key = t.key },
+    }
+  end
+  I.Settings.registerGroup({
+    key = GROUP_CONTROLS, page = 'Wayfinder', l10n = L10N, name = 'group_controls', permanentStorage = true, order = 2,
+    settings = controls,
+  })
+end)
+
+local sections = {
+  [GROUP_DISPLAY] = storage.playerSection(GROUP_DISPLAY),
+  [GROUP_BEHAVIOR] = storage.playerSection(GROUP_BEHAVIOR),
+}
+local cfg = {}
+local settingsRev = 0
+local function loadSettings()
+  for k, default in pairs(DEFAULTS) do
+    local v
+    for _, sec in pairs(sections) do
+      local x = sec:get(k)
+      if x ~= nil then v = x end
+    end
+    if v == nil then v = default end
+    cfg[k] = v
+  end
+  if cfg.debug then debugFlag = true end
+  I18n.configure(cfg.language, chooseData(cfg.dataLanguage).locale)
+end
+loadSettings()
+for _, sec in pairs(sections) do
+  sec:subscribe(async:callback(function() loadSettings(); settingsRev = settingsRev + 1 end))
+end
+
+-- ------------------------------------------------------------------ input triggers + default bindings
+guarded('register triggers', function()
+  for _, t in ipairs(TRIGGERS) do
+    input.registerTrigger({ key = t.key, l10n = L10N, name = t.key .. '_name', description = t.key .. '_description' })
+  end
+  -- default keys are written once per generation; a later generation only adds its own new triggers
+  local meta = storage.playerSection('WayfinderMeta')
+  local bindings = storage.playerSection('OMWInputBindings')
+  for gen = 1, 2 do
+    local flag = 'defaultBindingsV' .. gen
+    if not meta:get(flag) then
+      for _, t in ipairs(TRIGGERS) do
+        if (t.since or 1) == gen and bindings:get(t.key) == nil then
+          bindings:set(t.key, { device = 'keyboard', button = t.button, type = 'trigger', key = t.key })
+        end
+      end
+      meta:set(flag, true)
+    end
+  end
+end)
+
+-- ------------------------------------------------------------------ core objects
+local data = Data.new({ prefix = dataPrefix, live = liveName, preferLive = dataChoice.liveFallback })
+local resolver = Resolver.new(data)
+local state = State.new({ data = data, autoSwitch = function() return cfg.autoSwitch end })
+local nav = nil
+local places = Places.new(data)
+local discover = Discover.new({ data = data, state = state, places = places })
+
+local function initNav()
+  local world = data:world()
+  nav = Nav.new({ world = world, log = log })
+  nav.names = data:load('names')
+  local RouteText = require('scripts.wayfinder.logic.routetext')
+  nav.describeFn = function(route) return RouteText.describe(route, { world = world, names = nav.names, tr = l10n }) end
+  local nodes = world and world.node_x and #world.node_x or 0
+  local sc = {}
+  for l, n in pairs(dataChoice.scores) do sc[#sc + 1] = l .. '=' .. n end
+  table.sort(sc)
+  log(string.format('data locale=%s reason=%s probe=%s/%s liveNames=%s ui=%s gmst=%s', dataChoice.locale, dataChoice.reason,
+    table.concat(sc, ','), tostring(dataChoice.probed), tostring(dataChoice.liveFallback), I18n.lang, tostring(dataChoice.gmst)))
+  log(string.format('discovery: %s', discover:enabled() and 'on (places + starts)' or 'off (no places/starts data)'))
+  log(string.format('loaded: %d quest groups, world nodes %d, router=%s', data:groupCount(), nodes, nav.real and 'real' or 'fallback'))
+  for name, err in pairs(data.errors) do dbg('data module ' .. name .. ' unavailable: ' .. err) end
+end
+guarded('init nav', initNav)
+
+-- ------------------------------------------------------------------ world queries
+local Space = require('scripts.wayfinder.logic.space')
+local function currentSpace()
+  return Space.of(self.cell, data:world())
+end
+
+local function playerFrom()
+  local p = self.position
+  return { space = currentSpace(), x = p.x, y = p.y, z = p.z }
+end
+
+--- Area key of the player's current position (nil when unknown or the discovery data is missing).
+local function currentAreaKey()
+  if not discover:enabled() then return nil end
+  local sp = currentSpace()
+  if not sp then return nil end
+  local p = self.position
+  return places:areaOf(sp, p.x, p.y)
+end
+
+local function countItem(id)
+  local ok, n = pcall(function() return types.Actor.inventory(self):countOf(id) end)
+  return ok and n or 0
+end
+
+local live = { index = {}, at = -100, space = nil, sig = '' }
+local deadChanged = false
+local relevantDead = {}  -- recordIds required dead by the current objectives
+
+local function scanLive(wanted, now, space)
+  local idx, parts = {}, {}
+  local lists = { nearby.actors, nearby.containers, nearby.items, nearby.activators, nearby.doors }
+  local budget = 6000
+  for _, lst in ipairs(lists) do
+    for _, o in ipairs(lst) do
+      budget = budget - 1
+      if budget <= 0 then break end
+      local rid = o.recordId
+      local corpse = false
+      if wanted[rid] and lst == nearby.actors then
+        -- corpse sighting: counts as a kill even if the Died event was missed (killed before the mod was active)
+        local okd, dead = pcall(types.Actor.isDead, o)
+        if okd and dead then
+          corpse = true
+          if state:noteDeath(rid, o.id) then deadChanged = true end
+        end
+      end
+      if wanted[rid] and not corpse then
+        local p = o.position
+        local a = idx[rid]
+        if not a then a = {}; idx[rid] = a end
+        a[#a + 1] = { space = space, x = p.x, y = p.y, z = p.z }
+        parts[#parts + 1] = string.format('%s@%d,%d', rid, p.x / 100, p.y / 100)
+      end
+    end
+  end
+  table.sort(parts)
+  live.index, live.at, live.space = idx, now, space
+  local sig = table.concat(parts, ';')
+  local changed = sig ~= live.sig or deadChanged
+  deadChanged = false
+  live.sig = sig
+  return changed
+end
+
+local function wantedIds(list)
+  local w, any = {}, false
+  relevantDead = {}
+  for _, o in ipairs(list) do
+    if o.deadId then relevantDead[o.deadId] = true end
+    for _, t in ipairs(o.targets or {}) do
+      if t.id and not t.space_only then w[t.id] = true; any = true end
+      if t.holder then w[t.holder] = true; any = true end
+    end
+  end
+  return w, any
+end
+
+local function makeCtx(space)
+  return {
+    space = space, from = playerFrom(),
+    stageOf = function(id) return state:stageOf(id) end,
+    count = countItem, tr = l10n,
+    dead = function(id) return state:killCount(id) end,
+    gold = function() return countItem('gold_001') end,
+    manual = function(key) return state:isManual(key) end,
+    live = function(id) return live.index[id] end,
+  }
+end
+
+--- Resolve a group's objectives, with live positions when they are cached for this space.
+local function resolveGroup(group, now, space, forceScan)
+  local ctx = makeCtx(space)
+  local saveLive = ctx.live
+  ctx.live = nil
+  local list, items = resolver:resolve(group, ctx)
+  local wanted, any = wantedIds(list)
+  local changed = false
+  if any then
+    if forceScan or live.space ~= space or now - live.at > 2 then
+      changed = scanLive(wanted, now, space)
+    end
+    ctx.live = saveLive
+    list, items = resolver:resolve(group, ctx)
+  end
+  return list, items, changed
+end
+
+-- ------------------------------------------------------------------ navigation refresh
+local cur = { group = nil, objectives = {}, items = {}, invSig = '', resolveAt = -100, liveSig = '' }
+local dots = { list = {}, key = nil, from = nil, at = -100, status = nil, space = nil }
+local pathMode = PathMode.new()
+local pathState = { alpha = 0, want = false, spell = false }
+local pendingForce = false
+
+local function inventorySig(items)
+  local parts = {}
+  for _, id in ipairs(items) do parts[#parts + 1] = id .. '=' .. countItem(id) end
+  return table.concat(parts, ',')
+end
+
+local lastResolve = { rev = -1, space = nil, inv = '', settings = -1, live = '' }
+
+local function refreshNav(now, force)
+  if not nav then return end
+  local from = playerFrom()
+  if not from.space then return end
+  local group = state:selectedGroup()
+  local inv = inventorySig(cur.items)
+  local movedExt = false
+  if lastResolve.from and from.space == '@ext' and lastResolve.from.space == '@ext' then
+    movedExt = Compass.dist2d(from.x, from.y, lastResolve.from.x, lastResolve.from.y) > 300
+  end
+  local liveTick = group and (now - cur.resolveAt > 2.0)
+  local needs = force or lastResolve.rev ~= state.rev or lastResolve.space ~= from.space or lastResolve.inv ~= inv
+      or lastResolve.settings ~= settingsRev or movedExt or liveTick
+  if not needs then return end
+  cur.resolveAt = now
+  lastResolve = { rev = state.rev, space = from.space, inv = inv, settings = settingsRev, from = from }
+
+  cur.group = group
+  local liveChanged = false
+  if group then
+    cur.objectives, cur.items, liveChanged = resolveGroup(group, now, from.space, force)
+  else
+    cur.objectives, cur.items = {}, {}
+  end
+  local secondary = {}
+  if cfg.showSecondary then
+    for _, g in ipairs(state:trackedGroups()) do
+      local list = resolveGroup(g, now, from.space, false)
+      if #list > 0 then secondary[#secondary + 1] = { group = g.id, objectives = list } end
+    end
+  end
+  local sig = table.concat({ state.rev, Resolver.signature(cur.objectives), inv, settingsRev,
+                             tostring(cfg.allowTravel), tostring(cfg.allowTeleport), #secondary }, '|')
+  local recomputed = nav:update(from, {
+    sig = sig, objectives = cur.objectives, secondary = secondary, force = force,
+    settings = { allow_travel = cfg.allowTravel, allow_teleport = cfg.allowTeleport },
+    hasItem = function(id) return countItem(id) > 0 end,
+  })
+  if recomputed then
+    dots.key = nil
+    if debugFlag then
+      local p = nav.primary
+      dbg(string.format('nav: group=%s objectives=%d primary=%s route=%s wp=%s', group and group.id or 'none', #cur.objectives,
+        p and (p.objective.key .. ' [' .. (p.objective.hint or '') .. ']') or 'none',
+        p and (nav:describe(p.route)[1] or '?') or 'none',
+        p and p.wp and string.format('%s %.0f,%.0f,%.0f final=%s', p.wp.kind or '?', p.wp.x, p.wp.y, p.wp.z, tostring(p.wp.final)) or 'none'))
+      local nl = 0
+      for _ in pairs(live.index) do nl = nl + 1 end
+      dbg(string.format('  live index: %d ids found nearby (space %s), liveChanged=%s', nl, tostring(live.space), tostring(liveChanged)))
+      for i, o in ipairs(cur.objectives) do
+        dbg(string.format('  objective %d: %s/%s action=%s targets=%d hint=%s', i, o.quest, tostring(o.stage), o.action, #(o.targets or {}), o.hint or ''))
+      end
+    end
+  end
+end
+
+-- ------------------------------------------------------------------ path dots (nearby.findPath)
+local statusNames = nil
+local function statusName(s)
+  if not statusNames then
+    statusNames = {}
+    for k, v in pairs(nearby.FIND_PATH_STATUS) do statusNames[v] = k end
+  end
+  return statusNames[s] or tostring(s)
+end
+
+local function updateDots(now)
+  local p = nav and nav.primary
+  local wp = p and p.wp
+  local space = currentSpace()
+  if dots.space ~= space then dots.list, dots.key, dots.space = {}, nil, space end
+  if not (pathState.want and wp) then
+    if not pathState.want and pathState.alpha <= 0 and #dots.list > 0 then dots.list = {}; dots.key = nil end
+    return
+  end
+  local pos = self.position
+  local key = string.format('%s:%d:%d:%d', wp.space, wp.x, wp.y, wp.z)
+  local moved = dots.from and Compass.dist3d({ x = pos.x, y = pos.y, z = pos.z }, dots.from) or 1e9
+  if key == dots.key and moved < 200 then return end
+  if now - dots.at < 0.5 then return end
+  dots.at = now
+  dots.key = key
+  dots.from = { x = pos.x, y = pos.y, z = pos.z }
+  local opts = nil
+  local okb, bounds = pcall(function() return types.Actor.getPathfindingAgentBounds(self) end)
+  if okb and bounds then opts = { agentBounds = bounds } end
+  local ok, status, path = pcall(nearby.findPath, pos, v3(wp.x, wp.y, wp.z), opts)
+  if not ok then
+    dbg('findPath error: ' .. tostring(status)); dots.list = {}; return
+  end
+  dots.status = status
+  local FS = nearby.FIND_PATH_STATUS
+  if (status == FS.Success or status == FS.PartialPath) and path and #path > 1 then
+    local pts = { { x = pos.x, y = pos.y, z = pos.z } }
+    for _, q in ipairs(path) do pts[#pts + 1] = { x = q.x, y = q.y, z = q.z + 15 } end
+    dots.list = Path.resample(pts, 150, 30, 120)
+  else
+    dots.list = {}
+  end
+  dbg(string.format('findPath status=%s points=%d dots=%d', statusName(status), path and #path or 0, #dots.list))
+end
+
+-- ------------------------------------------------------------------ quest sync
+local function readQuests()
+  local out = {}
+  local qs = types.Player.quests(self)
+  for id, q in pairs(qs) do
+    if q.started then out[id:lower()] = { stage = q.stage, started = true, finished = q.finished and true or false } end
+  end
+  return out
+end
+
+local function seedFromJournal()
+  local order = {}
+  local ok = pcall(function()
+    for _, e in ipairs(types.Player.journal(self).journalTextEntries) do
+      if e.questId then order[#order + 1] = e.questId end
+    end
+  end)
+  if ok then state:seed(order) end
+end
+
+local seeded = false
+local lastSync = -100
+local function resync(now, reason)
+  if not seeded then seedFromJournal(); seeded = true end
+  lastSync = now
+  local changed, ids = state:resync(readQuests())
+  if changed then
+    dbg(string.format('resync (%s): changed %s; active groups=%d selected=%s', reason, table.concat(ids, ','),
+      #state:activeGroups(), tostring(state.selected)))
+  end
+end
+
+local function setActive(gid)
+  if state:select(gid) then
+    local g = state:group(gid)
+    ui.showMessage(l10n('notice_active', { name = g and g.name or gid }))
+    pendingForce = true
+  end
+end
+
+local function cycle(dir)
+  local g = state:cycle(dir)
+  if g then
+    ui.showMessage(l10n('notice_active', { name = g.name }))
+    pendingForce = true
+  else
+    ui.showMessage(l10n('notice_none'))
+  end
+end
+
+-- ------------------------------------------------------------------ "quests here" announcement
+local areaTrack = { current = nil, pending = nil, since = 0, ready = false, announced = {}, polled = -100 }
+
+local function hereKeyName()
+  local name = 'N'
+  pcall(function()
+    local all = storage.playerSection('OMWInputBindings'):asTable()
+    for _, b in pairs(all) do
+      if type(b) == 'table' and b.key == 'WayfinderHere' and b.type == 'trigger' and b.button and input.getKeyName then
+        local n = input.getKeyName(b.button)
+        if type(n) == 'string' and n ~= '' then name = n end
+      end
+    end
+  end)
+  return name
+end
+
+local function announceArea(area)
+  if not cfg.notifyHere or areaTrack.announced[area] then return end
+  local a = places:area(area)
+  if not a or a.wild then return end -- wilderness: only the key lists it, no message while walking around
+  local n = #discover:hereUnstarted(area, true)
+  if n == 0 then return end
+  areaTrack.announced[area] = true
+  dbg(string.format('announce area %s: %d available unstarted', area, n))
+  ui.showMessage(l10n('notice_here_' .. I18n.plural(n), { area = a.name or '?', count = n, key = hereKeyName() }))
+end
+
+--- Debounced area change detection: a new area must hold for 2 s; the first area after (re)load is silent.
+local function trackArea(now)
+  if now - areaTrack.polled < 0.5 then return end
+  areaTrack.polled = now
+  local a = currentAreaKey()
+  if not a then return end
+  if not areaTrack.ready then
+    areaTrack.ready, areaTrack.current, areaTrack.pending = true, a, nil
+    return
+  end
+  if a == areaTrack.current then areaTrack.pending = nil return end
+  if areaTrack.pending ~= a then areaTrack.pending, areaTrack.since = a, now return end
+  if now - areaTrack.since >= 2 then
+    areaTrack.current, areaTrack.pending = a, nil
+    announceArea(a)
+  end
+end
+
+-- ------------------------------------------------------------------ quest log wiring
+QuestLog.init({
+  state = state, l10n = l10n, log = log, discover = discover, currentArea = currentAreaKey,
+  loadPrefs = function()
+    local ok, v = pcall(function() return storage.playerSection('WayfinderMeta'):get('questPrefs') end)
+    if not ok or v == nil then return nil end
+    local t = {}
+    pcall(function() t = { unstarted = v.unstarted and true or false, group = v.group } end)
+    return t
+  end,
+  savePrefs = function(t)
+    local ok, err = pcall(function() storage.playerSection('WayfinderMeta'):set('questPrefs', t) end)
+    if not ok then log('savePrefs failed: ' .. tostring(err)) end
+  end,
+  objectivesFor = function(group)
+    if cur.group and cur.group.id == group.id then return cur.objectives end
+    local space = currentSpace()
+    local list = resolveGroup(group, core.getRealTime(), space or '@ext', false)
+    return list
+  end,
+  --- Side query: route for any quest, without touching the active navigation state.
+  routeFor = function(group, objectives)
+    if cur.group and cur.group.id == group.id and nav.primary then
+      local r = nav.primary.route
+      return { lines = nav:describe(r), relaxed = r.relaxed and true or false }
+    end
+    local list = objectives or {}
+    local has = false
+    for _, o in ipairs(list) do if o.targets and #o.targets > 0 then has = true break end end
+    if not has then return { lines = {}, none = false } end
+    local obj, route = nav:routeFor(playerFrom(), list,
+      { allow_travel = cfg.allowTravel, allow_teleport = cfg.allowTeleport }, function(id) return countItem(id) > 0 end, 3)
+    if not route then return { lines = {}, none = true } end
+    return { lines = nav:describe(route), relaxed = route.relaxed and true or false }
+  end,
+  toggleTracked = function(gid) state:toggleTracked(gid); pendingForce = true; settingsRev = settingsRev + 1 end,
+  setHidden = function(gid, v) state:setHidden(gid, v); pendingForce = true; settingsRev = settingsRev + 1 end,
+  loadGeometry = function()
+    local ok, v = pcall(function() return storage.playerSection('WayfinderMeta'):get('questWindow') end)
+    if not ok or v == nil then return nil end
+    local g = {}
+    local okc = pcall(function() g = { x = v.x, y = v.y, w = v.w, h = v.h } end) -- storage returns a read-only view
+    if not okc or not (g.w and g.h) then return nil end
+    return g
+  end,
+  saveGeometry = function(g)
+    local ok, err = pcall(function() storage.playerSection('WayfinderMeta'):set('questWindow', g) end)
+    if not ok then log('saveGeometry failed: ' .. tostring(err)) end
+  end,
+  markDone = function(key, v) state:setManual(key, v); pendingForce = true; settingsRev = settingsRev + 1 end,
+  isMarked = function(key) return state:isManual(key) end,
+  debug = function() return debugFlag end,
+  journalFor = function(group)
+    local ids = {}
+    for _, id in ipairs(group.started) do ids[id] = true end
+    local out = {}
+    pcall(function()
+      for _, e in ipairs(types.Player.journal(self).journalTextEntries) do
+        if e.questId and ids[e.questId:lower()] then out[#out + 1] = e end
+      end
+    end)
+    local rev = {}
+    for i = #out, 1, -1 do rev[#rev + 1] = out[i] end
+    return rev
+  end,
+  setActive = setActive,
+  markDone = function(key, v) state:setManual(key, v); pendingForce = true; settingsRev = settingsRev + 1 end,
+  isMarked = function(key) return state:isManual(key) end,
+  changed = function() pendingForce = true; settingsRev = settingsRev + 1 end,
+})
+
+guarded('trigger handlers', function()
+  input.registerTriggerHandler('WayfinderToggleLog', async:callback(function() guarded('toggle log', QuestLog.toggle) end))
+  input.registerTriggerHandler('WayfinderHere', async:callback(function() guarded('quests here', QuestLog.toggleHere) end))
+  input.registerTriggerHandler('WayfinderNextQuest', async:callback(function() guarded('next quest', cycle, 1) end))
+  input.registerTriggerHandler('WayfinderPrevQuest', async:callback(function() guarded('prev quest', cycle, -1) end))
+end)
+
+-- ------------------------------------------------------------------ frame loops
+local startReal = nil
+local hudAccum = 0
+local hudBuilt = false
+
+local function hudView()
+  local p = nav and nav.primary
+  local wp = p and p.wp
+  local pos = self.position
+  local view = {
+    hudVisible = I.UI.isHudVisible() and I.UI.getMode() == nil,
+    showCompass = cfg.enableCompass, showMarker = cfg.enableMarker, showDots = pathState.alpha > 0,
+    dotsAlpha = pathState.alpha, time = core.getRealTime(),
+    showSecondary = cfg.showSecondary, widthPct = cfg.compassWidth, units = cfg.distanceUnits,
+    player = { x = pos.x, y = pos.y, z = pos.z },
+  }
+  if wp then
+    local w = { x = wp.x, y = wp.y, z = wp.z, kind = wp.kind, label = wp.label, final = wp.final }
+    if wp.final and p.route.target and live.index[p.route.target.id] and live.space == wp.space then
+      local lp = live.index[p.route.target.id][1]
+      if lp then w.x, w.y, w.z = lp.x, lp.y, lp.z end
+    end
+    view.wp = w
+    -- the nav keeps the objective it routed for; progress text (n/N) changes without a new route, so read the fresh entry
+    local fresh = p.objective
+    for _, o in ipairs(cur.objectives or {}) do if o.key == fresh.key then fresh = o break end end
+    view.hint = fresh.hint
+    if fresh.hint == '' or not fresh.hint then view.hint = fresh.targetName or '' end
+  end
+  if not wp and cur.group then
+    local anyTargets = false
+    for _, o in ipairs(cur.objectives) do
+      if o.targets and #o.targets > 0 then
+        anyTargets = true
+        view.noRoute = not p
+        view.hint = (o.hint ~= '' and o.hint) or o.targetName or ''
+        break
+      end
+    end
+    if not anyTargets then
+      -- nothing to walk to (wait / note objectives): show the hint, not "No route found"
+      for _, o in ipairs(cur.objectives) do
+        if not o.derived then view.hint = o.hint or ''; break end
+      end
+    end
+    view.noRouteText = l10n('hud_no_route')
+  end
+  if cur.group then
+    -- rank-1 wait/note text comes first even when the marker follows a later objective
+    for _, o in ipairs(cur.objectives) do
+      if not o.derived then
+        if (o.action == 'wait' or o.action == 'note') and (not o.targets or #o.targets == 0) and o.hint and o.hint ~= '' then
+          view.hint = o.hint
+          view.hintIcon = o.action
+        end
+        break
+      end
+    end
+  end
+  local g = cur.group
+  view.title = g and g.name or nil
+  local sec = {}
+  local space = currentSpace()
+  for _, s in ipairs(nav and nav.secondary or {}) do
+    if s.wp and s.wp.space == space then sec[#sec + 1] = { x = s.wp.x, y = s.wp.y, z = s.wp.z } end
+  end
+  view.secondary = sec
+  view.dots = dots.list
+  return view
+end
+
+local lastSpellPoll, lastGive, lastTick = -100, -100, nil
+
+local function spellRecordExists()
+  local ok, rec = pcall(function() return core.magic.spells.records[SPELL_ID] end)
+  return ok and rec ~= nil
+end
+
+--- Give the spell once per character (re-added whenever it is missing while the setting is on).
+local function ensureSpell(now)
+  if not cfg.giveSpell or now - lastGive < 2 then return end
+  lastGive = now
+  if not spellRecordExists() then return end
+  local spells = types.Actor.spells(self)
+  if not spells[SPELL_ID] then
+    spells:add(SPELL_ID)
+    dbg('added spell ' .. SPELL_ID)
+  end
+end
+
+local function pollSpell(now)
+  if now - lastSpellPoll < 0.25 then return end
+  lastSpellPoll = now
+  local ok, active = pcall(function() return types.Actor.activeSpells(self):isSpellActive(SPELL_ID) end)
+  pathState.spell = ok and active or false
+end
+
+local encWarnedAt, encChecked, encKind, encCell = nil, false, nil, nil
+--- Wrong `encoding=` shows up in the game's own strings: Russian month names decoded as Western text become runs of
+-- UTF-8 "A-ÿ" characters. Also flags Russian data built for a game that runs English text.
+local function checkEncoding(now)
+  if encWarnedAt and now - encWarnedAt < 45 then return end
+  if not encChecked then
+    encChecked = true
+    local ok, m = pcall(core.getGMST, 'sMonthMorningstar')
+    m = ok and type(m) == 'string' and m or ''
+    local kind
+    if dataChoice and dataChoice.reason == 'mojibake' or Space.looksLikeMojibake(m) then kind = 'mojibake'
+    elseif meta.locale == 'ru' and m ~= '' and not U8.hasCyrillic(m) then kind = 'locale' end
+    if kind then
+      encKind = kind
+      log('ENCODING-MISMATCH (' .. kind .. ') gmst=' .. m .. ' meta.locale=' .. tostring(meta.locale) .. ' meta.encoding=' .. tostring(meta.encoding))
+    end
+  end
+  local kind = encKind
+  if not kind then
+    -- interiors: a cell that is not a known space while the data carries aliases (cp1251 names read as cp1252)
+    local c = self.cell
+    if c and c.name ~= encCell then
+      encCell = c.name
+      kind = Space.mismatch(c, data:world(), meta)
+      if kind then encKind = kind; log('ENCODING-MISMATCH (' .. kind .. ') cell=' .. tostring(c.name)) end
+    end
+  end
+  if kind then
+    encWarnedAt = now
+    ui.showMessage(l10n('enc_warning', { locale = meta.locale or 'ru', encoding = meta.encoding or 'win1251' }))
+  end
+end
+
+local function tick()
+  local now = core.getRealTime()
+  if not startReal then dbg('first tick; testHooks=' .. tostring(testHooks ~= nil)) end
+  startReal = startReal or now
+  if not hudBuilt then
+    hudBuilt = true
+    guarded('hud create', Hud.create)
+  end
+  if now - lastSync > 3 then resync(now, 'periodic') end
+  checkEncoding(now)
+  ensureSpell(now)
+  pollSpell(now)
+  local dt = lastTick and math.min(now - lastTick, 0.25) or 0
+  lastTick = now
+  local alpha, want, edge = pathMode:update(dt, cfg.pathMode, pathState.spell)
+  pathState.alpha, pathState.want = alpha, want
+  if edge == 'cast' then
+    dbg('path on (spell active)')
+    if not (nav and nav.primary and nav.primary.wp) then
+      ui.showMessage(l10n('notice_no_target'))
+      dbg('cast with no quest target: message shown')
+    end
+  elseif edge == 'expired' then
+    dbg('path fading out (spell ended)')
+  end
+  trackArea(now)
+  refreshNav(now, pendingForce)
+  pendingForce = false
+  if nav then
+    nav:step()
+    updateDots(now)
+  end
+end
+
+local debugStep = 0
+local function debugDriver(now)
+  if not testHooks then return end
+  local t = now - (startReal or now)
+  local steps = testHooks.steps or {}
+  while steps[debugStep + 1] and t >= steps[debugStep + 1].at do
+    debugStep = debugStep + 1
+    local s = steps[debugStep]
+    log('debug step ' .. debugStep .. ': ' .. s.name)
+    guarded('debug step ' .. s.name, s.run, {
+      log = log, state = state, nav = nav, QuestLog = QuestLog, Hud = Hud, cfg = cfg, cur = cur, dots = dots, self = self,
+      types = types, input = input, ui = ui, I = I, cycle = cycle, currentSpace = currentSpace, live = live,
+      statusName = statusName, hudView = hudView, discover = discover, trackState = areaTrack, currentAreaKey = currentAreaKey, storage = storage, pathState = pathState, world = data:world(),
+      core = core, nearby = nearby,
+    })
+  end
+end
+
+return {
+  engineHandlers = {
+    onInit = function()
+      guarded('onInit', function() areaTrack.ready = false; resync(core.getRealTime(), 'init') end)
+    end,
+    onLoad = function(saved)
+      guarded('onLoad', function()
+        areaTrack.ready = false
+        state:load(saved and saved.state)
+        resync(core.getRealTime(), 'load')
+      end)
+    end,
+    onSave = function()
+      return { version = 1, state = state:save() }
+    end,
+    onQuestUpdate = function(questId, stage)
+      guarded('onQuestUpdate', function()
+        dbg(string.format('onQuestUpdate %s -> %s', tostring(questId), tostring(stage)))
+        resync(core.getRealTime(), 'questUpdate')
+      end)
+    end,
+    onUpdate = function(dt)
+      guarded('onUpdate', tick)
+    end,
+    onFrame = function(dt)
+      local now = core.getRealTime()
+      hudAccum = hudAccum + (core.getRealFrameDuration and core.getRealFrameDuration() or dt or 0)
+      if hudAccum >= 1 / 30 and Hud.exists() then
+        hudAccum = 0
+        guarded('hud update', function() Hud.update(hudView()) end)
+      end
+      guarded('questlog frame', QuestLog.onFrame, core.getRealFrameDuration and core.getRealFrameDuration() or dt or 0)
+      guarded('debug driver', debugDriver, now)
+    end,
+    onKeyPress = function(key)
+      guarded('onKeyPress', QuestLog.onKey, key)
+    end,
+    onControllerButtonPress = function(id)
+      guarded('onControllerButtonPress', QuestLog.onPad, id)
+    end,
+    onMouseWheel = function(vertical)
+      guarded('onMouseWheel', QuestLog.onWheel, vertical)
+    end,
+  },
+  eventHandlers = {
+    WayfinderDied = function(d)
+      guarded('WayfinderDied', function()
+        if d and d.id and state:noteDeath(d.id, d.ref) then
+          dbg('death: ' .. tostring(d.id) .. ' kills=' .. state:killCount(d.id))
+          if relevantDead[d.id:lower()] then pendingForce = true; settingsRev = settingsRev + 1 end
+        end
+      end)
+    end,
+    UiModeChanged = function(d)
+      guarded('UiModeChanged', QuestLog.onUiModeChanged, d)
+    end,
+  },
+}

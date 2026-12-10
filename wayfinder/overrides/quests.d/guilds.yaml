@@ -1,0 +1,487 @@
+# Wayfinder overrides for fg_*, mg_*, tg_* (agent: guilds). See overrides/quests.yaml for the format.
+
+fg_alofsfarm:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_orcbounty >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "Orcs at a Daedric ruin", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_orcbounty", "op": ">=", "value": 100}], "hint": "Talk to Eydis Fire-Eye about \"Orcs at a Daedric ruin\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "Orcs at a Daedric ruin", "choice": false, "any": false, "requires": [{"type": "dead", "id": "burub gra-bamog", "count": 1}], "hint": "Talk to Eydis Fire-Eye about \"Orcs at a Daedric ruin\".", "confidence": 1}
+      - {"next": 50, "action": "talk", "targets": ["alof the easterner"], "space": false, "topic": "Orcs at a Daedric ruin", "choice": false, "any": false, "requires": [{"type": "dead", "id": "burub gra-bamog", "count": 1}], "hint": "Talk to Alof the Easterner about \"Orcs at a Daedric ruin\".", "confidence": 1}
+  10:
+    why: "Generated rank-1 was the 'Alof dead' variant (->15). Normal path: Eydis sends you to Alof, who names Ashunartes (data: Alof info -> 30; UESP 'Alof and the Orcs')."
+    replace:
+      - {"next": 30, "action": "talk", "targets": ["alof the easterner"], "space": false, "topic": "Orcs at a Daedric ruin", "choice": false, "any": false, "requires": [], "hint": "Talk to Alof the Easterner at his farm northeast of Pelagiad about the orcs.", "confidence": 3}
+  30:
+    why: "Eydis pays out directly once Burub gra-Bamog is dead (data: Eydis info -> 100; UESP 'Alof and the Orcs' says return to Eydis); Alof's thanks (->50) is optional."
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "Orcs at a Daedric ruin", "choice": false, "any": false, "requires": [{"type": "dead", "id": "burub gra-bamog", "count": 1}], "hint": "Kill Burub gra-Bamog at Ashunartes, then report to Eydis Fire-Eye.", "confidence": 3}
+
+fg_corprusstalker:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_dissaplamine >= 100."
+    replace:
+      - {"next": 1, "action": "talk", "targets": ["berwen"], "space": false, "topic": "Corprus Stalker", "choice": "Yes, I am.", "any": false, "requires": [{"type": "journal", "id": "fg_dissaplamine", "op": ">=", "value": 100}], "hint": "Talk to Berwen about \"Corprus Stalker\" (choose: \"Yes, I am.\").", "confidence": 2}
+      - {"next": 10, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Corprus Stalker", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_dissaplamine", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Hrundi about \"Corprus Stalker\".", "confidence": 1}
+      - {"next": 100, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Corprus Stalker", "choice": false, "any": false, "requires": [{"type": "dead", "id": "corprus_stalker_fgcs", "count": 1}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Hrundi about \"Corprus Stalker\".", "confidence": 1}
+
+fg_debtorc:
+  10:
+    why: "Generated rank-1 required killing Nar. Nar hands the ring over by dialogue (data: Nar info -> 50; UESP 'Juicedaw Ring': obtain the ring from Nar in the Hlaalo Canton)."
+    replace:
+      - {"next": 50, "action": "talk", "targets": ["nar gro-shagramph"], "space": false, "topic": "Juicedaw Feather Ring", "choice": false, "any": false, "requires": [], "hint": "Ask Nar gro-Shagramph in Vivec's Hlaalo Canton for the Juicedaw Feather Ring.", "confidence": 3}
+  50:
+    why: "Same: the 'dead Nar' requirement is only the alternative branch (->200); the ring is simply handed over (UESP 'Juicedaw Ring')."
+    replace:
+      - {"next": 100, "action": "bring", "targets": ["lorbumol gro-aglakh"], "space": false, "topic": "Juicedaw Feather Ring", "choice": "Give him the ring.", "any": false, "requires": [{"type": "item", "id": "juicedaw ring", "count": 1}], "hint": "Give the Juicedaw Feather Ring to Lorbumol gro-Aglakh.", "confidence": 3}
+
+fg_deseledebt:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_sottilde >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "debt money", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_sottilde", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Eydis Fire-Eye about \"debt money\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "debt money", "choice": false, "any": false, "requires": [{"type": "dead", "id": "helviane desele", "count": 1}], "hint": "Talk to Eydis Fire-Eye about \"debt money\".", "confidence": 1}
+      - {"next": 70, "action": "talk", "targets": ["helviane desele"], "space": false, "topic": "debt money", "choice": false, "any": false, "requires": [], "hint": "Talk to Helviane Desele about \"debt money\".", "confidence": 1}
+  10:
+    why: "Generated rank-1 paid the 200 gold from your own pocket (Percius' suggestion). Intended: visit Helviane Desele in Suran, who pays (data: Desele info -> 70; UESP 'Desele's Debt')."
+    replace:
+      - {"next": 70, "action": "talk", "targets": ["helviane desele"], "space": false, "topic": "debt money", "choice": false, "any": false, "requires": [], "hint": "Ask Helviane Desele in Suran about the debt money.", "confidence": 3}
+      - {"next": 100, "action": "bring", "targets": ["eydis fire-eye"], "space": false, "topic": "debt money", "choice": "Yes, here it is", "any": false, "requires": [{"type": "item", "id": "gold_001", "count": 200}], "hint": "Or pay the 200 gold yourself and hand it over to Eydis Fire-Eye.", "confidence": 1}
+  30:
+    why: "Generated rank-1 paid the 200 gold from your own pocket (Percius' suggestion). Intended: visit Helviane Desele in Suran, who pays (data: Desele info -> 70; UESP 'Desele's Debt')."
+    replace:
+      - {"next": 70, "action": "talk", "targets": ["helviane desele"], "space": false, "topic": "debt money", "choice": false, "any": false, "requires": [], "hint": "Ask Helviane Desele in Suran about the debt money.", "confidence": 3}
+      - {"next": 100, "action": "bring", "targets": ["eydis fire-eye"], "space": false, "topic": "debt money", "choice": "Yes, here it is", "any": false, "requires": [{"type": "item", "id": "gold_001", "count": 200}], "hint": "Or pay the 200 gold yourself and hand it over to Eydis Fire-Eye.", "confidence": 1}
+
+fg_dissaplamine:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_nchurdamz >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Dissapla Mine", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_nchurdamz", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Hrundi about \"Dissapla Mine\".", "confidence": 2}
+      - {"next": 30, "action": "talk", "targets": ["novor drethan"], "space": false, "topic": "Dissapla Mine", "choice": false, "any": false, "requires": [], "hint": "Talk to Novor Drethan about \"Dissapla Mine\".", "confidence": 2}
+      - {"next": 40, "action": "talk", "targets": ["novor drethan"], "space": false, "topic": "Dissapla Mine", "choice": "Yes", "any": false, "requires": [], "hint": "Talk to Novor Drethan about \"Dissapla Mine\" (choose: \"Yes\").", "confidence": 2}
+      - {"next": 110, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Dissapla Mine", "choice": false, "any": false, "requires": [{"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Hrundi about \"Dissapla Mine\".", "confidence": 2}
+      - {"next": 55, "action": "talk", "targets": ["novor drethan"], "space": false, "topic": "Dissapla Mine", "choice": false, "any": false, "requires": [{"type": "dead", "id": "teres arothan", "count": 1}], "hint": "Talk to Novor Drethan about \"Dissapla Mine\".", "confidence": 2}
+      - {"next": 50, "action": "talk", "targets": ["teres arothan"], "space": false, "topic": "travel together", "choice": "Follow me", "any": false, "requires": [], "hint": "Talk to Teres Arothan about \"travel together\" (choose: \"Follow me\").", "confidence": 1}
+
+fg_duniraisupply:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Hrundi's sujamma line needs FG_CorprusStalker >= 100 as well as FG_TenimBounty."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Dunirai Caverns", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_corprusstalker", "op": ">=", "value": 100}, {"type": "journal", "id": "fg_tenimbounty", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Hrundi about \"Dunirai Caverns\".", "confidence": 2}
+      - {"next": 110, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Dunirai Caverns", "choice": false, "any": false, "requires": [{"type": "dead", "id": "nelacar", "count": 1}, {"type": "journal", "id": "fg_tenimbounty", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Hrundi about \"Dunirai Caverns\".", "confidence": 1}
+
+fg_engaerbounty:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_telasero >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Engaer", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_telasero", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Hrundi about \"Engaer\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Engaer", "choice": false, "any": false, "requires": [{"type": "dead", "id": "engaer", "count": 1}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Hrundi about \"Engaer\".", "confidence": 1}
+
+fg_findpudai:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_engaerbounty >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Pudai Egg Mine", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_engaerbounty", "op": ">=", "value": 100}], "hint": "Talk to Hrundi about \"Pudai Egg Mine\".", "confidence": 2}
+
+fg_hungerloose:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_verethigang >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "Sarano Tomb", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_verethigang", "op": ">=", "value": 100}], "hint": "Talk to Eydis Fire-Eye about \"Sarano Tomb\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "Sarano Tomb", "choice": false, "any": false, "requires": [{"type": "dead", "id": "hunger_fghl", "count": 1}], "hint": "Talk to Eydis Fire-Eye about \"Sarano Tomb\".", "confidence": 1}
+
+fg_khajiitbounty:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_tonguetoad >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["lorbumol gro-aglakh"], "space": false, "topic": "Dro'Sakhar", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_tonguetoad", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Lorbumol gro-Aglakh about \"Dro'Sakhar\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["lorbumol gro-aglakh"], "space": false, "topic": "Dro'Sakhar", "choice": false, "any": false, "requires": [{"type": "dead", "id": "dro'sakhar", "count": 1}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Lorbumol gro-Aglakh about \"Dro'Sakhar\".", "confidence": 1}
+  10:
+    why: "Generated rank-1 asked Percius for advice (optional ->60). Lorbumol pays once Dro'Sakhar is dead (data; UESP 'Dro'Sakhar's Bounty': find him in the St. Olms canals)."
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["lorbumol gro-aglakh"], "space": false, "topic": "Dro'Sakhar", "choice": false, "any": false, "requires": [{"type": "dead", "id": "dro'sakhar", "count": 1}], "hint": "Find and kill Dro'Sakhar in the St. Olms canals in Vivec, then collect from Lorbumol.", "confidence": 2}
+
+fg_nchurdamz:
+  20:
+    why: "Generated rank-1 was 'Kill Larienna' (a failure branch). Script BILL_FG_Hrelvesuu sets 90 when the daedroth dies (UESP 'Battle at Nchurdamz': help Larienna hunt Hrelvesuu)."
+    replace:
+      - {"next": 90, "action": "kill", "targets": ["daedroth_fg_nchur"], "space": false, "topic": false, "choice": false, "any": false, "requires": [], "hint": "Fight alongside Larienna and kill the Daedroth Hrelvesuu.", "confidence": 3}
+  23:
+    why: "Generated rank-1 was 'Kill Larienna' (a failure branch). Script BILL_FG_Hrelvesuu sets 90 when the daedroth dies (UESP 'Battle at Nchurdamz': help Larienna hunt Hrelvesuu)."
+    replace:
+      - {"next": 90, "action": "kill", "targets": ["daedroth_fg_nchur"], "space": false, "topic": false, "choice": false, "any": false, "requires": [], "hint": "Fight alongside Larienna and kill the Daedroth Hrelvesuu.", "confidence": 3}
+  55:
+    why: "Larienna died, which is the failure branch: Hrundi's 'Dead Larienna' info sets 110. Generated rank-1 asked for a kill that does not advance anything useful."
+    replace:
+      - {"next": 110, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Nchurdamz", "choice": false, "any": false, "requires": [], "hint": "Larienna fell. Report to Hrundi at Wolverine Hall.", "confidence": 2}
+  60:
+    why: "Larienna died, which is the failure branch: Hrundi's 'Dead Larienna' info sets 110. Generated rank-1 asked for a kill that does not advance anything useful."
+    replace:
+      - {"next": 110, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Nchurdamz", "choice": false, "any": false, "requires": [], "hint": "Larienna fell. Report to Hrundi at Wolverine Hall.", "confidence": 2}
+
+fg_orcbounty:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_deseledebt >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "Dura gra-Bol", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_deseledebt", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Eydis Fire-Eye about \"Dura gra-Bol\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "Dura gra-Bol", "choice": false, "any": false, "requires": [{"type": "dead", "id": "dura gra-bol", "count": 1}], "hint": "Talk to Eydis Fire-Eye about \"Dura gra-Bol\".", "confidence": 1}
+
+fg_silencemagistrate:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_silencetaxgirl >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["lorbumol gro-aglakh"], "space": false, "topic": "Rufinus Alleius", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_silencetaxgirl", "op": ">=", "value": 100}], "hint": "Talk to Lorbumol gro-Aglakh about \"Rufinus Alleius\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["lorbumol gro-aglakh"], "space": false, "topic": "Rufinus Alleius", "choice": false, "any": false, "requires": [{"type": "dead", "id": "rufinus alleius", "count": 1}], "hint": "Talk to Lorbumol gro-Aglakh about \"Rufinus Alleius\".", "confidence": 1}
+
+fg_silencetaxgirl:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_debtstoine >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["lorbumol gro-aglakh"], "space": false, "topic": "Adraria Vandacia", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_debtstoine", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Lorbumol gro-Aglakh about \"Adraria Vandacia\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["lorbumol gro-aglakh"], "space": false, "topic": "Adraria Vandacia", "choice": false, "any": false, "requires": [{"type": "dead", "id": "adraria vandacia", "count": 1}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Lorbumol gro-Aglakh about \"Adraria Vandacia\".", "confidence": 1}
+      - {"next": 50, "action": "talk", "targets": ["persius mercius"], "space": false, "topic": "Adraria Vandacia", "choice": false, "any": false, "requires": [{"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Percius Mercius about \"Adraria Vandacia\".", "confidence": 1}
+
+fg_suranbandits:
+  10:
+    why: "Generated rank-1 was Percius' 'Avon Oran is dead' branch. Normal: speak with Avon Oran in Oran Manor, Suran (data; UESP 'Bandits in Suran')."
+    replace:
+      - {"next": 30, "action": "talk", "targets": ["avon oran"], "space": false, "topic": "bandits in Suran", "choice": false, "any": false, "requires": [], "hint": "Speak with Serjo Avon Oran in Oran Manor in Suran.", "confidence": 3}
+  30:
+    why: "Avon Oran pays when Daldur Sarys (Saturan) is dead (data: Avon info -> 100; UESP 'Bandits in Suran'). Generated version asked for Avon's death."
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["avon oran"], "space": false, "topic": "bandits in Suran", "choice": false, "any": false, "requires": [{"type": "dead", "id": "daldur sarys", "count": 1}], "hint": "Kill Daldur Sarys in Saturan, then return to Avon Oran in Suran.", "confidence": 3}
+
+fg_telasero:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_duniraisupply >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Sondaale of Shimmerene", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_duniraisupply", "op": ">=", "value": 100}], "hint": "Talk to Hrundi about \"Sondaale of Shimmerene\".", "confidence": 2}
+      - {"next": 30, "action": "talk", "targets": ["sondaale of shimmerene"], "space": false, "topic": false, "choice": false, "any": false, "requires": [], "hint": "Talk to Sondaale of Shimmerene.", "confidence": 2}
+      - {"next": 50, "action": "talk", "targets": ["sondaale of shimmerene"], "space": false, "topic": "travel together", "choice": "Follow me", "any": false, "requires": [], "hint": "Talk to Sondaale of Shimmerene about \"travel together\" (choose: \"Follow me\").", "confidence": 1}
+      - {"next": 70, "action": "escort", "targets": ["sondaale of shimmerene"], "space": "telasero, lower level", "topic": false, "choice": false, "any": false, "requires": [], "hint": "Escort Sondaale of Shimmerene to Telasero, Lower Level.", "confidence": 1}
+
+fg_tenimbounty:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_dissaplamine >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Rels Tenim", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_dissaplamine", "op": ">=", "value": 100}], "hint": "Talk to Hrundi about \"Rels Tenim\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Rels Tenim", "choice": false, "any": false, "requires": [{"type": "dead", "id": "rels tenim", "count": 1}], "hint": "Talk to Hrundi about \"Rels Tenim\".", "confidence": 1}
+      - {"next": 60, "action": "talk", "targets": ["zallit", "sen", "kammu", "urshamusa rapli"], "space": false, "topic": "Rels Tenim", "choice": false, "any": true, "requires": [], "hint": "Talk to someone in Ahemmusa Camp (nearest) about \"Rels Tenim\".", "confidence": 1}
+
+fg_tonguetoad:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_debtorc >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["lorbumol gro-aglakh"], "space": false, "topic": "Tongue-Toad", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_debtorc", "op": ">=", "value": 100}], "hint": "Talk to Lorbumol gro-Aglakh about \"Tongue-Toad\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["lorbumol gro-aglakh"], "space": false, "topic": "Tongue-Toad", "choice": false, "any": false, "requires": [{"type": "dead", "id": "tongue_toad", "count": 1}], "hint": "Talk to Lorbumol gro-Aglakh about \"Tongue-Toad\".", "confidence": 1}
+      - {"next": 70, "action": "talk", "targets": ["tongue_toad"], "space": false, "topic": "kill me", "choice": "Talk > Let him leave town", "any": false, "requires": [], "hint": "Talk to Tongue-Toad about \"kill me\" (choose: \"Talk > Let him leave town\").", "confidence": 1}
+
+fg_verethigang:
+  start:
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_alofsfarm >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "Verethi Gang", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_alofsfarm", "op": ">=", "value": 100}], "hint": "Talk to Eydis Fire-Eye about \"Verethi Gang\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "Verethi Gang", "choice": false, "any": false, "requires": [{"type": "dead", "id": "dovres verethi", "count": 1}], "hint": "Talk to Eydis Fire-Eye about \"Verethi Gang\".", "confidence": 1}
+
+mg_apprentice:
+  10:
+    why: "Rank-1 sent you to Edwinna first. Listien Bierles gives stage 40 as soon as the scamp is dead and Edwinna then closes it (data; UESP 'Huleen's Hut')."
+    replace:
+      - {"next": 40, "action": "talk", "targets": ["listien bierles"], "space": false, "topic": "all my fault", "choice": false, "any": false, "requires": [{"type": "dead", "id": "scamp_mg_apprentice", "count": 1}], "hint": "Kill the Scamp in Huleen's hut in Maar Gan, then talk to Listien Bierles.", "confidence": 3}
+  20:
+    why: "Generated rank-1 was the 'I killed the little runt' branch (->200, expels you!). Intended: talk to Listien Bierles (->40) then Edwinna (data)."
+    replace:
+      - {"next": 40, "action": "talk", "targets": ["listien bierles"], "space": false, "topic": "all my fault", "choice": false, "any": false, "requires": [], "hint": "Return to Huleen's hut and speak with Listien Bierles.", "confidence": 3}
+
+mg_bethamez:
+  start:
+    why: "Giver's duties dialogue lines chain the quests; UESP 'Morrowind:' quest pages give the same order. Edwinna's Bethamez line needs MG_Mzuleft >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["edwinna elbert"], "space": false, "topic": "Bethamez", "choice": false, "any": false, "requires": [{"type": "journal", "id": "mg_mzuleft", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Mages Guild, rank Conjurer or higher"}], "hint": "Talk to Edwinna Elbert about \"Bethamez\".", "confidence": 2}
+
+mg_bowl:
+  10:
+    why: "Spurious MG_StolenReport requirement (variant info only). Buy the bowl from Ra'Virr and hand it over (data; UESP 'Ceramic Bowl')."
+    replace:
+      - {"next": 100, "action": "bring", "targets": ["ajira"], "space": false, "topic": "ceramic bowl", "choice": "Yes, here it is.", "any": false, "requires": [{"type": "item", "id": "misc_de_bowl_orange_green_01", "count": 1}], "hint": "Bring a ceramic bowl (Ra'Virr in Balmora sells one) to Ajira.", "confidence": 3}
+
+mg_escortscholar1:
+  10:
+    why: "Generated rank-1 was an escort objective, but the escort starts with the 'travel together' dialogue (data: Tenyeminwe info -> 30 and AIFollow). UESP 'Escort Tenyeminwe'."
+    replace:
+      - {"next": 30, "action": "talk", "targets": ["tenyeminwe"], "space": false, "topic": "travel together", "choice": false, "any": false, "requires": [], "hint": "Talk to Tenyeminwe at Dirty Muriel's in Sadrith Mora about travelling together.", "confidence": 3}
+  70:
+    why: "Skink accepts stage >= 50 directly (data: Skink info -> 100); Tenyeminwe's scroll gift (->80) is optional."
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["skinkintreesshade"], "space": false, "topic": "Tenyeminwe", "choice": false, "any": false, "requires": [], "hint": "Report to Skink-in-Tree's-Shade at Wolverine Hall.", "confidence": 3}
+      - {"next": 80, "action": "talk", "targets": ["tenyeminwe"], "space": false, "topic": "travel together", "choice": false, "any": false, "requires": [], "hint": "Optionally talk to Tenyeminwe for her scrolls.", "confidence": 2}
+
+mg_escortscholar2:
+  10:
+    why: "Generated rank-1 asked for the notes at once. First talk to Itermerel (Eight Plates, Balmora) to start the escort (data: Itermerel choice -> 50; UESP 'Escort Itermerel')."
+    replace:
+      - {"next": 50, "action": "talk", "targets": ["itermerel"], "space": false, "topic": "travel together", "choice": false, "any": false, "requires": [], "hint": "Talk to Itermerel at the Eight Plates in Balmora about traveling together.", "confidence": 3}
+  50:
+    why: "Escort has no objective in the generated chain; AiFollowCell target is Pelagiad, Halfway Tavern (data); UESP 'Escort Itermerel'."
+    replace:
+      - {"next": 70, "action": "escort", "targets": ["itermerel"], "space": "pelagiad, halfway tavern", "topic": false, "choice": false, "any": false, "requires": [], "hint": "Lead Itermerel to the Halfway Tavern in Pelagiad.", "confidence": 2, "pos": [0, 240, -250]}
+  80:
+    why: "Removed spurious 'expelled + Itermerel dead' requirements (variant info for the murder case); Ranis takes the notes (data; UESP)."
+    replace:
+      - {"next": 100, "action": "bring", "targets": ["ranis athrys"], "space": false, "topic": "Itermerel's notes", "choice": "Yes, here they are.", "any": false, "requires": [{"type": "item", "id": "bk_itermerelsnotes", "count": 1}], "hint": "Give Itermerel's notes to Ranis Athrys in Balmora.", "confidence": 3}
+
+mg_excavation:
+  1:
+    why: "Generated rank-1 was 'Activate the Hanging Gardens' (stage 40); first Senilias must be spoken to (data: Senilias info -> 20; UESP 'Nchuleftingth Expedition')."
+    replace:
+      - {"next": 20, "action": "talk", "targets": ["senilias cadiusus"], "space": false, "topic": "excavation report", "choice": false, "any": false, "requires": [], "hint": "Give your introduction to Senilias Cadiusus at Nchuleftingth and ask about the excavation report.", "confidence": 3}
+
+mg_guildmaster:
+  20:
+    why: "Stage 20 = Skink's letter: UESP 'Arch-Mage' peaceful route is to hand Ocato's letter to Trebonius (data: Trebonius greeting with the item); the duel is the alternative."
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["trebonius artorius"], "space": false, "topic": false, "choice": "Here it is.", "any": false, "requires": [{"type": "item", "id": "bk_ocato_recommendation", "count": 1}], "hint": "Give Ocato's letter to Arch-Mage Trebonius in Vivec.", "confidence": 2}
+      - {"next": 50, "action": "talk", "targets": ["trebonius artorius"], "space": false, "topic": "Arch-Mage", "choice": "I will meet you in the Arena.", "any": false, "requires": [], "hint": "Or challenge him to the duel.", "confidence": 2}
+
+mg_paydues:
+  10:
+    why: "Generated rank-1 required Manwe's death and went to Ranis. Intended: talk to Manwe in Punabi (data: Manwe info -> 40, then 50; UESP 'Manwe's Dues')."
+    replace:
+      - {"next": 40, "action": "talk", "targets": ["manwe"], "space": false, "topic": "Guild Dues", "choice": false, "any": false, "requires": [], "hint": "Find Manwe in Punabi and ask about the guild dues.", "confidence": 3}
+  40:
+    why: "Manwe will hand over the 2000 gold herself on a second request (data: Manwe choice -> 50); generated rank-1 had you pay out of pocket and carried a spurious MG_JoinUs requirement."
+    replace:
+      - {"next": 50, "action": "talk", "targets": ["manwe"], "space": false, "topic": "Guild Dues", "choice": false, "any": false, "requires": [], "hint": "Press Manwe again about the dues until she pays.", "confidence": 2}
+      - {"next": 100, "action": "bring", "targets": ["ranis athrys"], "space": false, "topic": "Guild Dues", "choice": "Yes.", "any": false, "requires": [{"type": "item", "id": "gold_001", "count": 2000}], "hint": "Or pay the 2000 gold yourself to Ranis Athrys.", "confidence": 1}
+  50:
+    why: "Spurious MG_JoinUs requirement removed (Ranis has an unconditioned variant)."
+    replace:
+      - {"next": 100, "action": "bring", "targets": ["ranis athrys"], "space": false, "topic": "Guild Dues", "choice": "Yes.", "any": false, "requires": [{"type": "item", "id": "gold_001", "count": 2000}], "hint": "Give the 2000 gold to Ranis Athrys in Balmora.", "confidence": 3}
+
+mg_returnbook:
+  10:
+    why: "Generated rank-1 went back to Edwinna; the book must first be given to Sirilonwe in the Vivec guild (data: Sirilonwe info -> 30; UESP 'Return Chimarvamidium')."
+    replace:
+      - {"next": 30, "action": "talk", "targets": ["sirilonwe"], "space": false, "topic": "Chimarvamidium", "choice": false, "any": false, "requires": [{"type": "item", "id": "bookskill_heavy armor3", "count": 1}], "hint": "Take Chimarvamidium to Sirilonwe in the Vivec Mages Guild.", "confidence": 3}
+
+mg_sabotage:
+  10:
+    why: "Generated rank-1 was 'talk to Ajira'. First plant the fake gem in Galbedir's desk upstairs (script sets gemInDesk) and only then report (data: Ajira info needs Local gemInDesk == 1; UESP 'Fake Soul Gem')."
+    replace:
+      - {"next": false, "action": "goto", "targets": [], "space": "balmora, guild of mages", "topic": false, "choice": false, "any": false, "requires": [{"type": "item", "id": "misc_fakesoulgem", "count": 1}], "hint": "Put the fake soul gem in Galbedir's desk upstairs in the Balmora Mages Guild.", "confidence": 3, "pos": [-532, 56, 58]}
+      - {"next": 100, "action": "talk", "targets": ["ajira"], "space": false, "topic": "fake soul gem", "choice": false, "any": false, "requires": [], "hint": "Tell Ajira the gem is in the desk.", "confidence": 3}
+
+mg_soulgem2:
+  10:
+    why: "Generated rank-1 was 'talk to Skink'. The soul must be caught first: Skink gives two grand soul gems and names the ash ghoul in Yakin (data; UESP 'Soul of an Ash Ghoul')."
+    replace:
+      - {"next": false, "action": "goto", "targets": [], "space": "yakin", "topic": false, "choice": false, "any": false, "requires": [], "hint": "Kill an Ash Ghoul in Yakin while holding a grand soul gem (or use the scroll Skink gave you).", "confidence": 2, "pos": [1557, -1795, -1354]}
+      - {"next": 100, "action": "talk", "targets": ["skinkintreesshade"], "space": false, "topic": "ash ghoul", "choice": false, "any": false, "requires": [], "hint": "Bring the filled soul gem to Skink-in-Tree's-Shade.", "confidence": 2}
+
+mg_spycatch:
+  start:
+    why: "Giver's duties dialogue lines chain the quests; UESP 'Morrowind:' quest pages give the same order. Ranis' Telvanni-spy line needs MG_KillNecro2 >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["ranis athrys"], "space": false, "topic": "Telvanni spy", "choice": false, "any": false, "requires": [{"type": "journal", "id": "mg_killnecro2", "op": ">=", "value": 100}], "hint": "Talk to Ranis Athrys about \"Telvanni spy\".", "confidence": 2}
+      - {"next": 80, "action": "talk", "targets": ["trebonius artorius"], "space": false, "topic": "credentials", "choice": false, "any": false, "requires": [], "hint": "Talk to Trebonius Artorius about \"credentials\".", "confidence": 1}
+
+mg_stopcompetition:
+  10:
+    why: "Generated rank-1 required killing Only-He-Stands-There. Talk to him in the South Wall Cornerclub (->50 or ->70) then report (data; UESP 'Unsanctioned Training')."
+    replace:
+      - {"next": 50, "action": "talk", "targets": ["onlyhestandsthere"], "space": false, "topic": "unsanctioned training", "choice": false, "any": false, "requires": [], "hint": "Talk to Only-He-Stands-There at the South Wall Cornerclub about stopping his training.", "confidence": 3}
+
+mg_wisewoman:
+  10:
+    why: "Rank-1 walked through every Ashlander wise woman (stage 25-28 are dead-end refusals, the first gated on an unrelated main quest). UESP 'Meeting with a Wise Woman': go straight to Sinnammu Mirpal (Ahemmusa camp)."
+    replace:
+      - {"next": 30, "action": "talk", "targets": ["sinnammu mirpal"], "space": false, "topic": "arrange a meeting", "choice": false, "any": false, "requires": [], "hint": "Ask Sinnammu Mirpal in the Ahemmusa camp about arranging a meeting.", "confidence": 3}
+  25:
+    why: "Same as stage 10: the refusals are optional, Sinnammu Mirpal gives the way forward (UESP 'Meeting with a Wise Woman')."
+    replace:
+      - {"next": 30, "action": "talk", "targets": ["sinnammu mirpal"], "space": false, "topic": "arrange a meeting", "choice": false, "any": false, "requires": [], "hint": "Ask Sinnammu Mirpal in the Ahemmusa camp about arranging a meeting.", "confidence": 3}
+  26:
+    why: "Same as stage 10: the refusals are optional, Sinnammu Mirpal gives the way forward (UESP 'Meeting with a Wise Woman')."
+    replace:
+      - {"next": 30, "action": "talk", "targets": ["sinnammu mirpal"], "space": false, "topic": "arrange a meeting", "choice": false, "any": false, "requires": [], "hint": "Ask Sinnammu Mirpal in the Ahemmusa camp about arranging a meeting.", "confidence": 3}
+  27:
+    why: "Same as stage 10: the refusals are optional, Sinnammu Mirpal gives the way forward (UESP 'Meeting with a Wise Woman')."
+    replace:
+      - {"next": 30, "action": "talk", "targets": ["sinnammu mirpal"], "space": false, "topic": "arrange a meeting", "choice": false, "any": false, "requires": [], "hint": "Ask Sinnammu Mirpal in the Ahemmusa camp about arranging a meeting.", "confidence": 3}
+  28:
+    why: "Same as stage 10: the refusals are optional, Sinnammu Mirpal gives the way forward (UESP 'Meeting with a Wise Woman')."
+    replace:
+      - {"next": 30, "action": "talk", "targets": ["sinnammu mirpal"], "space": false, "topic": "arrange a meeting", "choice": false, "any": false, "requires": [], "hint": "Ask Sinnammu Mirpal in the Ahemmusa camp about arranging a meeting.", "confidence": 3}
+
+tg_aldruhndefenses:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_withershins >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["aengoth"], "space": false, "topic": "scrap metal", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_withershins", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Aengoth the Jeweler about \"scrap metal\".", "confidence": 2}
+
+tg_badgandosa:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_masterhelm >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["aengoth"], "space": false, "topic": "Boethiah's Pillow Book", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_masterhelm", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Aengoth the Jeweler about \"Boethiah's Pillow Book\".", "confidence": 2}
+      - {"next": 10, "action": "talk", "targets": ["aengoth"], "space": false, "topic": "Boethiah's Pillow Book", "choice": "I found it in Arobar Manor", "any": false, "requires": [{"type": "item", "id": "bk_boethiahpillowbook", "count": 1}], "hint": "Talk to Aengoth the Jeweler about \"Boethiah's Pillow Book\" (choose: \"I found it in Arobar Manor\").", "confidence": 2}
+      - {"next": 10, "action": "talk", "targets": ["aengoth"], "space": false, "topic": "Boethiah's Pillow Book", "choice": "I found it somewhere else", "any": false, "requires": [{"type": "item", "id": "bk_boethiahpillowbook", "count": 1}], "hint": "Talk to Aengoth the Jeweler about \"Boethiah's Pillow Book\" (choose: \"I found it somewhere else\").", "confidence": 2}
+      - {"next": 100, "action": "bring", "targets": ["aengoth"], "space": false, "topic": "Boethiah's Pillow Book", "choice": "I found it in Arobar Manor > Give him the book", "any": false, "requires": [{"type": "item", "id": "bk_boethiahpillowbook", "count": 1}], "hint": "Give Boethiah's Pillow Book to Aengoth the Jeweler (ask about \"Boethiah's Pillow Book\") (choose: \"I found it in Arobar Manor > Give him the book\").", "confidence": 1}
+
+tg_bitterbribe:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_enemyparley >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["stacey"], "space": false, "topic": "Bitter Cup", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_enemyparley", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"Bitter Cup\".", "confidence": 2}
+      - {"next": 120, "action": "talk", "targets": ["stacey"], "space": false, "topic": "Bitter Cup", "choice": false, "any": false, "requires": [{"type": "dead", "id": "eydis fire-eye", "count": 1}], "hint": "Talk to Gentleman Jim Stacey about \"Bitter Cup\".", "confidence": 2}
+      - {"next": 30, "action": "activate", "targets": ["artifact_bittercup_01"], "space": false, "topic": false, "choice": false, "any": false, "requires": [], "hint": "Activate the Bittercup.", "confidence": 1}
+      - {"next": 25, "action": "activate", "targets": ["artifact_bittercup_01"], "space": false, "topic": false, "choice": false, "any": false, "requires": [], "hint": "Activate the Bittercup.", "confidence": 1}
+
+tg_brotherbragor:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_vintagebrandy >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["habasi"], "space": false, "topic": "New-Shoes Bragor", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_vintagebrandy", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Sugar-Lips Habasi about \"New-Shoes Bragor\".", "confidence": 2}
+      - {"next": 110, "action": "talk", "targets": ["habasi"], "space": false, "topic": "New-Shoes Bragor", "choice": false, "any": false, "requires": [{"type": "dead", "id": "shadbak gra-burbug", "count": 1}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Sugar-Lips Habasi about \"New-Shoes Bragor\".", "confidence": 2}
+
+tg_brotherthief:
+  10:
+    why: "Generated rank-1 asked for the key plus Arvama's death. Chain: Elven Nations Cornerclub gossip (Gadela Andus names the residence), then the key in St. Delyn Canal South-Two (UESP 'Find Brother Nads')."
+    replace:
+      - {"next": 25, "action": "talk", "targets": ["gadela andus"], "space": false, "topic": "Nads Tharen", "choice": false, "any": false, "requires": [], "hint": "Ask Gadela Andus in the Elven Nations Cornerclub about Nads Tharen.", "confidence": 3}
+  20:
+    why: "Same: Gadela Andus names where Nads lived (data: -> 25)."
+    replace:
+      - {"next": 25, "action": "talk", "targets": ["gadela andus"], "space": false, "topic": "Nads Tharen", "choice": false, "any": false, "requires": [], "hint": "Ask Gadela Andus in the Elven Nations Cornerclub about Nads Tharen.", "confidence": 3}
+  25:
+    why: "Killing Arvama is optional (data: Stacey pays 500 for the plain key, ->100; UESP 'Find Brother Nads'); the dead-Arvama requirement removed."
+    replace:
+      - {"next": 100, "action": "bring", "targets": ["stacey"], "space": false, "topic": "Nads Tharen", "choice": "Give him the key", "any": false, "requires": [{"type": "item", "id": "key_tgbt", "count": 1}], "hint": "Take Nads Tharen's key from his home in St. Delyn Canal South-Two to Stacey.", "confidence": 3}
+  50:
+    why: "Killing Arvama is optional (data: Stacey pays 500 for the plain key, ->100; UESP 'Find Brother Nads'); the dead-Arvama requirement removed."
+    replace:
+      - {"next": 100, "action": "bring", "targets": ["stacey"], "space": false, "topic": "Nads Tharen", "choice": "Give him the key", "any": false, "requires": [{"type": "item", "id": "key_tgbt", "count": 1}], "hint": "Take Nads Tharen's key from his home in St. Delyn Canal South-Two to Stacey.", "confidence": 3}
+
+tg_cookbookalchemy:
+  10:
+    why: "Generated rank-1 required Tusamircil's death. Recipe (in a crate in Anis Seloth's shop) goes to Tusamircil at Wolverine Hall (data: Tusamircil choice -> 50; UESP 'Potion Recipe')."
+    replace:
+      - {"next": 50, "action": "bring", "targets": ["tusamircil"], "space": false, "topic": "potion recipe", "choice": false, "any": false, "requires": [{"type": "item", "id": "bk_dispelrecipe_tgca", "count": 1}], "hint": "Take the dispel potion recipe to Tusamircil in the Wolverine Hall Mages Guild.", "confidence": 2}
+
+tg_dartsjudgement:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_aldruhndefenses >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["aengoth"], "space": false, "topic": "Darts of Judgement", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_aldruhndefenses", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Aengoth the Jeweler about \"Darts of Judgement\".", "confidence": 2}
+      - {"next": 105, "action": "talk", "targets": ["aengoth"], "space": false, "topic": "Darts of Judgement", "choice": "Keep the darts", "any": false, "requires": [{"type": "item", "id": "dart_uniq_judgement", "count": 1}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Aengoth the Jeweler about \"Darts of Judgement\" (choose: \"Keep the darts\").", "confidence": 1}
+      - {"next": 100, "action": "bring", "targets": ["aengoth"], "space": false, "topic": "Darts of Judgement", "choice": "Give him the darts", "any": false, "requires": [{"type": "item", "id": "dart_uniq_judgement", "count": 4}], "hint": "Give Dart of Judgment to Aengoth the Jeweler (ask about \"Darts of Judgement\") (choose: \"Give him the darts\").", "confidence": 1}
+
+tg_ebonystaff:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_redorancookbook >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["big helende"], "space": false, "topic": "Felen Maryon's staff", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_redorancookbook", "op": ">=", "value": 100}], "hint": "Talk to Big Helende about \"Felen Maryon's staff\".", "confidence": 2}
+      - {"next": 110, "action": "talk", "targets": ["big helende"], "space": false, "topic": "Felen Maryon's staff", "choice": "I'll pass on this one.", "any": false, "requires": [], "hint": "Talk to Big Helende about \"Felen Maryon's staff\" (choose: \"I'll pass on this one.\").", "confidence": 1}
+      - {"next": 20, "action": "talk", "targets": ["big helende"], "space": false, "topic": "Felen Maryon's staff", "choice": "I'm interested.", "any": false, "requires": [], "hint": "Talk to Big Helende about \"Felen Maryon's staff\" (choose: \"I'm interested.\").", "confidence": 1}
+
+tg_enemyparley:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_brotherthief >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["stacey"], "space": false, "topic": "help us fight", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_brotherthief", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"help us fight\".", "confidence": 2}
+      - {"next": 70, "action": "talk", "targets": ["persius mercius"], "space": false, "topic": "help us fight", "choice": "Continue > Continue", "any": false, "requires": [{"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Percius Mercius about \"help us fight\" (choose: \"Continue > Continue\").", "confidence": 1}
+      - {"next": 60, "action": "talk", "targets": ["persius mercius"], "space": false, "topic": "help us fight", "choice": "Continue", "any": false, "requires": [{"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Percius Mercius about \"help us fight\" (choose: \"Continue\").", "confidence": 1}
+
+tg_grandmasterretort:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_cookbookalchemy >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["big helende"], "space": false, "topic": "Grandmaster's Retort", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_cookbookalchemy", "op": ">=", "value": 100}], "hint": "Talk to Big Helende about \"Grandmaster's Retort\".", "confidence": 2}
+
+tg_hostage:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_bitterbribe >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["stacey"], "space": false, "topic": "Hrundi's woman", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_bitterbribe", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"Hrundi's woman\".", "confidence": 2}
+      - {"next": 60, "action": "talk", "targets": ["falena hlaren"], "space": false, "topic": "Hrundi's woman", "choice": false, "any": false, "requires": [], "hint": "Talk to Falena Hlaren about \"Hrundi's woman\".", "confidence": 1}
+      - {"next": 70, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "join our cause", "choice": false, "any": false, "requires": [{"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Hrundi about \"join our cause\".", "confidence": 1}
+  10:
+    why: "Generated rank-1 was a vague 'someone in Fara's' objective. Falena Hlaren is Hrundi's lover and says so (data: Falena info -> 60; UESP 'Hrundi's Lover')."
+    replace:
+      - {"next": 60, "action": "talk", "targets": ["falena hlaren"], "space": false, "topic": "Hrundi's woman", "choice": false, "any": false, "requires": [], "hint": "Find Falena Hlaren at Fara's Hole in the Wall in Sadrith Mora and ask about Hrundi.", "confidence": 3}
+
+tg_killienith:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_hostage >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["stacey"], "space": false, "topic": "Ienith", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_hostage", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"Ienith\".", "confidence": 2}
+      - {"next": 100, "action": "talk", "targets": ["stacey"], "space": false, "topic": "Ienith", "choice": false, "any": false, "requires": [{"type": "dead", "id": "ranes ienith", "count": 1}, {"type": "dead", "id": "navil ienith", "count": 1}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"Ienith\".", "confidence": 1}
+
+tg_manorkey:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_diamonds >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["habasi"], "space": false, "topic": "Nerano Manor", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_diamonds", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Sugar-Lips Habasi about \"Nerano Manor\".", "confidence": 2}
+      - {"next": 30, "action": "talk", "targets": ["sovor trandel"], "space": false, "topic": "Nerano Manor", "choice": false, "any": false, "requires": [], "hint": "Talk to Sovor Trandel about \"Nerano Manor\".", "confidence": 1}
+
+tg_masterhelm:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_lootaldruhnmg >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["aengoth"], "space": false, "topic": "Redoran Master Helm", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_lootaldruhnmg", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Aengoth the Jeweler about \"Redoran Master Helm\".", "confidence": 2}
+      - {"next": 100, "action": "bring", "targets": ["aengoth"], "space": false, "topic": "Redoran Master Helm", "choice": "Yes, take the helm", "any": false, "requires": [{"type": "item", "id": "redoran_master_helm", "count": 1}], "hint": "Give Redoran Master Helm to Aengoth the Jeweler (ask about \"Redoran Master Helm\") (choose: \"Yes, take the helm\").", "confidence": 1}
+
+tg_overduepayments:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_manorkey >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["habasi"], "space": false, "topic": "Dwemer artifacts", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_manorkey", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Sugar-Lips Habasi about \"Dwemer artifacts\".", "confidence": 2}
+
+tg_redorancookbook:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_sadrithmoradefenses >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["big helende"], "space": false, "topic": "Redoran Cooking Secrets", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_sadrithmoradefenses", "op": ">=", "value": 100}], "hint": "Talk to Big Helende about \"Redoran Cooking Secrets\".", "confidence": 2}
+      - {"next": 100, "action": "bring", "targets": ["big helende"], "space": false, "topic": "Redoran Cooking Secrets", "choice": "Yes, here it is", "any": false, "requires": [{"type": "item", "id": "bk_redorancookingsecrets", "count": 1}], "hint": "Give Redoran Cooking Secrets to Big Helende (ask about \"Redoran Cooking Secrets\") (choose: \"Yes, here it is\").", "confidence": 1}
+
+tg_sadrithmoradefenses:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_grandmasterretort >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["big helende"], "space": false, "topic": "hire a wizard", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_grandmasterretort", "op": ">=", "value": 100}], "hint": "Talk to Big Helende about \"hire a wizard\".", "confidence": 2}
+      - {"next": 110, "action": "talk", "targets": ["big helende"], "space": false, "topic": "hire a wizard", "choice": false, "any": false, "requires": [{"type": "dead", "id": "arielle phiencel", "count": 1}], "hint": "Talk to Big Helende about \"hire a wizard\".", "confidence": 1}
+
+tg_ss_enamor:
+  start:
+    why: "Stacey's Enamor info needs TG_SS_Generosity2 >= 100 (or Indrele dead); UESP 'Bal Molagmer, Enamor' follows 'Land Deed'."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["stacey"], "space": false, "topic": "Enamor", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_ss_generosity2", "op": ">=", "value": 100}, {"type": "journal", "id": "tg_ss_yngling", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"Enamor\".", "confidence": 2}
+  10:
+    why: "Generated rank-1 was 'talk to Stacey' with no work done. Dagger and note must be put in Salyn Sarethi's chest (script sets enamorInChest; UESP 'Bal Molagmer, Enamor')."
+    replace:
+      - {"next": false, "action": "goto", "targets": [], "space": "ghostgate, tower of dusk lower level", "topic": false, "choice": false, "any": false, "requires": [{"type": "item", "id": "glass_dagger_enamor", "count": 1}, {"type": "item", "id": "bk_enamor", "count": 1}], "hint": "Put Enamor and the note into Salyn Sarethi's chest in the Tower of Dusk, Ghostgate.", "confidence": 3, "pos": [-1406, -48, -109]}
+      - {"next": 100, "action": "talk", "targets": ["stacey"], "space": false, "topic": "Enamor", "choice": false, "any": false, "requires": [], "hint": "Tell Gentleman Jim Stacey it is done.", "confidence": 3}
+
+tg_ss_generosity1:
+  10:
+    why: "Generated rank-1 required Braynas' death. Intended: take the locket from Venim Manor to Braynas Hlervu (data: Braynas choice -> 50; UESP 'Bal Molagmer, The Hlervu Locket')."
+    replace:
+      - {"next": 50, "action": "bring", "targets": ["braynas hlervu"], "space": false, "topic": "Hlervu Locket", "choice": false, "any": false, "requires": [{"type": "item", "id": "exquisite_amulet_hlervu1", "count": 1}], "hint": "Take the Hlervu Locket from Venim Manor to Braynas Hlervu.", "confidence": 2}
+
+tg_ss_yngling:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_ss_generosity1 >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["stacey"], "space": false, "topic": "corruption", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_ss_generosity1", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"corruption\".", "confidence": 2}
+      - {"next": 50, "action": "bring", "targets": ["yngling half-troll"], "space": false, "topic": "corruption", "choice": "Take it.", "any": false, "requires": [{"type": "item", "id": "bk_ynglingledger", "count": 1}], "hint": "Give Yngling's Ledger to Yngling Half-Troll (ask about \"corruption\") (choose: \"Take it.\").", "confidence": 2}
+  10:
+    why: "Spurious 'Yngling dead' requirement (variant info only). The ledger lies in the basement of Yngling Manor (UESP 'Yngling's Ledger')."
+    replace:
+      - {"next": 100, "action": "bring", "targets": ["stacey"], "space": false, "topic": "corruption", "choice": "Give Stacey the ledger.", "any": false, "requires": [{"type": "item", "id": "bk_ynglingledger", "count": 1}], "hint": "Take Yngling Half-Troll's ledger from the manor basement to Stacey.", "confidence": 3}
+
+tg_withershins:
+  start:
+    why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_badgandosa >= 100."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["aengoth"], "space": false, "topic": "Withershins", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_badgandosa", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Aengoth the Jeweler about \"Withershins\".", "confidence": 2}
+      - {"next": 100, "action": "bring", "targets": ["aengoth"], "space": false, "topic": "Withershins", "choice": "Yes, here it is", "any": false, "requires": [{"type": "item", "id": "bookskill_restoration1", "count": 1}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Give Withershins to Aengoth the Jeweler (ask about \"Withershins\") (choose: \"Yes, here it is\").", "confidence": 1}

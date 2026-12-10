@@ -1,0 +1,186 @@
+# Imperial Cult / Imperial Legion / Blades review ledger (later entries win)
+- quests: ["blades_*", "ic0_*", "ic_guide", "ic1_*", "ic2_*", "ic3_*", "ic4_*", "ic5_*", "ic6_*", "ic7_*", "ic8_*", "ic_8_*", "ic9_*", "ic10_*", "ic11_*", "ic12_*", "ic13_*", "ic15_*", "ic16_*", "ic17_*", "ic18_*", "ic19_*", "ic24_*", "ic25_*", "ic26_*", "ic27_*", "ic28_*", "ic30_*", "il_*"]
+  verdict: correct
+  evidence: "data-only"
+  note: "data comparison only; quests listed below were also compared to UESP"
+- quests: [ic0_imperialcult]
+  verdict: correct
+  evidence: "UESP Morrowind:Imperial Cult"
+  note: "join: five priests or any Adept+ member, 50 gold, Ygfa free after Silver Bowl; start overridden"
+- quests: [ic_guide]
+  verdict: correct
+  evidence: "UESP Morrowind:Imperial Cult"
+- quests: [ic1_marshmerrow, ic1_marshmerrow_not]
+  verdict: correct
+  evidence: "UESP Morrowind:Gathering Marshmerrow"
+- quests: [ic2_muck, ic2_muck_not]
+  verdict: correct
+  evidence: "UESP Morrowind:Gathering Muck"
+- quests: [ic3_willow, ic3_willow_not]
+  verdict: correct
+  evidence: "UESP Morrowind:Gathering Willow Anther"
+- quests: [ic4_scrib, ic4_scrib_a, ic4_scrib_not]
+  verdict: correct
+  evidence: "UESP Morrowind:Gathering Scrib Jelly"
+- quests: [ic5_corkbulb, ic5_corkbulb_not]
+  verdict: correct
+  evidence: "UESP Morrowind:Gathering Corkbulb Root"
+- quests: [ic6_rat, ic6_rat_not]
+  verdict: correct
+  evidence: "UESP Morrowind:Gathering Rat Meat"
+- quests: [ic7_netch, ic7_netch_not]
+  verdict: correct
+  evidence: "UESP Morrowind:Gathering Netch Leather"
+- quests: [ic_8_nord_alms, ic_8_nord_alms_not, ic8_heidmir, ic8_briring, ic8_bedraflod, ic8_ingokning, ic8_eiruki]
+  verdict: correct
+  evidence: "UESP Morrowind:Alms from the Skyrim Mission"
+  note: "gold now type gold"
+- quests: [ic9_argonian_alms, ic9_argonian_not, ic9_slave_hiding]
+  verdict: correct
+  evidence: "UESP Morrowind:Alms from the Argonian Mission"
+  note: "gold now type gold"
+- quests: [ic10_*]
+  verdict: correct
+  evidence: "UESP Morrowind:Buckmoth Alms"
+  note: "gold now type gold; per-donor journals gate donor objectives"
+- quests: [ic11_*]
+  verdict: correct
+  evidence: "UESP Morrowind:Shirt and Vest for Harvest's End"
+- quests: [ic12_banor, ic12_bacola, ic12_benunius, ic12_dulnea, ic12_dinner]
+  verdict: correct
+  evidence: "UESP Morrowind:Brandy for the Fundraising Dinner"
+- quests: [ic13_*]
+  verdict: correct
+  evidence: "UESP Morrowind:Donation from Cunius Pelelius"
+  note: "stages 1/10/15 reworked: slave testimony or Secret Caldera Ledger, then confront; 500 gold is type gold"
+- quests: [ic14_*]
+  verdict: correct
+  evidence: "UESP Morrowind:Pledge from Canctunian Ponius"
+- quests: [ic15_*]
+  verdict: correct
+  evidence: "UESP Morrowind:Missing Limeware"
+- quests: [ic16_*]
+  verdict: correct
+  evidence: "UESP Morrowind:The Haunting"
+- quests: [ic17_*]
+  verdict: correct
+  evidence: "UESP Morrowind:Thelsa Dral the Witch"
+- quests: [ic18_*]
+  verdict: correct
+  evidence: "UESP Morrowind:The Silver Staff of Shaming"
+- quests: [ic19_*]
+  verdict: correct
+  evidence: "UESP Morrowind:Restless Spirit"
+- quests: [ic25_*]
+  verdict: correct
+  evidence: "UESP Morrowind:Ring in Darkness"
+- quests: [ic26_*]
+  verdict: correct
+  evidence: "UESP Morrowind:Boots of the Apostle"
+- quests: [ic27_oracle, ic27_oracle_a]
+  verdict: correct
+  evidence: "UESP Morrowind:Ice Blade of the Monarch"
+- quests: [ic28_urjorad]
+  verdict: correct
+  evidence: "UESP Morrowind:The Scroll of Fiercely Roasting"
+  note: "stage 1 now carries bring-scroll (50) and optional kill route (55)"
+- quests: [ic29_crusher]
+  verdict: correct
+  evidence: "UESP Morrowind:Skull-Crusher"
+- quests: [ic30_imperial_veteran]
+  verdict: correct
+  evidence: "UESP Morrowind:A Lucky Coin"
+  note: "start newly gated on Wraithguard from Vivec (b8_meetvivec 50)"
+- quests: [il_widowland]
+  verdict: correct
+  evidence: "UESP Morrowind:Widow Vabdas' Deed"
+- quests: [il_gnisisblight]
+  verdict: correct
+  evidence: "UESP Morrowind:Gnisis Eggmine (quest)"
+- quests: [il_rescuepilgrim]
+  verdict: correct
+  evidence: "UESP Morrowind:Rescue Madura Seran"
+  note: "payment 500 gold is type gold, listed first"
+- quests: [il_rescueragash]
+  verdict: correct
+  evidence: "UESP Morrowind:Rescue Ragash gra-Shuzgub"
+- quests: [il_talostreason]
+  verdict: correct
+  evidence: "UESP Morrowind:Talos Cult Conspiracy"
+- quests: [il_smuggler]
+  verdict: correct
+  evidence: "UESP Morrowind:Dwemer Artifacts at Drinar Varyon's Place"
+- quests: [il_rescueknight]
+  verdict: correct
+  evidence: "UESP Morrowind:Rescue Joncis Dalomax"
+- quests: [il_maidentoken]
+  verdict: correct
+  evidence: "UESP Morrowind:Maiden's Token"
+- quests: [il_scrapmetal]
+  verdict: correct
+  evidence: "UESP Morrowind:Scrap Metal (quest)"
+- quests: [il_rescuehermit]
+  verdict: correct
+  evidence: "UESP Morrowind:Rescue Jocien Ancois"
+- quests: [il_damsel]
+  verdict: correct
+  evidence: "UESP Morrowind:Rescue Dandsa"
+- quests: [il_giantnetch]
+  verdict: correct
+  evidence: "UESP Morrowind:Breeding Netch"
+  note: "kill-first objective; netch can be killed before the quest"
+- quests: [il_necromancer]
+  verdict: correct
+  evidence: "UESP Morrowind:Sorkvild the Raven (quest)"
+  note: "kill-first objective"
+- quests: [il_courtesy]
+  verdict: correct
+  evidence: "UESP Morrowind:Courtesy"
+- quests: [il_traitorwarrior]
+  verdict: correct
+  evidence: "UESP Morrowind:Honthjolf is a Traitor"
+  note: "kill-first objective"
+- quests: [il_falseordinator]
+  verdict: correct
+  evidence: "UESP Morrowind:Suryn Athones' Slanders"
+  note: "kill-first objective"
+- quests: [il_protectentius]
+  verdict: correct
+  evidence: "UESP Morrowind:Saprius Entius (quest)"
+- quests: [il_knightshield]
+  verdict: correct
+  evidence: "UESP Morrowind:Lord's Mail (quest)"
+  note: "rank 1s agree with walkthrough (Lord's Mail from Furius Acilius, then Chrysamere from Draramu Hloran in Abanabi)"
+- quests: [il_grandmaster]
+  verdict: correct
+  evidence: "UESP Morrowind:Grandmaster Duel"
+  note: "start gated on rank Knight of the Garland and il_knightshield finished; was unresolved"
+- quests: [blades_elone, blades_elone2, blades_gildan, blades_gildan2, blades_nine_toes, blades_nine_toes2, blades_rithleen, blades_rithleen2, blades_sjorvar, blades_sjorvar2, blades_surane, blades_surane2, blades_tyermaillin, blades_tyermaillin2]
+  verdict: correct
+  evidence: "UESP Morrowind:Blades Trainers"
+  note: "Level 5 or lower, Blades member, ask about 'Blades Trainers'; not a real quest"
+- quests: [ic0_maran_token, ic0_stendarr_token, ic0_akatosh_token, ic0_septim_token, ic24_oraclequest]
+  verdict: correct
+  evidence: "data-only"
+  note: "token quests and Oracle quest are not on a UESP quest page of their own (only rank rewards in Morrowind:Imperial Cult); rank requirement from data pc_rank; UESP lists Layman for Synnolian/Iulus/Kaye quests, Acolyte for Lalatia's"
+- quests: [il_blueprints]
+  verdict: unresolved
+  evidence: "UESP Morrowind:Unfinished Quests"
+  note: "cut content: UESP confirms the quest is unobtainable (journal set so you never get it)"
+- quests: [il_taxesbaladas]
+  verdict: unresolved
+  evidence: "UESP Morrowind:Unfinished Quests"
+  note: "cut content: no setter; UESP confirms it is unused"
+- quests: [ic10_manis, ic14_mossanon, il_traitorcoven]
+  verdict: unresolved
+  evidence: "data-only"
+  note: "no setter (cut)"
+- quests: [ic12_dinner_not]
+  verdict: unresolved
+  evidence: "data-only"
+  note: "set to 1 by Iulus Truptor but the journal has only stage 0 (no entry text); hidden failure flag, nothing to guide"
+- quests: [ic14_demand, ic14_promise]
+  stages: [1]
+  verdict: unresolved
+  evidence: "UESP Morrowind:Pledge from Canctunian Ponius"
+  note: "retry after a failed demand/promise depends on Speechcraft, Level, Personality, Reputation and disposition checks that cannot be expressed"

@@ -1,0 +1,380 @@
+# Verdicts for fg_/mg_/tg_ (agent: guilds). 'correct' = rank-1 compared with the UESP page and dialogue data (after overrides in quests.d/guilds.yaml).
+- quests: [fg_alofsfarm]
+  evidence: "UESP Morrowind:Alof and the Orcs"
+  verdict: correct
+- quests: [fg_beneranbounty]
+  evidence: "UESP Morrowind:Beneran's Bounty"
+  verdict: correct
+- quests: [fg_bigbosses]
+  evidence: "UESP Morrowind:Kill the Master Thief"
+  verdict: correct
+- quests: [fg_corprusstalker]
+  evidence: "UESP Morrowind:Berwen's Stalker"
+  verdict: correct
+- quests: [fg_debtorc]
+  evidence: "UESP Morrowind:Juicedaw Ring"
+  verdict: correct
+- quests: [fg_debtstoine]
+  evidence: "UESP Morrowind:Lirielle's Debt"
+  verdict: correct
+- quests: [fg_debtstoine]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [fg_deseledebt]
+  evidence: "UESP Morrowind:Desele's Debt"
+  verdict: correct
+- quests: [fg_dissaplamine]
+  evidence: "UESP Morrowind:The Dissapla Mine"
+  verdict: correct
+- quests: [fg_duniraisupply]
+  evidence: "UESP Morrowind:Sujamma to Dunirai"
+  verdict: correct
+- quests: [fg_egg_poachers]
+  evidence: "UESP Morrowind:The Egg Poachers"
+  verdict: correct
+- quests: [fg_elithpalsupply]
+  evidence: "UESP Morrowind:Flin for Elith-Pal"
+  verdict: correct
+- quests: [fg_engaerbounty]
+  evidence: "UESP Morrowind:Engaer's Bounty"
+  verdict: correct
+- quests: [fg_findpudai]
+  evidence: "UESP Morrowind:The Pudai Eggmine"
+  verdict: correct
+- quests: [fg_hungerloose]
+  evidence: "UESP Morrowind:Hunger in the Sarano Tomb"
+  verdict: correct
+- quests: [fg_khajiitbounty]
+  evidence: "UESP Morrowind:Dro'Sakhar's Bounty"
+  verdict: correct
+- quests: [fg_khajiitbounty]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [fg_killbosses]
+  evidence: "UESP Morrowind:Remove the Heads of the Thieves Guild"
+  verdict: correct
+- quests: [fg_killcronies]
+  evidence: "UESP Morrowind:Remove Sjoring's Supporters"
+  verdict: correct
+- quests: [fg_killhardheart]
+  evidence: "UESP Morrowind:Kill Hard-Heart (Fighters Guild)"
+  verdict: correct
+- quests: [fg_nchurdamz]
+  evidence: "UESP Morrowind:Battle at Nchurdamz"
+  verdict: correct
+- quests: [fg_nchurdamz]
+  stages: [23, 55]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [fg_orcbounty]
+  evidence: "UESP Morrowind:Gra-Bol's Bounty"
+  verdict: correct
+- quests: [fg_rathunt]
+  evidence: "UESP Morrowind:Exterminator"
+  verdict: correct
+- quests: [fg_sanit]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [fg_silencemagistrate]
+  evidence: "UESP Morrowind:Alleius' Bounty"
+  verdict: correct
+- quests: [fg_silencetaxgirl]
+  evidence: "UESP Morrowind:Vandacia's Bounty"
+  verdict: correct
+- quests: [fg_sottilde]
+  evidence: "UESP Morrowind:The Code Book"
+  verdict: correct
+- quests: [fg_sottilde]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [fg_suranbandits]
+  evidence: "UESP Morrowind:Bandits in Suran"
+  verdict: correct
+- quests: [fg_telasero]
+  evidence: "UESP Morrowind:Sondaale"
+  verdict: correct
+- quests: [fg_telvanni_agents]
+  evidence: "UESP Morrowind:The Telvanni Agents"
+  verdict: correct
+- quests: [fg_tenimbounty]
+  evidence: "UESP Morrowind:Tenim's Bounty"
+  verdict: correct
+- quests: [fg_tenimbounty]
+  stages: [40]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [fg_tonguetoad]
+  evidence: "UESP Morrowind:Silence Tongue-Toad"
+  verdict: correct
+- quests: [fg_tonguetoad]
+  stages: [50]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [fg_vas]
+  evidence: "UESP Morrowind:The Necromancer of Vas"
+  verdict: correct
+- quests: [fg_verethigang]
+  evidence: "UESP Morrowind:The Verethi Gang"
+  verdict: correct
+- quests: [mg_advancement]
+  evidence: "UESP Morrowind:A Wizard's Staff"
+  verdict: correct
+- quests: [mg_apprentice]
+  evidence: "UESP Morrowind:Huleen's Hut"
+  verdict: correct
+- quests: [mg_bcshrooms]
+  evidence: "UESP Morrowind:Four Types of Mushrooms"
+  verdict: correct
+- quests: [mg_bethamez]
+  evidence: "UESP Morrowind:Bethamez"
+  verdict: correct
+- quests: [mg_bowl]
+  evidence: "UESP Morrowind:Ceramic Bowl"
+  verdict: correct
+- quests: [mg_dwarves]
+  evidence: "UESP Morrowind:Mystery of the Dwarves"
+  verdict: correct
+- quests: [mg_escortscholar1]
+  evidence: "UESP Morrowind:Escort Tenyeminwe"
+  verdict: correct
+- quests: [mg_escortscholar1]
+  stages: [50]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [mg_escortscholar2]
+  evidence: "UESP Morrowind:Escort Itermerel"
+  verdict: correct
+- quests: [mg_excavation]
+  evidence: "UESP Morrowind:Nchuleftingth Expedition"
+  verdict: correct
+- quests: [mg_excavation]
+  stages: [110]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [mg_flowers]
+  evidence: "UESP Morrowind:Four Types of Flowers"
+  verdict: correct
+- quests: [mg_guildmaster]
+  evidence: "UESP Morrowind:Arch-Mage"
+  verdict: correct
+- quests: [mg_joinus]
+  evidence: "UESP Morrowind:Recruit or Kill Llarar Bereloth"
+  verdict: correct
+- quests: [mg_killnecro1]
+  evidence: "UESP Morrowind:Kill Necromancer Telura Ulver"
+  verdict: correct
+- quests: [mg_killnecro1]
+  stages: [50]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [mg_killnecro2]
+  evidence: "UESP Morrowind:Kill Necromancer Tashpi Ashibael"
+  verdict: correct
+- quests: [mg_killtelvanni]
+  evidence: "UESP Morrowind:Kill the Telvanni Councilors"
+  verdict: correct
+- quests: [mg_mzuleft]
+  evidence: "UESP Morrowind:Scarab Plans in Mzuleft"
+  verdict: correct
+- quests: [mg_nchuleftbook]
+  evidence: "UESP Morrowind:Chronicles of Nchuleft"
+  verdict: correct
+- quests: [mg_nchuleftbook]
+  stages: [20, 30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [mg_paydues]
+  evidence: "UESP Morrowind:Manwe's Dues"
+  verdict: correct
+- quests: [mg_paydues]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [mg_potion]
+  evidence: "UESP Morrowind:A Potion from Skink-in-Tree's-Shade"
+  verdict: correct
+- quests: [mg_returnbook]
+  evidence: "UESP Morrowind:Return Chimarvamidium"
+  verdict: correct
+- quests: [mg_sabotage]
+  evidence: "UESP Morrowind:Fake Soul Gem"
+  verdict: correct
+- quests: [mg_science]
+  evidence: "UESP Morrowind:Dwemer Tube from Arkngthunch-Sturdumz"
+  verdict: correct
+- quests: [mg_sharn_necro]
+  evidence: "UESP Morrowind:I'm NOT a Necromancer!"
+  verdict: correct
+- quests: [mg_soulgem2]
+  evidence: "UESP Morrowind:Soul of an Ash Ghoul"
+  verdict: correct
+- quests: [mg_spycatch]
+  evidence: "UESP Morrowind:Catch a Spy"
+  verdict: correct
+- quests: [mg_spycatch]
+  stages: [35, 50, 60, 70]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [mg_staffmagnus]
+  evidence: "UESP Morrowind:The Staff of Magnus"
+  verdict: correct
+- quests: [mg_stealbook]
+  evidence: "UESP Morrowind:Steal Chimarvamidium"
+  verdict: correct
+- quests: [mg_stolenreport]
+  evidence: "UESP Morrowind:Stolen Reports"
+  verdict: correct
+- quests: [mg_stopcompetition]
+  evidence: "UESP Morrowind:Unsanctioned Training"
+  verdict: correct
+- quests: [mg_telvanni]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [mg_vampirecure]
+  evidence: "UESP Morrowind:Galur Rithari's Papers"
+  verdict: correct
+- quests: [mg_vampvol2]
+  evidence: "UESP Morrowind:Vampires of Vvardenfell, Vol II"
+  verdict: correct
+- quests: [mg_vampvol2]
+  stages: [30, 50]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [mg_warlocksring]
+  evidence: "UESP Morrowind:Warlock's Ring"
+  verdict: correct
+- quests: [mg_wisewoman]
+  evidence: "UESP Morrowind:Meeting with a Wise Woman"
+  verdict: correct
+- quests: [tg_aldruhndefenses]
+  evidence: "UESP Morrowind:Retrieve the Scrap Metal"
+  verdict: correct
+- quests: [tg_badgandosa]
+  evidence: "UESP Morrowind:Naughty Gandosa"
+  verdict: correct
+- quests: [tg_balmoradefenses]
+  evidence: "UESP Morrowind:Master of Security"
+  verdict: correct
+- quests: [tg_bitterbribe]
+  evidence: "UESP Morrowind:The Bitter Cup"
+  verdict: correct
+- quests: [tg_brotherbragor]
+  evidence: "UESP Morrowind:Free New-Shoes Bragor"
+  verdict: correct
+- quests: [tg_brotherthief]
+  evidence: "UESP Morrowind:Find Brother Nads"
+  verdict: correct
+- quests: [tg_brotherthief]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [tg_cookbookalchemy]
+  evidence: "UESP Morrowind:Potion Recipe"
+  verdict: correct
+- quests: [tg_dartsjudgement]
+  evidence: "UESP Morrowind:The Darts of Judgement"
+  verdict: correct
+- quests: [tg_diamonds]
+  evidence: "UESP Morrowind:Diamonds for Habasi"
+  verdict: correct
+- quests: [tg_ebonystaff]
+  evidence: "UESP Morrowind:Felen's Ebony Staff"
+  verdict: correct
+- quests: [tg_enemyparley]
+  evidence: "UESP Morrowind:Speak With Percius"
+  verdict: correct
+- quests: [tg_grandmasterretort]
+  evidence: "UESP Morrowind:The Grandmaster's Retort"
+  verdict: correct
+- quests: [tg_hostage]
+  evidence: "UESP Morrowind:Hrundi's Lover"
+  verdict: correct
+- quests: [tg_killhardheart]
+  evidence: "UESP Morrowind:Kill Hard-Heart (Thieves Guild)"
+  verdict: correct
+- quests: [tg_killienith]
+  evidence: "UESP Morrowind:The Brothers Ienith"
+  verdict: correct
+- quests: [tg_lootaldruhnmg]
+  evidence: "UESP Morrowind:Loot the Mages Guild"
+  verdict: correct
+- quests: [tg_manorkey]
+  evidence: "UESP Morrowind:Nerano Manor Key"
+  verdict: correct
+- quests: [tg_manorkey]
+  stages: [50]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [tg_masterhelm]
+  evidence: "UESP Morrowind:Redoran Master Helm"
+  verdict: correct
+- quests: [tg_missionreport]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [tg_overduepayments]
+  evidence: "UESP Morrowind:Ra'Zhid's Dwemer Artifacts"
+  verdict: correct
+- quests: [tg_overduepayments]
+  stages: [30]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [tg_redorancookbook]
+  evidence: "UESP Morrowind:Redoran Cookbook"
+  verdict: correct
+- quests: [tg_sadrithmoradefenses]
+  evidence: "UESP Morrowind:Wizard For Hire"
+  verdict: correct
+- quests: [tg_ss_churchpolice]
+  evidence: "UESP Morrowind:The Dwemer Goblet"
+  verdict: correct
+- quests: [tg_ss_enamor]
+  evidence: "UESP Morrowind:Enamor"
+  verdict: correct
+- quests: [tg_ss_generosity1]
+  evidence: "UESP Morrowind:The Hlervu Locket"
+  verdict: correct
+- quests: [tg_ss_generosity2]
+  evidence: "UESP Morrowind:Land Deed"
+  verdict: correct
+- quests: [tg_ss_greedyslaver]
+  evidence: "UESP Morrowind:Brallion's Ring"
+  verdict: correct
+- quests: [tg_ss_greedyslaver]
+  stages: [20]
+  evidence: "data-only"
+  verdict: unresolved
+  note: "no setter (cut)"
+- quests: [tg_ss_plutocrats]
+  evidence: "UESP Morrowind:Books for Vala"
+  verdict: correct
+- quests: [tg_ss_yngling]
+  evidence: "UESP Morrowind:Yngling's Ledger"
+  verdict: correct
+- quests: [tg_vintagebrandy]
+  evidence: "UESP Morrowind:The Vintage Brandy"
+  verdict: correct
+- quests: [tg_withershins]
+  evidence: "UESP Morrowind:Withershins"
+  verdict: correct

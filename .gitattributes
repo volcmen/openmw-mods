@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.tga binary
+*.dds binary
+# Generated per-locale quest data: collapse in diffs, exclude from language stats
+*/mod/scripts/*/data/** linguist-generated=true -diff
