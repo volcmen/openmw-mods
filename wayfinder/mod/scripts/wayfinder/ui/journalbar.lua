@@ -95,10 +95,10 @@ function JB.show(opts)
   local tOpen = tr('journal_btn_quests')
   local showHere = opts.showHere ~= false
   local tHere = showHere and tr('journal_btn_here') or nil
-  local bh = LH + 12
-  local gap = 8
-  local wOpen = Measure.width(tOpen, FS) + 32
-  local wHere = tHere and (Measure.width(tHere, FS) + 32) or 0
+  local bh = LH + 14
+  local gap = 10
+  local wOpen = Measure.width(tOpen, FS) + 36
+  local wHere = tHere and (Measure.width(tHere, FS) + 36) or 0
   local totalW = wOpen + (tHere and (gap + wHere) or 0)
   local children = {
     makeBtn(C, tOpen, 0, wOpen, bh, function()
@@ -118,7 +118,7 @@ function JB.show(opts)
     props = {
       relativePosition = v2(0.5, 0),
       anchor = v2(0.5, 0),
-      position = v2(0, 10),
+      position = v2(0, 22),
       size = v2(totalW, bh),
     },
     content = ui.content(children),

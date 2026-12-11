@@ -50,6 +50,11 @@ CI runs the same on every push.
 (`testcfg/openmw.cfg`, `testcfg/cfg_ru/`) hold local paths and are not committed — create them with your own `data=` lines plus
 `data=".../wayfinder/mod"`, `data=".../wayfinder/testcfg/data"` and `content=wayfinder_test.omwscripts`.
 
+For non-keyboard tests, use a fresh test profile and set `testcfg/data/scripts/wayfinder/debug_on.lua` to
+`return require('scripts.wayfinder.dbg_s')`. Run `sh testcfg/run.sh 30` and check the log for `scenario S complete`,
+no `FAIL:` lines and no script errors. For manual clicks, use `scripts.wayfinder.dbg_seed` instead to start two quests.
+Restore `return nil` after testing.
+
 ## Release
 
 From the repository root:

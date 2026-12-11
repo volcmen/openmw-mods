@@ -1,5 +1,6 @@
 -- Scenario S: non-keyboard triggers (Wayfinder's Guide spell, Journal bar / replacement, Settings quick actions).
 local L = require('scripts.wayfinder.dbg_lib')
+local beforeQuest
 local function check(c, cond, msg)
   c.log((cond and 'PASS: ' or 'FAIL: ') .. msg)
 end
@@ -54,13 +55,12 @@ return { steps = {
   { at = 8.4, name = 'verify replace toggled closed & test Settings quick actions', run = function(c)
       check(c, not c.QuestLog.isOpen(), 'pressing Journal again closed QuestLog')
       check(c, c.I.UI.getMode() == nil, 'UI mode returned to gameplay (nil)')
-      local before = c.state.selected
+      beforeQuest = c.state.selected
       c.actionSection:set('actNextQuest', (tonumber(c.actionSection:get('actNextQuest')) or 0) + 1)
       c.actionSection:set('actOpenHere', (tonumber(c.actionSection:get('actOpenHere')) or 0) + 1)
-      c._beforeQuest = before
     end },
   { at = 9.2, name = 'verify Settings quick actions & Reset safety', run = function(c)
-      check(c, c.state.selected ~= c._beforeQuest, 'actNextQuest switched active quest')
+      check(c, beforeQuest and c.state.selected and c.state.selected ~= beforeQuest, 'actNextQuest switched active quest')
       check(c, c.QuestLog.isOpen(), 'actOpenHere opened QuestLog')
       local info = c.QuestLog.debugInfo()
       c.log('QuestLog info: ' .. info)
@@ -75,6 +75,21 @@ return { steps = {
   { at = 9.9, name = 'verify Reset did not trigger & restore defaults', run = function(c)
       check(c, not c.QuestLog.isOpen(), 'Settings Reset to 0 did not reopen QuestLog')
       c.storage.playerSection('SettingsWayfinderBehavior'):set('journalMode', 'journal_button')
+      c.I.UI.addMode('MainMenu')
+    end },
+  { at = 10.5, name = 'request quest window while paused', run = function(c)
+      check(c, c.core.isWorldPaused(), 'menu paused the world')
+      c.actionSection:set('actOpenLog', 1)
+    end },
+  { at = 11.2, name = 'verify deferred open and reverse cycle', run = function(c)
+      check(c, c.QuestLog.isOpen() and c.I.UI.getMode() == 'Interface', 'quest window replaced pause menu')
+      check(c, not c.triggerState.pendingOpen, 'deferred request consumed')
+      c.QuestLog.close()
+      c.actionSection:set('actPrevQuest', 1)
+    end },
+  { at = 11.9, name = 'verify previous quest and no reopen', run = function(c)
+      check(c, beforeQuest and c.state.selected == beforeQuest, 'previous quest restored selection')
+      check(c, not c.QuestLog.isOpen(), 'deferred request did not repeat')
       c.log('scenario S complete')
       c.core.quit()
     end },

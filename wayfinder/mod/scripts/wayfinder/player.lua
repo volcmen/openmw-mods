@@ -712,9 +712,10 @@ end
 
 actionSection:subscribe(async:callback(function()
   guarded('settings actions', function()
+    local paused = core.isWorldPaused()
     for _, act in ipairs(triggerState:pollActions(actionSection:asTable())) do
-      dbg('settings action: ' .. tostring(act))
-      runTriggerAction(act)
+      dbg('settings action: ' .. tostring(act) .. ' (paused=' .. tostring(paused) .. ')')
+      runTriggerAction(triggerState:onMenuAction(act, paused))
     end
   end)
 end))
@@ -894,6 +895,11 @@ local function tick()
   if not hudBuilt then
     hudBuilt = true
     guarded('hud create', Hud.create)
+  end
+  local deferred = triggerState.pendingOpen and triggerState:flushPendingOpen(core.isWorldPaused())
+  if deferred then
+    dbg('flushing deferred settings open: ' .. deferred)
+    runTriggerAction(deferred)
   end
   if now - lastSync > 3 then resync(now, 'periodic') end
   checkEncoding(now)

@@ -7,7 +7,7 @@ All notable changes to Wayfinder. Format: [Keep a Changelog](https://keepachange
 ### Added
 - Non-keyboard triggers for Android, touch screens and gamepads:
   - *Wayfinder's Guide* spell (0 magicka, 100 % success, assignable to Quick Keys) to open the quest window or "Quests here".
-  - **Quick actions** buttons at the top of *Options → Scripts → Wayfinder* (open quest window, open "Quests here", next/previous active quest).
+  - **Quick actions** in *Options → Scripts → Wayfinder*. Open the quest window or "Quests here" directly, or cycle active quests without closing Options.
   - Built-in Journal integration: **Wayfinder** and **Quests here** buttons above the paper journal, or an option to open Wayfinder directly when pressing the Journal button.
   - Footer **Close** button in the quest window for easier touch navigation.
 

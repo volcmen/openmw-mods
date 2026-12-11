@@ -34,6 +34,18 @@ trEmpty:seedActions(nil)
 H.eq(#trEmpty:pollActions(nil), 0, 'nil poll tolerated')
 H.eq(#trEmpty:pollActions({ actOpenLog = 'garbage' }), 0, 'non-numeric value ignored')
 
+-- deferred Settings-menu window open while MainMenu/Options has the world paused
+local trDef = Triggers.new()
+H.eq(trDef:onMenuAction('openLog', true), 'closeAll', 'dismiss Options before opening')
+H.eq(trDef:onMenuAction('openHere', true), 'closeAll', 'replace pending request')
+H.eq(trDef:onMenuAction('nextQuest', true), 'nextQuest', 'cycle without closing Options')
+H.eq(trDef:flushPendingOpen(true), nil, 'still paused')
+H.eq(trDef:flushPendingOpen(false), 'openHere', 'last request wins')
+H.eq(trDef:flushPendingOpen(false), nil, 'only opens once')
+trDef:onMenuAction('openHere', true)
+H.eq(trDef:onMenuAction('openLog', false), 'openLog', 'immediate when unpaused')
+H.eq(trDef:flushPendingOpen(false), nil, 'immediate dispatch clears older requests')
+
 -- 2. Wayfinder's Guide zero-cost spell -------------------------------------------------------------------------
 H.eq(Triggers.wantGuideSpell('guide_quests'), true, 'want spell in quests mode')
 H.eq(Triggers.wantGuideSpell('guide_here'), true, 'want spell in here mode')
