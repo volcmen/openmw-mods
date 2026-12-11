@@ -19,8 +19,10 @@ local Nav = require('scripts.wayfinder.logic.nav')
 local Path = require('scripts.wayfinder.logic.path')
 local PathMode = require('scripts.wayfinder.logic.pathmode')
 local Compass = require('scripts.wayfinder.logic.compass')
+local Triggers = require('scripts.wayfinder.logic.triggers')
 local Hud = require('scripts.wayfinder.ui.hud')
 local QuestLog = require('scripts.wayfinder.ui.questlog')
+local JournalBar = require('scripts.wayfinder.ui.journalbar')
 
 local L10N = 'Wayfinder'
 local I18n = require('scripts.wayfinder.logic.i18n')
@@ -65,6 +67,7 @@ end
 
 local v3 = util.vector3
 local SPELL_ID = 'wayfinders_sight'
+local GUIDE_SPELL_ID = 'wayfinders_guide'
 
 -- ------------------------------------------------------------------ logging / guards
 local debugFlag = false
@@ -94,6 +97,7 @@ local function guarded(name, fn, ...)
 end
 
 -- ------------------------------------------------------------------ settings
+local GROUP_ACTIONS = 'SettingsWayfinderActions'
 local GROUP_DISPLAY, GROUP_BEHAVIOR, GROUP_CONTROLS = 'SettingsWayfinderDisplay', 'SettingsWayfinderBehavior', 'SettingsWayfinderControls'
 
 local function boolSetting(key, default)
@@ -109,14 +113,26 @@ local TRIGGERS = {
 }
 
 local DEFAULTS = {
-  enableCompass = true, enableMarker = true, pathMode = 'spell', giveSpell = true, showSecondary = true, compassWidth = 45,
+  enableCompass = true, enableMarker = true, pathMode = 'spell', giveSpell = true, giveGuideSpell = 'guide_quests',
+  journalMode = 'journal_button', showSecondary = true, compassWidth = 45,
   distanceUnits = 'meters', language = 'auto', dataLanguage = 'auto', autoSwitch = true, allowTravel = true, allowTeleport = true, debug = false, notifyHere = true,
 }
 
 guarded('register settings', function()
   I.Settings.registerPage({ key = 'Wayfinder', l10n = L10N, name = 'page_name', description = 'page_desc' })
+  local actionSettings = {}
+  for _, a in ipairs(Triggers.ACTIONS) do
+    actionSettings[#actionSettings + 1] = {
+      key = a.key, renderer = 'wayfinderAction', name = a.key, description = a.key .. '_desc',
+      default = 0, argument = { l10n = L10N, label = a.label },
+    }
+  end
   I.Settings.registerGroup({
-    key = GROUP_DISPLAY, page = 'Wayfinder', l10n = L10N, name = 'group_display', permanentStorage = true, order = 0,
+    key = GROUP_ACTIONS, page = 'Wayfinder', l10n = L10N, name = 'group_actions', description = 'group_actions_desc',
+    permanentStorage = true, order = 0, settings = actionSettings,
+  })
+  I.Settings.registerGroup({
+    key = GROUP_DISPLAY, page = 'Wayfinder', l10n = L10N, name = 'group_display', permanentStorage = true, order = 1,
     settings = {
       { key = 'language', renderer = 'select', name = 'language', description = 'language_desc',
         default = DEFAULTS.language, argument = { l10n = L10N, items = { 'auto', 'en', 'ru' } } },
@@ -138,10 +154,14 @@ guarded('register settings', function()
     },
   })
   I.Settings.registerGroup({
-    key = GROUP_BEHAVIOR, page = 'Wayfinder', l10n = L10N, name = 'group_behavior', permanentStorage = true, order = 1,
+    key = GROUP_BEHAVIOR, page = 'Wayfinder', l10n = L10N, name = 'group_behavior', permanentStorage = true, order = 2,
     settings = {
       boolSetting('autoSwitch', DEFAULTS.autoSwitch),
       boolSetting('giveSpell', DEFAULTS.giveSpell),
+      { key = 'giveGuideSpell', renderer = 'select', name = 'giveGuideSpell', description = 'giveGuideSpell_desc',
+        default = DEFAULTS.giveGuideSpell, argument = { l10n = L10N, items = { 'guide_quests', 'guide_here', 'guide_off' } } },
+      { key = 'journalMode', renderer = 'select', name = 'journalMode', description = 'journalMode_desc',
+        default = DEFAULTS.journalMode, argument = { l10n = L10N, items = { 'journal_button', 'journal_replace', 'journal_here', 'journal_off' } } },
       boolSetting('allowTravel', DEFAULTS.allowTravel),
       boolSetting('allowTeleport', DEFAULTS.allowTeleport),
       boolSetting('notifyHere', DEFAULTS.notifyHere),
@@ -156,7 +176,7 @@ guarded('register settings', function()
     }
   end
   I.Settings.registerGroup({
-    key = GROUP_CONTROLS, page = 'Wayfinder', l10n = L10N, name = 'group_controls', permanentStorage = true, order = 2,
+    key = GROUP_CONTROLS, page = 'Wayfinder', l10n = L10N, name = 'group_controls', permanentStorage = true, order = 3,
     settings = controls,
   })
 end)
@@ -165,8 +185,14 @@ local sections = {
   [GROUP_DISPLAY] = storage.playerSection(GROUP_DISPLAY),
   [GROUP_BEHAVIOR] = storage.playerSection(GROUP_BEHAVIOR),
 }
+local actionSection = storage.playerSection(GROUP_ACTIONS)
+local triggerState = Triggers.new()
+pcall(function() triggerState:seedActions(actionSection:asTable()) end)
+
 local cfg = {}
 local settingsRev = 0
+local lastGive = -100
+local syncJournalBar -- forward declaration
 local function loadSettings()
   for k, default in pairs(DEFAULTS) do
     local v
@@ -179,6 +205,8 @@ local function loadSettings()
   end
   if cfg.debug then debugFlag = true end
   I18n.configure(cfg.language, chooseData(cfg.dataLanguage).locale)
+  lastGive = -100
+  if syncJournalBar then syncJournalBar() end
 end
 loadSettings()
 for _, sec in pairs(sections) do
@@ -510,14 +538,31 @@ end
 -- ------------------------------------------------------------------ "quests here" announcement
 local areaTrack = { current = nil, pending = nil, since = 0, ready = false, announced = {}, polled = -100 }
 
+local CONTROLLER_NAMES = {
+  [input.CONTROLLER_BUTTON.A] = 'A', [input.CONTROLLER_BUTTON.B] = 'B',
+  [input.CONTROLLER_BUTTON.X] = 'X', [input.CONTROLLER_BUTTON.Y] = 'Y',
+  [input.CONTROLLER_BUTTON.Back] = 'Back', [input.CONTROLLER_BUTTON.Guide] = 'Guide',
+  [input.CONTROLLER_BUTTON.Start] = 'Start', [input.CONTROLLER_BUTTON.LeftStick] = 'L3',
+  [input.CONTROLLER_BUTTON.RightStick] = 'R3', [input.CONTROLLER_BUTTON.LeftShoulder] = 'LB',
+  [input.CONTROLLER_BUTTON.RightShoulder] = 'RB', [input.CONTROLLER_BUTTON.DPadUp] = 'D-Pad Up',
+  [input.CONTROLLER_BUTTON.DPadDown] = 'D-Pad Down', [input.CONTROLLER_BUTTON.DPadLeft] = 'D-Pad Left',
+  [input.CONTROLLER_BUTTON.DPadRight] = 'D-Pad Right',
+}
+
 local function hereKeyName()
-  local name = 'N'
+  local name = nil
   pcall(function()
     local all = storage.playerSection('OMWInputBindings'):asTable()
     for _, b in pairs(all) do
-      if type(b) == 'table' and b.key == 'WayfinderHere' and b.type == 'trigger' and b.button and input.getKeyName then
-        local n = input.getKeyName(b.button)
-        if type(n) == 'string' and n ~= '' then name = n end
+      if type(b) == 'table' and b.key == 'WayfinderHere' and b.type == 'trigger' and b.button then
+        if b.device == 'keyboard' and input.getKeyName then
+          local n = input.getKeyName(b.button)
+          if type(n) == 'string' and n ~= '' then name = n end
+        elseif b.device == 'controller' then
+          name = CONTROLLER_NAMES[b.button]
+        elseif b.device == 'mouse' then
+          name = 'Mouse ' .. tostring(b.button)
+        end
       end
     end
   end)
@@ -532,7 +577,12 @@ local function announceArea(area)
   if n == 0 then return end
   areaTrack.announced[area] = true
   dbg(string.format('announce area %s: %d available unstarted', area, n))
-  ui.showMessage(l10n('notice_here_' .. I18n.plural(n), { area = a.name or '?', count = n, key = hereKeyName() }))
+  local key = hereKeyName()
+  if key then
+    ui.showMessage(l10n('notice_here_' .. I18n.plural(n), { area = a.name or '?', count = n, key = key }))
+  else
+    ui.showMessage(l10n('notice_here_nokey_' .. I18n.plural(n), { area = a.name or '?', count = n }))
+  end
 end
 
 --- Debounced area change detection: a new area must hold for 2 s; the first area after (re)load is silent.
@@ -624,6 +674,51 @@ QuestLog.init({
   changed = function() pendingForce = true; settingsRev = settingsRev + 1 end,
 })
 
+JournalBar.init({
+  l10n = l10n, log = log,
+  openLog = function() QuestLog.open() end,
+  openHere = function() QuestLog.openHere() end,
+})
+
+local function runTriggerAction(act)
+  if act == 'openLog' then
+    JournalBar.hide()
+    QuestLog.open()
+  elseif act == 'openHere' then
+    JournalBar.hide()
+    QuestLog.openHere()
+  elseif act == 'nextQuest' then
+    cycle(1)
+  elseif act == 'prevQuest' then
+    cycle(-1)
+  elseif act == 'closeAll' then
+    JournalBar.hide()
+    QuestLog.close()
+    if I.UI.getMode() ~= nil then I.UI.setMode() end
+  elseif act == 'showBar' then
+    JournalBar.show({ showHere = discover:enabled() })
+  elseif act == 'hideBar' then
+    JournalBar.hide()
+  end
+end
+
+function syncJournalBar()
+  if I.UI.getMode() == 'Journal' and cfg.journalMode == 'journal_button' and not QuestLog.isOpen() then
+    JournalBar.show({ showHere = discover:enabled() })
+  else
+    JournalBar.hide()
+  end
+end
+
+actionSection:subscribe(async:callback(function()
+  guarded('settings actions', function()
+    for _, act in ipairs(triggerState:pollActions(actionSection:asTable())) do
+      dbg('settings action: ' .. tostring(act))
+      runTriggerAction(act)
+    end
+  end)
+end))
+
 guarded('trigger handlers', function()
   input.registerTriggerHandler('WayfinderToggleLog', async:callback(function() guarded('toggle log', QuestLog.toggle) end))
   input.registerTriggerHandler('WayfinderHere', async:callback(function() guarded('quests here', QuestLog.toggleHere) end))
@@ -702,23 +797,46 @@ local function hudView()
   return view
 end
 
-local lastSpellPoll, lastGive, lastTick = -100, -100, nil
+local lastSpellPoll, lastTick = -100, nil
 
-local function spellRecordExists()
-  local ok, rec = pcall(function() return core.magic.spells.records[SPELL_ID] end)
+local function spellRecordExists(id)
+  local ok, rec = pcall(function() return core.magic.spells.records[id] end)
   return ok and rec ~= nil
 end
 
---- Give the spell once per character (re-added whenever it is missing while the setting is on).
-local function ensureSpell(now)
-  if not cfg.giveSpell or now - lastGive < 2 then return end
-  lastGive = now
-  if not spellRecordExists() then return end
-  local spells = types.Actor.spells(self)
-  if not spells[SPELL_ID] then
-    spells:add(SPELL_ID)
-    dbg('added spell ' .. SPELL_ID)
+local function syncSpell(spells, id, want)
+  if not spellRecordExists(id) then return end
+  local has = spells[id] ~= nil
+  if want and not has then
+    spells:add(id)
+    dbg('added spell ' .. id)
+  elseif not want and has then
+    pcall(function() spells:remove(id) end)
+    dbg('removed spell ' .. id)
   end
+end
+
+--- Keep Wayfinder's spells in sync with settings (added when enabled, removed when disabled).
+local function ensureSpell(now)
+  if now - lastGive < 2 then return end
+  lastGive = now
+  local spells = types.Actor.spells(self)
+  syncSpell(spells, SPELL_ID, cfg.giveSpell and true or false)
+  syncSpell(spells, GUIDE_SPELL_ID, Triggers.wantGuideSpell(cfg.giveGuideSpell))
+end
+
+local function clearActiveSpell(id)
+  local removed = false
+  pcall(function()
+    local as = types.Actor.activeSpells(self)
+    for _, sp in pairs(as) do
+      if sp and sp.id == id and sp.activeSpellId then
+        as:remove(sp.activeSpellId)
+        removed = true
+      end
+    end
+  end)
+  return removed
 end
 
 local function pollSpell(now)
@@ -726,6 +844,14 @@ local function pollSpell(now)
   lastSpellPoll = now
   local ok, active = pcall(function() return types.Actor.activeSpells(self):isSpellActive(SPELL_ID) end)
   pathState.spell = ok and active or false
+  local okG, guideActive = pcall(function() return types.Actor.activeSpells(self):isSpellActive(GUIDE_SPELL_ID) end)
+  guideActive = okG and guideActive or false
+  local removed = guideActive and clearActiveSpell(GUIDE_SPELL_ID) or false
+  local act = triggerState:onGuideSpell(cfg.giveGuideSpell, guideActive, removed)
+  if act then
+    dbg('guide spell triggered: ' .. act .. ' (removed=' .. tostring(removed) .. ')')
+    runTriggerAction(act)
+  end
 end
 
 local encWarnedAt, encChecked, encKind, encCell = nil, false, nil, nil
@@ -805,10 +931,10 @@ local function debugDriver(now)
     local s = steps[debugStep]
     log('debug step ' .. debugStep .. ': ' .. s.name)
     guarded('debug step ' .. s.name, s.run, {
-      log = log, state = state, nav = nav, QuestLog = QuestLog, Hud = Hud, cfg = cfg, cur = cur, dots = dots, self = self,
+      log = log, state = state, nav = nav, QuestLog = QuestLog, JournalBar = JournalBar, Hud = Hud, cfg = cfg, cur = cur, dots = dots, self = self,
       types = types, input = input, ui = ui, I = I, cycle = cycle, currentSpace = currentSpace, live = live,
       statusName = statusName, hudView = hudView, discover = discover, trackState = areaTrack, currentAreaKey = currentAreaKey, storage = storage, pathState = pathState, world = data:world(),
-      core = core, nearby = nearby,
+      core = core, nearby = nearby, actionSection = actionSection, triggerState = triggerState,
     })
   end
 end
@@ -867,7 +993,12 @@ return {
       end)
     end,
     UiModeChanged = function(d)
-      guarded('UiModeChanged', QuestLog.onUiModeChanged, d)
+      guarded('UiModeChanged', function()
+        local wasOpen = QuestLog.isOpen()
+        QuestLog.onUiModeChanged(d)
+        local jact = Triggers.onJournalUiMode(cfg.journalMode, d and d.newMode, wasOpen)
+        runTriggerAction(jact)
+      end)
     end,
   },
 }

@@ -891,6 +891,8 @@ local function applyLayout()
     b.layout.props.position = v2(bx, 0)
     bx = bx + b.layout.props.size.x + 8
   end
+  local cw = S.btnClose.layout.props.size.x
+  S.btnClose.layout.props.position = v2(math.max(bx, r.foot.w - cw), 0)
   local hintW = r.foot.w - 24
   S.hint.props.position = v2(2, LH + 14)
   S.hint.props.size = v2(math.max(0, hintW), LH)
@@ -1053,9 +1055,10 @@ local function buildWindow()
   S.btnTrack = button(D.l10n('btn_track_short'), trackW, function() QL.actTrack() end)
   local hideW = math.max(textWidth(D.l10n('btn_hide_short')), textWidth(D.l10n('btn_unhide_short'))) + 28
   S.btnHide = button(D.l10n('btn_hide_short'), hideW, function() QL.actHide() end)
+  S.btnClose = button(D.l10n('btn_close'), textWidth(D.l10n('btn_close')) + 28, function() QL.close() end)
   S.hint = label(D.l10n('log_keys_short'), { color = C.disabled })
   S.footer = { props = { position = v2(0, 0), size = v2(100, 32) },
-    content = ui.content({ S.btnActive.layout, S.btnTrack.layout, S.btnHide.layout, S.hint }) }
+    content = ui.content({ S.btnActive.layout, S.btnTrack.layout, S.btnHide.layout, S.btnClose.layout, S.hint }) }
 
   S.grip = { type = ui.TYPE.Image, props = { resource = tex('textures/menu_size_button.dds'), size = v2(16, 16), position = v2(0, 0) },
     events = {
@@ -1109,6 +1112,30 @@ local function revealSelected()
   S.areaClosed[ak or Places.UNKNOWN] = nil
 end
 
+--- Open the window on Not started + Active, Here, by place (switches filters in place if already open).
+function QL.openHere()
+  if not D then return end
+  if not discoverOn() then QL.open() return end
+  QL.ensurePrefs()
+  if not S.hereSaved then
+    S.hereSaved = { flt = { active = S.flt.active, finished = S.flt.finished, hidden = S.flt.hidden, tracked = S.flt.tracked,
+      unstarted = S.flt.unstarted, here = S.flt.here }, group = S.group }
+  end
+  S.flt.active, S.flt.unstarted, S.flt.here = true, true, true
+  S.flt.finished, S.flt.hidden, S.flt.tracked = false, false, false
+  if S.el then
+    for _, t in pairs(S.toggles or {}) do t:style() end
+    S.group = 'place'
+    if S.btnGroup then S.btnGroup:set(D.l10n('grp_place'), true) end
+    revealSelected()
+    setListItems(false)
+    updateTitle()
+    return
+  end
+  S.group = 'place'
+  QL.open()
+end
+
 --- The "quests here" key: open the window on Not started + Active, Here, by place; again: close.
 function QL.toggleHere()
   if not D then return end
@@ -1117,14 +1144,7 @@ function QL.toggleHere()
     QL.close()
     return
   end
-  if not discoverOn() then QL.open() return end
-  QL.ensurePrefs()
-  S.hereSaved = { flt = { active = S.flt.active, finished = S.flt.finished, hidden = S.flt.hidden, tracked = S.flt.tracked,
-    unstarted = S.flt.unstarted, here = S.flt.here }, group = S.group }
-  S.flt.active, S.flt.unstarted, S.flt.here = true, true, true
-  S.flt.finished, S.flt.hidden, S.flt.tracked = false, false, false
-  S.group = 'place'
-  QL.open()
+  QL.openHere()
 end
 
 function QL.open()

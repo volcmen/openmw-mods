@@ -5,7 +5,12 @@ local content = require('openmw.content')
 -- The LOAD context has no player settings and no build-time language: the spell language follows the game content it can
 -- see. Every shipped locale's names.lua is compared with the names of a few content records (potions); the best match picks
 -- the strings table (fallback: Cyrillic month name -> ru, else English).
-local ENGLISH = { spell_name = "Wayfinder's Sight", spell_desc = 'Reveals the way to your current quest destination as a trail in the world.' }
+local ENGLISH = {
+  spell_name = "Wayfinder's Sight",
+  spell_desc = 'Reveals the way to your current quest destination as a trail in the world.',
+  guide_spell_name = "Wayfinder's Guide",
+  guide_spell_desc = 'Opens the Wayfinder quest window.',
+}
 local function chooseStrings()
   local okL, locales = pcall(require, 'scripts.wayfinder.data.locales')
   if not okL or type(locales) ~= 'table' then return ENGLISH, 'en', 'no locales' end
@@ -36,6 +41,8 @@ print('[Wayfinder] load: spell language=' .. strLocale .. ' probe=' .. strInfo)
 
 local EFFECT_ID = 'wayfinderssight'
 local SPELL_ID = 'wayfinders_sight'
+local GUIDE_EFFECT_ID = 'wayfindersguide'
+local GUIDE_SPELL_ID = 'wayfinders_guide'
 
 -- Template: detectkey. A custom id has no engine behaviour bound to it, so the effect does nothing on its own;
 -- the player script only polls whether the spell is active.
@@ -43,8 +50,8 @@ local template = content.magicEffects.records['detectkey']
 if template then
   content.magicEffects.records[EFFECT_ID] = {
     template = template,
-    name = strings.spell_name,
-    description = strings.spell_desc,
+    name = strings.spell_name or ENGLISH.spell_name,
+    description = strings.spell_desc or ENGLISH.spell_desc,
     icon = 'icons\\s\\tx_s_mark.dds',
     school = 'mysticism',
     harmful = false,
@@ -52,7 +59,7 @@ if template then
     allowsEnchanting = false,
   }
   content.spells.records[SPELL_ID] = {
-    name = strings.spell_name,
+    name = strings.spell_name or ENGLISH.spell_name,
     type = content.spells.TYPE.Spell,
     cost = 5,
     isAutocalc = false,
@@ -60,6 +67,27 @@ if template then
     alwaysSucceedFlag = true,
     effects = {
       { id = EFFECT_ID, range = content.RANGE.Self, area = 0, duration = 30, magnitudeMin = 1, magnitudeMax = 1 },
+    },
+  }
+  content.magicEffects.records[GUIDE_EFFECT_ID] = {
+    template = template,
+    name = strings.guide_spell_name or ENGLISH.guide_spell_name,
+    description = strings.guide_spell_desc or ENGLISH.guide_spell_desc,
+    icon = 'icons\\s\\tx_s_detect_enchtmt.dds',
+    school = 'mysticism',
+    harmful = false,
+    allowsSpellmaking = false,
+    allowsEnchanting = false,
+  }
+  content.spells.records[GUIDE_SPELL_ID] = {
+    name = strings.guide_spell_name or ENGLISH.guide_spell_name,
+    type = content.spells.TYPE.Spell,
+    cost = 0,
+    isAutocalc = false,
+    starterSpellFlag = false,
+    alwaysSucceedFlag = true,
+    effects = {
+      { id = GUIDE_EFFECT_ID, range = content.RANGE.Self, area = 0, duration = 2, magnitudeMin = 1, magnitudeMax = 1 },
     },
   }
 end

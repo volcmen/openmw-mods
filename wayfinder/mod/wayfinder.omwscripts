@@ -1,4 +1,5 @@
 # Wayfinder: Skyrim-style quest guidance (compass, world marker, spell-activated path, quest log)
 LOAD: scripts/wayfinder/load.lua
+MENU: scripts/wayfinder/menu.lua
 PLAYER: scripts/wayfinder/player.lua
 NPC,CREATURE: scripts/wayfinder/actor.lua

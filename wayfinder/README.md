@@ -86,15 +86,19 @@ Works with new and existing saves.
 
 ## Controls
 
-| Key | Action |
+| Key / Trigger | Action |
 | --- | --- |
 | `K` | Open or close the quest window |
 | `N` | "What's here?" — the quest window for the place you're in |
 | `]` / `[` | Follow the next / previous active quest |
+| *Wayfinder's Guide* | Spell (0 magicka, always succeeds): opens the quest window (or "Quests here") |
 | *Wayfinder's Sight* | Spell (5 magicka, 30 s): shows the trail to your destination |
+| Built-in Journal (`J`) | Shows **Wayfinder** / **Quests here** buttons above the journal (or opens Wayfinder directly, configurable) |
+| *Options → Scripts → Wayfinder* | **Quick actions** buttons to open the quest window, open "Quests here" or switch active quests |
 
-Keys can be changed in *Options → Scripts → Wayfinder*, along with the compass, marker, trail, route options (travel,
-teleports), auto-switching after a quest ends and the town notice.
+**Android, touch and gamepad:** every feature works without extra keyboard buttons — tap the on-screen **Journal** button (or set *Built-in journal integration* to *Open Wayfinder instead* for one-tap opening), cast *Wayfinder's Guide* (assignable to Quick Keys), or use the **Quick actions** buttons at the top of *Options → Scripts → Wayfinder*. OpenMW Android 0.51+ also supports custom on-screen key buttons in its touch layout editor.
+
+Keys can be changed in *Options → Scripts → Wayfinder*, along with the compass, marker, trail, spells, journal integration, route options (travel, teleports), auto-switching after a quest ends and the town notice.
 
 ## Compatibility
 

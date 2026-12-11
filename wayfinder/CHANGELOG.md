@@ -2,6 +2,15 @@
 
 All notable changes to Wayfinder. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Non-keyboard triggers for Android, touch screens and gamepads:
+  - *Wayfinder's Guide* spell (0 magicka, 100 % success, assignable to Quick Keys) to open the quest window or "Quests here".
+  - **Quick actions** buttons at the top of *Options → Scripts → Wayfinder* (open quest window, open "Quests here", next/previous active quest).
+  - Built-in Journal integration: **Wayfinder** and **Quests here** buttons above the paper journal, or an option to open Wayfinder directly when pressing the Journal button.
+  - Footer **Close** button in the quest window for easier touch navigation.
+
 ## [1.0.0] - 2026-12-10
 
 First public release.
