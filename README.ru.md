@@ -16,7 +16,7 @@ Lua-моды для [OpenMW](https://openmw.org) — открытого движ
 
 | Мод | Что делает | Версия | Скачать |
 | --- | --- | --- | --- |
-| [**Wayfinder**](wayfinder/README.ru.md) | Компас, маркеры заданий, маршруты через двери и транспорт, список всех ещё не начатых заданий по городам и регионам. Русский и английский. | 1.0.0 | [Релизы](https://github.com/volcmen/openmw-mods/releases?q=wayfinder) |
+| [**Wayfinder**](wayfinder/README.ru.md) | Компас, маркеры заданий, маршруты через двери и транспорт, список всех ещё не начатых заданий по городам и регионам. Русский и английский. | 1.1.0 | [Релизы](https://github.com/volcmen/openmw-mods/releases?q=wayfinder) |
 
 <p align="center">
   <a href="wayfinder/README.ru.md"><img src="wayfinder/docs/media/hero_hud.webp" alt="Wayfinder: компас, маркер и путь в Балморе" width="820"></a>

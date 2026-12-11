@@ -16,7 +16,7 @@ Lua mods for [OpenMW](https://openmw.org) — the open-source engine for *The El
 
 | Mod | What it does | Version | Download |
 | --- | --- | --- | --- |
-| [**Wayfinder**](wayfinder/) | Compass, quest markers, routes through doors and travel, and a list of every quest you haven't started yet — by town and region. English & Russian. | 1.0.0 | [Releases](https://github.com/volcmen/openmw-mods/releases?q=wayfinder) |
+| [**Wayfinder**](wayfinder/) | Compass, quest markers, routes through doors and travel, and a list of every quest you haven't started yet — by town and region. English & Russian. | 1.1.0 | [Releases](https://github.com/volcmen/openmw-mods/releases?q=wayfinder) |
 
 <p align="center">
   <a href="wayfinder/"><img src="wayfinder/docs/media/hero_hud.webp" alt="Wayfinder: compass, quest marker and path in Balmora" width="820"></a>
