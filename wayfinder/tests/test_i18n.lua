@@ -53,11 +53,17 @@ local route = { steps = {
   { kind = 'walk', id = 'guard', target = true },
 } }
 I18n.configure('ru', 'ru')
+local function chestLine(label)
+  local step = { kind = 'door', ref = 'tr_m2_mothrivra_mimic', label = label, to_space = 'tel mothrivra, prison' }
+  return RouteText.describe({ steps = { step } }, { tr = I18n.get })[1]
+end
+H.eq(chestLine('Тюрьма'), 'Откройте сундук (Тюрьма)', 'ru scripted chest')
 local L = RouteText.describe(route, { world = world, names = { guard = 'Королевский стражник', k1 = 'Ключ' }, tr = I18n.get })
 H.eq(L[1], 'Дверь наружу: Сейда Нин', 'ru leave door'); H.eq(L[2], 'Дверь: Гильдия бойцов (заперто, уровень 30, ключ: Ключ)', 'ru locked door')
 H.eq(L[3], 'Силт-страйдер: Сейда Нин (Дарвейм Хлеран)', 'ru travel with node_service/edge_to_name'); H.eq(L[5], 'Цель: Королевский стражник', 'ru target')
 H.ok(L[4]:find('Телепорт'), 'ru teleport')
 I18n.configure('en', 'en')
+H.eq(chestLine('Prison'), 'Open the chest (Prison)', 'en scripted chest')
 local en2 = RouteText.describe({ steps = {
   { kind = 'travel', node = 7, to_node = 8, label = 'Gondola to Vivec, Arena', node_label = 'Gondola (Dalse Adren)' },
   { kind = 'door', label = 'Balmora', to_space = '@ext' }, { kind = 'walk', id = 'x', target = true } } },

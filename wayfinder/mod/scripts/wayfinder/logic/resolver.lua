@@ -3,6 +3,8 @@
 local Text = require('scripts.wayfinder.logic.text')
 local I18n = require('scripts.wayfinder.logic.i18n')
 
+local Factions = require('scripts.wayfinder.logic.factions')
+
 local Resolver = {}
 Resolver.__index = Resolver
 
@@ -26,15 +28,7 @@ local function pickStage(q, stage)
 end
 Resolver.pickStage = pickStage
 
-local function compare(op, a, b)
-  if op == '>=' then return a >= b
-  elseif op == '>' then return a > b
-  elseif op == '<=' then return a <= b
-  elseif op == '<' then return a < b
-  elseif op == '==' or op == '=' then return a == b
-  elseif op == '~=' or op == '!=' then return a ~= b end
-  return true
-end
+local compare = require('scripts.wayfinder.logic.journalgate')
 
 function Resolver:displayName(id)
   return (self.data and self.data:name(id)) or Text.humanize(id)
@@ -118,30 +112,70 @@ function Resolver:resolve(group, ctx)
   local tr = ctx.tr or I18n.get
   if not group then return list, items end
   local startFound = false
-  for _, id in ipairs(group.started or {}) do
+  local customId, customSteps = Factions.resolve(self.data, group, ctx, tr)
+  for _, id in ipairs(customId and {customId} or group.started or {}) do
     local stage, started, finished
     if ctx.stageOf and not group.unstarted then stage, started, finished = ctx.stageOf(id) end
     stage = stage or 0
     local q = self.data and self.data:quest(id)
     local st, usedStage
-    if group.unstarted then
+    if customId then
+      st, usedStage = {objectives=customSteps}, stage
+    elseif group.unstarted then
       -- a quest nobody started: its `start` objectives (the first id that has any), not a stage
       local s = (not startFound) and q and q.start or nil
       if s and s.objectives and #s.objectives > 0 then st, usedStage, startFound = s, 'start', true end
     else
       st, usedStage = pickStage(q, stage)
+      -- The hostile reply is stored under 5, but the engine index stays at 10.
+      -- Keep the main delivery separate from the unresolved optional bargain.
+      if id == 'tr_m1_fw_mg07a' and stage == 10 and ctx.absolonHostile
+          and q and q.stages and q.stages[5] then
+        st, usedStage = q.stages[5], 5
+      end
+      -- The Passwall script moves the player without setting the journal to 20.
+      -- Resolve the cavern objective while keeping the actual engine index.
+      if id == 'tr_m7_ns_mg_arch03' and stage == 10 and q and q.stages and q.stages[20]
+          and (ctx.space == 'the space gone missing, outer caverns'
+            or ctx.space == 'the space gone missing, inner caverns') then
+        st, usedStage = q.stages[20], 20
+      end
     end
     -- a finished id keeps its objectives unless the whole group is finished (vote-style groups span several ids)
     local skip = group.finished and (finished or (st and st.finished))
     if st and not skip then
       local objs = st.objectives or {}
+      -- The jail door unlocks a greeting without changing the journal index.
+      local relamDoor = 'tr_m3_relam_door_jail_01'
+      local relam = id == 'tr_m3_tt_ruinouskeep' and stage == 50
+      local locked = relam and ctx.isLocked and ctx.isLocked(relamDoor)
       local firstOfIdx = {}
       local stageList = {}
       for i, obj in ipairs(objs) do
-        local blocked = false
+        -- A failed outcome is a possible script transition, never a fallback route.
+        -- Keep its original array index for manual progress and prerequisite keys.
+        local blocked = group.mainland and obj.failure or false
+        -- Either death can happen first. Only the second updates the journal.
+        local keepTarget = id == 'tr_m3_tt_ruinouskeep' and stage == 60
+          and obj.action == 'kill' and obj.targets and obj.targets[1]
+        if keepTarget and ctx.dead and (ctx.dead(keepTarget) or 0) > 0 then blocked = true end
+        if relam then
+          local doorStep = obj.targets and obj.targets[1] == relamDoor
+          if doorStep ~= (locked == true) then blocked = true end
+        end
+        local item = obj.if_item or obj.unless_item
+        if item then
+          if not seenItem[item] then seenItem[item] = true items[#items + 1] = item end
+          local held = ctx.count and (ctx.count(item) or 0) > 0
+          if (obj.if_item and not held) or (obj.unless_item and held) then blocked = true end
+          if obj.delivered_to and ctx.delivered and ctx.delivered(obj.delivered_to, item) then blocked = true end
+        end
+        if group.mainland and obj.prereq_of and objs[obj.prereq_of] and objs[obj.prereq_of].failure then
+          blocked = true
+        end
         local missing = {}
         local reqs = obj.requires or {}
-        local key = id .. ':' .. tostring(usedStage) .. ':' .. i
+        local key = id .. ':' .. tostring(usedStage) .. ':' .. (obj.stepKey or i)
         local done = ctx.manual and ctx.manual(key) or false
         for _, req in ipairs(reqs) do
           if req.type == 'item' then
@@ -206,8 +240,34 @@ function Resolver:resolve(group, ctx)
             else targets = { { space = obj.space, space_only = true, id = obj.space } } end
           else
             targets = self:candidates(obj.targets or {}, ctx)
+            -- A known stage-specific move supersedes the original placement.
+            -- Prefer the actor's live position once it is visible.
+            -- Once the appointment expires, the original Great Hall placement
+            -- is valid again. Never change the cached objective itself.
+            local inHall = id == 'tr_m1_fw_outoforder' and ctx.atBeacon == false
+              and obj.targets and obj.targets[1] == 'tr_m1_senillos_tulnus'
+            if inHall then entry.hint = tr('tr_beacon_hall')
+            elseif group.mainland and obj.space and obj.pos and #(obj.targets or {}) == 1 then
+              local observed = {}
+              for _, t in ipairs(targets) do
+                -- The Hlan Oek couple moves when the next stop loads. A live
+                -- actor at the previous stop must not pull the route backwards.
+                local atStop = id ~= 'tr_m7_ho_guide' or (t.space == obj.space
+                  and (t.x-obj.pos[1])^2 + (t.y-obj.pos[2])^2 <= 1024^2)
+                if t.live and atStop then observed[#observed + 1] = t end
+              end
+              targets = #observed > 0 and observed or {
+                {space=obj.space, x=obj.pos[1], y=obj.pos[2], z=obj.pos[3], id=obj.targets[1]}
+              }
+            end
           end
+          if keepTarget then entry.deadId = keepTarget end
           entry.targets = targets
+          -- A script can spawn a quest actor with no placement in the ESM.
+          -- Retain its record ID for the nearby scan until it comes into range.
+          if group.mainland and #targets == 0 and (obj.action == 'kill' or obj.action == 'talk') then
+            entry.liveIds = obj.targets
+          end
           if obj.prereq_of and #(obj.targets or {}) > 0 and (obj.action == 'kill' or obj.action == 'get') then
             -- explicit prerequisite: attach n/N progress from the parent's requirement
             for _, req in ipairs(objs[obj.prereq_of] and objs[obj.prereq_of].requires or {}) do
@@ -305,7 +365,11 @@ end
 --- Stable signature of a resolved list (used to detect changes that need a new route).
 function Resolver.signature(list)
   local parts = {}
-  for i, o in ipairs(list) do parts[i] = o.key end
+  for i, o in ipairs(list) do
+    -- Invalidate a cached empty route when a scripted actor appears, without
+    -- recalculating the route every time the actor moves.
+    parts[i] = o.liveIds and #o.liveIds > 0 and (o.key .. ':unplaced') or o.key
+  end
   return table.concat(parts, '|')
 end
 

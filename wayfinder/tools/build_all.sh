@@ -19,13 +19,14 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --extract) extract=1 ;;
     --only) only="$2"; shift ;;
-    --cfg) cfg=(--cfg "$2"); shift ;;
+    --cfg) cfg=(--cfg "$(realpath "$2")"); shift ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
   shift
 done
 set -e
 mapfile -t found < <(cd tools && uv run python extract.py "${cfg[@]}" --list)
+(( ${#found[@]} )) || { echo "No locales found in load order" >&2; exit 1; }
 echo "== locales found in the load order: ${found[*]}"
 if [[ -n "$only" ]]; then
   [[ " ${found[*]} " == *" $only "* ]] || { echo "locale $only not found" >&2; exit 2; }
@@ -44,6 +45,7 @@ for l in "${todo[@]}"; do
   export WF_LOCALE="$l"
   mkdir -p "build/reports/$l"
   log="build/reports/$l/build.log"
+  echo "Building $l (see $log)"
   {
     uv run python -c "
 import json
@@ -55,11 +57,10 @@ print('    translation files:', ', '.join(m.get('cel_files', {})) or 'none')
     uv run tools/locale_map.py > /dev/null
     uv run tools/build_quests.py
     uv run tools/validate_quests.py
-    uv run tools/make_review.py
     (cd tools && uv run python build_world.py)
     (cd tools && uv run python build_places.py)
-  } 2>&1 | tee "$log" | rg "^== |^places: |locale=|localisation:|PROBLEM|Traceback|Error|oracle agreement|luajit load test" || true
-  [[ ${PIPESTATUS[0]} == 0 ]] || { echo "BUILD FAILED for $l (see $log)"; rc=1; }
+  } >"$log" 2>&1
+  rg "^== |^places: |locale=|localisation:|PROBLEM|Traceback|Error|oracle agreement|luajit load test" "$log" || true
 done
 unset WF_LOCALE
 uv run python tools/write_locales.py

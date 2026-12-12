@@ -1,88 +1,58 @@
 <div align="center">
 
-# Wayfinder
+<img src="docs/media/cover.webp" alt="Wayfinder" width="900">
 
-**Find every quest in Morrowind — and the way to it.**
+**English** · [Русский](README.ru.md) · [Nexus Mods](https://www.nexusmods.com/morrowind/mods/61212) · [Download 2.0.0](https://github.com/volcmen/openmw-mods/releases/tag/wayfinder-v2.0.0)
 
-A compass, quest markers and routes for OpenMW, plus a list of every quest you haven't started yet, sorted by town and region.
-
-**English** · [Русский](README.ru.md)
-
-[![Release](https://img.shields.io/github/v/release/volcmen/openmw-mods?filter=wayfinder*&display_name=release&label=release)](https://github.com/volcmen/openmw-mods/releases?q=wayfinder)
-[![OpenMW 0.51](https://img.shields.io/badge/OpenMW-0.51-c9a85c.svg)](https://openmw.org)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](../LICENSE)
-
-<img src="docs/media/demo.webp" alt="Wayfinder demo: compass and trail, quests not started here, all quests by region" width="860">
+[Watch the 48-second tour](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.0.0/Wayfinder-2.0.0.mp4) · [Russian subtitles](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.0.0/Wayfinder-2.0.0.ru.srt) · [15 gameplay images](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.0.0/Wayfinder-15-Lossless.zip)
 
 </div>
 
-## Why
+## What did you miss in Balmora?
 
-I played Morrowind as a kid. I didn't like reading, so I didn't understand most of what was going on, skipped a lot and
-couldn't get through the game without the wiki or guides. In later years I tried to replay it, and every time the same thing
-stopped me: you have to read, get into it and understand. I didn't want to read the journal, so I made this mod. It tells me
-where to go, the way the later games, Oblivion and Skyrim, do. If you enjoy navigating by the journal's directions, you don't
-need this mod, and that's fine.
+Press **N** beside the river. Pick an errand you passed by or see which of your active quests has a step nearby. **K** opens the full journal. Search by name, check the latest entry and choose a quest to follow.
 
-## Features
+![Finding a quest, turning on the trail and folding a route](docs/media/demo.webp)
 
-- **Compass and marker** — the active quest's direction and distance on a compass bar, a marker over the next waypoint in the
-  world. Everything is optional.
-- **Routes, not straight lines** — through doors, interiors, silt striders, boats, gondolas and Guild Guides; Mark/Recall and
-  Interventions if you allow them. Cast *Wayfinder's Sight* for a trail of dots on the ground.
-- **Quest window** (`K`) — search, categories, current objectives with their alternatives, the route step by step, and the
-  quest's journal.
-- **Quests you haven't started** — every quest in the game grouped by region and town: who gives it, where they stand, how to
-  start it, and what it is still waiting for (*Locked: available after …*). Set one active and the marker leads you to the
-  quest giver.
-- **"What's here?"** (`N`) — quests that start where you stand and active quests with a step nearby. Entering a town tells you
-  how many quests there you haven't started.
-- **Progress** — quests done out of all quests in the game.
-- **English and Russian** — interface and quest data for the English (GOTY) and Russian (1C) releases, picked automatically.
+## From a front door to the mainland
 
-<table>
-  <tr>
-    <td><img src="docs/media/log_here.webp" alt="Quests not started in Balmora, grouped by place"></td>
-    <td><img src="docs/media/log_category.webp" alt="Active quest with objectives, route and journal"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Not started, by place — where it starts and how</sub></td>
-    <td align="center"><sub>Active quest — objectives, route, journal</sub></td>
-  </tr>
-</table>
+In *Exterminator*, the first marker points to Drarayne Thelas' front door. For *Dead Shores*, the trip can take ten steps. Click **Route** to keep just the next stop in view, then click again to see the whole journey. Routes can use boats, silt striders, gondolas and Guild Guides. Travel services and teleportation have separate switches.
 
-<details>
-<summary>More screenshots</summary>
-<br>
+| Quests in Balmora | Dead Shores · Tamriel Rebuilt |
+| --- | --- |
+| ![Nearby quests](docs/media/log_here.webp) | ![Route to the Great Hall](docs/media/log_category.webp) |
 
-<img src="docs/media/route_doors.webp" alt="Path dots leading to the silt strider in Seyda Neen" width="860">
-<p><sub>Routes use travel services — here the silt strider to Balmora.</sub></p>
+## Choose how much help you want
 
-<img src="docs/media/toast.webp" alt="Notice on entering Balmora: 14 quests not started here" width="860">
-<p><sub>Entering a town tells you how many of its quests you haven't started.</sub></p>
+Choose a profile under **Options → Scripts → Wayfinder**. Return to **Custom** (the default) to restore your saved choices.
 
-</details>
+| Profile | What changes |
+| --- | --- |
+| Minimal | Keep the journal. Hide navigation and town notices. |
+| Classic | Follow the compass and marker. Cast *Wayfinder's Sight* for a 30-second trail. |
+| Full | Keep the trail on and see secondary targets. |
+| Explorer | Press N for local counts and regional progress without quest names. K still reveals details and possible spoilers. |
 
-## Requirements
+| Trail and route | Discovery and settings |
+| --- | --- |
+| ![A trail through the Skaal village](docs/media/skaal.webp) | ![Explorer in Port Telvannis](docs/media/explorer.webp) |
+| ![Fold the route down to one stop](docs/media/fold.webp) | ![Choose a guidance profile](docs/media/profiles.webp) |
 
-- [OpenMW](https://openmw.org/downloads/) **0.51** or newer.
-- *Morrowind* with *Tribunal* and *Bloodmoon* — English GOTY or the Russian 1C release.
+## Install one edition
 
-## Installation
+Base indexes 495 entries. Each mainland edition indexes 1,523. Some quests are mutually exclusive.
 
-1. Download `wayfinder-<version>.zip` from [Releases](https://github.com/volcmen/openmw-mods/releases?q=wayfinder) and unpack it,
-   e.g. to `Mods/Wayfinder`.
-2. Enable it — in the **launcher**: *Data Directories* → add `Mods/Wayfinder`, then tick `wayfinder.omwscripts` under
-   *Content Files*. Or in **openmw.cfg**:
+Use [OpenMW](https://openmw.org/downloads/) with *Morrowind*, *Tribunal* and *Bloodmoon* in English or Russian (1C). Match the archive to the plugins you already use.
 
-   ```ini
-   data="/path/to/Mods/Wayfinder"
-   content=wayfinder.omwscripts
-   ```
+| Archive | Your game |
+| --- | --- |
+| [Base](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.0.0/wayfinder-2.0.0.zip) | Morrowind and both expansions |
+| [TR](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.0.0/wayfinder-2.0.0-TR.zip) | Also [Tamriel_Data 26.08](https://www.nexusmods.com/morrowind/mods/44537?tab=files) and [Tamriel Rebuilt 26.11.19](https://www.nexusmods.com/morrowind/mods/42145?tab=files) |
+| [TR-Factions](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.0.0/wayfinder-2.0.0-TR-Factions.zip) | Same as TR, with `TR_Factions.esp` enabled |
 
-3. **Russian release only:** `openmw.cfg` must contain `encoding=win1251`. Wayfinder warns you if it doesn't.
-
-Works with new and existing saves.
+1. Back up your save and profile. Replace the previous Wayfinder directory with a clean copy of **Wayfinder** from one archive.
+2. Add that folder under **Data Directories** in the launcher. In **Content Files**, enable `wayfinder.omwscripts` once.
+3. For TR, load `Tamriel_Data.esm`, `TR_Mainland.esm`, optionally `TR_Factions.esp`, then `Tamriel_Data.omwscripts` and `tamrielrebuilt.omwscripts` before Wayfinder. The game, mainland files and translations are separate downloads. See [Russian setup](README.ru.md) for the matching translations.
 
 ## Controls
 
@@ -106,32 +76,17 @@ Tap **Close** at the bottom of the quest window to return to the game.
 
 Keys can be changed in *Options → Scripts → Wayfinder*, along with the compass, marker, trail, spells, journal integration, route options (travel, teleports), auto-switching after a quest ends and the town notice.
 
-## Compatibility
+## Limits and compatibility
 
-- Shipped data covers the vanilla game and both expansions. Quests from other mods (e.g. Tamriel Rebuilt) are not listed and
-  get no markers. You can [rebuild the data](docs/DEVELOPMENT.md) from your own load order.
-- Other compass or quest-marker mods will overlap on screen. Use one or switch parts off in the settings.
-- Other game languages use the English data until a build for them exists.
+- Named quests outside your edition's index can appear under **Journal only** once started. They have no route or marker. Some stages require waiting, a faction rank or a dialogue choice. A marker cannot guarantee a quest is available.
+- Mutually exclusive branches count towards the same total. Regional counts use each quest's primary known starting point.
+- Disable overlapping compass elements and let just one mod replace the built-in journal. Keyboard-free controls are available. Android and Steam Deck remain unverified.
+- If a step looks wrong, [report the quest](https://github.com/volcmen/openmw-mods/issues) with the latest journal entry, location, language and edition.
 
-## Good to know
+## Behind Wayfinder
 
-- Guidance is generated from the game's own quest data and dialogue, then corrected by hand. Some steps may be imprecise —
-  please [report them](https://github.com/volcmen/openmw-mods/issues) with the quest name.
-- "100 %" has limits: only one Great House and one vampire clan can be joined, and a quest whose giver is dead stays listed
-  as not started. Wayfinder notes the exclusive cases.
-- No journal text is shipped; the quest window reads your journal from the game.
+I kept coming back to Morrowind and losing my place between sessions. I wanted to open my journal and remember what I was doing without leaving the game. I orchestrated development with AI coding tools and tested Wayfinder in OpenMW. Gameplay images come from the game. AI tools assisted with the artwork and documentation.
 
-## Similar mods
+[Development](docs/DEVELOPMENT.md) · [Data contract](docs/DATA_CONTRACT.md) · [Mainland verification](docs/MAINLAND_QA.md) · [MIT](../LICENSE)
 
-[Completionist](https://www.nexusmods.com/morrowind/mods/58020) (quest checklist) and
-[Quest Markers Plus](https://www.nexusmods.com/morrowind/mods/58701) (quest markers) solve related problems in their own way.
-Wayfinder was written from scratch and shares no code with them.
-
-## Development
-
-The data is generated offline from the ESM files by Python tools; the runtime is plain OpenMW Lua with LuaJIT tests. See
-[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) and the [data contract](docs/DATA_CONTRACT.md).
-
-## License
-
-[MIT](../LICENSE). *Morrowind* is a trademark of ZeniMax Media Inc.; this mod is not affiliated with Bethesda.
+*Morrowind* is a trademark of ZeniMax Media Inc. This project is independent of Bethesda.

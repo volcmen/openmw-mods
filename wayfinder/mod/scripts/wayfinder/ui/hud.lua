@@ -7,15 +7,16 @@ local camera = require('openmw.camera')
 local core = require('openmw.core')
 local Compass = require('scripts.wayfinder.logic.compass')
 local Measure = require('scripts.wayfinder.logic.measure')
+local Caption = require('scripts.wayfinder.logic.caption')
 local Text = require('scripts.wayfinder.logic.text')
 local Dots = require('scripts.wayfinder.logic.dots')
 
 local TPL = require('openmw.interfaces').MWUI.templates
 local FS = (TPL.textNormal.props and TPL.textNormal.props.textSize) or 16 -- native default font size
-local BAR_H = math.floor(FS * 2.7)          -- bar height scales with the native font size
+local BAR_H = math.floor(FS * 2.9)          -- bar height scales with the native font size
 local LINE_H = math.ceil(FS * 1.3)
 local MAX_HINT_LINES = 2
-local CONT_H = BAR_H + (1 + MAX_HINT_LINES) * LINE_H + 8       -- the container must include the text lines below the bar (children are clipped)
+local CONT_H = BAR_H + (1 + MAX_HINT_LINES) * LINE_H + 14       -- the container must include the text lines below the bar (children are clipped)
 
 local v2, v3 = util.vector2, util.vector3
 local TEX = 'textures/wayfinder/'
@@ -66,27 +67,33 @@ end
 function Hud.create()
   if S.el then return S.el end
   tex = tex or {
-    strip = texture('strip'), marker = texture('marker'), float = texture('marker_float'), door = texture('marker_door'),
+    strip = texture('strip'), shadow = texture('shadow'), left = texture('finial_left'), right = texture('finial_right'),
+    marker = texture('marker'), float = texture('marker_float'), door = texture('marker_door'),
     travel = texture('marker_travel'), dot = texture('dot'), note = texture('act_note'), wait = texture('act_wait'), arrowL = texture('arrow_left'), arrowR = texture('arrow_right'), up = texture('caret_up'), down = texture('caret_down'),
     white = ui.texture({ path = 'white' }),
   }
   S.colNormal = safeColor('FontColor_color_normal', util.color.rgb(0.79, 0.65, 0.38))
   S.colHeader = safeColor('FontColor_color_header', util.color.rgb(0.87, 0.77, 0.52))
-  S.colPrimary = util.color.rgb(1.0, 0.82, 0.3) -- warm quest gold
+  S.colPrimary = util.color.rgb(1.0, 0.84, 0.48) -- warm quest gold
   S.colDoor = util.color.rgb(1.0, 0.95, 0.8)
   S.colSecondary = util.color.rgb(0.85, 0.85, 0.85)
   S.colOver = safeColor('FontColor_color_normal_over', util.color.rgb(0.87, 0.79, 0.62))
 
   local bar = {}
-  local black = util.color.rgb(0, 0, 0)
-  bar[#bar + 1] = { type = ui.TYPE.Image, props = { resource = tex.white, color = black, alpha = 0.6, position = v2(0, 0), size = v2(500, BAR_H) } }
-  S.back = bar[#bar]
-  local function rule(y)
-    local r = { type = ui.TYPE.Image, props = { resource = tex.white, color = S.colHeader, alpha = 0.85, position = v2(0, y), size = v2(500, 2) } }
-    bar[#bar + 1] = r
-    return r
+  local black = util.color.rgb(.045, .032, .02)
+  local function decoration(name, color, alpha)
+    local item = image(name, v2(1, 1), color, alpha)
+    item.props.visible = true
+    bar[#bar + 1] = item
+    return item.props
   end
-  S.ruleTop, S.ruleBottom = rule(0), rule(BAR_H - 2)
+  S.back = decoration('shadow', black, .73)
+  S.back.anchor = v2(.5, 0)
+  S.scale = decoration('strip', S.colHeader, .95)
+  S.left = decoration('left', S.colPrimary, 1)
+  S.right = decoration('right', S.colPrimary, 1)
+  S.needle = decoration('down', S.colPrimary, 1)
+  S.needle.size = v2(16, 8)
   S.ticks = {}
   for i = 1, TICKS do
     local t = {
@@ -103,21 +110,17 @@ function Hud.create()
   end
   S.secondary = {}
   for i = 1, SECONDARY do
-    local m = image('marker', v2(18, 18), S.colSecondary, 0.8)
+    local m = image('marker', v2(14, 14), S.colSecondary, 0.8)
     S.secondary[i] = m; bar[#bar + 1] = m
   end
-  S.primary = image('marker', v2(30, 30), S.colPrimary)
+  S.primary = image('marker', v2(22, 22), S.colPrimary)
   bar[#bar + 1] = S.primary
-  S.caretUp = image('up', v2(16, 8), S.colPrimary)
-  S.caretDown = image('down', v2(16, 8), S.colPrimary)
+  S.caretUp = image('up', v2(12, 7), S.colPrimary)
+  S.caretDown = image('down', v2(12, 7), S.colPrimary)
   bar[#bar + 1] = S.caretUp
   bar[#bar + 1] = S.caretDown
-  S.textBack = { type = ui.TYPE.Image, props = { resource = tex.white, color = black, alpha = 0.5, anchor = v2(0.5, 0), position = v2(250, BAR_H + 1), size = v2(200, 2 * LINE_H + 4), visible = false } }
-  bar[#bar + 1] = S.textBack
   S.title = text(FS + 1, S.colPrimary)
-  S.line = text(FS, S.colOver)
-  S.title.props.position = v2(250, BAR_H + 4)
-  S.line.props.position = v2(250, BAR_H + 4 + LINE_H)
+  S.line = text(FS, util.color.rgb(.96, .9, .77))
   S.line.props.autoSize = false
   S.line.props.wordWrap = true
   S.line.props.multiline = true
@@ -135,8 +138,8 @@ function Hud.create()
 
   S.marker = image('float', v2(26, 36), S.colPrimary)
   S.marker.props.anchor = v2(0.5, 1)
-  S.markerBack = { type = ui.TYPE.Image, props = { resource = tex.white, color = util.color.rgb(0, 0, 0), alpha = 0.5, anchor = v2(0.5, 0), size = v2(50, LINE_H), visible = false } }
-  S.markerText = text(FS + 1, S.colOver)
+  S.markerBack = { type = ui.TYPE.Image, props = { resource = tex.shadow, color = black, alpha = .86, anchor = v2(0.5, 0), size = v2(50, LINE_H), visible = false } }
+  S.markerText = text(FS, S.colPrimary)
   S.dots = {}
   local world = {}
   for i = 1, DOTS do
@@ -155,10 +158,10 @@ function Hud.create()
   S.el = ui.create({
     layer = S.layerName,
     props = { relativeSize = v2(1, 1), visible = true },
-    content = ui.content({ S.compass, {
+    content = ui.content({ {
       props = { relativeSize = v2(1, 1) },
       content = ui.content(world),
-    } }),
+    }, S.compass }),
   })
   S.built = true
   return S.el
@@ -173,7 +176,7 @@ end
 function Hud.identityCheck()
   if not S.el then return 'no element' end
   local ok, res = pcall(function()
-    local c = S.el.layout.content[1]
+    local c = S.el.layout.content[2]
     return rawequal(c, S.compass) and 'same-table' or 'copied-table'
   end)
   return ok and res or ('error: ' .. tostring(res))
@@ -230,17 +233,22 @@ function Hud.update(view)
   view.debugYaw = yaw
 
   -- compass -----------------------------------------------------------------
-  local barW = clamp(S.layerSize.x * (view.widthPct or 45) / 100, 240, 1100)
+  local barW = math.floor(clamp(S.layerSize.x * (view.widthPct or 45) / 100, 240, 1100))
   S.barW = barW
   local c = S.compass.props
   c.visible = view.showCompass and true or false
-  c.size = v2(barW, CONT_H)
-  S.back.props.size = v2(barW, BAR_H)
-  S.ruleTop.props.size = v2(barW, 2)
-  S.ruleBottom.props.size = v2(barW, 2)
-  S.title.props.position = v2(barW / 2, BAR_H + 4)
-  S.line.props.position = v2(barW / 2, BAR_H + 4 + LINE_H)
   if c.visible then
+    -- The backing can grow to fit a translated caption without changing
+    -- the bearing scale chosen in settings.
+    local width = math.min(S.layerSize.x, math.max(barW, math.min(620, S.layerSize.x * .75)))
+    local center, pad = width / 2, (width - barW) / 2
+    local mid = BAR_H - 12
+    c.size = v2(width, CONT_H)
+    S.back.position = v2(center, 0)
+    S.scale.position, S.scale.size = v2(center, mid / 2 + 1), v2(barW, mid)
+    S.left.position, S.right.position = v2(pad + 17, mid), v2(width - pad - 17, mid)
+    S.left.size, S.right.size = v2(34, 17), v2(34, 17)
+    S.needle.position = v2(center, 4)
     local ticks = Compass.ticks(yaw, SPAN, barW, 15)
     local ti, li = 0, 0
     for _, t in ipairs(ticks) do
@@ -249,8 +257,8 @@ function Hud.update(view)
         local tk = S.ticks[ti]
         if tk then
           tk.props.visible = true
-          tk.props.position = v2(t.x, BAR_H - 3)
-          tk.props.size = v2(2, (t.kind == 'minor') and 5 or ((t.kind == 'inter') and 8 or 11))
+          tk.props.position = v2(pad + t.x, mid)
+          tk.props.size = v2(t.kind == 'cardinal' and 2 or 1, t.kind == 'minor' and 4 or 7)
           tk.props.alpha = Compass.edgeFade(t.x, barW) * ((t.kind == 'minor') and 0.7 or 1)
         end
       end
@@ -260,9 +268,9 @@ function Hud.update(view)
         if lb then
           lb.props.visible = true
           lb.props.text = Compass.dirNames[t.label] or t.label
-          lb.props.textSize = (t.kind == 'cardinal') and (FS + 8) or FS
+          lb.props.textSize = (t.kind == 'cardinal') and (FS + 2) or FS
           lb.props.textColor = (t.label == 'N') and S.colPrimary or ((t.kind == 'cardinal') and S.colHeader or S.colNormal)
-          lb.props.position = v2(t.x, BAR_H * 0.42)
+          lb.props.position = v2(pad + t.x, mid * .46)
           lb.props.alpha = Compass.edgeFade(t.x, barW)
         end
       end
@@ -272,16 +280,15 @@ function Hud.update(view)
 
     local P = view.player
     local wp = view.wp
-    local mid = BAR_H / 2
     S.caretUp.props.visible, S.caretDown.props.visible = false, false
     if wp then
       local rel = Compass.relative(Compass.bearing(cpos.x, cpos.y, wp.x, wp.y), yaw)
       local x, off, a = Compass.place(rel, SPAN, barW, 0.5)
-      x = clamp(x, 11, barW - 11)
+      x = clamp(x, 13, barW - 13)
       S.dbg.compassX, S.dbg.rel = x, rel
       local pm = S.primary.props
       pm.visible = true
-      pm.position = v2(x, mid)
+      pm.position = v2(pad + x, mid)
       pm.alpha = a
       local door = (wp.kind == 'door')
       local trav = (wp.kind == 'travel' or wp.kind == 'teleport')
@@ -290,10 +297,11 @@ function Hud.update(view)
       local dz = wp.z - (P and P.z or cpos.z)
       local horiz = Compass.dist2d(P and P.x or cpos.x, P and P.y or cpos.y, wp.x, wp.y)
       local vert = Compass.vertical(dz, horiz)
+      local caret = v2(pad + x + (x > barW - 28 and -16 or 16), mid)
       if vert == 'up' then
-        S.caretUp.props.visible = true; S.caretUp.props.position = v2(x, mid - 21); S.caretUp.props.alpha = a
+        S.caretUp.props.visible = true; S.caretUp.props.position = caret; S.caretUp.props.alpha = a
       elseif vert == 'down' then
-        S.caretDown.props.visible = true; S.caretDown.props.position = v2(x, mid + 21); S.caretDown.props.alpha = a
+        S.caretDown.props.visible = true; S.caretDown.props.position = caret; S.caretDown.props.alpha = a
       end
     else
       S.primary.props.visible = false
@@ -301,62 +309,57 @@ function Hud.update(view)
     local sn = 0
     if view.showSecondary then
       for _, sp in ipairs(view.secondary or {}) do
-        sn = sn + 1
-        local m = S.secondary[sn]
-        if not m then break end
+        if sn == SECONDARY then break end
         local rel = Compass.relative(Compass.bearing(cpos.x, cpos.y, sp.x, sp.y), yaw)
-        local x, off, a = Compass.place(rel, SPAN, barW, 0.35)
-        m.props.visible = true
-        m.props.position = v2(clamp(x, 8, barW - 8), mid)
-        m.props.alpha = 0.6 * a
+        local x, _, a = Compass.place(rel, SPAN, barW, 0.35)
+        x = pad + clamp(x, 9, barW - 9)
+        -- Give the selected bearing and its elevation cue priority.
+        local clear = not wp or math.abs(x - S.primary.props.position.x) > 25
+        for j = 1, sn do
+          if math.abs(x - S.secondary[j].props.position.x) < 13 then clear = false end
+        end
+        if clear then
+          sn = sn + 1
+          local m = S.secondary[sn].props
+          m.visible, m.position, m.alpha = true, v2(x, mid), .8 * a
+        end
       end
     end
     for i = sn + 1, SECONDARY do S.secondary[i].props.visible = false end
 
-    if view.title and view.title ~= '' then
-      S.title.props.visible = true
-      S.title.props.text = Text.safe(view.title)
-    else
-      S.title.props.visible = false
-    end
-    local hint = Text.safe(view.hint or '')
-    local pre, suf = '', ''
+    local suffix, place = '', ''
     if view.noRoute then
-      suf = '  [' .. (view.noRouteText or 'No route found') .. ']'
-    elseif wp and view.player then
-      local d = Compass.dist3d(view.player, wp)
-      if not wp.final and wp.label then pre = Text.safe(wp.label) .. ': ' end
-      suf = '  [' .. Compass.formatDistance(d, view.units) .. ']'
+      suffix = '  [' .. (view.noRouteText or 'No route found') .. ']'
+    elseif wp and P then
+      if not wp.final then place = Text.safe(wp.label or '') end
+      if not view.showMarker then suffix = '  [' .. Compass.formatDistance(Compass.dist3d(P, wp), view.units) .. ']' end
     end
-    -- at most two wrapped lines under the title; the hint is cut with an ellipsis (the full text is in the window),
-    -- the distance suffix always stays
-    local maxW = barW - 24
-    local line = pre .. hint .. suf
-    local lines = Measure.lines(line, maxW, FS)
-    if lines > MAX_HINT_LINES then
-      local keep = #Measure.chars(hint)
-      repeat
-        keep = keep - 4
-        line = pre .. Measure.cutChars(hint, keep) .. '..' .. suf
-        lines = Measure.lines(line, maxW, FS)
-      until lines <= MAX_HINT_LINES or keep < 8
+    local maxW = math.floor(width * .84)
+    local lineW = maxW - (view.hintIcon and 40 or 0)
+    local title = S.title.props
+    title.text = Measure.truncate(Text.safe(view.title or ''), maxW, FS + 1)
+    title.visible, title.position = title.text ~= '', v2(center, BAR_H + 2)
+    local y = BAR_H + 2 + (title.visible and LINE_H or 0)
+    local hint = view.hint or ''
+    local cap = S.caption
+    if not cap or cap.width ~= lineW or cap.place ~= place or cap.hint ~= hint or cap.suffix ~= suffix then
+      local line = Caption.fit(place, Text.safe(hint), suffix, lineW, FS)
+      cap = { place = place, hint = hint, suffix = suffix, width = lineW, line = line,
+        lines = line ~= '' and Measure.lines(line, lineW, FS) or 0 }
+      S.caption = cap
     end
-    local lw = math.min(maxW, Measure.width(line, FS) + 8)
-    S.line.props.visible = line ~= ''
-    S.line.props.text = line
-    S.line.props.size = v2(lines > 1 and maxW or lw, lines * LINE_H)
-    local tl = math.max(Measure.units(line), view.title and Measure.units(view.title) or 0)
-    if lines > 1 then tl = math.ceil(maxW / (Measure.CHAR_W * FS)) end
+    local line, lines = cap.line, cap.lines
+    local body = S.line.props
+    body.visible, body.text = lines > 0, line
+    body.position, body.size = v2(center, y), v2(lineW, MAX_HINT_LINES * LINE_H)
     local hi = S.hintIcon.props
-    hi.visible = view.hintIcon ~= nil and line ~= ''
+    hi.visible = view.hintIcon ~= nil and lines > 0
     if hi.visible then
-      hi.resource = (view.hintIcon == 'wait') and tex.wait or tex.note
-      hi.position = v2(barW / 2 - Measure.width(line, FS) / 2 - 6, BAR_H + 4 + LINE_H + 1)
-      tl = tl + 4
+      hi.resource = view.hintIcon == 'wait' and tex.wait or tex.note
+      hi.position = v2(center - math.min(lineW, Measure.width(line, FS)) / 2 - 4, y + 1)
     end
-    S.textBack.props.visible = tl > 0
-    S.textBack.props.position = v2(barW / 2, BAR_H + 1)
-    S.textBack.props.size = v2(math.min(barW, math.ceil(tl * Measure.CHAR_W * FS) + 28), (1 + (line ~= '' and lines or 0)) * LINE_H + 4)
+    local backingW = (title.visible or lines > 0) and width or barW
+    S.back.size = v2(backingW, y + lines * LINE_H + 10)
   end
 
   -- floating marker -------------------------------------------------------------
@@ -368,7 +371,7 @@ function Hud.update(view)
     local ahead = tx * fx + ty * fy + tz * fz
     if ahead > 20 then
       local px, py = project(v3(wp.x, wp.y, wp.z + CAMERA_Z_OFFSET), cpos, v3(fx, fy, fz))
-      if px > 10 and px < S.layerSize.x - 10 and py > 10 and py < S.layerSize.y - 10 then
+      if px > 18 and px < S.layerSize.x - 18 and py > 34 and py < S.layerSize.y - LINE_H - 8 then
         showM = true
         local door = (wp.kind == 'door')
         local trav = (wp.kind == 'travel' or wp.kind == 'teleport')
@@ -378,15 +381,16 @@ function Hud.update(view)
         mk.resource = trav and tex.travel or (door and tex.door or tex.float)
         mk.color = (door or trav) and S.colDoor or S.colPrimary
         mk.size = (door or trav) and v2(34, 34) or v2(32, 40)
-        mk.anchor = (door or trav) and v2(0.5, 1) or v2(0.5, 1)
         local d = view.player and Compass.dist3d(view.player, wp) or math.sqrt(tx * tx + ty * ty + tz * tz)
         local mt = S.markerText.props
         mt.visible = true
         mt.text = Compass.formatDistance(d, view.units)
-        mt.position = v2(px, py + 4)
+        local badgeW = Measure.width(mt.text, FS) + 24
+        local bx = clamp(px, badgeW / 2, S.layerSize.x - badgeW / 2)
+        mt.position = v2(bx, py + 2)
         S.markerBack.props.visible = true
-        S.markerBack.props.position = v2(px, py + 3)
-        S.markerBack.props.size = v2(Measure.width(mt.text, FS + 1) + 14, LINE_H)
+        S.markerBack.props.position = v2(bx, py)
+        S.markerBack.props.size = v2(badgeW, LINE_H + 5)
       end
     end
   end
@@ -412,7 +416,8 @@ function Hud.update(view)
     eg.position = v2(right and (W - 26) or 26, y)
     local d = view.player and Compass.dist3d(view.player, wp) or math.sqrt(tx * tx + ty * ty + tz * tz)
     et.text = Compass.formatDistance(d, view.units)
-    et.position = v2(right and (W - 40) or 40, y + 18)
+    local inset = math.max(28, Measure.width(et.text, FS) / 2 + 6)
+    et.position = v2(right and (W - inset) or inset, y + 18)
     S.dbg.edge = right and 'right' or 'left'
   end
 

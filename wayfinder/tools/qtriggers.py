@@ -1,6 +1,6 @@
 """Trigger extraction: every place that raises a journal index (dialogue INFO result scripts and SCPT scripts)."""
 import json, os, re
-from collections import defaultdict
+from collections import Counter, defaultdict
 import mwscript as M
 from qmodel import *
 
@@ -45,7 +45,11 @@ def load_dialogue():
     dlg = json.load(open(os.path.join(RAW, "dialogue.json")))
     infos, by_topic = [], defaultdict(list)
     for d in dlg:
-        if d["type"] not in ("topic", "greeting"):
+        # Persuasion results are a separate DIAL family. A successful action can
+        # advance a quest even if the player never selects another topic.
+        persuasion = (d["type"] == "persuasion" and d["source"].lower() in MAINLAND_PLUGINS
+                      and d["topic"] in {"Bribe Success", "Intimidate Success", "Admire Success", "Taunt Success"})
+        if d["type"] not in ("topic", "greeting") and not persuasion:
             continue
         i = Info()
         i.d, i.id, i.topic, i.tl, i.type = d, d["info_id"], d["topic"], d["topic"].lower(), d["type"]
@@ -61,8 +65,24 @@ def load_dialogue():
             i.sc = M.parse_script(rs)
             i.choices = M.choices(i.sc)
             if _CHOICE_EN is not None and d["info_id"] in _CHOICE_EN:
-                en = {n: t for n, t, a in _CHOICE_EN[d["info_id"]]}
-                i.choices = [(Txt(t, en.get(n, t)), n) for t, n in i.choices]
+                pairs = _CHOICE_EN[d["info_id"]]
+                # Conditional blocks may reuse a choice number with different labels.
+                # A number-only map would overwrite every earlier branch.
+                if d["source"].lower() in MAINLAND_PLUGINS:
+                    labels = defaultdict(list)
+                    for n, label, _ in pairs:
+                        labels[n].append(label)
+                    counts = Counter(n for _, n in i.choices)
+                    used = Counter()
+                    linked = []
+                    for t, n in i.choices:
+                        label = labels[n][used[n]] if len(labels[n]) == counts[n] else t
+                        used[n] += 1
+                        linked.append((Txt(t, label), n))
+                    i.choices = linked
+                else:
+                    en = {n: t for n, t, a in pairs}
+                    i.choices = [(Txt(t, en.get(n, t)), n) for t, n in i.choices]
         m = GREETING_ORDER.match(i.tl)
         i.order = int(m.group(1)) if m else 0
         infos.append(i)
@@ -125,7 +145,7 @@ def implied(ce, tconds, bnds):
 
 
 # ------------------------------------------------------------------ choice parents
-def find_choice_parents(info, by_topic):
+def find_choice_parents(info, by_topic, places=None):
     """For an INFO gated by `Choice == k`: list of (parent_info, choice text) for every compatible parent."""
     k = None
     for c in info.conds:
@@ -154,6 +174,24 @@ def find_choice_parents(info, by_topic):
         return []
     best = max(x[0] for x in scored)
     picks = [(p, t) for c, p, t in scored if c == best]
+    # A shared choice number can occur in hundreds of unrelated cells.
+    # Prefer an explicit matching cell over generic scripted responses.
+    if places and a and info.d["source"].lower() in MAINLAND_PLUGINS and len(picks) > 1:
+        cells = {r[4] for r in places.get(a, ()) if r[4]}
+        local = [(p, t) for p, t in picks if p.spec["cell"] and
+                 any(cell.startswith(p.spec["cell"]) for cell in cells)]
+        if local:
+            picks = local
+    if info.d["source"].lower() in MAINLAND_PLUGINS and len(picks) > 1:
+        # Generic speakers can be scoped by a quest-specific local instead of
+        # a cell (e.g. TR_m4_Bal_ArvsShadanVamp in the shared "go free" topic).
+        def local_keys(i):
+            return {(c["name"], c["op"], c["val"]) for c in i.conds
+                    if c["k"] == "local" and (c.get("name") or "").startswith("tr_m")}
+        keys = local_keys(info)
+        scoped = [(p, t) for p, t in picks if keys & local_keys(p)]
+        if scoped:
+            picks = scoped
     # several INFOs of one topic offer a choice number k (one per journal state).  The real parent is the one
     # for the same journal state as the child, so prefer parents that gate on a quest the child also gates on.
     child_q = {c["name"] for c in info.conds if c["k"] == "journal" and c.get("name")}
@@ -165,20 +203,22 @@ def find_choice_parents(info, by_topic):
     return picks
 
 
-def inherit_chains(info, by_topic, depth=0, limit=6):
+def inherit_chains(info, by_topic, depth=0, limit=6, places=None, seen=()):
     """All parent chains: list of (parents root-first, choice texts root-first). [([], [])] when not a choice child."""
-    ps = find_choice_parents(info, by_topic)
+    ps = find_choice_parents(info, by_topic, places)
     if ps is None or depth > 4:
         return [([], [])]
     if not ps:
         return [([], [])]
     out = []
     for p, text in ps:
-        for pp, tt in inherit_chains(p, by_topic, depth + 1, limit):
+        if info.d["source"].lower() in MAINLAND_PLUGINS and p.id in seen:
+            continue
+        for pp, tt in inherit_chains(p, by_topic, depth + 1, limit, places, seen + (info.id,)):
             out.append((pp + [p], tt + [text]))
             if len(out) >= limit:
                 return out
-    return out
+    return out or [([], [])]
 
 
 # ------------------------------------------------------------------ guards -> conds
@@ -216,7 +256,7 @@ def min_count(c):
 
 
 # ------------------------------------------------------------------ trigger extraction
-def build_triggers(infos, by_topic, scripts, objs):
+def build_triggers(infos, by_topic, scripts, objs, places=None):
     """Return (triggers, stats). Each trigger is a dict, see keys below."""
     trig = []
     stats = defaultdict(int)
@@ -228,7 +268,7 @@ def build_triggers(infos, by_topic, scripts, objs):
         if not calls:
             continue
         stats["dlg_infos"] += 1
-        chains = inherit_chains(i, by_topic)
+        chains = inherit_chains(i, by_topic, places=places)
         for parents, ctexts in chains:
             inh = []
             for p in parents:

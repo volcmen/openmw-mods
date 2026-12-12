@@ -12,6 +12,9 @@ mkdir -p "$stage/$title" dist
 cp -r "$mod/mod/." "$stage/$title/"
 cp LICENSE "$stage/$title/LICENSE.txt"
 for f in README.md README.ru.md CHANGELOG.md; do [[ -f "$mod/$f" ]] && cp "$mod/$f" "$stage/$title/"; done
+if [[ "$mod" == wayfinder ]]; then
+  python3 tools/wayfinder_readme.py "$stage/$title" "$ver" Base
+fi
 find "$stage" -name '__pycache__' -prune -exec rm -rf {} +
 out="$PWD/dist/$mod-$ver.zip"
 rm -f "$out"

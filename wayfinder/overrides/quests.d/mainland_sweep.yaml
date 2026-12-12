@@ -1,0 +1,169 @@
+# TR_Mainland 26.11.19. Source IDs below refer to the installed ESM.
+
+tr_m7_ho_guide:
+  10:
+    why: "TR_m7_HOGuide_Ash_scr and INFO 627724925361716726. The couple moves when the temple loads."
+    replace:
+      - { next: 20, action: "talk", targets: ["tr_m7_beldros rethelius"], space: "hlan oek, temple", pos: [3465, 4620, 15823], hint: "Meet Beldros inside the Hlan Oek Temple and answer his question." }
+  20:
+    why: "TR_m7_HOGuide_Mural_scr and INFO 28072842260518363."
+    replace:
+      - { next: 30, action: "talk", targets: ["tr_m7_beldros rethelius"], space: "@ext", pos: [15998, -238359, 968], hint: "Meet Beldros at the mural north of Hlan Oek." }
+  30:
+    why: "TR_m7_HOGuide_Ruin_scr sets TR_m7_HOGuideRuin. INFO 189645851914232415."
+    replace:
+      - { next: 40, action: "talk", targets: ["tr_m7_beldros rethelius"], space: "@ext", pos: [44310, -259550, 600], hint: "Finish the tour with Beldros at the ruins north of Idathren." }
+  40:
+    why: "TR_m7_HOGuide_Ruin_scr. Greeting 1 branches to 100–103 based on the two scores."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m7_lysenia rethelius"], space: "@ext", pos: [44172, -259441, 580], hint: "Speak to Lysenia at the ruins for your payment." }
+
+tr_m1_da_sanguine:
+  start:
+    why: "TR_m1_DA_SanguineQuest is attached to the shrine. The script also checks a separate failure state."
+    replace:
+      - { next: 10, action: "activate", targets: ["tr_m1_sanguine_shrine"], hint: "Activate the Shrine of Sanguine in Vounoura." }
+  10:
+    why: "TR_m1_DA_SanguineQuest is waiting for a response to the offer."
+    replace:
+      - { next: false, action: "wait", hint: "Answer Sanguine’s offer at the shrine." }
+  20:
+    why: "INFO 533956801948815800."
+    replace:
+      - { next: 30, action: "talk", targets: ["m'aiq"], topic: "birthday", hint: "Ask M’Aiq the Liar about his birthday." }
+  30:
+    why: "INFO 25211835360019645. The party appears from stage 30."
+    replace:
+      - { next: 40, action: "talk", targets: ["tr_m3_varilus amphanox"], topic: "ancient Dagoth brandy", hint: "Find Varilus Amphanox on the island south of Nan Iban. Ask about ancient Dagoth brandy." }
+  40:
+    why: "INFO 31979173801082217152 checks and removes four bottles in EN and RU."
+    replace:
+      - { next: 50, action: "bring", targets: ["tr_m3_varilus amphanox"], topic: "ancient Dagoth brandy", requires: [{"type": "item", "id": "potion_ancient_brandy", "count": 4}], hint: "Bring four bottles of ancient Dagoth brandy to Varilus Amphanox." }
+  50:
+    why: "INFO 4947243119855712."
+    replace:
+      - { next: 60, action: "talk", targets: ["tr_m3_varilus amphanox"], hint: "Tell Varilus you are ready for the party." }
+  60:
+    why: "TR_m1_DA_SanguineQuest checks stage 60 on activation."
+    replace:
+      - { next: 100, action: "activate", targets: ["tr_m1_sanguine_shrine"], hint: "Return to the Shrine of Sanguine in Vounoura." }
+
+tr_m1_fw_outoforder:
+  5:
+    why: "TR_m1_FW_TulnusNoteRead on the note from INFO 519679322612123591."
+    replace:
+      - { next: 10, action: "note", hint: "Read Directions to the Commission in your inventory." }
+  10:
+    why: "TR_m1_FW_SenillosTulnusMove advances after an hour. A cell change applies the move."
+    replace:
+      - { next: 15, action: "wait", hint: "Allow one hour for the meeting, then leave the hall." }
+  15:
+    why: "TR_m1_FW_SenillosTulnusMove returns him to the hall after six hours. INFO 217922162149555246 restarts the appointment."
+    replace:
+      - { next: 20, action: "talk", targets: ["tr_m1_senillos_tulnus"], topic: "Brazen Maiden", space: "@ext", pos: [141405, 128618, 4423], hint: "Discuss the Brazen Maiden with Senillos atop the Drakelight Beacon. If he has left, arrange another meeting in the Great Hall." }
+  20:
+    why: "TR_m1_FW_SenillosTulnusMove returns him to the hall after six hours. INFO 217922162149555246 restarts the appointment."
+    replace:
+      - { next: 30, action: "talk", targets: ["tr_m1_senillos_tulnus"], topic: "Brazen Maiden", space: "@ext", pos: [141405, 128618, 4423], hint: "Discuss the Brazen Maiden with Senillos atop the Drakelight Beacon. If he has left, arrange another meeting in the Great Hall." }
+  40:
+    why: "TR_m1_FW_SenillosTulnusMove returns him to the hall after six hours. INFO 217922162149555246 restarts the appointment."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m1_senillos_tulnus"], topic: "Brazen Maiden", space: "@ext", pos: [141405, 128618, 4423], hint: "Discuss the Brazen Maiden with Senillos atop the Drakelight Beacon. If he has left, arrange another meeting in the Great Hall." }
+  75:
+    why: "TR_m1_FW_SenillosTulnusMove returns him to the hall after six hours. INFO 217922162149555246 restarts the appointment."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m1_senillos_tulnus"], topic: "Brazen Maiden", space: "@ext", pos: [141405, 128618, 4423], hint: "Discuss the Brazen Maiden with Senillos atop the Drakelight Beacon. If he has left, arrange another meeting in the Great Hall." }
+
+tr_m7_shisha_sense:
+  start:
+    why: "INFO 9364162742508022305 and 658226907475428267. The bottle and Syndicate paths are alternatives."
+    replace:
+      - { next: 10, action: "talk", targets: ["tr_m7_broldor"], topic: "friend from Cyrodiil", hint: "Ask Broldor at the Sapphire Slouch about his friend from Cyrodiil." }
+  15:
+    why: "The note is on Marcy. Both choices lead to the same search."
+    replace:
+      - { next: 30, action: "activate", targets: ["tr_m7_q_broldor_note"], hint: "Find Marcy off the road and read the note to Broldor." }
+  20:
+    why: "The note is on Marcy. Both choices lead to the same search."
+    replace:
+      - { next: 30, action: "activate", targets: ["tr_m7_q_broldor_note"], hint: "Find Marcy off the road and read the note to Broldor." }
+
+tr_m7_hr_aldiuval_q5:
+  start:
+    why: "INFO 1492228251708311519. The normal offer precedes the later arena branches."
+    replace:
+      - { next: 10, action: "talk", targets: ["tr_m7_felmaru llendu"], hint: "Speak with Felmaru Llendu in the Redoran Council Hall in Ald Iuval." }
+  70:
+    why: "TR_m7_HR_AldIuval_q5Timer checks the next day, the manor cell and the active arena event."
+    replace:
+      - { next: 80, action: "wait", hint: "Leave Raran Manor and allow a day for the next champion to be chosen. An active arena duel must end first." }
+
+tr_m1_fg_codaliastalkeralt:
+  50:
+    why: "INFO 81063174473714837 writes to tr_m1_fg_codaliastalker rather than this auxiliary journal."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m1_permil_danconis"], requires: [{"type": "journal", "id": "tr_m1_fg_codaliastalker", "op": "<", "value": 100}], hint: "Report the outcome aboard the ship to Permil Danconis." }
+
+tr_m3_oe_courtwizard_s:
+  40:
+    why: "INFO 17591217472913322191 writes to tr_m3_oe_courtwizard rather than this auxiliary journal."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m3_caros cocceius"], requires: [{"type": "journal", "id": "tr_m3_oe_courtwizard", "op": "==", "value": 70}], hint: "Report to Caros Cocceius about the third challenge." }
+
+tr_m3_tt_rip_2:
+  170:
+    why: "INFO 2628517529820827208 writes to tr_m3_tt_rip rather than this auxiliary journal."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m3_garvs ovav"], requires: [{"type": "journal", "id": "tr_m3_tt_rip", "op": "<", "value": 220}], hint: "Speak with Garvs Ovav about Fedura." }
+
+tr_m4_fg_ushukur4b:
+  75:
+    why: "INFO 30363146762444523908 writes to tr_m4_fg_ushukur4 rather than this auxiliary journal."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m4_gelvu andas"], requires: [{"type": "journal", "id": "tr_m4_fg_ushukur4", "op": "<", "value": 150}], hint: "Discuss the mine expansion with Gelvu Andas." }
+
+tr_m4_tg_threeeyes2d:
+  75:
+    why: "INFO 18338152421439924502 writes to tr_m4_tg_threeeyes2 rather than this auxiliary journal."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m4_vals_varano"], requires: [{"type": "journal", "id": "tr_m4_tg_threeeyes2", "op": "<", "value": 100}], hint: "Speak to Vals Varano about the private letters outside the cellar." }
+
+tr_m4_wil_emmurbalpitu:
+  50:
+    why: "INFO 2137383901551012819 and 8156274091163130266 allow a peaceful return."
+    replace:
+      - { next: 55, action: "talk", targets: ["tr_m4_llorissa faali"], hint: "Ask Llorissa Faali to return to Emmurbalpitu and speak to the ghosts." }
+  55:
+    why: "TR_m4_Q_EmmurbalpituActScript moves Llorissa on entry. Greeting 229507963779920007."
+    replace:
+      - { next: 70, action: "talk", targets: ["tr_m4_llorissa faali"], space: "emmurbalpitu, crepuscular shrine", pos: [4592, 4076, 15528], hint: "Meet Llorissa inside the shrine in Emmurbalpitu." }
+  80:
+    why: "Both outcomes remain possible. The quest does not require choosing a specific side."
+    replace:
+      - { next: false, action: "note", hint: "You can intervene or stand aside. The outcome determines whom you can speak to afterwards." }
+
+tr_m4_wil_oranescaped:
+  30:
+    why: "INFO 2305610129969127706 and 1432519173160237759. Alternate resolutions depend on Speechcraft or the companion journal."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m4_malvys nethrelas"], hint: "Speak to Malvys about the escape. Persuading him takes 50 Speechcraft. You can also help the fugitive go free." }
+  50:
+    why: "INFO 2305610129969127706 and 1432519173160237759. Alternate resolutions depend on Speechcraft or the companion journal."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m4_malvys nethrelas"], hint: "Speak to Malvys about the escape. Persuading him takes 50 Speechcraft. You can also help the fugitive go free." }
+  60:
+    why: "INFO 2305610129969127706 and 1432519173160237759. Alternate resolutions depend on Speechcraft or the companion journal."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m4_malvys nethrelas"], hint: "Speak to Malvys about the escape. Persuading him takes 50 Speechcraft. You can also help the fugitive go free." }
+
+tr_m7_fg_narsismaster_rescue:
+  10:
+    why: "INFO 18957320801965314826 starts the shared rescue journal. The post-rescue choice requires it to reach 100."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m7_auctinius votepor"], requires: [{"type": "journal", "id": "tr_m7_fg_rescueauctinius", "op": "<", "value": 10}], hint: "Find Auctinius Voteporix inside Sirrilash." }
+      - { next: 50, action: talk, targets: [tr_m7_auctinius votepor], requires: [{type: journal, id: tr_m7_fg_rescueauctinius, op: ">=", value: 100}], hint: "After leaving Sirrilash, tell Auctinius who sent you." }
+  11:
+    why: "INFO 18957320801965314826 starts the shared rescue journal. The post-rescue choice requires it to reach 100."
+    replace:
+      - { next: false, action: "talk", targets: ["tr_m7_auctinius votepor"], requires: [{"type": "journal", "id": "tr_m7_fg_rescueauctinius", "op": "<", "value": 10}], hint: "Find Auctinius Voteporix inside Sirrilash." }
+      - { next: 50, action: talk, targets: [tr_m7_auctinius votepor], requires: [{type: journal, id: tr_m7_fg_rescueauctinius, op: ">=", value: 100}], hint: "After leaving Sirrilash, tell Auctinius who sent you." }

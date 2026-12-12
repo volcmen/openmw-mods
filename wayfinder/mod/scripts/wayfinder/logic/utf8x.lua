@@ -97,6 +97,12 @@ function U.lowerMemo(s)
   return r
 end
 
-function U.contains(s, q) return U.lower(s):find(U.lower(q), 1, true) ~= nil end
+-- Russian translations often omit the dots on ё. Fold only for search,
+-- never for display, sorting, plugin identifiers or dialogue topics.
+local function searchKey(s)
+  return (U.lower(s):gsub('ё', 'е'))
+end
+
+function U.contains(s, q) return searchKey(s):find(searchKey(q), 1, true) ~= nil end
 
 return U

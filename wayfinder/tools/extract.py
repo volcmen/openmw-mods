@@ -120,7 +120,7 @@ def parse_info(subs, flags):
     return r
 
 
-def merge_dialogue(topics, subs, flags, infos_of):
+def merge_dialogue(topics, subs, flags, source):
     """Apply one DIAL record (+ its following INFOs are fed through add_info)."""
     name, typ, deleted = None, None, bool(flags & 0x20)
     for st, d in subs:
@@ -130,7 +130,7 @@ def merge_dialogue(topics, subs, flags, infos_of):
         else: unknown[("DIAL", st)] += 1
     k = lc(name)
     if k not in topics:
-        topics[k] = {"id": name, "type_num": typ, "infos": []}
+        topics[k] = {"id": name, "type_num": typ, "infos": [], "origin": source}
     t = topics[k]
     if typ is not None: t["type_num"] = typ
     t["id"] = name
@@ -499,7 +499,7 @@ def main():
         import subprocess
         for code in want:
             L = locales[code]
-            cmd = [sys.executable, os.path.abspath(__file__), "--data"] + L["data"] + ["--plugins"] + L["plugins"] + \
+            cmd = [sys.executable, os.path.abspath(__file__)] + ["--data=" + d for d in L["data"]] + ["--plugins"] + L["plugins"] + \
                   ["--out", os.path.join(BUILD, "raw_" + code)]
             print("== locale %s: %s" % (code, " ".join(L["files"].values())))
             subprocess.run(cmd, check=True)
@@ -559,7 +559,7 @@ def main():
                     m = masters_[fb - 1]
                     return next((i for i, n in enumerate(a.plugins) if n.lower() == m.lower()), -1)
                 return fi
-            if typ == "DIAL": cur_topic = merge_dialogue(topics, subs, flags, None)
+            if typ == "DIAL": cur_topic = merge_dialogue(topics, subs, flags, fname)
             elif typ == "INFO":
                 if cur_topic is None: unknown[("INFO", "before-DIAL")] += 1; continue
                 info = parse_info(subs, flags); info["source"] = fname
@@ -629,7 +629,7 @@ def main():
                                "quest_name": inf["quest_name"], "finished": inf["quest_finished"], "restart": inf["quest_restart"],
                                "source": inf["source"], "result_script": inf["result_script"]})
             qn = next((s["text"] for s in stages if s["quest_name"]), None)
-            journal.append({"quest_id": t["id"], "quest_name": qn, "stages": stages})
+            journal.append({"quest_id": t["id"], "origin": t["origin"], "quest_name": qn, "stages": stages})
         else:
             for inf in t["infos"]:
                 dialogue.append({

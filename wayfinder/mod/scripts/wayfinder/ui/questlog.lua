@@ -56,11 +56,12 @@ local function palette()
     over = gmst('FontColor_color_normal_over', rgb(223, 201, 159)),
     pressed = gmst('FontColor_color_normal_pressed', rgb(243, 237, 221)),
     header = gmst('FontColor_color_header', rgb(223, 201, 159)),
-    active = gmst('FontColor_color_active', rgb(96, 112, 202)),
     activeOver = gmst('FontColor_color_active_over', rgb(159, 169, 223)),
     disabled = gmst('FontColor_color_disabled', rgb(179, 168, 135)),
-    link = gmst('FontColor_color_link', rgb(112, 126, 207)),
     black = util.color.rgb(0, 0, 0),
+    gold = rgb(246, 205, 131),
+    bronze = rgb(157, 103, 42),
+    patina = rgb(148, 202, 184),
     warn = rgb(223, 130, 96),
   }
 end
@@ -68,7 +69,7 @@ end
 local TPL = I.MWUI.templates
 local FS = (TPL.textNormal.props and TPL.textNormal.props.textSize) or 16
 local LH = math.ceil(FS * Measure.LINE_H)
-local ROW_H = LH + 4
+local ROW_H = LH + 8
 
 local function now() return core.getRealTime() * 1000 end
 
@@ -107,6 +108,16 @@ end
 
 local function solid(color, alpha, pos, size)
   return { type = ui.TYPE.Image, props = { resource = tex('white'), color = color, alpha = alpha, position = pos or v2(0, 0), size = size, relativeSize = (not size) and v2(1, 1) or nil } }
+end
+
+local function ornament(name, color, alpha, pos, size)
+  local item = solid(color, alpha, pos, size)
+  item.props.resource = tex(TEX .. name .. '.tga')
+  return item
+end
+
+local function leather(alpha)
+  return ornament('hide', rgb(255, 255, 255), alpha)
 end
 
 local BORDER = 2 -- native thin border width
@@ -151,8 +162,8 @@ local function button(text, w, onClick, height)
     elseif self.over then col = C.over end
     self.lbl.props.textColor = col
     self.lbl.props.text = self.text
-    self.bg.props.color = C.active
-    self.bg.props.alpha = (self.down and self.enabled) and 0.75 or ((self.over and self.enabled) and 0.45 or 0)
+    self.bg.props.color = C.bronze
+    self.bg.props.alpha = (self.down and self.enabled) and 0.75 or ((self.over and self.enabled) and 0.45 or (self.enabled and (self.primary and .48 or .16) or 0))
   end
   function b:set(text2, enabled)
     self.text, self.enabled = text2, enabled
@@ -270,7 +281,7 @@ local function buildEntries()
   else
     local buckets = {}
     for _, g in ipairs(list) do
-      local k = Cats.classify(g.id, g.name)
+      local k = Cats.forGroup(g)
       buckets[k] = buckets[k] or {}
       table.insert(buckets[k], g)
     end
@@ -299,32 +310,41 @@ local function rowStyle(i)
   local selected = e.gid and e.gid == S.sel
   local hover = S.hover == i
   local col = C.normal
-  local bgCol, alpha = C.activeOver, 0
+  local bgCol, alpha = C.bronze, 0
   if e.kind == 'cat' then
-    col = hover and C.over or C.header
-    if hover then alpha = 0.15 end
+    col = hover and C.pressed or C.gold
+    alpha = hover and .54 or .26
   else
     local fin = e.g.finished or e.g.unobtainable or e.g.status == 'locked' or (D.state.hiddenByUser and D.state.hiddenByUser[e.gid])
     if fin then col = C.disabled end
     if hover then col = C.over; alpha = 0.18 end
     if selected then
-      col = C.pressed; bgCol = C.active
-      alpha = (S.focus == 'list') and 0.8 or 0.5
-      if hover then bgCol = C.activeOver; alpha = 0.55 end
+      col = C.pressed; bgCol = C.bronze
+      alpha = (S.focus == 'list') and .75 or .42
+      if hover then alpha = .9 end
     end
   end
+  r.accent.props.visible = selected and true or false
   r.bg.props.color, r.bg.props.alpha = bgCol, alpha
   r.label.props.textColor = col
 end
 
 local function glyphFor(e)
   local gs = groupState(e.g)
-  if gs == 'active' then return TEX .. 'marker.tga', C.header end
-  if gs == 'unstarted' then return TEX .. 'act_talk.tga', C.link end
+  if gs == 'active' then return TEX .. 'marker.tga', C.gold end
+  if gs == 'unstarted' then return TEX .. 'act_talk.tga', C.patina end
   if gs == 'locked' then return TEX .. 'act_talk.tga', C.disabled end
   if gs == 'tracked' then return TEX .. 'dot.tga', C.activeOver end
   if gs == 'finished' or gs == 'hidden' then return TEX .. 'tick.tga', C.disabled end
   return nil
+end
+
+local function focusPane(pane)
+  S.focus = pane
+  S.list.focused, S.doc.focused = pane == 'list', pane == 'doc'
+  S.docFocus.props.visible = S.doc.focused
+  if S.entryOf[S.sel] then rowStyle(S.entryOf[S.sel]) end
+  S.el:update()
 end
 
 local function buildRow(i, width)
@@ -332,8 +352,9 @@ local function buildRow(i, width)
   local ref = {}
   S.refs = S.refs or {}
   S.refs[i] = ref
-  ref.bg = solid(C.active, 0, v2(0, 0), v2(width, ROW_H))
-  local content = { ref.bg }
+  ref.bg = ornament('wash', C.bronze, 0, v2(0, 0), v2(width, ROW_H))
+  ref.accent = solid(C.gold, 1, v2(0, 1), v2(3, ROW_H - 2))
+  local content = { ref.bg, ref.accent }
   local text
   if e.kind == 'cat' then
     local ind = (e.lvl or 0) * 16
@@ -343,10 +364,10 @@ local function buildRow(i, width)
     local cutH
     text, cutH = Measure.truncate(text, width - 26 - ind, FS)
     ref.full, ref.cut = e.text, cutH and true or false
-    ref.label = label(text, { pos = v2(20 + ind, 2), size = v2(width - 22 - ind, LH), color = C.header })
+    ref.label = label(text, { pos = v2(20 + ind, 4), size = v2(width - 22 - ind, LH), color = C.header })
   else
     local path, col = glyphFor(e)
-    local ind = e.indent or 0
+    local ind = (e.indent or 0) + 4
     if path then
       content[#content + 1] = { type = ui.TYPE.Image, props = { resource = tex(path), size = v2(14, 14), position = v2(6 + ind, math.floor((ROW_H - 14) / 2)), color = col } }
     end
@@ -366,7 +387,7 @@ local function buildRow(i, width)
     end
     name = full
     ref.full, ref.cut = name, cut
-    ref.label = label(t, { pos = v2(24 + ind, 2), size = v2(width - 26 - ind, LH) })
+    ref.label = label(t, { pos = v2(24 + ind, 4), size = v2(width - 26 - ind, LH) })
   end
   content[#content + 1] = ref.label
   local layout = {
@@ -386,7 +407,7 @@ local function buildRow(i, width)
       mouseMove = cb(function(ev) S.mouse = ev.position end),
       mousePress = cb(function(ev)
         if ev.button ~= 1 then return end
-        S.focus = 'list'
+        if S.focus ~= 'list' then focusPane('list') end
         if e.kind == 'cat' then QL.toggleHeader(e.hk, e.key) else QL.select(e.gid) end
       end),
       mouseDoubleClick = cb(function(ev)
@@ -430,10 +451,10 @@ local function dateLine(e)
 end
 
 local setDocument
-local DOC_M = 8
+local DOC_M = 16
 local function textWidthOf(t) return Measure.width(t, FS) end
 local ACTION_GLYPH = { ['goto'] = 'act_goto', escort = 'act_goto', talk = 'act_talk', kill = 'act_kill', get = 'act_get', bring = 'act_get',
-  equip = 'act_get', activate = 'act_activate', wait = 'act_wait', note = 'act_activate' }
+  equip = 'act_get', activate = 'act_activate', wait = 'act_wait', note = 'act_note' }
 local function docWidth() return S.doc.w - SV.BAR_W - 2 * DOC_M end
 
 local function para(text, w, color, extra)
@@ -445,22 +466,41 @@ local function docBlocks(g)
   local blocks = {}
   local function add(h, fn) blocks[#blocks + 1] = { h = h, build = fn } end
   local w = docWidth()
-  local TS = math.floor(FS * 1.3)
+  local TS = math.floor(FS * 1.35)
   local titleH = Measure.height(g.name or g.id, w, TS)
-  add(titleH + 4, function(W)
-    return { content = ui.content({ { type = ui.TYPE.Text, template = TPL.textHeader, props = { text = g.name or g.id, textColor = C.header, textSize = TS,
-      autoSize = false, multiline = true, wordWrap = true, position = v2(DOC_M, 2), size = v2(w, titleH) } } }) }
+  add(titleH + 10, function(W)
+    return { content = ui.content({ { type = ui.TYPE.Text, template = TPL.textHeader, props = { text = Text.safe(g.name or g.id), textColor = C.gold, textSize = TS,
+      autoSize = false, multiline = true, wordWrap = true, position = v2(DOC_M, 9), size = v2(w, titleH) } } }) }
   end)
   local gs = groupState(g)
   local disc = discoverOn() and D.discover or nil
   local info = g.unstarted and disc and (D.state:startsMap() or {})[g.id] or nil
-  local stateText = D.l10n('log_state_line', { state = D.l10n('log_state_' .. gs), cat = D.l10n('cat_' .. Cats.classify(g.id, g.name)) })
-  add(LH + 6, function() return { content = ui.content({ label(stateText, { pos = v2(DOC_M, 0), size = v2(w, LH), color = (gs == 'active') and C.activeOver or C.disabled }) }) } end)
+  local stateText = D.l10n('log_state_line', { state = D.l10n('log_state_' .. gs), cat = D.l10n('cat_' .. Cats.forGroup(g)) })
+  local stateH = Measure.height(stateText, w, FS)
+  add(stateH + 4, function()
+    return { content = ui.content({ para(stateText, w, gs == 'active' and C.patina or C.disabled, v2(DOC_M, 0)) }) }
+  end)
 
-  local function section(text)
-    add(LH + 12, function(W)
-      return { content = ui.content({ label(text, { header = true, pos = v2(DOC_M, 4), size = v2(w, LH), color = C.header }),
-        solid(C.header, 0.45, v2(DOC_M, LH + 6), v2(w, 1)) }) }
+  local function section(text, toggle, closed)
+    add(LH + 14, function()
+      local x, y = DOC_M, math.floor(LH / 2) + 6
+      local lead = toggle and 20 or 0
+      local start = math.min(w, lead + textWidthOf(text) + 8)
+      local items = {
+        label(text, { header = true, pos = v2(x + lead, 6), size = v2(w - lead, LH), color = C.gold }),
+        solid(C.normal, .48, v2(x + start, y), v2(w - start, 1)),
+        ornament('marker', C.gold, 1, v2(x + w - 5, y - 5), v2(10, 10)),
+      }
+      if toggle then
+        items[#items + 1] = { type = ui.TYPE.Image, props = {
+          resource = tex(closed and 'textures/omw_menu_scroll_right.dds' or 'textures/omw_menu_scroll_down.dds'),
+          position = v2(x, y - 7), size = v2(14, 14), color = C.gold } }
+      end
+      return { content = ui.content(items), events = toggle and {
+        mousePress = cb(function(e) if e.button == 1 then toggle() end end),
+        focusGain = cb(function() items[1].props.textColor = C.pressed; S.el:update() end),
+        focusLoss = cb(function() items[1].props.textColor = C.gold; S.el:update() end),
+      } or nil }
     end)
   end
 
@@ -477,7 +517,7 @@ local function docBlocks(g)
       textBlock(D.l10n('log_locked_after', { list = table.concat(names, ', ') }), C.warn)
     else
       local hasNotes = info and info.notes and #info.notes > 0
-      textBlock(D.l10n(hasNotes and 'log_available_if' or 'log_available_now'), C.header)
+      textBlock(D.l10n(hasNotes and 'log_available_if' or (g.mainland and 'log_mainland_start' or 'log_available_now')), C.header)
     end
     section(D.l10n('log_sec_where'))
     local P = disc and disc.places
@@ -504,14 +544,14 @@ local function docBlocks(g)
   end
 
   -- objectives: "Current objective" (rank 1 + its prerequisites as sub-lines), then collapsed alternatives
-  section(D.l10n(g.unstarted and 'log_sec_how' or 'log_current'))
+  if not g.journalOnly then section(D.l10n(g.unstarted and 'log_sec_how' or 'log_current')) end
   local objectives = S.docObjectives or {}
   local function clickable(text, x, y, wd, onClick, color)
-    local l = label(text, { pos = v2(x, y), size = v2(wd, LH), color = color or C.link })
+    local l = label(text, { pos = v2(x, y), size = v2(wd, LH), color = color or C.patina })
     l.events = {
       mousePress = cb(function(e) if e.button == 1 then onClick() end end),
       focusGain = cb(function() l.props.textColor = C.over; S.el:update() end),
-      focusLoss = cb(function() l.props.textColor = color or C.link; S.el:update() end),
+      focusLoss = cb(function() l.props.textColor = color or C.patina; S.el:update() end),
     }
     return l
   end
@@ -526,12 +566,13 @@ local function docBlocks(g)
     local indent = sub and 22 or 0
     local aw = sub and 0 or 24
     local mk = (o.derived or o.prereqOf) and markKeyOf(o) or nil
-    local markW = mk and (textWidthOf(D.l10n('btn_mark_done')) + 10) or 0
+    local markLabel = D.l10n(o.markedDone and 'btn_mark_undo' or 'btn_mark_done')
+    local markW = (mk or o.markedDone) and (textWidthOf(markLabel) + 10) or 0
     local textW = w - indent - aw - 8 - markW
     local txt = Text.safe(Text.stripMarkup(o.hint ~= '' and o.hint or (o.targetName or '')))
     if o.markedDone then txt = txt .. ' ' .. D.l10n('log_marked_done') end
     local th = Measure.height(txt, textW, FS)
-    local bh = math.max(th, LH) + 8
+    local bh = math.max(th, LH) + 12
     local primary = role == 'primary'
     local isThen = role == 'then'
     local col = C.normal
@@ -539,29 +580,29 @@ local function docBlocks(g)
     local glyph = ACTION_GLYPH[o.action or 'note'] or 'act_get'
     add(bh, function(W)
       local c = {}
-      if primary then c[#c + 1] = solid(C.active, 0.4, v2(DOC_M - 4, 1), v2(w + 8, bh - 2)) end
+      if primary then
+        c[#c + 1] = ornament('wash', C.bronze, .47, v2(DOC_M - 6, 1), v2(w + 12, bh - 2))
+        c[#c + 1] = solid(C.gold, .9, v2(DOC_M - 7, 1), v2(2, bh - 2))
+      end
       if sub then
-        c[#c + 1] = { type = ui.TYPE.Image, props = { resource = tex(TEX .. 'dot.tga'), size = v2(10, 10), position = v2(DOC_M + 8, 6), color = C.warn } }
-        c[#c + 1] = para(txt, textW, col, v2(DOC_M + indent + 4, 4))
-        if mk then
-          c[#c + 1] = clickable(D.l10n('btn_mark_done'), DOC_M + w - markW, 4, markW, function() D.markDone(mk, true); QL.refreshAfterChange() end)
-        end
+        c[#c + 1] = ornament('dot', C.warn, 1, v2(DOC_M + 8, 10), v2(10, 10))
       else
-        c[#c + 1] = { type = ui.TYPE.Image, props = { resource = tex(TEX .. glyph .. '.tga'), size = v2(16, 16), position = v2(DOC_M + 2, 4),
-          color = primary and C.header or (o.waiting and C.disabled or C.link) } }
-        c[#c + 1] = para(txt, textW, col, v2(DOC_M + aw + 4, 4))
-        if mk then
-          c[#c + 1] = clickable(D.l10n('btn_mark_done'), DOC_M + w - markW, 4, markW, function() D.markDone(mk, true); QL.refreshAfterChange() end)
-        end
-        if o.markedDone then
-          c[#c + 1] = clickable(D.l10n('btn_mark_undo'), DOC_M + w - 70, 4, 70, function() D.markDone(o.key, false); QL.refreshAfterChange() end)
-        end
+        c[#c + 1] = ornament(glyph, primary and C.gold or (o.waiting and C.disabled or C.patina), 1, v2(DOC_M + 2, 7), v2(16, 16))
+      end
+      c[#c + 1] = para(txt, textW, col, v2(DOC_M + indent + aw + 4, 6))
+      if markW > 0 then
+        c[#c + 1] = clickable(markLabel, DOC_M + w - markW, 6, markW, function()
+          D.markDone(o.markedDone and o.key or mk, not o.markedDone)
+          QL.refreshAfterChange()
+        end)
       end
       return { content = ui.content(c) }
     end)
   end
   local grp = Declutter.group(objectives)
-  if grp.primary then
+  if g.journalOnly then
+    textBlock(D.l10n('log_journal_only'), C.normal)
+  elseif grp.primary then
     for _, r in ipairs(grp.rows) do objRow(r.o, r.role) end
   elseif g.unstarted and info and info.hint and info.hint ~= '' then
     textBlock(Text.stripMarkup(info.hint))
@@ -592,7 +633,7 @@ local function docBlocks(g)
   if g.unstarted then
     local notes = {}
     for _, n in ipairs(info and info.notes or {}) do notes[#notes + 1] = D.l10n('log_note_stats', { text = Text.stripMarkup(n) }) end
-    local cat = Cats.classify(g.id, g.name)
+    local cat = Cats.forGroup(g)
     if cat == 'houses' then notes[#notes + 1] = D.l10n('log_note_houses')
     elseif cat == 'vampire' then notes[#notes + 1] = D.l10n('log_note_vampire') end
     if #notes > 0 then
@@ -605,8 +646,14 @@ local function docBlocks(g)
   local hasTargets = false
   for _, o in ipairs(objectives) do if o.targets and #o.targets > 0 then hasTargets = true break end end
   if hasTargets then
-    section(D.l10n('log_route'))
     local r = S.docRoute or { lines = {} }
+    local count = #r.lines
+    local closed = count > 1 and S.routeClosed[g.id]
+    local function toggleRoute()
+      S.routeClosed[g.id] = not closed or nil
+      setDocument(true)
+    end
+    section(D.l10n('log_route') .. (count > 1 and (' (' .. count .. ')') or ''), count > 1 and toggleRoute or nil, closed)
     if r.none then
       add(LH + 6, function() return { content = ui.content({ label(D.l10n('log_route_none'), { pos = v2(DOC_M, 2), size = v2(w, LH), color = C.warn }) }) } end)
     else
@@ -616,9 +663,21 @@ local function docBlocks(g)
         add(h, function() return { content = ui.content({ para(t, w, C.warn, v2(DOC_M, 2)) }) } end)
       end
       for n, line in ipairs(r.lines) do
-        local t = Text.safe(string.format('%d. %s', n, line))
-        local h = Measure.height(t, w - 8, FS) + 3
-        add(h, function() return { content = ui.content({ para(t, w - 8, C.normal, v2(DOC_M + 4, 1)) }) } end)
+        if closed and n > 1 then break end
+        local t = Text.safe(line)
+        local h = Measure.height(t, w - 42, FS) + 6
+        add(h, function()
+          local y = math.floor(LH / 2) + 2
+          local x = DOC_M + 6
+          local items = {}
+          if n > 1 then items[#items + 1] = solid(C.normal, .55, v2(x, 0), v2(1, y)) end
+          if n < count and not closed then items[#items + 1] = solid(C.normal, .55, v2(x, y), v2(1, h - y)) end
+          local size = n == 1 and 16 or 10
+          items[#items + 1] = ornament('marker', n == 1 and C.gold or C.normal, 1, v2(x - size/2, y - size/2), v2(size, size))
+          items[#items + 1] = label(tostring(n), { pos = v2(DOC_M + 14, 3), size = v2(24, LH), alignH = ui.ALIGNMENT.Center, color = C.disabled })
+          items[#items + 1] = para(t, w - 42, n == 1 and C.pressed or C.header, v2(DOC_M + 42, 3))
+          return { content = ui.content(items) }
+        end)
       end
     end
   end
@@ -638,8 +697,8 @@ local function docBlocks(g)
     add(h, function()
       local c = {}
       local y = 4
-      if dl ~= '' then c[#c + 1] = label(dl, { pos = v2(DOC_M, y), size = v2(w, LH), color = C.link }); y = y + LH end
-      c[#c + 1] = para(body, w, C.normal, v2(DOC_M, y))
+      if dl ~= '' then c[#c + 1] = label(dl, { pos = v2(DOC_M, y), size = v2(w, LH), color = C.patina }); y = y + LH end
+      c[#c + 1] = para(body, w, C.over, v2(DOC_M, y))
       c[#c + 1] = solid(C.normal, 0.25, v2(DOC_M, h - 5), v2(w, 1))
       return { content = ui.content(c) }
     end)
@@ -655,12 +714,13 @@ function setDocument(keepOffset)
     S.docObjectives, S.docRoute, S.docJournal = {}, nil, {}
     S.doc:setItems({}, function() return {} end)
     S.noSel.props.visible = true
+    S.noSel.props.text = D.l10n(#S.entries == 0 and 'log_filter_hint' or 'log_select_hint')
     S.el:update()
     return
   end
   S.noSel.props.visible = false
   if S.docFor ~= g.id or S.docRev ~= D.state.rev then
-    S.docObjectives = D.objectivesFor(g) or {}
+    S.docObjectives = not g.journalOnly and D.objectivesFor(g) or {}
     local t1 = now()
     S.docRoute = D.routeFor(g, S.docObjectives)
     stat('route.sidequery', now() - t1)
@@ -677,13 +737,23 @@ function setDocument(keepOffset)
 end
 
 -- ------------------------------------------------------------------ footer state
-local function updateButtons()
+local function updateKeyHint()
+  if not S.hint then return end
   local g = S.sel and D.state:group(S.sel)
-  local canActive = g and (D.state:isActive(g) or (g.unstarted and g.status == 'available'))
+  local key = g and g.journalOnly and 'log_keys_journal' or 'log_keys_short'
+  local width = S.hint.props.size.x
+  if key == 'log_keys_short' and Measure.width(D.l10n(key), FS) > width then key = 'compact_keys' end
+  S.hint.props.text = Measure.truncate(D.l10n(key), width, FS)
+end
+
+local function updateButtons()
+  updateKeyHint()
+  local g = S.sel and D.state:group(S.sel)
+  local canActive = g and not g.journalOnly and (D.state:isActive(g) or (g.unstarted and g.status == 'available'))
   local activeOk = canActive and D.state.selected ~= g.id
   S.btnActive:set(D.l10n('btn_set_active'), activeOk and true or false)
   local tracked = g and D.state:isTracked(g.id)
-  S.btnTrack:set(D.l10n(tracked and 'btn_untrack_short' or 'btn_track_short'), (g and D.state:isActive(g)) and true or false)
+  S.btnTrack:set(D.l10n(tracked and 'btn_untrack_short' or 'btn_track_short'), (g and D.state:isActive(g) and (not g.journalOnly or tracked)) and true or false)
   local hid = g and D.state.hiddenByUser and D.state.hiddenByUser[g.id]
   S.btnHide:set(D.l10n(hid and 'btn_unhide_short' or 'btn_hide_short'), (g and not g.unstarted) and true or false)
 end
@@ -732,7 +802,7 @@ end
 
 function QL.actSetActive()
   local g = S.sel and D.state:group(S.sel)
-  if not g or (g.unstarted and g.status ~= 'available') then return end
+  if not g or g.journalOnly or (g.unstarted and g.status ~= 'available') then return end
   D.setActive(S.sel)
   QL.refreshAfterChange()
 end
@@ -758,9 +828,27 @@ function QL.actHide()
   end
 end
 
+-- A filtered-out selection must not keep its details or actions.
+local function selectVisible()
+  if S.sel and S.entryOf[S.sel] then return end
+  local first = S.questIdx[1]
+  if first then
+    QL.select(S.entries[first].gid, true)
+  else
+    S.sel, S.docFor = nil, nil
+    setDocument(false)
+    updateButtons()
+    S.el:update()
+  end
+end
+
 function QL.setSearch(text)
   S.search = text or ''
+  S.searchEdit.props.text = S.search
+  S.searchHint.props.visible = S.search == ''
+  S.clearSearch.layout.props.visible = S.search ~= ''
   setListItems(false)
+  selectVisible()
 end
 
 local function savePrefs()
@@ -772,6 +860,7 @@ function QL.setFilter(name, v)
   if S.toggles[name] then S.toggles[name]:style() end
   if name == 'unstarted' then savePrefs() end
   setListItems(false)
+  selectVisible()
   updateTitle()
 end
 
@@ -780,6 +869,7 @@ function QL.setGroup(mode)
   if S.btnGroup then S.btnGroup:set(D.l10n(S.group == 'place' and 'grp_place' or 'grp_category'), true) end
   savePrefs()
   setListItems(false)
+  selectVisible()
   if S.sel and S.entryOf[S.sel] then S.list:ensureVisible(S.entryOf[S.sel], 2, true) end
 end
 
@@ -841,7 +931,10 @@ local function applyLayout()
   S.rects = r
   place(S.titleBar, r.title)
   S.titleFrame.set(0, 0, r.title.w, r.title.h)
-  S.titleLabel.props.size = v2(r.title.w, r.title.h)
+  S.titleLabel.props.position = v2(36, 0)
+  S.titleLabel.props.size = v2(210, r.title.h)
+  S.progress.props.position = v2(246, 0)
+  S.progress.props.size = v2(math.max(0, r.title.w - 286), r.title.h)
   S.closeBtn.layout.props.position = v2(r.title.w - 25, 3)
   place(S.toolbar, r.tool)
   local rowH = WL.TOOL_H
@@ -854,13 +947,20 @@ local function applyLayout()
     local n, total = #S.toggleOrder, 0
     for _, t in ipairs(S.toggleOrder) do total = total + t.want end
     local avail = r.tool.w - 4 * (n - 1)
-    local scale = total > avail and avail / total or 1
+    local compact = total > avail
+    if compact then
+      total = 0
+      for _, t in ipairs(S.toggleOrder) do total = total + Measure.width(t.compact, FS) + 28 end
+    end
     local tx, ty = 0, rowH + 2 + math.floor((rowH - (LH + 12)) / 2)
-    for _, t in ipairs(S.toggleOrder) do
-      t.w = math.floor(t.want * scale)
+    for i, t in ipairs(S.toggleOrder) do
+      local text = compact and t.compact or t.text
+      local want = compact and (Measure.width(text, FS) + 28) or t.want
+      t.w = math.floor(want + (avail - total) / n)
+      if i == n then t.w = r.tool.w - tx end
       t.layout.props.size = v2(t.w, LH + 12)
       t.lbl.props.size = v2(math.max(10, t.w - 24), LH)
-      t.lbl.props.text = (Measure.truncate(t.text, t.w - 26, FS))
+      t.lbl.props.text = (Measure.truncate(text, t.w - 24, FS))
       t.layout.props.position = v2(tx, ty)
       tx = tx + t.w + 4
     end
@@ -873,7 +973,8 @@ local function applyLayout()
   end
   local sw = math.max(80, x - (S.twoRows and 0 or 10))
   S.searchFrame.set(0, 0, sw, rowH)
-  S.searchEdit.props.size = v2(sw - 16, FS + 4)
+  S.clearSearch.layout.props.position = v2(sw - 27, math.floor((rowH - 22) / 2))
+  S.searchEdit.props.size = v2(sw - 38, FS + 4)
   S.searchEdit.props.position = v2(8, math.floor((rowH - (FS + 4)) / 2))
   S.searchHint.props.position = v2(10, math.floor((rowH - LH) / 2))
   S.searchHint.props.size = v2(sw - 20, LH)
@@ -883,7 +984,7 @@ local function applyLayout()
   S.doc:setPosition(r.doc.x + BORDER, r.doc.y + BORDER)
   S.empty.props.position = v2(r.list.x + 12, r.list.y + 12)
   S.empty.props.size = v2(math.max(40, r.list.w - 24), LH * 2)
-  S.noSel.props.position = v2(r.doc.x + 12, r.doc.y + 12)
+  S.noSel.props.position = v2(r.doc.x + 12, r.doc.y + math.max(4, r.doc.h / 2 - LH))
   S.noSel.props.size = v2(math.max(40, r.doc.w - 24), LH * 2)
   place(S.footer, r.foot)
   local bx = 0
@@ -894,9 +995,9 @@ local function applyLayout()
   local cw = S.btnClose.layout.props.size.x
   S.btnClose.layout.props.position = v2(math.max(bx, r.foot.w - cw), 0)
   local hintW = r.foot.w - 24
-  S.hint.props.position = v2(2, LH + 14)
+  S.hint.props.position = v2(12, LH + 14)
   S.hint.props.size = v2(math.max(0, hintW), LH)
-  S.hint.props.text = (Measure.truncate(D.l10n('log_keys_short'), hintW, FS))
+  updateKeyHint()
   S.grip.props.position = v2(r.grip.x, r.grip.y)
 end
 
@@ -945,18 +1046,23 @@ end
 
 -- ------------------------------------------------------------------ build / open / close
 local function toggleLayout(name, text, w)
-  local t = { w = w, want = w, text = text, on = S.flt[name] }
+  local t = { w = w, want = w, text = text, compact = D.l10n('compact_' .. name) }
   t.dot = { type = ui.TYPE.Image, props = { resource = tex('textures/menu_on_dot.dds'), size = v2(14, 14), position = v2(4, math.floor((LH - 14) / 2) + 6), color = C.normal } }
+  t.fill = solid(C.bronze, 0)
+  t.line = solid(C.gold, 0, v2(0, LH + 10), v2(0, 1))
+  t.line.props.relativeSize = v2(1, 0)
   t.lbl = label(text, { pos = v2(22, 6), size = v2(w - 24, LH), color = C.normal })
   function t:style()
     local on = S.flt[name]
+    self.fill.props.alpha = self.over and .37 or (on and .22 or 0)
+    self.line.props.alpha = on and .8 or 0
     self.dot.props.resource = tex(on and 'textures/menu_on_dot.dds' or 'textures/menu_off_dot.dds')
     self.dot.props.color = self.over and C.over or C.normal
-    self.lbl.props.textColor = self.over and C.over or (on and C.normal or C.disabled)
+    self.lbl.props.textColor = self.over and C.over or (on and C.gold or C.disabled)
   end
   t.layout = {
     props = { size = v2(w, LH + 12) },
-    content = ui.content({ t.dot, t.lbl }),
+    content = ui.content({ t.fill, t.line, t.dot, t.lbl }),
     events = {
       focusGain = cb(function() t.over = true; t:style(); S.el:update() end),
       focusLoss = cb(function() t.over = false; t:style(); S.el:update() end),
@@ -972,6 +1078,7 @@ local function textWidth(s) return Measure.width(s, FS) end
 local function buildWindow()
   C = palette()
   QL.ensurePrefs()
+  S.routeClosed = {}
   S.search = ''
   S.altOpen, S.altAll = S.altOpen or {}, S.altAll or {}
   S.focus = 'list'
@@ -990,12 +1097,13 @@ local function buildWindow()
     onHover = function(_, v) if v then S.hoverPane = 'doc' end end })
 
   -- title bar
-  S.titleText = D.l10n('log_window_title')
-  S.titleLabel = label(S.titleText, { header = true, color = C.header, alignH = ui.ALIGNMENT.Center, alignV = ui.ALIGNMENT.Center, size = v2(100, 26) })
-  S.titleFrame = mkFrame(true)
+  S.titleLabel = label('Wayfinder  /  ' .. D.l10n('log_window_title'), { header = true, color = C.gold, alignV = ui.ALIGNMENT.Center })
+  S.progress = label('', { color = C.header, alignH = ui.ALIGNMENT.End, alignV = ui.ALIGNMENT.Center })
+  S.titleFrame = mkFrame(true, { leather(1), ornament('wash', C.bronze, .32) })
+  S.seal = ornament('rose', C.gold, 1, v2(6, 2), v2(24, 24))
   S.titleBar = {
     props = { position = v2(0, 0), size = v2(100, 26) },
-    content = ui.content({ S.titleFrame.layout, S.titleLabel }),
+    content = ui.content({ S.titleFrame.layout, S.seal, S.titleLabel, S.progress }),
     events = {
       mousePress = cb(function(e) if e.button == 1 then S.winDrag = 'move'; input.getMouseMoveX(); input.getMouseMoveY() end end),
       mouseRelease = cb(function() if S.winDrag then S.winDrag = nil; saveGeometry() end end),
@@ -1011,14 +1119,15 @@ local function buildWindow()
     props = { text = '', position = v2(6, 6), size = v2(100, FS + 4), autoSize = false, textColor = C.pressed },
     events = {
       textChanged = cb(function(s)
-        S.searchHint.props.visible = (s == '')
-        QL.setSearch(s)
+        if s ~= S.search then QL.setSearch(s) end
       end),
       focusGain = cb(function() S.searchFocus = true end),
       focusLoss = cb(function() S.searchFocus = false end),
     },
   }
   S.searchFrame = mkFrame(true)
+  S.clearSearch = button('x', 22, function() QL.setSearch('') end, 22)
+  S.clearSearch.layout.props.visible = false
   S.toggleOrder, S.toggles = {}, {}
   S.twoRows = discoverOn() and true or false
   local filters = { { 'active', 'flt_active' }, { 'finished', 'flt_finished' }, { 'hidden', 'flt_hidden' }, { 'tracked', 'flt_tracked' } }
@@ -1032,7 +1141,7 @@ local function buildWindow()
     S.toggles[f[1]] = t
     S.toggleOrder[#S.toggleOrder + 1] = t
   end
-  local toolContent = { S.searchFrame.layout, S.searchHint, S.searchEdit }
+  local toolContent = { S.searchFrame.layout, S.searchHint, S.searchEdit, S.clearSearch.layout }
   S.btnGroup = nil
   if S.twoRows then
     local a, b = D.l10n('grp_category'), D.l10n('grp_place')
@@ -1043,20 +1152,27 @@ local function buildWindow()
   for _, t in ipairs(S.toggleOrder) do toolContent[#toolContent + 1] = t.layout end
   S.toolbar = { props = { position = v2(0, 0), size = v2(100, 30) }, content = ui.content(toolContent) }
 
-  S.listFrame = mkFrame(true)
-  S.docFrame = mkFrame(true)
-  S.bgFrame = mkFrame(true)
+  S.listFrame = mkFrame(true, { leather(.64) })
+  S.watermark = ornament('rose', C.normal, .06, v2(0, 0), v2(200, 200))
+  S.watermark.props.relativePosition = v2(1, 1)
+  S.watermark.props.anchor = v2(.74, .74)
+  S.docFocus = solid(C.gold, .95, v2(0, 0), v2(0, 2))
+  S.docFocus.props.relativeSize = v2(1, 0)
+  S.docFocus.props.visible = false
+  S.docFrame = mkFrame(true, { leather(1), S.watermark, S.docFocus })
+  S.bgFrame = mkFrame(true, { leather(.48) })
   S.empty = label(D.l10n('log_no_results'), { color = C.disabled, wrap = true })
-  S.noSel = label(D.l10n('log_select_hint'), { color = C.disabled, wrap = true })
+  S.noSel = label(D.l10n('log_select_hint'), { color = C.header, wrap = true, alignH = ui.ALIGNMENT.Center, alignV = ui.ALIGNMENT.Center })
 
   -- footer
   S.btnActive = button(D.l10n('btn_set_active'), textWidth(D.l10n('btn_set_active')) + 28, function() QL.actSetActive() end)
+  S.btnActive.primary = true
   local trackW = math.max(textWidth(D.l10n('btn_track_short')), textWidth(D.l10n('btn_untrack_short'))) + 28
   S.btnTrack = button(D.l10n('btn_track_short'), trackW, function() QL.actTrack() end)
   local hideW = math.max(textWidth(D.l10n('btn_hide_short')), textWidth(D.l10n('btn_unhide_short'))) + 28
   S.btnHide = button(D.l10n('btn_hide_short'), hideW, function() QL.actHide() end)
   S.btnClose = button(D.l10n('btn_close'), textWidth(D.l10n('btn_close')) + 28, function() QL.close() end)
-  S.hint = label(D.l10n('log_keys_short'), { color = C.disabled })
+  S.hint = label(D.l10n('log_keys_short'), { color = C.disabled, alignH = ui.ALIGNMENT.Center })
   S.footer = { props = { position = v2(0, 0), size = v2(100, 32) },
     content = ui.content({ S.btnActive.layout, S.btnTrack.layout, S.btnHide.layout, S.btnClose.layout, S.hint }) }
 
@@ -1080,12 +1196,14 @@ function QL.isOpen() return S.el ~= nil or S.opening end
 --- Title bar: window title plus the overall progress ("Done 120 / 487 - not started 12").
 function updateTitle()
   if not (S.el and S.titleLabel) then return end
-  local text = D.l10n('log_window_title')
+  local text = ''
   if discoverOn() then
     local sm = D.discover:summary()
-    text = text .. '  -  ' .. D.l10n('log_progress', { done = sm.done, total = sm.total, n = sm.notStarted })
+    local counts = { done = sm.done, total = sm.total, n = sm.notStarted }
+    text = D.l10n('log_progress', counts)
+    if Measure.width(text, FS) > S.progress.props.size.x then text = D.l10n('compact_progress', counts) end
   end
-  S.titleLabel.props.text = (Measure.truncate(text, (S.rects and S.rects.title.w or 400) - 70, FS))
+  S.progress.props.text = text
   S.el:update()
 end
 
@@ -1129,6 +1247,7 @@ function QL.openHere()
     if S.btnGroup then S.btnGroup:set(D.l10n('grp_place'), true) end
     revealSelected()
     setListItems(false)
+    selectVisible()
     updateTitle()
     return
   end
@@ -1230,8 +1349,7 @@ function QL.onKey(key)
   elseif c == K.PageDown then focused():page(1)
   elseif c == K.Home then focused():home()
   elseif c == K.End then focused():finish()
-  elseif c == K.Tab then S.focus = (S.focus == 'list') and 'doc' or 'list'; S.list.focused = S.focus == 'list'; S.doc.focused = S.focus == 'doc'
-    if S.entryOf[S.sel] then rowStyle(S.entryOf[S.sel]); S.list:update() end
+  elseif c == K.Tab then focusPane(S.focus == 'list' and 'doc' or 'list')
   elseif S.searchFocus then return false
   elseif c == K.LeftArrow then collapseSelected(true)
   elseif c == K.RightArrow then collapseSelected(false)
@@ -1254,8 +1372,7 @@ function QL.onPad(id)
   elseif id == B.X then QL.actTrack()
   elseif id == B.Y then QL.actHide()
   elseif id == B.LeftShoulder or id == B.RightShoulder then
-    S.focus = (S.focus == 'list') and 'doc' or 'list'
-    S.list.focused = S.focus == 'list'; S.doc.focused = S.focus == 'doc'
+    focusPane(S.focus == 'list' and 'doc' or 'list')
   end
 end
 

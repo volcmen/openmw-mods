@@ -25,6 +25,12 @@ def main():
     out = {"flags": {}, "metrics": {}}
 
     # ---------------------------------------------------------------- reachability simulation
+    # Overrides replace the generated directions, but cannot remove a branch
+    # from the game. Keep the original candidates in the all-edges diagnostic
+    # only. R_gen and R_hi still measure what Wayfinder actually presents.
+    with open(os.path.join(CACHE, 'quest_objectives_pre.json')) as src:
+        before_overrides = json.load(src)
+
     def simulate(min_conf, with_dropped=False):
         """Optimistic closure per group. Edge (id, s)->n from generated objectives with confidence >= min_conf."""
         R = {}
@@ -38,7 +44,7 @@ def main():
                     q = quests[i]
                     srcs = [(0, q["start"]["objectives"])] + [(int(s), st["objectives"]) for s, st in q["stages"].items()]
                     if with_dropped:
-                        srcs = [(s_, ob_ + [{"next": e[0], "confidence": 1, "requires": e[2]}
+                        srcs = [(s_, ob_ + before_overrides[i]["start" if s_ == 0 else str(s_)] + [{"next": e[0], "confidence": 1, "requires": e[2]}
                                             for e in d["diag"].get("%s|%s" % (i, "start" if s_ == 0 else s_), {}).get("dropped_edges", [])])
                                 for s_, ob_ in srcs]
                     for s, ob in srcs:
@@ -371,11 +377,15 @@ def prefix_group(qid):
 def coverage_table(quests, out):
     """Per prefix group: stages (without 'start'), ledger coverage (build/reports/quest_review.md, refreshed here by running
     make_review.py first), rank-1 confidence >= 2 among stages that have an objective, unlocated objectives, dead ends."""
-    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_review.py")],
-                   stdout=subprocess.DEVNULL, check=False)
+    baseline = os.path.isfile(os.path.join(SHARED_CACHE, "baseline_pass1.json"))
+    if baseline:
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_review.py")],
+                       stdout=subprocess.DEVNULL, check=True)
+    else:
+        print("== historical review skipped (no baseline_pass1.json)")
     led = {}
     path = os.path.join(REPORTS, "quest_review.md")
-    if os.path.exists(path):
+    if baseline and os.path.exists(path):
         for line in open(path, encoding="utf-8"):
             c = [x.strip() for x in line.split("|")]
             if len(c) > 7 and c[1] and c[2] and c[1] != "quest" and not c[1].startswith("---"):

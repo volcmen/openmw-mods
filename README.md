@@ -8,7 +8,6 @@ Lua mods for [OpenMW](https://openmw.org) — the open-source engine for *The El
 
 [![CI](https://github.com/volcmen/openmw-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/volcmen/openmw-mods/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![OpenMW 0.51](https://img.shields.io/badge/OpenMW-0.51-c9a85c.svg)](https://openmw.org)
 
 </div>
 
@@ -16,10 +15,10 @@ Lua mods for [OpenMW](https://openmw.org) — the open-source engine for *The El
 
 | Mod | What it does | Version | Download |
 | --- | --- | --- | --- |
-| [**Wayfinder**](wayfinder/) | Compass, quest markers, routes through doors and travel, and a list of every quest you haven't started yet — by town and region. English & Russian. | 1.1.0 | [Releases](https://github.com/volcmen/openmw-mods/releases?q=wayfinder) |
+| [**Wayfinder**](wayfinder/) | Quest journal, compass and routes across Vvardenfell, with optional Tamriel Rebuilt editions. English and Russian. | 2.0.0 | [Releases](https://github.com/volcmen/openmw-mods/releases/tag/wayfinder-v2.0.0) |
 
 <p align="center">
-  <a href="wayfinder/"><img src="wayfinder/docs/media/hero_hud.webp" alt="Wayfinder: compass, quest marker and path in Balmora" width="820"></a>
+  <a href="wayfinder/"><img src="wayfinder/docs/media/cover.webp" alt="Wayfinder" width="820"></a>
 </p>
 
 ## Installing a mod

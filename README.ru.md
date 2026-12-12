@@ -8,7 +8,6 @@ Lua-моды для [OpenMW](https://openmw.org) — открытого движ
 
 [![CI](https://github.com/volcmen/openmw-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/volcmen/openmw-mods/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![OpenMW 0.51](https://img.shields.io/badge/OpenMW-0.51-c9a85c.svg)](https://openmw.org)
 
 </div>
 
@@ -16,10 +15,10 @@ Lua-моды для [OpenMW](https://openmw.org) — открытого движ
 
 | Мод | Что делает | Версия | Скачать |
 | --- | --- | --- | --- |
-| [**Wayfinder**](wayfinder/README.ru.md) | Компас, маркеры заданий, маршруты через двери и транспорт, список всех ещё не начатых заданий по городам и регионам. Русский и английский. | 1.1.0 | [Релизы](https://github.com/volcmen/openmw-mods/releases?q=wayfinder) |
+| [**Wayfinder**](wayfinder/README.ru.md) | Журнал, компас и маршруты по Вварденфеллу и материку. Есть отдельные сборки для Tamriel Rebuilt. Русский и английский. | 2.0.0 | [Релизы](https://github.com/volcmen/openmw-mods/releases/tag/wayfinder-v2.0.0) |
 
 <p align="center">
-  <a href="wayfinder/README.ru.md"><img src="wayfinder/docs/media/hero_hud.webp" alt="Wayfinder: компас, маркер и путь в Балморе" width="820"></a>
+  <a href="wayfinder/README.ru.md"><img src="wayfinder/docs/media/cover.webp" alt="Wayfinder" width="820"></a>
 </p>
 
 ## Установка

@@ -1,0 +1,112 @@
+# Tamriel Rebuilt 26.11.19. Sources refer to the journal owners in TR_Mainland.esm.
+
+tr_m3_at_mg01:
+  10:
+    why: "TR_m3_AT_MG01_scamp_scr advances on GetEffect sEffectSoultrap. INFO 733323075107138994 offers the summon."
+    replace:
+      - {"next": 20, "action": "talk", "targets": ["tr_m3_tynachos"], "hint": "Ask Tynachos to summon a scamp. Cast Soul Trap on it and return to him while it is alive."}
+
+tr_m7_hh_alvynu_2:
+  40:
+    why: "TR_m7_HH_Alvynu2_Desk_sc checks the contents of this desk. INFO 199811513526651015 already gives the slip."
+    replace:
+      - {"next": 50, "action": "activate", "targets": ["tr_m7_hh_alvynu2_desk"], "hint": "Place the forged pay slip in Sa’Ravi’s desk in the Measurehall court offices without being seen.", "space": "narsis, measurehall: court offices", "pos": [4449, 4452, 12322]}
+
+tr_m7_hh_raran2:
+  30:
+    why: "INFO 1293423056909392"
+    replace:
+      - {"next": 40, "action": "talk", "targets": ["tr_m7_kausha risannu"], "hint": "Speak to Kausha Risannu at Raran Warehouse about the dismissal."}
+  50:
+    why: "INFO 222361019786422584"
+    replace:
+      - {"next": 60, "action": "talk", "targets": ["tr_m7_adovan sathus"], "hint": "Speak to Adovan Sathus at Raran Warehouse about the dismissal."}
+  70:
+    why: "INFO 3118917148121672564"
+    replace:
+      - {"next": 80, "action": "talk", "targets": ["tr_m7_telaen"], "hint": "Speak to Telaen at Raran Warehouse about the dismissal."}
+  90:
+    why: "INFO 1957635552500118964"
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["tr_m7_drabashti"], "hint": "Speak to Drabashti at Raran Warehouse about the dismissal."}
+
+tr_m7_fg_hl_q2:
+  50:
+    why: "INFO 2621227959138321120"
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["tr_m7_corter"], "hint": "Report to Corter about Falengar’s gang."}
+
+tr_m7_fg_hl_q6:
+  50:
+    why: "INFO 1512410199845328001"
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["tr_m7_corter"], "hint": "Report to Corter about the Waters March patrol."}
+
+tr_m7_hh_firstfamily_1:
+  40:
+    why: "INFO 1419271732362329651"
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["tr_m7_tereldyn hlaalu"], "hint": "Report the trouble in the catacombs to Tereldyn Hlaalu."}
+
+tr_m7_hr_wm_ep:
+  5:
+    why: "INFO 721521431322115824"
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["tr_m7_delis_llethri"], "hint": "Speak to Delis Llethri in Ald Marak."}
+
+tr_m7_ns_mg_des:
+  20:
+    why: "INFO 1914222188975910412"
+    replace:
+      - {"next": 40, "action": "talk", "targets": ["tr_m7_dro'jaaban"], "hint": "Ask Dro’Jaaban about misfired spells in the Propylon Chamber at Teloseras."}
+
+tr_m7_oth_hh_2:
+  20:
+    why: "INFO 2182829298217116307"
+    replace:
+      - {"next": 110, "action": "talk", "targets": ["tr_m7_idros rothrano"], "hint": "Bring the sealed report to Idros Rothrano in Othmura. Leave it closed to preserve the seal."}
+
+tr_m7_ho_tt_07:
+  120:
+    why: "INFO 265916654148032696"
+    replace:
+      - {"next": 220, "action": "talk", "targets": ["tr_m7_nivis serethran"], "hint": "Tell Nivis Serethran how the dispute over the tomb ended."}
+  131:
+    why: "INFO 9598215491292212064"
+    replace:
+      - {"next": 230, "action": "talk", "targets": ["tr_m7_nivis serethran"], "hint": "Tell Nivis Serethran how the dispute over the tomb ended."}
+  132:
+    why: "INFO 29357157633192117321"
+    replace:
+      - {"next": 230, "action": "talk", "targets": ["tr_m7_nivis serethran"], "hint": "Tell Nivis Serethran how the dispute over the tomb ended."}
+
+tr_m3_sa_thevoice:
+  115:
+    why: "INFO 2349274751424412069"
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m3_veradul_delvas"], "hint": "Return to Veradul Delvas in Sailen and hear what happened."}
+
+tr_m4_il_giveledger:
+  5:
+    why: "INFO 30035816250364225, 307912228324281248"
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["tr_m3_mette black-briar"], "hint": "Deliver Raynil’s ledger to Mette Black-Briar in Old Ebonheart."}
+
+tr_m1_sp_sickstrider:
+  60:
+    why: "INFO 22398178452022926756 and 163716041570623591"
+    replace:
+      - {"next": 110, "action": "talk", "targets": ["tr_m1_neroy_assahin"], "hint": "Return to Sadas Plantation and ask Neroy Assahin about Argil."}
+
+tr_m3_mg_oe_q3b:
+  20:
+    why: "TR_m3_MG_OE_Q3_UnlitCandle_sc checks the inn on activation. Position is the room near Valia."
+    replace:
+      - {"next": 30, "action": "goto", "targets": [], "hint": "Place Elvilde’s ritual candle inside the Moth and Tiger in Old Ebonheart, then light it.", "space": "old ebonheart, the moth and tiger", "pos": [-284, 659, 6]}
+
+tr_m3_oth_tt_3:
+  10:
+    why: "TR_m4_TT_ShrineOlmsReflct_sc sets the parallel journal. INFO 31267187511247125388 checks it."
+    replace:
+      - {"next": false, "action": "activate", "targets": ["tr_m4_tt_shrineolmsreflct"], "hint": "Activate the shrine above the Olms Ancestral Tomb. Stay beside it for 24 hours, then activate it again.", "requires": [{"type": "journal", "id": "tr_m4_tt_shrineolmsrest", "op": "<", "value": 10}], "space": "@ext", "pos": [20387, -127181, 2350]}
+      - {"next": 100, "action": "talk", "targets": ["tr_m3_maryl sevenas"], "hint": "Return to Maryl Sevenas in Othrenis after receiving the blessing.", "requires": [{"type": "journal", "id": "tr_m4_tt_shrineolmsrest", "op": ">=", "value": 10}]}

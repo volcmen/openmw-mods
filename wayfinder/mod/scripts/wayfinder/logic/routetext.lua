@@ -47,7 +47,10 @@ function M.describe(route, ctx)
     local txt
     if s.kind == 'door' then
       local dest = s.label or tr('rt_door_unknown')
-      txt = tr(s.to_space == '@ext' and 'rt_door_leave' or 'rt_door_enter', { dest = dest })
+      local key = s.to_space == '@ext' and 'rt_door_leave' or 'rt_door_enter'
+      -- In Tel Mothrivra the prison transfer is a scripted chest.
+      if s.ref == 'tr_m2_mothrivra_mimic' then key = 'rt_chest_enter' end
+      txt = tr(key, { dest = dest })
       if s.lock then
         local extra = tr('rt_locked', { level = s.lock.level or 0 })
         if s.lock.key then extra = extra .. ', ' .. tr('rt_key', { key = (names and names[s.lock.key]) or s.lock.key }) end

@@ -1,0 +1,273 @@
+# Tamriel Rebuilt 26.11.19. Sources refer to the journal owners in TR_Mainland.esm.
+
+tr_m1_fw_ic2_taxes:
+  90:
+    why: "TR_Mainland INFO 4850129472740127328"
+    replace:
+      - {"next": 200, "action": "talk", "targets": ["tr_m1_tarom"], "hint": "Report Gilara’s refusal to Tarom. This can lead to expulsion from the Imperial Cult."}
+
+tr_m1_go_4:
+  105:
+    why: "TR_Mainland INFO 30371184743225911187"
+    replace:
+      - {"next": 110, "action": "talk", "targets": ["tr_m1_himnatis"], "hint": "Return to Himnatis and tell him that you warned Gritnol."}
+
+tr_m1_gs_mq_2:
+  70:
+    why: "TR_Mainland INFO 2946819992924116089"
+    replace:
+      - {"next": 75, "action": "talk", "targets": ["tr_m1_melie"], "hint": "Speak to Melie in the Pit of Sacrifice after Mjording’s death."}
+
+tr_m1_ht_dr2:
+  45:
+    why: "TR_Mainland INFO 678632753818032594"
+    replace:
+      - {"next": 46, "action": "talk", "targets": ["tr_m1_t_malvas_relvani"], "hint": "Tell Malvas Relvani that you missed the experiment."}
+
+tr_m1_ht_va1:
+  31:
+    why: "TR_Mainland INFO 2277769821140616734"
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["tr_m1_t_norahin_darys"], "hint": "Report to Norahin Darys about the witnesses."}
+
+tr_m1_il_fauna2:
+  40:
+    why: "TR_Mainland INFO 1033344261542032237"
+    replace:
+      - {"next": 110, "action": "talk", "targets": ["tr_m1_vycius_pitio"], "hint": "Tell Vycius Pitio what happened to the contraband."}
+
+tr_m1_pt_slavetrade:
+  30:
+    why: "TR_Mainland INFO 2698220121228887"
+    replace:
+      - {"next": 50, "action": "talk", "targets": ["tr_m1_ptdresnobleslaver"], "hint": "Tell Ardur Salvendu that the seal on the letter was broken."}
+
+tr_m2_fg_amiro3:
+  240:
+    why: "TR_Mainland INFO 22548137382842122962"
+    replace:
+      - {"next": 250, "action": "talk", "targets": ["tr_m2_laalalvo_irano"], "hint": "Report Heel-Kur’s death to Laalalvo Irano. This may end your work for the guild in Akamora."}
+
+tr_m2_fg_hartise_rethyn:
+  70:
+    why: "TR_Mainland INFO 312939574424431212"
+    replace:
+      - {"next": 120, "action": "talk", "targets": ["tr_m2_hartise"], "hint": "Report Hermea Artea’s death to Hartise. She may refuse further orders."}
+
+tr_m2_nm_vorith:
+  10:
+    why: "TR_Mainland INFO 2956510989445523919"
+    replace:
+      - {"next": 20, "action": "talk", "targets": ["tr_m3_emeni udani"], "hint": "Deliver Vorith’s ring and sword to Emeni Udani in Seitur."}
+
+tr_m3_oe_ohwhatcustoms:
+  10:
+    why: "TR_Mainland INFO 2173224150142920420"
+    replace:
+      - {"next": 20, "action": "talk", "targets": ["tr_m3_porcilla dythos"], "hint": "Raise Porcilla Dythos’s disposition to 50 or higher, then ask about the confiscated cargo."}
+
+tr_m3_ord_watch3:
+  90:
+    why: "TR_Mainland INFO 11352795218344947"
+    replace:
+      - {"next": 110, "action": "talk", "targets": ["tr_m3_tovas lythandas"], "hint": "Tell Tovas Lythandas about the pardon."}
+  30:
+    why: "INFO 70951876243455885, 1175331999273385008. The stage 30 response from Silsi takes priority over the earlier surrender offer."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m3_telyn_verelnim"], "hint": "Enter the Northern Lighthouse with your fellow Ordinator and speak to Telyn Verelnim."}
+
+tr_m3_tg_fentus4:
+  55:
+    why: "TR_Mainland INFO 1309126535102215084"
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["tr_m3_capn fentus"], "hint": "Tell Cap’n Fentus what you learned about the silk merchant."}
+
+tr_m4_arv_stolencargo:
+  70:
+    why: "TR_Mainland INFO 352121370110210819"
+    replace:
+      - {"next": 120, "action": "talk", "targets": ["tr_m4_armas tyravel"], "hint": "Return to Armas Tyravel to discuss the stolen cargo."}
+
+tr_m4_hh_and_caravanransom:
+  120:
+    why: "TR_Mainland INFO 2581936323065018518"
+    replace:
+      - {"next": 150, "action": "talk", "targets": ["tr_m4_dreynos_helvi"], "hint": "Report the failed negotiations to Dreynos Helvi."}
+  130:
+    why: "TR_Mainland INFO 292626242920815076"
+    replace:
+      - {"next": 150, "action": "talk", "targets": ["tr_m4_dreynos_helvi"], "hint": "Report the failed negotiations to Dreynos Helvi."}
+
+tr_m4_hh_ulvo1:
+  90:
+    why: "TR_Mainland INFO 7767312353200910448"
+    replace:
+      - {"next": 120, "action": "talk", "targets": ["tr_m4_ulvo hlaari"], "hint": "Tell Ulvo Hlaari that the shipmaster has died."}
+
+tr_m4_mg_ando_2:
+  90:
+    why: "TR_Mainland INFO 276095262384911119"
+    replace:
+      - {"next": 150, "action": "talk", "targets": ["tr_m4_ethalvora"], "hint": "Report Samay’s death to Ethalvora. This can lead to expulsion from the Mages Guild."}
+
+tr_m4_mg_ando_7:
+  120:
+    why: "TR_Mainland INFO 2377310086583027306"
+    replace:
+      - {"next": 200, "action": "talk", "targets": ["tr_m4_ethalvora"], "hint": "Tell Ethalvora about Adric Jerenise’s escape."}
+
+tr_m7_ai_ornadabtd:
+  75:
+    why: "TR_Mainland INFO 18593255572527922310"
+    replace:
+      - {"next": 125, "action": "talk", "targets": ["tr_m7_draren oril"], "hint": "Tell Draren Oril that the diseased queen is dead."}
+
+tr_m7_il_hl_q4:
+  110:
+    why: "TR_Mainland INFO 2906948622711920306"
+    replace:
+      - {"next": 120, "action": "talk", "targets": ["tr_m7_antonius rato"], "hint": "Report to Antonius Rato about Dervera Sathen. This can lead to expulsion from the Legion."}
+
+tr_m7_ns_ic6:
+  90:
+    why: "TR_Mainland INFO 1985049791640315547"
+    replace:
+      - {"next": 110, "action": "talk", "targets": ["tr_m7_plutus ceno"], "hint": "Tell Plutus Ceno that Vartis Delvi died searching for the tomb."}
+
+tr_m7_ns_tt_orvayn3:
+  80:
+    why: "TR_Mainland INFO 27611032095312859"
+    replace:
+      - {"next": 110, "action": "talk", "targets": ["tr_m7_milara orvayn"], "hint": "Report Antigone Calathes’ death to Milara Orvayn."}
+
+tr_m7_oth_hh_5:
+  95:
+    why: "TR_Mainland INFO 3912308831111126751"
+    replace:
+      - {"next": 120, "action": "talk", "targets": ["tr_m7_artisa rethan"], "hint": "Report the loss of the pack guar to Artisa Rethan."}
+
+tr_m1_go_6:
+  30:
+    why: "TR_m1_q50_GO6_gamarth_scpt checks distance to TR_m1_Q50_GO6_Marker, INFO 22351796665181730."
+    replace:
+      - {"next": 200, "action": "goto", "targets": [], "hint": "Escort Gamarth to the shrine of St. Seryn. Keep him close on the way.", "space": "@ext", "pos": [271951, 71171, 1209]}
+  20:
+    why: "TR_m1_q50_GO6_gamarth_scpt checks distance to TR_m1_Q50_GO6_Marker, INFO 22351796665181730."
+    replace:
+      - {"next": 200, "action": "goto", "targets": [], "hint": "Escort Gamarth to the shrine of St. Seryn. Keep him close on the way.", "space": "@ext", "pos": [271951, 71171, 1209]}
+
+tr_m2_ht_vaerin_q5:
+  10:
+    why: "INFO 2412532261289721621 checks the staff. Use the Shrine reference and exclude TR_HOLD."
+    replace:
+      - {"next": false, "action": "get", "targets": ["tr_m3_q_teleportstaff"], "hint": "Find the Staff of Expeditious Exit in the shrine at Alumawia.", "space": "alumawia, shrine", "pos": [5445, 9982, 12044], "unless_item": "tr_m3_q_teleportstaff"}
+      - {"next": 100, "action": "talk", "targets": ["tr_m2_master_vaerin"], "hint": "Show the staff to Vaerin and ask about Alumawia.", "if_item": "tr_m3_q_teleportstaff"}
+
+tr_m2_wil_therift:
+  110:
+    why: "TR_m2_q_TheRiftGhost spawns beside TR_m2_q_TheRiftAgent. TR_m2_q_TheRiftBk checks the package in Ald Volos."
+    replace:
+      - {"next": 120, "action": "goto", "targets": [], "hint": "Speak to Raryn’s ghost in Ald Volos and take the coded package.", "space": "ald volos", "pos": [5762, 3605, 14815]}
+
+tr_m3_at_deed:
+  145:
+    why: "TR_m3_q_Deed_Script_JarJo checks the ring after the scripted encounter."
+    replace:
+      - {"next": 147, "action": "note", "targets": [], "hint": "Recover the Ring of the Chained Eye from Jar-Jo’Zhid’s body."}
+
+tr_m3_tt_bloodstone:
+  70:
+    why: "TR_m3_TT_BloodstoneAct_script adds the stone. TR_m3_BloodstoneShrineScript consumes it."
+    replace:
+      - {"next": false, "action": "activate", "targets": ["tr_m3_q_bloodstone_actv"], "hint": "Pick up the red stone at your feet in the Bloodstone Shrine.", "space": "almas thirr, bloodstone shrine", "pos": [6001, 3631, 554], "unless_item": "tr_m3_q_bloodstone"}
+      - {"next": 100, "action": "activate", "targets": ["tr_furn_shrine_bloodstone"], "hint": "Offer the stone at the shrine to receive the blessing.", "space": "almas thirr, bloodstone shrine", "pos": [6237, 3625, 584], "if_item": "tr_m3_q_bloodstone"}
+
+tr_m4_tg_sheiadv:
+  125:
+    why: "INFO 1429521042525523636 adds TR_m4_TG_EndorothSecretOrders. TR_m4_TG_EndorothOrders_scp advances on reading."
+    replace:
+      - {"next": 150, "action": "note", "targets": [], "hint": "Read Arantamo’s secret orders in your inventory."}
+
+tr_m7_ns_piousandpersecuted:
+  100:
+    why: "INFO 1858411981285237208 and 1675426736316197757 require the Eight-Bones Temple and TR_Map 7. Verified with Paryl in both languages."
+    replace:
+      - {"next": 110, "action": "talk", "targets": ["tr_m7_paryl utheron"], "hint": "Ask Paryl Utheron at the Eight-Bones Temple in Narsis about Wedain Gamache."}
+
+tr_m2_fg_irano1:
+  80:
+    why: "TR_Mainland INFO 102424831621414557"
+    replace:
+      - {"next": 120, "action": "talk", "targets": ["tr_m2_laalalvo_irano"], "hint": "Tell Laalalvo Irano that you spared Olmu Llendu. The outcome also depends on Amiro’s assignment.", "requires": [{"type": "journal", "id": "tr_m2_fg_amiro3", "op": ">=", "value": 100}, {"type": "journal", "id": "tr_m2_fg_amiro3", "op": "<=", "value": 140}]}
+  85:
+    why: "TR_Mainland INFO 102424831621414557"
+    replace:
+      - {"next": 120, "action": "talk", "targets": ["tr_m2_laalalvo_irano"], "hint": "Tell Laalalvo Irano that you spared Olmu Llendu. The outcome also depends on Amiro’s assignment.", "requires": [{"type": "journal", "id": "tr_m2_fg_amiro3", "op": ">=", "value": 100}, {"type": "journal", "id": "tr_m2_fg_amiro3", "op": "<=", "value": 140}]}
+
+tr_m3_ord_doc1:
+  30:
+    why: "INFO 1311230082819512550 accepts either copy. INFO 2442222293466013461 moves the book from the test cell."
+    replace:
+      - {"next": 102, "action": "talk", "targets": ["tr_m3_irilyn aran"], "hint": "Bring Arkay the Enemy to Irilyn Aran. Agretha sells books at the Grass Market in Othrenis."}
+
+tr_m3_ord_watch2:
+  10:
+    why: "INFO 12540309531148924817 is the arrest conversation."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m3_tynachos"], "hint": "Confront Tynachos at the Mages Guild in Almas Thirr about the arrest."}
+
+tr_m4_and_incthreat:
+  60:
+    why: "Kovan has already been spared. The remaining topic with Nolus is a choice."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m4_nolus_atrius"], "hint": "Return to Nolus Atrius and decide what to tell him about Kovan."}
+
+tr_m4_bd_lost_in_transit_a:
+  30:
+    why: "INFO 2242030144118104375 accepts the ashes from the player in the parent journal."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m4_fendel_moryn"], "hint": "Bring Mervur’s ashes to his parents in Bodrum. Speak to Fendel Moryn or Llaala."}
+
+tr_m4_wil_immetarca:
+  20:
+    why: "INFO 177613550148345219 accepts a Mages Guild member with TR_Map 3 or 4."
+    replace:
+      - {"next": 40, "action": "talk", "targets": ["tr_m3_garrick usald"], "hint": "Tell a guild mage in Almas Thirr about Immetarca’s experiment."}
+
+tr_m7_ai_tt_q6:
+  50:
+    why: "TR_m7_AI_TT_Q6 50 and 75. Warning Hleras is optional."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m7_hleras selaro"], "hint": "Decide how to respond to Muran’s request. You can warn Hleras Selaro in Ald Iuval."}
+
+tr_necmq_destroyer:
+  50:
+    why: "TR_NecMQ_SavileTherasScript and TR_NecMQ_UrnSpawnScript immediately advance to 90 or 95 based on TR_NecMQ_2Path."
+    replace:
+      - {"next": false, "action": "wait", "targets": [], "hint": "Wait for the vision to reveal the location of the ringlet in Theras Ancestral Tomb."}
+  85:
+    why: "TR_NecMQ_SavileTherasScript and TR_NecMQ_UrnSpawnScript immediately advance to 90 or 95 based on TR_NecMQ_2Path."
+    replace:
+      - {"next": false, "action": "wait", "targets": [], "hint": "Wait for the vision to reveal the location of the ringlet in Theras Ancestral Tomb."}
+  70:
+    why: "TR_NecMQ_UrnPlacedScript checks distance to TR_NecMQ_UrnPlaced with the urn in inventory."
+    replace:
+      - {"next": false, "action": "goto", "targets": [], "hint": "Carry Savile’s urn to the central ash pit in Theras Ancestral Tomb. Alternatively, release her over the eastern sea.", "space": "theras ancestral tomb", "pos": [3389, 5821, 8814]}
+  75:
+    why: "TR_NecMQ_UrnPlacedScript checks distance to TR_NecMQ_UrnPlaced with the urn in inventory."
+    replace:
+      - {"next": false, "action": "goto", "targets": [], "hint": "Carry Savile’s urn to the central ash pit in Theras Ancestral Tomb.", "space": "theras ancestral tomb", "pos": [3389, 5821, 8814]}
+  90:
+    why: "TR_NecMQ_UrnRingletScript places the ringlet at indices 90 to 99. TR_NecMQ_2Path determines 100 or 105."
+    replace:
+      - {"next": false, "action": "activate", "targets": ["tr_necmq_therastomburn"], "hint": "Take the Destroyer’s ringlet from the urn on the decorated altar in the central chamber of Theras Ancestral Tomb.", "space": "theras ancestral tomb", "pos": [4130, 4971, 8616]}
+  95:
+    why: "TR_NecMQ_UrnRingletScript places the ringlet at indices 90 to 99. TR_NecMQ_2Path determines 100 or 105."
+    replace:
+      - {"next": false, "action": "activate", "targets": ["tr_necmq_therastomburn"], "hint": "Take the Destroyer’s ringlet from the urn on the decorated altar in the central chamber of Theras Ancestral Tomb.", "space": "theras ancestral tomb", "pos": [4130, 4971, 8616]}
+
+tr_necmq_madman:
+  40:
+    why: "TR_NecMQ_SovorSadusScript adds the ringlet to the body on death and checks the player inventory."
+    replace:
+      - {"next": false, "action": "activate", "targets": ["tr_necmq_sovor sadus"], "hint": "Take the Madman’s ringlet from Sovor Sadus’s body."}

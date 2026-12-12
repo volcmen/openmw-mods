@@ -58,7 +58,7 @@ def resolve(cfg_path=DEFAULT_CFG, data=None, plugins=None):
 
 
 def detect_encoding(path, limit=6000):
-    """auto detection: look at NPC_ FNAM, CELL NAME and DIAL NAME strings; cp1251 when many strings are mostly made of
+    """auto detection: look at NPC_ FNAM, CELL NAME, DIAL NAME and INFO NAME strings; cp1251 when many strings are mostly made of
     bytes 0xC0..0xFF (Cyrillic letters). English text only has the odd accented letter. -> (encoding, details)"""
     with open(path, "rb") as f:
         data = f.read()
@@ -67,7 +67,9 @@ def detect_encoding(path, limit=6000):
     while pos < n and cnt < limit:
         typ = data[pos:pos + 4]
         size = struct.unpack_from("<I", data, pos + 4)[0]
-        if typ in (b"NPC_", b"CELL", b"DIAL"):
+        # Small dialogue ESPs can have fewer than 20 translated topic names.
+        # The INFO NAME subrecord holds the actual response or journal text.
+        if typ in (b"NPC_", b"CELL", b"DIAL", b"INFO"):
             body = data[pos + 16:pos + 16 + size]
             p = 0
             want = b"FNAM" if typ == b"NPC_" else b"NAME"

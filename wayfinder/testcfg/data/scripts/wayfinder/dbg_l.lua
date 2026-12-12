@@ -18,7 +18,7 @@ local function startLong(c)
     if n >= 3 then break end
     local q = require('scripts.wayfinder.data.' .. DL .. '.quests.' .. e.file)[e.jid]
     local best
-    for stage, st in pairs(q and q.stages or {}) do if not st.finished and (not best or stage < best) then best = stage end end
+    for stage, st in pairs(q and q.stages or {}) do if not st.no_text and not st.finished and (not best or stage < best) then best = stage end end
     if best then pcall(function() L.quests(c)[e.jid]:addJournalEntry(best) end); n = n + 1; c.log('long quest ' .. e.gid) end
   end
 end

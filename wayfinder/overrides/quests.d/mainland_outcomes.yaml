@@ -1,0 +1,61 @@
+# Tamriel Rebuilt 26.11.19. Keep the engine journal unchanged.
+
+tr_m1_fw_mg07a:
+  5:
+    why: "INFO 22040292921484219846 adds journal entry 3013155761889512475 after 10. INFO 22951182272462922815 completes the parent only."
+    replace:
+      - {"action": "talk", "targets": ["tr_m1_gindaman"], "requires": [{"type": "journal", "id": "tr_m1_fw_mg07", "op": "==", "value": 30}], "hint": "Absolon turned hostile. Report the word YASHAZ to Gindaman in Firewatch to finish the original delivery."}
+      - {"action": "note", "targets": [], "requires": [{"type": "journal", "id": "tr_m1_fw_mg07", "op": "!=", "value": 30}], "hint": "Absolon turned hostile. His invitation to Yamandalkal cannot proceed through this reply."}
+  10:
+    why: "INFO 10700119592221722309, 1219513186244335065 and 7089176112501521401. Choice 4 then 6 provokes Absolon."
+    replace:
+      - {"action": "talk", "targets": ["tr_m1_absolon"], "next": 20, "hint": "Ask Absolon to join you in Yamandalkal. Explain the danger and propose trapping the soul. Revealing Tatho’s request can provoke him."}
+
+tr_m1_fw_va_bloodsample:
+  130:
+    why: "TR_m1_NPC_Marcel_Artaud OnDeath. No later hand-in."
+    replace:
+      - {"action": "note", "targets": [], "hint": "Marcel Artaud has died. You can no longer donate blood to him."}
+
+tr_m3_sleepers_llarar:
+  1:
+    why: "INFO 230427580612629693 and 3151426000802315274 award reputation. INFO 900418857301983596 only repeats thanks."
+    replace:
+      - {"action": "note", "targets": [], "hint": "Llaralsa Nirith is free of the dreams. The reputation reward was granted during the conversation."}
+
+tr_m3_tt_ruinouskeep:
+  30:
+    why: "INFO 396614432629819448. The dummy cannot activate before index 40."
+    replace:
+      - {"next": 40, "action": "talk", "targets": ["tr_m3_relam_indoran"], "hint": "Find Relam Indoran in the prison beneath the Great Hall and ask him about getting out."}
+  40:
+    why: "TR_m3_DilavesaDummieScript OnActivate spawns TR_m3_Dilavesa_Undead. Its OnDeath writes 50."
+    replace:
+      - {"next": 50, "action": "activate", "targets": ["tr_m3_dilavesaindoran"], "hint": "Inspect the body of Dilavesa beside Relam. Be ready for what happens when you touch it."}
+  50:
+    why: "TR_m3_RelamDoorScript sets controlQ when unlocked. INFO 585749551480424347 otherwise blocks INFO 11888176941555431264."
+    replace:
+      - {"action": "activate", "targets": ["tr_m3_relam_door_jail_01"], "hint": "Unlock Relam’s cell. The skeleton jailer carries the key."}
+      - {"action": "talk", "targets": ["tr_m3_relam_indoran"], "hint": "Bring Dilavesa’s katana to Relam and speak to him in his cell."}
+  60:
+    why: "INFO 230258743137494086, TR_m3_LocketSmash and TR_m3_Sabinescript. The second death advances the journal."
+    replace:
+      - {"next": 70, "action": "kill", "targets": ["tr_m3_reynard valtienne"], "hint": "Defeat Reynard Valtienne first. Take Sabine’s locket from him and try to equip it to break it."}
+      - {"next": 70, "action": "kill", "targets": ["tr_m3_sabine valtienne"], "hint": "Defeat Sabine. If she keeps regenerating, take her locket from Reynard, try to equip it and choose “Smash the locket”."}
+  71:
+    why: "INFO 21850132942641331818 and 2511328598120903297. Both death scripts finish the quest at 70. No further journal trigger in this release."
+    replace:
+      - {"action": "note", "targets": [], "hint": "Relam thanked you. His request to visit Almalexia has no further quest stage in this release."}
+
+tr_m7_wil_longwaydown:
+  120:
+    why: "INFO 2986760852672025122 offers the hand-in at 100–129. INFO 11773213591918118531 removes the ring and awards three potions without changing the journal."
+    replace:
+      - {"action": "talk", "targets": ["tr_m7_llethra barayn"], "if_item": "tr_m7_ring_garil", "hint": "You can return Garil’s ring to his sister Llethra Barayn at the Mavandes Caravanserai inn. Ask about the merchant’s ring."}
+      - {"action": "note", "targets": [], "unless_item": "tr_m7_ring_garil", "hint": "You have no ring to hand in. Returning it to Llethra does not update the journal."}
+
+tr_m1_fw_mg07:
+  20:
+    why: "TR_m1_FW_MG07_Altar_sc requires a filled gem before Tatho appears. INFO 116362503957658273 follows the spoken message."
+    replace:
+      - {"next": 30, "action": "activate", "targets": ["tr_m1_fw_mg07_altar"], "hint": "Place Absolon’s soul gem on the altar in the Sanctum of Yamandalkal. Wait for Xivilai Tatho and deliver the message."}

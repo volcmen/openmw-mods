@@ -42,6 +42,13 @@ class Ru:
     def spec_npc(self): return "любой NPC"
 
     # ---- dialogue
+    def persuade(self, who, result):
+        if result == "Bribe Success":
+            return f"{who} — открыть меню «Убеждение» и удачно предложить деньги."
+        action = {"Intimidate Success": "Угрожающе", "Admire Success": "Вежливо",
+                  "Taunt Success": "Оскорбительно"}[result]
+        return f"{who} — в меню «Убеждение» добиться успеха с помощью действия «{action}»."
+
     def talk(self, who, topic, choice):
         h = "Поговорить: %s" % who
         if topic: h += " — тема «%s»" % topic

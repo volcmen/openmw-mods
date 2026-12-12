@@ -26,6 +26,11 @@ class En:
     def spec_npc(self): return "an NPC"
 
     # ---- dialogue
+    def persuade(self, who, result):
+        action = {"Bribe Success": "Bribe", "Intimidate Success": "Intimidate",
+                  "Admire Success": "Admire", "Taunt Success": "Taunt"}[result]
+        return f"Use Persuasion on {who} and succeed with {action}."
+
     def talk(self, who, topic, choice):
         h = "Talk to %s" % who
         if topic: h += ' about "%s"' % topic

@@ -1,5 +1,5 @@
 -- luajit tools/places_dump.lua <locale> : dumps what build_places.py needs from the generated Lua data as JSON on stdout
--- (door edges + interior space keys of world.lua, quest start objectives, locations of the givers, categories.classify).
+-- (door edges + interior space keys of world.lua, quest start objectives, locations of the givers, categories.forGroup).
 package.path = "mod/?.lua;" .. package.path
 local locale = arg[1] or "en"
 local pre = "scripts.wayfinder.data." .. locale .. "."
@@ -61,7 +61,7 @@ for _, gid in ipairs(gids) do
       local q = m[id]
       if q and q.start and q.start.objectives and q.start.objectives[1] then o = q.start.objectives[1]; break end
     end
-    local r = { cat = cats.classify(gid), obj = o or false }
+    local r = { cat = cats.forGroup({id = gid, mainland = g.mainland}), obj = o or false }
     if o then
       local ids = {}
       for i, t in ipairs(o.targets) do

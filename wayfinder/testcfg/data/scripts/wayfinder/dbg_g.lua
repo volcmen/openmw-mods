@@ -18,7 +18,7 @@ local function startMany(c, n)
     local qq = ok and q[jid]
     if qq and not started[jid] then
       local best
-      for stage, st in pairs(qq.stages) do if not st.finished and (not best or stage < best) then best = stage end end
+      for stage, st in pairs(qq.stages) do if not st.no_text and not st.finished and (not best or stage < best) then best = stage end end
       if best then
         local ok2 = pcall(function() L.quests(c)[jid]:addJournalEntry(best) end)
         if ok2 then started[jid] = true; cnt = cnt + 1 end

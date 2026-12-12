@@ -27,6 +27,7 @@ local JournalBar = require('scripts.wayfinder.ui.journalbar')
 local L10N = 'Wayfinder'
 local I18n = require('scripts.wayfinder.logic.i18n')
 local U8 = require('scripts.wayfinder.logic.utf8x')
+local JournalTitle = require('scripts.wayfinder.logic.journaltitle')
 local Locale = require('scripts.wayfinder.logic.locale')
 local okLoc, locales = pcall(require, 'scripts.wayfinder.data.locales')
 if not okLoc or type(locales) ~= 'table' then locales = { default = 'en', available = { 'en' } } end
@@ -112,7 +113,9 @@ local TRIGGERS = {
   { key = 'WayfinderHere', setting = 'bindHere', button = input.KEY.N, since = 2 },
 }
 
+local Profiles = require('scripts.wayfinder.logic.profiles')
 local DEFAULTS = {
+  guidanceProfile = 'wf_custom',
   enableCompass = true, enableMarker = true, pathMode = 'spell', giveSpell = true, giveGuideSpell = 'guide_quests',
   journalMode = 'journal_button', showSecondary = true, compassWidth = 45,
   distanceUnits = 'meters', language = 'auto', dataLanguage = 'auto', autoSwitch = true, allowTravel = true, allowTeleport = true, debug = false, notifyHere = true,
@@ -134,6 +137,8 @@ guarded('register settings', function()
   I.Settings.registerGroup({
     key = GROUP_DISPLAY, page = 'Wayfinder', l10n = L10N, name = 'group_display', permanentStorage = true, order = 1,
     settings = {
+      { key = 'guidanceProfile', renderer = 'select', name = 'guidanceProfile', description = 'guidanceProfile_desc',
+        default = DEFAULTS.guidanceProfile, argument = { l10n = L10N, items = Profiles.items } },
       { key = 'language', renderer = 'select', name = 'language', description = 'language_desc',
         default = DEFAULTS.language, argument = { l10n = L10N, items = { 'auto', 'en', 'ru' } } },
       { key = 'dataLanguage', renderer = 'select', name = 'dataLanguage', description = 'dataLanguage_desc',
@@ -203,6 +208,7 @@ local function loadSettings()
     if v == nil then v = default end
     cfg[k] = v
   end
+  Profiles.apply(cfg)
   if cfg.debug then debugFlag = true end
   I18n.configure(cfg.language, chooseData(cfg.dataLanguage).locale)
   lastGive = -100
@@ -237,7 +243,13 @@ end)
 -- ------------------------------------------------------------------ core objects
 local data = Data.new({ prefix = dataPrefix, live = liveName, preferLive = dataChoice.liveFallback })
 local resolver = Resolver.new(data)
-local state = State.new({ data = data, autoSwitch = function() return cfg.autoSwitch end })
+-- Use installed titles for indexed mainland quests and started records outside the index.
+local state = State.new({
+  data = data, autoSwitch = function() return cfg.autoSwitch end,
+  journalTitle = function(id)
+    return JournalTitle.resolve(core.dialogue.journal.records, id, dataChoice.locale)
+  end,
+})
 local nav = nil
 local places = Places.new(data)
 local discover = Discover.new({ data = data, state = state, places = places })
@@ -311,7 +323,7 @@ local function scanLive(wanted, now, space)
         local p = o.position
         local a = idx[rid]
         if not a then a = {}; idx[rid] = a end
-        a[#a + 1] = { space = space, x = p.x, y = p.y, z = p.z }
+        a[#a + 1] = { space = space, x = p.x, y = p.y, z = p.z, actor = lst == nearby.actors and o or nil }
         parts[#parts + 1] = string.format('%s@%d,%d', rid, p.x / 100, p.y / 100)
       end
     end
@@ -330,6 +342,7 @@ local function wantedIds(list)
   relevantDead = {}
   for _, o in ipairs(list) do
     if o.deadId then relevantDead[o.deadId] = true end
+    for _, id in ipairs(o.liveIds or {}) do w[id] = true; any = true end
     for _, t in ipairs(o.targets or {}) do
       if t.id and not t.space_only then w[t.id] = true; any = true end
       if t.holder then w[t.holder] = true; any = true end
@@ -338,15 +351,37 @@ local function wantedIds(list)
   return w, any
 end
 
+local factionStats = data:groupOf('tr_b7_mithrashort') and core.contentFiles.has('TR_Factions.esp') and {} or false
+local beacon = data:groupOf('tr_m1_fw_outoforder') and core.contentFiles.has('TR_Mainland.esm') and {} or false
+-- An INFO can append entry 5 without lowering the current index from 10.
+-- Read by INFO id, independent of the language or the displayed text.
+local absolonHostile = false
 local function makeCtx(space)
   return {
-    space = space, from = playerFrom(),
+    space = space, from = playerFrom(), factions = factionStats,
+    atBeacon = beacon and beacon.atBeacon, absolonHostile = absolonHostile,
     stageOf = function(id) return state:stageOf(id) end,
     count = countItem, tr = l10n,
     dead = function(id) return state:killCount(id) end,
     gold = function() return countItem('gold_001') end,
     manual = function(key) return state:isManual(key) end,
     live = function(id) return live.index[id] end,
+    isLocked = function(id)
+      for _, door in ipairs(nearby.doors) do
+        if door.recordId == id then return types.Lockable.isLocked(door) end
+      end
+    end,
+    -- Some hand-ins transfer the item before the next journal update.
+    delivered = function(id, item)
+      if live.space ~= space then return false end
+      for _, entry in ipairs(live.index[id] or {}) do
+        if entry.actor then
+          local ok, n = pcall(function() return types.Actor.inventory(entry.actor):countOf(item) end)
+          if ok and n > 0 then return true end
+        end
+      end
+      return false
+    end,
   }
 end
 
@@ -507,10 +542,31 @@ end
 
 local seeded = false
 local lastSync = -100
+local function hasAbsolonReply()
+  local entries = types.Player.journal(self).journalTextEntries
+  for i = #entries, 1, -1 do
+    local entry = entries[i]
+    if entry.questId and entry.questId:lower() == 'tr_m1_fw_mg07a' then
+      return entry.id == '3013155761889512475'
+    end
+  end
+  return false
+end
+
 local function resync(now, reason)
   if not seeded then seedFromJournal(); seeded = true end
   lastSync = now
   local changed, ids = state:resync(readQuests())
+  local hostile = false
+  if state:stageOf('tr_m1_fw_mg07a') == 10 then
+    local ok, found = pcall(hasAbsolonReply)
+    hostile = ok and found or false
+  end
+  if hostile ~= absolonHostile then
+    absolonHostile = hostile
+    pendingForce = true
+    settingsRev = settingsRev + 1
+  end
   if changed then
     dbg(string.format('resync (%s): changed %s; active groups=%d selected=%s', reason, table.concat(ids, ','),
       #state:activeGroups(), tostring(state.selected)))
@@ -674,10 +730,32 @@ QuestLog.init({
   changed = function() pendingForce = true; settingsRev = settingsRev + 1 end,
 })
 
+-- Only the explicit full journal shows names in Explorer. All local shortcuts share this handler.
+local function showLocalQuests(toggle)
+  if cfg.guidanceProfile ~= 'wf_explorer' or not discover:enabled() then
+    if toggle then QuestLog.toggleHere() else QuestLog.openHere() end
+    return
+  end
+  if QuestLog.isOpen() then QuestLog.close() end
+  if I.UI.getMode() == 'Journal' then I.UI.removeMode('Journal') end
+  local area = currentAreaKey()
+  local a = places:area(area)
+  if not a then ui.showMessage(l10n('wf_no_area')); return end
+  local region = places:regionOf(area)
+  local n = #discover:hereUnstarted(area, true)
+  local msg = l10n('notice_here_nokey_' .. I18n.plural(n),
+    { area = a.name, count = n })
+  if region then
+    local done, total = discover:regionProgress(region)
+    msg = msg .. '\n' .. l10n('wf_region', { region = places:regionName(region) or a.name, done = done, total = total })
+  end
+  ui.showMessage(msg)
+end
+
 JournalBar.init({
   l10n = l10n, log = log,
   openLog = function() QuestLog.open() end,
-  openHere = function() QuestLog.openHere() end,
+  openHere = function() showLocalQuests(false) end,
 })
 
 local function runTriggerAction(act)
@@ -686,7 +764,7 @@ local function runTriggerAction(act)
     QuestLog.open()
   elseif act == 'openHere' then
     JournalBar.hide()
-    QuestLog.openHere()
+    showLocalQuests(false)
   elseif act == 'nextQuest' then
     cycle(1)
   elseif act == 'prevQuest' then
@@ -722,7 +800,7 @@ end))
 
 guarded('trigger handlers', function()
   input.registerTriggerHandler('WayfinderToggleLog', async:callback(function() guarded('toggle log', QuestLog.toggle) end))
-  input.registerTriggerHandler('WayfinderHere', async:callback(function() guarded('quests here', QuestLog.toggleHere) end))
+  input.registerTriggerHandler('WayfinderHere', async:callback(function() guarded('quests here', showLocalQuests, true) end))
   input.registerTriggerHandler('WayfinderNextQuest', async:callback(function() guarded('next quest', cycle, 1) end))
   input.registerTriggerHandler('WayfinderPrevQuest', async:callback(function() guarded('prev quest', cycle, -1) end))
 end)
@@ -902,6 +980,20 @@ local function tick()
     runTriggerAction(deferred)
   end
   if now - lastSync > 3 then resync(now, 'periodic') end
+  if beacon and now >= (beacon.nextRead or 0) then
+    beacon.nextRead = now + 1
+    local n = state:stageOf('tr_m1_fw_outoforder')
+    if n == 15 or n == 20 or n == 40 or n == 75 then
+      core.sendGlobalEvent('WayfinderReadBeacon', self)
+    end
+  end
+  if factionStats and now >= (factionStats.nextRead or 0) then
+    factionStats.nextRead = now + 2
+    local council = state.groups.telvanni_hortator
+    if (council and not council.finished) or state:stageOf('b8_meetvivec') == 1 then
+      core.sendGlobalEvent('WayfinderReadFactions', self)
+    end
+  end
   checkEncoding(now)
   ensureSpell(now)
   pollSpell(now)
@@ -953,6 +1045,8 @@ return {
     onLoad = function(saved)
       guarded('onLoad', function()
         areaTrack.ready = false
+        if factionStats then factionStats = {} end
+        if beacon then beacon = {} end
         state:load(saved and saved.state)
         resync(core.getRealTime(), 'load')
       end)
@@ -964,6 +1058,9 @@ return {
       guarded('onQuestUpdate', function()
         dbg(string.format('onQuestUpdate %s -> %s', tostring(questId), tostring(stage)))
         resync(core.getRealTime(), 'questUpdate')
+        -- SetJournalIndex can notify before OpenMW exposes the new stage.
+        -- Re-read on the next update instead of showing old directions for 3s.
+        if state:stageOf(questId:lower()) ~= stage then lastSync = -100 end
       end)
     end,
     onUpdate = function(dt)
@@ -990,6 +1087,20 @@ return {
     end,
   },
   eventHandlers = {
+    WayfinderBeacon = function(d)
+      if beacon and beacon.atBeacon ~= d.atBeacon then
+        beacon.atBeacon = d.atBeacon
+        pendingForce = true
+        settingsRev = settingsRev + 1
+      end
+    end,
+    WayfinderFactions = function(d)
+      if factionStats and (factionStats.tribes ~= d.tribes or factionStats.votes ~= d.votes) then
+        factionStats.tribes, factionStats.votes = d.tribes, d.votes
+        pendingForce = true
+        settingsRev = settingsRev + 1
+      end
+    end,
     WayfinderDied = function(d)
       guarded('WayfinderDied', function()
         if d and d.id and state:noteDeath(d.id, d.ref) then

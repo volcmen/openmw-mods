@@ -367,7 +367,7 @@ def dlg_objective(ctx, t, qid):
     ids, any_, trunc = resolve_speaker(ctx, spec)
     root = t["parents"][0] if t["parents"] else i
     greeting = root.type == "greeting"
-    topic = False if greeting else root.topic
+    topic = False if greeting or root.type == "persuasion" else root.topic
     choice = " > ".join(t["choice_texts"]) if t["choice_texts"] else False
     # bring detection: RemoveItem on player of an item the INFO also requires
     removed = set()
@@ -384,12 +384,17 @@ def dlg_objective(ctx, t, qid):
     if any_ and len(ids) > 1:
         who = spec_desc(ctx, spec) if not spec["actor"] else who
         who = ctx.H.nearest(who)
-    if action == "bring":
+    if root.type == "persuasion":
+        hint = ctx.H.persuade(who, root.topic)
+    elif action == "bring":
         hint = ctx.H.bring(list_names(ctx, bring), who, topic, choice)
     else:
         hint = ctx.H.talk(who, topic, choice)
     o = mk_obj(action=action, targets=list(ids), topic=topic, choice=choice, any=bool(any_ and len(ids) != 1),
                requires=req, hint=hint, src="info:" + i.id, unk=unk)
+    if ctx.quests[qid]["mainland"] and t["choice_texts"]:
+        # Translation variants of the same reply must not split item alternatives.
+        o["_choice_key"] = " > ".join(getattr(x, "en", x) for x in t["choice_texts"])
     o["_trunc"] = trunc
     return o
 
@@ -855,8 +860,8 @@ def stage_objectives(ctx, qid, s, is_start=False):
     cands.sort(key=lambda o: -o["_score"])
     merged, seen = [], {}
     for o in cands:
-        key = (o["action"], tuple(sorted(o["targets"])), o["topic"], o["choice"], o["space"], o["next"])
-        key1 = (o["action"], tuple(sorted(o["targets"])), o["topic"], o["choice"], o["space"])
+        key = (o["action"], tuple(sorted(o["targets"])), o["topic"], o.get("_choice_key", o["choice"]), o["space"], o["next"])
+        key1 = (o["action"], tuple(sorted(o["targets"])), o["topic"], o.get("_choice_key", o["choice"]), o["space"])
         if key in seen:
             # The same objective reached through several INFOs (e.g. a faction-member variant and a generic variant
             # of one reply): each suffices alone, so a `stat` gate (faction/rank/skill) is only real if every one has it.
@@ -1038,6 +1043,10 @@ def apply_chain_gate(ctx, qid, objs):
         for o in objs:
             if o["action"] not in ("talk", "bring"):
                 continue
+            # Hub ordering is heuristic. Do not replace a direct TR journal
+            # condition (especially an exact branch) with a guessed threshold.
+            if ctx.quests[qid]["mainland"] and any(r["type"] == "journal" for r in o["requires"]):
+                continue
             ids = set(o["targets"])
             ok = who in ids or any(lc((ctx.objs.get(x) or {}).get("faction")) == who for x in ids if x in ctx.objs)
             if not ok:
@@ -1087,6 +1096,9 @@ def apply_moves(ctx, qid, s, objs):
                     if e.cmd == "positioncell" and len(a) >= 3:
                         cell = a[4] if len(a) >= 5 else ""
                         sp = space_cell(ctx, cell)[0] if cell else "@ext"
+                        # PositionCell accepts a region display name for exterior moves.
+                        if ctx.quests[qid]["mainland"] and sp not in ctx.interiors and sp in ctx.region_names:
+                            sp = "@ext"
                         moves[e.ref] = (sp, [float(a[0]), float(a[1]), float(a[2])])
                     elif e.cmd == "aitravel" and len(a) >= 3:
                         pl = ctx.place.get(e.ref)
@@ -1200,6 +1212,12 @@ def apply_override(ctx, qid, key, objs, report):
         return objs
     if not spec.get("why"):
         raise SystemExit("override %s/%s lacks why:" % (qid, key))
+    if "if_unplaced" in spec:
+        actor = spec["if_unplaced"].lower()
+        if actor not in ctx.objs:
+            raise SystemExit("unknown if_unplaced actor %r" % actor)
+        if actor in ctx.place:
+            return objs
     ctx.cur_override = "%s/%s" % (qid, key)
     for m in spec.get("suppress") or []:
         m = tr_obj(ctx, m, "suppress %s" % ctx.cur_override)
@@ -1304,6 +1322,11 @@ def fill_override(ctx, o):
     for t in d["targets"]:
         if t not in ctx.objs:
             raise SystemExit("override target %r is not a known object id" % t)
+    for gate in ("if_item", "unless_item", "delivered_to"):
+        if gate in d and d[gate] not in ctx.objs:
+            raise SystemExit("unknown %s in %s: %s" % (gate, where, d[gate]))
+    if "delivered_to" in d and "unless_item" not in d:
+        raise SystemExit("delivered_to needs unless_item in %s" % where)
     d["_ovr"] = True
     d["_score"] = 1e6
     return d
@@ -1339,7 +1362,7 @@ def lua_val(v):
 
 
 OBJ_KEYS = ["next", "action", "targets", "space", "pos", "topic", "choice", "any", "requires", "hint", "confidence", "src", "unk",
-            "count", "prereq_of", "failure"]
+            "count", "prereq_of", "failure", "if_item", "unless_item", "delivered_to"]
 
 
 def lua_obj(o):
@@ -1416,6 +1439,7 @@ def main():
     ctx.lm = LMAP.LocaleMap()
     ctx.cel, ctx.typed = W.get("cel", {}), W.get("typed", {})
     for k_ in ("CLAS", "RACE", "REGN"): ctx.typed.setdefault(k_, {})
+    ctx.region_names = set(ctx.typed["REGN"]) | {lc(n) for n in ctx.typed["REGN"].values()}
     ctx.gmst = json.load(open(os.path.join(RAW, "gmst.json"), encoding="utf-8")) if os.path.exists(os.path.join(RAW, "gmst.json")) else {}
     ctx.names_en = None
     ctx.en_topic_map = {}
@@ -1441,7 +1465,7 @@ def main():
     ctx.qgroup = qgroup
     infos, by_topic = load_dialogue()
     scripts = json.load(open(os.path.join(RAW, "scripts.json")))
-    trig, tstats, parsed, hosts, started = build_triggers(infos, by_topic, scripts, ctx.objs)
+    trig, tstats, parsed, hosts, started = build_triggers(infos, by_topic, scripts, ctx.objs, ctx.place)
     ctx.parsed = parsed
     ctx.by_topic = by_topic
     ctx.chains = {}
@@ -1463,8 +1487,12 @@ def main():
             # the runtime resolves a current index without an entry to the highest defined stage <= index (see contract)
             ctx.quests[t["quest"]]["stages"][t["n"]] = {"finished": False, "restart": False, "texts": [], "src": [], "no_text": True}
             no_text.add((t["quest"], t["n"]))
-        ctx.trig_by_quest[t["quest"]].append(t)
-        ctx.setters[(t["quest"], t["n"])].append(t)
+        # tamrielrus 2026-11-22 has two extra writes in the old Aurelia script.
+        # Preserve the textless index above for saves that reach it, but never
+        # recommend her death or the obsolete detour to Dondril as objectives.
+        if (ctx.H.locale == "ru" and t["quest"] == "tr_m3_fg_oe_ghosts"
+                and t["id"] == "script:tr_m3_oe_fg_q_aureliascr" and t["n"] in (50, 55)):
+            continue
         ctx.trig_by_quest[t["quest"]].append(t)
         ctx.setters[(t["quest"], t["n"])].append(t)
     ctx.stage_list = {qid: sorted(q["stages"]) for qid, q in ctx.quests.items()}
@@ -1538,6 +1566,13 @@ def main():
                     # Fix I: a finished stage has nothing left to do unless a trigger takes it back to an unfinished stage
                     # (a restart); an objective that only leads to another finished stage is aftermath chatter
                     return not fix("I") or bool(o["next"] and not q["stages"].get(o["next"], {}).get("finished", True))
+                # A completed quest can still receive a follow-up journal entry.
+                # Preserve the edge in the diagnostic graph without suggesting
+                # a finished quest as an objective in the player UI.
+                for o in objs:
+                    if "prereq_of" not in o and not keep(o) and o.get("next"):
+                        ctx.diag[qid, s]["dropped_edges"].append([
+                            o["next"], o["confidence"], [r for r in o["requires"] if r["type"] == "journal"]])
                 objs = filter_objs(objs, keep)
             pre.setdefault(qid, {})[str(s)] = json.loads(json.dumps(objs))
             objs = apply_override(ctx, qid, s, objs, report_msgs)
@@ -1576,11 +1611,16 @@ def main():
         # unobtainable: no INFO and no script anywhere sets any stage of any id of the group (cut content, stubs, test quests)
         unob = all(not ctx.trig_by_quest.get(i) for i in g["ids"]) and not any(
             ov for i in g["ids"] for ov in [ctx.overrides.get(i)] if ov and any(str(k) == "start" for k in ov))
+        # Since TR 26.08 the dialogue survives but the quest giver was removed.
+        # Check placement so an older load order can still expose the quest.
+        if "tr_m3_oe_wherehorsegone" in g["ids"] and "tr_m3_hormidac farralie" not in ctx.place:
+            unob = True
         if unob:
             unobtainable_groups.append(key)
         idx.append("    [%s] = { name = %s, ids = %s, file = %s, hidden = %s%s }," % (
             lua_str(key), lua_str(g["name"]), lua_val(g["ids"]), lua_str(g["file"]), lua_val(g["hidden"]),
-            ", unobtainable = true" if unob else ""))
+            (", unobtainable = true" if unob else "") +
+            (", mainland = true" if ctx.quests[g["ids"][0]]["mainland"] else "")))
     idx.append("  },")
     idx.append("  quest_group = {")
     for qid, key in sorted(qgroup.items()):

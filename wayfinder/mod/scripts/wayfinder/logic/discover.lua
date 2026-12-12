@@ -37,12 +37,21 @@ function Discover:summary()
   return r
 end
 
-local function cmp(op, a, b)
-  if op == '>=' then return a >= b elseif op == '>' then return a > b elseif op == '<=' then return a <= b
-  elseif op == '<' then return a < b elseif op == '==' or op == '=' then return a == b
-  elseif op == '~=' or op == '!=' then return a ~= b end
-  return true
+-- Each quest belongs to its primary starting region even when the objective moves elsewhere.
+function Discover:regionProgress(region)
+  local done, total = 0, 0
+  if not region then return done, total end
+  for id, start in pairs(self.state:startsMap() or {}) do
+    if self.places:regionOf(start.area) == region then
+      total = total + 1
+      local group = self.state.groups[id]
+      if group and group.finished then done = done + 1 end
+    end
+  end
+  return done, total
 end
+
+local cmp = require('scripts.wayfinder.logic.journalgate')
 
 --- Areas of the CURRENT objectives of an active group: { primary = areaKey|nil, list = {keys}, set = {key=true} }.
 -- Cheap and static: stage objectives -> their first target ids -> first locations (no live scan). Cached per state revision.

@@ -13,6 +13,7 @@
 local Text = require('scripts.wayfinder.logic.text')
 local U = require('scripts.wayfinder.logic.utf8x')
 
+local compare = require('scripts.wayfinder.logic.journalgate')
 local State = {}
 State.__index = State
 
@@ -20,6 +21,7 @@ function State.new(opts)
   opts = opts or {}
   local self = setmetatable({}, State)
   self.data = opts.data
+  self.journalTitle = opts.journalTitle
   self.autoSwitch = opts.autoSwitch or function() return true end
   self.known = {}      -- id -> { stage, started, finished }
   self.seq = {}        -- id -> advance sequence
@@ -53,6 +55,14 @@ function State:_groupInfo(gid)
   return self.data and self.data:groupInfo(gid) or nil
 end
 
+local function indexedName(self, info)
+  if not info then return nil end
+  if info.mainland and self.journalTitle and not info.hidden then
+    return self.journalTitle(info.ids[1]) or info.name
+  end
+  return info.name
+end
+
 function State:_rebuild()
   local groups = {}
   for id, q in pairs(self.known) do
@@ -61,9 +71,12 @@ function State:_rebuild()
       local g = groups[gid]
       if not g then
         local info = self:_groupInfo(gid)
-        local name = info and info.name
+        local name = indexedName(self, info)
+        local journalOnly = not info and self.journalTitle ~= nil
+        if journalOnly then name = self.journalTitle(id) end
+        local unnamed = journalOnly and (not name or not name:find('%S'))
         if not name or name == '' then name = Text.humanize(gid) end
-        g = { id = gid, name = name, started = {}, hidden = info and info.hidden or false, unobtainable = info and info.unobtainable or false }
+        g = { id = gid, name = name, mainland = info and info.mainland, started = {}, journalOnly = journalOnly, hidden = unnamed or (info and info.hidden) or false, unobtainable = info and info.unobtainable or false }
         groups[gid] = g
       end
       g.started[#g.started + 1] = id
@@ -197,7 +210,7 @@ end
 local function gateName(self, id)
   local gid = self.data and self.data:groupOf(id)
   local info = gid and self:_groupInfo(gid)
-  local n = info and info.name
+  local n = indexedName(self, info)
   if not n or n == '' then n = Text.humanize(id) end
   return n
 end
@@ -211,18 +224,18 @@ function State:unstartedGroups()
   for gid, s in pairs(starts or {}) do
     if not self.groups[gid] then
       local info = self:_groupInfo(gid)
-      local name = info and info.name
+      local name = indexedName(self, info)
       if not name or name == '' then name = Text.humanize(gid) end
       local ids = {}
       for _, id in ipairs(info and info.ids or { gid }) do ids[#ids + 1] = id end
       local locked, seen = {}, {}
       for _, gate in ipairs(s.gates or {}) do
-        if (self:stageOf(gate.id)) < (gate.value or 0) then
+        if not compare(gate.op or '>=', self:stageOf(gate.id) or 0, gate.value or 0) then
           local n = gateName(self, gate.id)
           if not seen[n] then seen[n] = true; locked[#locked + 1] = { id = gate.id, name = n } end
         end
       end
-      local g = { id = gid, name = name, started = ids, unstarted = true, hidden = false, finished = false,
+      local g = { id = gid, name = name, mainland = info and info.mainland, started = ids, unstarted = true, hidden = false, finished = false,
                   unobtainable = false, recency = 0, status = #locked > 0 and 'locked' or 'available', locked = locked }
       list[#list + 1] = g
       map[gid] = g
@@ -244,7 +257,7 @@ end
 
 function State:selectedGroup()
   local g = self.selected and self.groups[self.selected]
-  if g and self:isActive(g) then return g end
+  if g and not g.journalOnly and self:isActive(g) then return g end
   if self.selected and not g then
     local u = self:unstartedGroup(self.selected)
     if u and u.status == 'available' then return u end
@@ -259,7 +272,7 @@ function State:_fixSelection()
   self.selected = nil
   if self.autoSwitch() then
     for _, g in ipairs(self:activeGroups()) do
-      if not g.unobtainable then self.selected = g.id break end
+      if not g.journalOnly and not g.unobtainable then self.selected = g.id break end
     end
   end
   if prev ~= self.selected then bump(self) end
@@ -271,7 +284,7 @@ function State:select(gid)
     local u = self:unstartedGroup(gid)
     if u and u.status == 'available' then g = u end
   end
-  if not g or g.hidden then return false end
+  if not g or g.hidden or g.journalOnly then return false end
   if self.selected ~= gid then self.selected = gid bump(self) end
   return true
 end
@@ -279,7 +292,7 @@ end
 --- Select the next/previous active group; returns the newly selected group or nil.
 function State:cycle(dir)
   local list = {}
-  for _, g in ipairs(self:activeGroups()) do if not g.unobtainable then list[#list + 1] = g end end
+  for _, g in ipairs(self:activeGroups()) do if not g.journalOnly and not g.unobtainable then list[#list + 1] = g end end
   if #list == 0 then return nil end
   local idx = 0
   for i, g in ipairs(list) do if g.id == self.selected then idx = i break end end
@@ -294,6 +307,7 @@ end
 function State:isTracked(gid) return self.tracked[gid] and true or false end
 
 function State:toggleTracked(gid)
+  if self.groups[gid] and self.groups[gid].journalOnly and not self.tracked[gid] then return false end
   if self.tracked[gid] then self.tracked[gid] = nil else self.tracked[gid] = true end
   bump(self)
   return self.tracked[gid] and true or false
@@ -310,7 +324,7 @@ end
 function State:trackedGroups()
   local out = {}
   for _, g in ipairs(self:activeGroups()) do
-    if self.tracked[g.id] and g.id ~= self.selected then out[#out + 1] = g end
+    if not g.journalOnly and self.tracked[g.id] and g.id ~= self.selected then out[#out + 1] = g end
   end
   return out
 end

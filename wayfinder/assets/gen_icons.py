@@ -22,18 +22,6 @@ def outlined(im, name, w, h, grow=3, shrink=0.86):
     dark.alpha_composite(big)
     save(dark, name, w, h)
 
-# marker: diamond with a round hole
-im = canvas(64, 64); d = ImageDraw.Draw(im)
-poly(d, [(32, 3), (61, 32), (32, 61), (3, 32)])
-d.ellipse([(32 - 9) * S, (32 - 9) * S, (32 + 9) * S, (32 + 9) * S], fill=C)
-outlined(im, "marker.tga", 64, 64)
-
-# marker_float: downward pointing pin/arrow with hole
-im = canvas(64, 64); d = ImageDraw.Draw(im)
-poly(d, [(32, 62), (12, 28), (16, 14), (32, 4), (48, 14), (52, 28)])
-d.ellipse([(32 - 9) * S, (26 - 9) * S, (32 + 9) * S, (26 + 9) * S], fill=C)
-outlined(im, "marker_float.tga", 64, 64)
-
 # door: arched door with knob
 im = canvas(64, 64); d = ImageDraw.Draw(im)
 d.rectangle([10 * S, 20 * S, 38 * S, 46 * S], fill=W)
@@ -61,10 +49,6 @@ im = canvas(32, 16); d = ImageDraw.Draw(im); poly(d, [(2, 2), (16, 14), (30, 2),
 # tick (finished)
 im = canvas(16, 16); d = ImageDraw.Draw(im); poly(d, [(2, 9), (4.5, 6.5), (6.5, 9), (12, 2.5), (14.5, 5), (6.5, 14)]); save(im, "tick.tga", 16, 16)
 
-# edge arrows (off-screen target)
-im = canvas(32, 32); d = ImageDraw.Draw(im); poly(d, [(4, 16), (24, 3), (24, 11), (30, 11), (30, 21), (24, 21), (24, 29)]); outlined(im, "arrow_left.tga", 32, 32)
-im = canvas(32, 32); d = ImageDraw.Draw(im); poly(d, [(28, 16), (8, 3), (8, 11), (2, 11), (2, 21), (8, 21), (8, 29)]); outlined(im, "arrow_right.tga", 32, 32)
-
 # action glyphs (16 px, white)
 im = canvas(16, 16); d = ImageDraw.Draw(im); poly(d, [(2, 6), (9, 6), (9, 2), (14, 8), (9, 14), (9, 10), (2, 10)]); save(im, "act_goto.tga", 16, 16)
 im = canvas(16, 16); d = ImageDraw.Draw(im); d.rounded_rectangle([1 * S, 2 * S, 15 * S, 11 * S], 3 * S, fill=W); poly(d, [(4, 10), (4, 15), (9, 10)]); save(im, "act_talk.tga", 16, 16)
@@ -75,17 +59,80 @@ im = canvas(16, 16); d = ImageDraw.Draw(im); d.ellipse([2 * S, 2 * S, 14 * S, 14
 
 im = canvas(16, 16); d = ImageDraw.Draw(im); d.rectangle([3 * S, 1 * S, 13 * S, 15 * S], fill=W); [d.line([(5 * S, y * S), (11 * S, y * S)], fill=C, width=1 * S) for y in (5, 8, 11)]; save(im, "act_note.tga", 16, 16)
 
-# strip: horizontal fade, thin lines on top/bottom edges, translucent body
-w, h = 256, 32
-img = Image.new("RGBA", (w, h))
-px = img.load()
-for x in range(w):
-    t = min(x, w - 1 - x) / (w * 0.18)
-    fade = max(0.0, min(1.0, t))
-    for y in range(h):
-        a = 0.28
-        if y in (0, 1, h - 2, h - 1): a = 0.9
-        px[x, y] = (255, 255, 255, int(255 * a * fade))
-img.save(os.path.join(out, "strip.tga"), format="TGA", rle=False)
-# tick: 1x? use white builtin texture instead; provide a small soft vertical tick anyway
-print("ok")
+# The compass rose repeats on the title seal, watermark and needle. Two-tone
+# engraving, supersampled for the in-game 16-32 px sizes.
+def diamond(d, x, y, rx, ry, color=W):
+    poly(d, [(x, y-ry), (x+rx, y), (x, y+ry), (x-rx, y)], color)
+
+def circle(d, r, width):
+    d.ellipse([(32-r)*S]*2 + [(32+r)*S]*2, outline=W, width=int(width*S))
+
+im = canvas(64, 64); d = ImageDraw.Draw(im)
+circle(d, 22, 3)
+for x in (-1, 1):
+    for y in (-1, 1):
+        poly(d, [(32+x*5,32+y*11),(32+x*20,32+y*20),(32+x*11,32+y*5)])
+for a,b in [(31,9),(10,30)]:
+    diamond(d,32,32,a,b)
+diamond(d,32,32,8,12,C)
+diamond(d,32,32,4,6)
+save(im, 'rose.tga', 64, 64)
+
+im = canvas(64, 64); d = ImageDraw.Draw(im)
+diamond(d,32,32,26,31)
+diamond(d,32,32,16,20,C)
+diamond(d,32,32,8,11)
+outlined(im, 'marker.tga', 64, 64, 3, .97)
+
+im = canvas(64, 64); d = ImageDraw.Draw(im)
+poly(d, [(32,61),(9,18),(32,3),(55,18)])
+poly(d, [(32,44),(17,19),(32,10),(47,19)], C)
+diamond(d,32,22,7,9)
+outlined(im, 'marker_float.tga', 64, 64)
+
+for side, name in [(1,'right'),(-1,'left')]:
+    im = canvas(32,32); d = ImageDraw.Draw(im)
+    poly(d, [(16+side*x,y) for x,y in [(-7,2),(12,16),(-7,30),(1,16)]])
+    diamond(d,10 if side==1 else 22,16,4,5)
+    outlined(im, 'arrow_'+name+'.tga',32,32,2,.94)
+
+# Engraved, tapered ends on the bearing scale
+im = canvas(64,32); d = ImageDraw.Draw(im)
+poly(d, [(1,16),(22,8),(12,16),(22,24)])
+diamond(d,25,16,8,8)
+diamond(d,25,16,4,4,C)
+poly(d, [(32,16),(53,14),(64,16),(53,18)])
+for name in ('left','right'):
+    save(im, 'finial_'+name+'.tga',64,32)
+    im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+
+# Alpha masks may stretch horizontally, while the ornaments stay fixed size.
+for name in ('strip', 'shadow', 'wash'):
+    im = Image.new('RGBA', (256, 32))
+    for x in range(256):
+        edge = min(x,255-x)
+        for y in range(32):
+            if name == 'strip':
+                a = min(1,edge/32) * (1 if y == 0 else .55 if y == 31 else 0)
+            elif name == 'shadow':
+                a = min(1,edge/38)**.8 * min(1,(31-y)/9) * (1 - .24 * y/31)
+            else:
+                a = (1-x/256)**1.6
+            im.putpixel((x,y),(255,255,255,round(255*a)))
+    im.save(os.path.join(out,name+'.tga'),format='TGA')
+
+# Subtle mottling like worn, dark leather. Deterministic and self-contained.
+import random
+rng = random.Random(730)
+size = (512,256)
+grain = Image.new('L',size,128)
+for w, strength in [(8,.48),(32,.2),(128,.14),(512,.07)]:
+    layer = Image.new('L',(w,w//2))
+    layer.putdata([rng.randrange(256) for _ in range(w*w//2)])
+    grain = Image.blend(grain,layer.resize(size,Image.Resampling.BICUBIC),strength)
+im = Image.new('RGBA',size)
+for y in range(256):
+    for x in range(512):
+        v = (grain.getpixel((x,y))-128)*.15 + 9*(1-y/256) - 5*(x/256-1)**2
+        im.putpixel((x,y),(int(24+v),int(19+v*.8),int(15+v*.55),255))
+im.save(os.path.join(out,'hide.tga'),format='TGA')

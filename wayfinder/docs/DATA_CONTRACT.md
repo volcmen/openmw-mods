@@ -150,7 +150,14 @@ journal.
   of objective `i` (today: `kill X` for a `dead X` require of `i`, `src = "prereq:dead"`, `next = false`). It is listed directly before
   its parent, and the parent keeps its `dead` require. Objective field `count = n` (kill objectives with n > 1, e.g. "kill 2 mudcrabs").
 - Objective field `failure = true`: the branch is a failure / penalty / aftermath path (NPC dead, expelled, declined ...). The generator
-  ranks such objectives after every non-failure objective of the stage (never rank 1 when another branch exists); a UI may dim them.
+  ranks these objectives last. For mainland groups the resolver excludes marked failure branches and their
+  explicit prerequisites, keeping original indices for manual progress.
+- Optional `if_item` and `unless_item` are mutually exclusive inventory gates keyed by a lowercase record ID.
+  They control visibility without generating a fetch objective. Both register the item for inventory refresh.
+  With `unless_item`, `delivered_to` also hides the step when the specified nearby recipient holds the item.
+  This observation requires a loaded recipient and does not prove who delivered the item.
+- The generated group flag `mainland` is based on the original journal DIAL owner. A TR edit to a base-game
+  quest preserves its original category. Unknown expansions still use journal fallback.
 - `requires` item alternatives: `{ type = "item", id = "a", ids = { "a", "b", "c" }, count = 1 }` means ANY of `ids` satisfies the
   requirement (`id` = first / most common). Absent `ids` = just `id`.
 - Stage field `no_text = true`: the index is set by a script/INFO but the journal has no entry for it (no journal text). Such stages exist in
@@ -286,17 +293,17 @@ return {
     action = "talk",              -- start objective action
     hint = "Talk to Fargoth about \"ring\".",      -- start objective hint (active language)
     any = false,                  -- giver is "any member of a class/faction"
-    gates = { { id = "a1_1_findspymaster", value = 10 } },  -- journal requires (op ">="), runtime-checkable; {} if none
+    gates = { { id = "a1_1_findspymaster", value = 10 } },  -- optional op defaults to ">=". Preserve equality, exclusion and upper bounds.
     notes = { "Member of Great House Telvanni, rank Mouth or higher" },  -- stat requires texts (not checkable), {} if none
-    cat = "misc",                 -- categories.lua classify(gid) (same value the runtime would compute)
+    cat = "misc",                 -- categories.lua forGroup(g) (same value the runtime would compute)
   },
 }
 ```
 Runtime classification of a group nobody started yet: `unstarted` when no id of the group is started; `available` when every gate is
-met (`stage(gate.id) >= gate.value`), else `locked` (show the gate quests' names). `notes` are shown, never evaluated.
+met using `journalgate.lua` and the recorded comparison, else `locked` (show the gate quests' names). `notes` are shown, never evaluated.
 Areas are display/grouping only; nothing is matched by display name at run time.
 
-Generator notes (as built, tools/build_places.py + tools/places_dump.lua, which dumps door edges / quest starts / giver locations / `categories.classify` from the generated Lua):
+Generator notes (as built, tools/build_places.py + tools/places_dump.lua, which dumps door edges / quest starts / giver locations / `categories.forGroup` from the generated Lua):
 - The no-exterior fallback name is the text before the first comma, then before the first ":" ("Mournhold Temple: High Chapel" -> "Mournhold"; "Old Mournhold: ..." and
   "Mournhold Temple" also -> "Mournhold"); a leading "Solstheim, " is dropped first ("Solstheim, Mortrag Glacier: Entry" -> "Mortrag Glacier"). Such areas have `region = false`.
 - Only door edges count for the interior -> exterior walk (not travel/teleport edges). Region display names are the REGN FNAM text as is ("West Gash Region", ru "Район Западного Нагорья").
@@ -304,3 +311,9 @@ Generator notes (as built, tools/build_places.py + tools/places_dump.lua, which 
   A location in an exterior cell that does not exist in the data resolves to the nearest existing cell's area when building `starts` (`cell_area` itself only has real cells).
 - `pos` is `false` when the location came from a `goto` objective without `pos`.
 - `tools/check_quests.lua` also loads and shape-checks places.lua / starts.lua (skipped via env `WF_SKIP_PLACES` during the early validate step, before they exist).
+
+### Optional mainland data
+
+The first DIAL owner is recorded as `origin` during extraction. Later INFO edits preserve that owner. Only journal records introduced by TR_Mainland.esm receive the `mainland` flag in the quest index. The grouping key combines that flag and the reference title. This keeps the original quest IDs stable when expansions reuse a title. Grouping by the TR_ prefix would conflate Tribunal with Tamriel Rebuilt.
+
+Run `WF_LOCALE=ru luajit tools/check_mainland.lua` (or use `en`) from the Wayfinder directory after building both locales. Each row reports the result of routing from Old Ebonheart with an empty journal and inventory, travel enabled, and no live NPC scan. A computed path does not establish in-game quest availability or traversability.

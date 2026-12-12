@@ -1,0 +1,125 @@
+# Tamriel Rebuilt 26.11.19. Journal transitions checked against both installed plugins.
+
+tr_m1_ht_el2:
+  10:
+    why: "INFO 703721536315603841 transfers the letter. The summoned Dremora forces the greeting for INFO 27556166622630830590."
+    replace:
+      - {"next": 20, "action": "talk", "targets": ["tr_m1_bal-gernak"], "topic": "letter to Bal Gernak", "hint": "Deliver the blank scroll to Bal Gernak in his chambers in Llothanis."}
+
+tr_m2_ba_smiler:
+  10:
+    why: "INFO 30019209111446418474 gives the broken shovel. TR_m2_q_6_FelresChestScript checks both shovels inside the chest."
+    replace:
+      - {"next": 20, "action": "activate", "targets": ["tr_m2_q_6_felchest"], "hint": "Take the good shovel from Felres’ equipment chest in his shack and leave the broken shovel inside."}
+
+tr_m2_ito_literary_critic:
+  10:
+    why: "INFO 12308274161290228233 gives the review. TR_m2_Bk_ConjurBookReview_scp advances on reading it."
+    replace:
+      - {"next": 20, "action": "note", "hint": "Read Conjur’s Book Review in your inventory."}
+
+tr_m4_and_alchemists_3:
+  70:
+    why: "INFO 1113357552748413633 gives the letter. TR_m4_Ando_NevusaBarrelScript checks the barrel for a letter and exactly 400 gold."
+    replace:
+      - {"next": 76, "action": "activate", "targets": ["tr_m4_ando_nevusabarrel"], "requires": [{"type": "journal", "id": "tr_m4_and_alchemists_4", "op": "<", "value": 50}, {"type": "journal", "id": "tr_m4_and_alchemists_5", "op": "<", "value": 100}], "hint": "Place the forged letter and exactly 400 gold in the barrel outside Nevusa’s shop."}
+
+tr_m2_fg_irano2:
+  20:
+    why: "INFO 6488241061216718149 spawns two attackers. TR_m2_q_29_2_Ass1Script checks both deaths."
+    replace:
+      - {"next": 25, "action": "kill", "targets": ["tr_m2_q_29_2_assassin2"], "space": "akamora, telomas manor", "pos": [109, 448, -126], "hint": "Go downstairs in Telomas Manor and defeat both masked assassins."}
+  25:
+    why: "TR_m2_q_29_2_Ass1Script spawns the third attacker beside Pilu. TR_m2_q_29_2_Ass3Script advances on death."
+    replace:
+      - {"next": 30, "action": "kill", "targets": ["tr_m2_q_29_2_assassin3"], "space": "akamora, telomas manor", "pos": [135, 294, 167], "hint": "Go back upstairs in Telomas Manor and defeat the third assassin near Pilu."}
+  95:
+    why: "INFO 237747773310082293 checks exactly 95. The guard is spawned only after the nobles are angered."
+    replace:
+      - {"next": 123, "action": "talk", "targets": ["tr_m2_laalalvo_irano"], "hint": "Report Selari’s death to Laalalvo Irano at the Fighters Guild in Akamora."}
+  105:
+    why: "INFO 15553199652671216179 starts TR_m2_q_29_2_failquest. The guard appears only outdoors in Akamora. Either response sets 110."
+    replace:
+      - {"next": 110, "action": "wait", "hint": "Step outside in Akamora. A guard will approach you."}
+  110:
+    why: "INFO 6168985328623871 and 140052787765164668. The result depends on prior assignments."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m2_laalalvo_irano"], "hint": "Tell Laalalvo Irano at the Fighters Guild in Akamora that the investigation is over."}
+
+tr_m4_om_remnantspath3:
+  10:
+    why: "TR_m4_Om_AncientBowl_sc and TR_m4_Om_ReRe_Teleport. The spirit is in another cell until the bowl is taken."
+    replace:
+      - {"next": 20, "action": "activate", "targets": ["tr_m4_om_ancientbowl"], "hint": "Pick up the ancient bowl in Etana Egg Mine."}
+  20:
+    why: "TR_m4_Om_Indoril_Rathes starts a greeting at close range. INFO 1126219861056014211 and 2498132174211612084 depend on the miners."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m4_q_indoril_rathes"], "hint": "Approach Indoril Rathes in the dream. Avoid harming the miners."}
+  30:
+    why: "INFO 19399130711270510496. Both outcomes return the player to the mine. Dreynos is an alternative in INFO 1181717983240545073."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m4_llayno_erendi"], "requires": [{"type": "journal", "id": "tr_m4_om_remnantsresdayn", "op": "<", "value": 300}], "hint": "Speak to Llayno Erendi in Etana Egg Mine about the cursed artifact."}
+  31:
+    why: "INFO 19399130711270510496. Both outcomes return the player to the mine. Dreynos is an alternative in INFO 1181717983240545073."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m4_llayno_erendi"], "requires": [{"type": "journal", "id": "tr_m4_om_remnantsresdayn", "op": "<", "value": 300}], "hint": "Speak to Llayno Erendi in Etana Egg Mine about the cursed artifact."}
+
+tr_m4_wil_belbetu1:
+  10:
+    why: "INFO 1941715345314913695 and 955154761718614392 accept different outcomes. Do not assume combat."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m4_vildaryn terano"], "hint": "Speak to Vildaryn Terano outside Sehutu about leaving."}
+  20:
+    why: "INFO 1941715345314913695. TR_m4_AA_MasterSehutu_Script starts the conversation at the crystal."
+    replace:
+      - {"next": 40, "action": "activate", "targets": ["tr_m4_aa_sehutumastercrystal"], "hint": "Report to Master Bel-Betu at the crystal in the Sanctum of Souls."}
+  30:
+    why: "INFO 955154761718614392. TR_m4_AA_MasterSehutu_Script starts the conversation at the crystal."
+    replace:
+      - {"next": 40, "action": "activate", "targets": ["tr_m4_aa_sehutumastercrystal"], "hint": "Report to Master Bel-Betu at the crystal in the Sanctum of Souls."}
+  55:
+    why: "INFO 23967292171905832573. TR_m4_AA_MasterSehutu_Script starts the conversation at the crystal."
+    replace:
+      - {"next": 40, "action": "activate", "targets": ["tr_m4_aa_sehutumastercrystal"], "hint": "Report to Master Bel-Betu at the crystal in the Sanctum of Souls."}
+  60:
+    why: "INFO 19802201251146512404. TR_m4_AA_MasterSehutu_Script starts the conversation at the crystal."
+    replace:
+      - {"next": 70, "action": "activate", "targets": ["tr_m4_aa_sehutumastercrystal"], "hint": "Report to Master Bel-Betu at the crystal in the Sanctum of Souls."}
+  50:
+    why: "TR_m4_AA_TeranoSehutu moves Vildaryn on cell change. TR_m4_NPC_Vildaryn_Terano forces a greeting in the sanctum."
+    replace:
+      - {"next": false, "action": "talk", "targets": ["tr_m4_vildaryn terano"], "space": "sehutu, sanctum of souls", "pos": [4119, 3978, 15085], "hint": "Approach Vildaryn in the Sanctum of Souls inside Sehutu."}
+
+tr_m4_wil_belbetu2:
+  50:
+    why: "TR_m4_AA_SehutuRod_Scp repairs the connector. Activating the mummy can end this quest instead."
+    replace:
+      - {"next": 70, "action": "activate", "targets": ["tr_m4_aa_sehuturod01"], "space": "sehutu, tabernacle", "pos": [4369, 3576, 15358], "hint": "Go down the trapdoor and repair the sparking connector with finely tuned scrap metal."}
+  70:
+    why: "TR_m4_AA_MasterSehutu_Script. The player has already repaired the body."
+    replace:
+      - {"next": false, "action": "activate", "targets": ["tr_m4_aa_sehutumastercrystal"], "hint": "Return to the crystal in the Sanctum of Souls and speak to Master Bel-Betu."}
+
+tr_m4_wil_belbetu3:
+  10:
+    why: "TR_m4_VF_DayTimer advances this route. The mummy belongs to the opposing quest A Man in the Crystal."
+    replace:
+      - {"next": 30, "action": "goto", "targets": ["tr_m4_agarinnu", "tr_m4_ahaatu", "tr_m4_mar-utu"], "hint": "Find the three sisters in Volenfaryon. Agarinnu is in the Propylon Chamber. Ahaatu and Mar-Utu are in the Dome."}
+  30:
+    why: "TR_m4_AA_MasterSehutu_Script. The three sisters are already dead."
+    replace:
+      - {"next": false, "action": "activate", "targets": ["tr_m4_aa_sehutumastercrystal"], "hint": "Report back to Master Bel-Betu at the crystal. Consider his offer carefully."}
+
+tr_m7_ns_mg_arch03:
+  10:
+    why: "TR_m7_Passwall_Amulet_sc checks GetPCCell and stage 10. It teleports without writing 20."
+    replace:
+      - {"next": false, "action": "note", "hint": "Equip the Amulet of Passwall inside Alta Vathor and cast Passwall."}
+  20:
+    why: "TR_m7_NS_MG_Arch03_Lich_sc. Also used inside the caverns at stage 10."
+    replace:
+      - {"next": 50, "action": "kill", "targets": ["tr_m7_ns_mg_lichboss"], "hint": "Defeat Nelgirion in the Inner Caverns to free Ysadora."}
+  50:
+    why: "TR_m7_Ns_MG_Mhas_Scroll_sc and INFO 291921947429314739."
+    replace:
+      - {"next": 70, "action": "note", "hint": "Use the rescue scroll in the Inner Caverns to summon Lord Mhas Vathor, then speak to him."}

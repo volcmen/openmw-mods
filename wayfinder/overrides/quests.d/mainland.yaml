@@ -1,0 +1,222 @@
+# Tamriel Rebuilt 26.11.19. Dialogue IDs and scripts are from the two tested load orders.
+tr_m4_tj_heartthief:
+  start:
+    why: "INFO 11745120331032231713 starts the quest. The little secret is available only after the hand-in."
+    replace:
+      - { next: 10, action: talk, targets: [tr_m4_tj_seducer], hint: "Speak to Damaena near Tur Julan, apologize or explain yourself and agree to steal a heart." }
+  10:
+    why: "INFO 8789101513802134 accepts any Human Heart. The transfer sets control=2, then INFO 1550517362620220340 completes the quest. No intermediate journal update."
+    replace:
+      - { next: false, action: goto, space: "tur julan, llathsa house: private quarters", pos: [-514, -478, 51], unless_item: t_ingcrea_humanheart, delivered_to: tr_m4_tj_seducer, hint: "Find a Human Heart in the private quarters of Llathsa House. Any Human Heart will do." }
+      - { next: 100, action: talk, targets: [tr_m4_tj_seducer], unless_item: t_ingcrea_humanheart, hint: "After handing over the heart, ask Damaena about her little secret." }
+      - { next: 100, action: talk, targets: [tr_m4_tj_seducer], if_item: t_ingcrea_humanheart, hint: "Give Damaena a Human Heart under ‘steal a heart’, then ask about her little secret." }
+
+tr_m7_wil_longroadtonarsis:
+  start:
+    why: "INFO 608615824251420263 offers choice 1 immediately. Optional questions loop back to this choice."
+    replace:
+      - { next: 10, action: talk, targets: [tr_m7_savella taricci], hint: "Ask Savella Taricci about the book delivery and agree to escort her to Narsis." }
+  10:
+    why: "TR_m7_wil_Savella_sc forces a greeting on entering the shop. Savella follows the player."
+    replace:
+      - { next: 90, action: goto, space: "narsis, artalamel: bookseller", pos: [3236, 2239, 15237], hint: "Escort Savella into Artalamel’s bookshop in the Old Quarter of Narsis." }
+  90:
+    why: "INFO 651215668292624741 checks for four copies, INFO 15707172861933820193 takes them."
+    replace:
+      - { next: 100, action: bring, targets: [tr_m7_artalamel], requires: [{ type: item, id: bk_arcturianheresy, count: 4 }], hint: "Give Artalamel all four copies of The Arcturian Heresy." }
+
+tr_m2_he_deepconvo:
+  10:
+    why: "Cyria hands over the letter. Deaths end the delivery."
+    replace:
+      - { next: 20, action: bring, targets: [tr_m3_darran flavius], requires: [{type: item, id: tr_m2_q_deepconvo01, count: 1}], hint: "Deliver Cyria’s letter to Darran Flavius in Kemel-Ze." }
+  20:
+    why: "TR_m2_deepconvo_sc waits until after HourTarget on DaysPassed + 1. Neither death is a destination."
+    replace:
+      - { next: 30, action: wait, hint: "Wait just over 24 hours for Darran to write his reply." }
+  30:
+    why: "INFO 8449297032971926573 hands over the reply."
+    replace:
+      - { next: 40, action: talk, targets: [tr_m3_darran flavius], hint: "Ask Darran Flavius for his reply." }
+  40:
+    why: "INFO 2615714697228799846 returns the reply to Cyria."
+    replace:
+      - { next: 100, action: bring, targets: [tr_m2_cyria flavius], requires: [{type: item, id: tr_m2_q_deepconvo02, count: 1}], hint: "Bring Darran’s reply to Cyria Flavius in Helnim." }
+
+tr_m0_odronomoran:
+  10:
+    why: "INFO 22611270253203314311 offers the hand-in only with a Velothian Shield."
+    replace:
+      - { next: 100, action: bring, targets: [tr_m3_galsa sandil], requires: [{type: item, id: velothian shield, count: 1}], hint: "Bring Odron’s Velothian Shield to Galsa Sandil in the Warrior’s Hall in Gorne." }
+
+tr_m7_wil_beltlightening:
+  10:
+    why: "Jherima-Do gives the advice at 20. The cash settlement is also possible."
+    replace:
+      - { next: 20, action: talk, targets: [tr_m7_jherima-do], hint: "Ask Jherima-Do in Narsis about the belt. You can also repay Orefia 500 gold." }
+      - { next: 110, action: talk, targets: [tr_m7_orefia], requires: [{type: gold, count: 500}], hint: "Pay Orefia 500 gold." }
+  20:
+    why: "INFO 1338221197281118989 returns the belt. INFO 2306210024864920894 is the cash alternative."
+    replace:
+      - { next: 100, action: talk, targets: [tr_m7_orefia], if_item: tr_m7_beltgreatlightening, hint: "Return the belt to Orefia and pass on Jherima-Do’s advice." }
+      - { next: 110, action: talk, targets: [tr_m7_orefia], requires: [{type: gold, count: 500}], hint: "Pay Orefia 500 gold." }
+
+tr_m7_wil_scampandhat:
+  10:
+    why: "The hat can be obtained before Bicrolus requests an apology. INFO 13521965472222903 checks the inventory."
+    replace:
+      - &hat { next: 100, action: talk, targets: [tr_m7_crattus varrum], if_item: tr_m7_q_crattusfancyhat, hint: "Return the fancy hat to Crattus Varrum." }
+      - { next: 20, action: talk, targets: [tr_m7_rallabala_scamp], unless_item: tr_m7_q_crattusfancyhat, hint: "Ask Bicrolus in Rallabala about the fancy hat." }
+  20:
+    why: "INFO 1860615025191104683 needs disposition 80. Ondran provides another way."
+    replace:
+      - *hat
+      - { next: 30, action: talk, targets: [tr_m7_crattus varrum], unless_item: tr_m7_q_crattusfancyhat, hint: "Ask Crattus for a written apology (disposition 80 or higher)." }
+      - { next: 25, action: talk, targets: [tr_m7_ondran salobar], unless_item: tr_m7_q_crattusfancyhat, hint: "Alternatively, ask Ondran Salobar to intervene." }
+  25:
+    why: "With control=1, the fancy hat topic gives the hat. The apology topic does not."
+    replace:
+      - *hat
+      - { next: false, action: talk, targets: [tr_m7_rallabala_scamp], unless_item: tr_m7_q_crattusfancyhat, hint: "Ask Bicrolus about the fancy hat after Ondran intervenes." }
+  30:
+    why: "Choice 2 on apology from Crattus exchanges the letter for the hat without updating the journal."
+    replace:
+      - *hat
+      - { next: false, action: talk, targets: [tr_m7_rallabala_scamp], unless_item: tr_m7_q_crattusfancyhat, hint: "Give Crattus’s apology letter to Bicrolus." }
+
+tr_m3_fg_oe_ghosts:
+  55:
+    why: "RU 2026-11-22 AureliaScr sets 55 on death. There is no corresponding journal text. Avoid a route back to Aurelia."
+    replace:
+      - { next: false, action: note, hint: "This script stage has no journal entry. Check the last entry before continuing." }
+
+tr_m4_vm_headless:
+  start:
+    why: "TR_m4_VM_Skull_RilasRomavelSc summons an invisible proxy from T_ScriptHolder."
+    replace:
+      - { next: 10, action: activate, targets: [tr_m4_vm_skull_rilasromavel], hint: "Speak to the skull of Rilas Romavel in the Romavel Ancestral Tomb." }
+  10:
+    why: "INFO 264832234313756084 advances the Romavel topic. The skull can already have been picked up."
+    replace:
+      - { next: 20, action: activate, targets: [tr_m4_vm_skull_rilasromavel], unless_item: tr_m4_vm_skull_rilasromavel, hint: "Ask the skull about the Romavel family." }
+      - { next: 20, action: note, if_item: tr_m4_vm_skull_rilasromavel, hint: "Put the skull down and ask it about the Romavel family." }
+  20:
+    why: "Alcus needs disposition 80 (INFO 2297137672445718097). Navil takes the skull and sets the main index to 50."
+    replace:
+      - { next: false, action: get, targets: [tr_m4_vm_skull_rilasromavel], unless_item: tr_m4_vm_skull_rilasromavel, hint: "Take the skull of Rilas Romavel with you." }
+      - { next: false, action: talk, targets: [tr_m2_alcus pirilo], if_item: tr_m4_vm_skull_rilasromavel, requires: [{type: journal, id: tr_m4_vm_headlessnavil2, op: "<", value: 20}], hint: "At Amthuandz, persuade Alcus Pirilo to release Navil (disposition 80 or higher)." }
+      - { next: 50, action: talk, targets: [tr_m2_navil romavel], if_item: tr_m4_vm_skull_rilasromavel, hint: "Explain the family matter to Navil Romavel and give him the skull once he can leave." }
+  50:
+    why: "TR_m4_VM_Headless_NavilMoveSc moves Navil into the tomb. The excavation coordinates are obsolete."
+    replace:
+      - { next: 90, action: goto, space: romavel ancestral tomb, pos: [1670, 104, -126], hint: "Speak to Navil in the tomb about the second burial. Check the ceremonial drum and spear." }
+  90:
+    why: "INFO 31639159841660817912 sets 90. Greeting 31056312054042547 on the restored skeleton completes the quest."
+    replace:
+      - { next: 100, action: talk, targets: [tr_m4_vm_rilasroma_crea], hint: "Speak to Rilas Romavel after the ritual." }
+
+# The main journal owns navigation. These side journals track conversations and distance.
+# Navil moves after the hand-in, so never let a newer sub-entry send the player back to the mine.
+tr_m4_vm_headlessnavil:
+  10: &owned { why: "TR_m4_VM_Headless tracks the active location across the side journals.", replace: [] }
+  15: *owned
+  20: *owned
+tr_m4_vm_headlessnavil1:
+  1: *owned
+tr_m4_vm_headlessnavil2:
+  1: *owned
+  10: *owned
+  15: *owned
+
+# The four search journals share one report. Keep all outstanding finds visible
+# in the main quest instead of inheriting an unrelated dialogue choice per body.
+tr_m3_kz_ias:
+  10:
+    why: "Each body has its own activation script. INFO 109591540162953781 allows early individual reports. INFO 115473058988516767 follows all three reports."
+    replace:
+      - { next: false, action: activate, targets: [tr_m3_d_silmanor], requires: [{type: journal, id: tr_m3_kz_iasa, op: "<", value: 10}], hint: "Examine Silmanor in the Hall of Murals." }
+      - { next: false, action: activate, targets: [tr_m3_d_nun-shei], requires: [{type: journal, id: tr_m3_kz_iasb, op: "<", value: 10}], hint: "Examine Nun-Shei in the Hall of Murals." }
+      - { next: false, action: activate, targets: [tr_m3_d_ulvo avethyn], requires: [{type: journal, id: tr_m3_kz_iasc, op: "<", value: 10}], hint: "Examine Ulvo Avethyn in Xatu’s Eye." }
+      - &pecunia { next: false, action: talk, targets: [tr_m3_pecunia nummatus], requires: [{type: journal, id: tr_m3_kz_iasd, op: "<", value: 10}], hint: "Look for Pecunia in the King’s Tomb. If the trapdoor is inactive, restore power in the Service Tunnels." }
+      - { next: 50, action: talk, targets: [tr_m3_renie cierraise], hint: "Report your discoveries to Renie Cierraise at the expedition camp." }
+  50:
+    why: "Renie asks about Pecunia. INFO 103361933093030881 or 1940235712575716436 completes the quest depending on survival."
+    replace:
+      - *pecunia
+      - { next: 100, action: talk, targets: [tr_m3_renie cierraise], hint: "Tell Renie Cierraise what happened to Pecunia." }
+tr_m3_kz_iasa:
+  10: &find { why: "TR_m3_KZ_IAS owns the checklist and report. Completing a side entry must not mask the remaining finds.", replace: [] }
+tr_m3_kz_iasb:
+  10: *find
+tr_m3_kz_iasc:
+  10: *find
+tr_m3_kz_iasd:
+  10: *find
+  20: *find
+  30: *find
+
+# Terminal or blocked states without a QSTF flag. Keep the actual journal intact.
+tr_m1_fw_atighterfit:
+  25:
+    why: "TR_m1_q_TelynVedrith sets 25 on death. Telyn cannot pay the reward."
+    replace:
+      - { next: false, action: note, hint: "Telyn is dead. You can no longer collect his reward." }
+tr_m3_at_literacy:
+  start:
+    why: "The unique book blocks this quest. Only the conversation with Tilresi starts it."
+    suppress:
+      - { next: 110 }
+  10:
+    why: "The 110 script checks that the quest has not started. Tilresi needs On the Evils of Heresy."
+    suppress:
+      - { next: 110 }
+  110:
+    why: "TR_m3_AT_Literacy_booksc blocks the offer when the unique book was taken before accepting the job."
+    replace:
+      - { next: false, action: note, hint: "The book was taken before Tilresi offered the job. The offer is no longer available." }
+tr_m3_dar_reprus:
+  150:
+    why: "TR_m3_q_A5_MarcusReprus records his death at 150, even though the death entry is numbered 200."
+    replace:
+      - { next: false, action: note, hint: "Marcus Reprus is dead. The ring cannot be returned to him." }
+tr_m3_do_delivery:
+  60:
+    why: "INFO 901749462231321578 is No to the foreman's optional search after delivery."
+    replace:
+      - { next: false, action: note, hint: "The mazte was delivered. You declined the extra search for Goval Thadus." }
+tr_m3_oe_wherehorsegone:
+  50:
+    why: "INFO 1467419846517026264 is the already-dead branch. INFO 208879535423664 rewards reporting back on Roz."
+    replace:
+      - { next: 100, action: talk, targets: [tr_m3_hormidac farralie], topic: Roz, hint: "Tell Hormidac Farralie in Old Ebonheart what happened to Roz." }
+tr_m7_ai_sweetwaterdreugh:
+  105:
+    why: "INFO 2506829322948418406 or 2788620735788414268 pays for the skooma discovery. Stage 110 records death."
+    replace:
+      - { next: false, action: note, hint: "Margnir has already paid you for the tip about the skooma." }
+
+# The rescue works in 26.11a, but the quest giver has no CELL reference.
+# Keep the original dialogue if a future plugin restores her placement.
+tr_m3_wil_zanammu:
+  start:
+    why: "Only Yannib and Nahariba are placed. INFO 3789185232295711141 requires Nirmimmi."
+    if_unplaced: tr_m3_nirmimmi haserua
+    suppress:
+      - { next: 5 }
+  20:
+    why: "Report to Nahariba. The optional reward conversation needs the missing NPC."
+    if_unplaced: tr_m3_nirmimmi haserua
+    suppress:
+      - { next: 40 }
+  30:
+    why: "INFO 2597913931923818287 needs Nirmimmi. UESP Rite of Passage confirms the missing reference."
+    if_unplaced: tr_m3_nirmimmi haserua
+    replace:
+      - { next: false, action: note, hint: "Yannib is safe. Nirmimmi Haserua is missing from this version of the camp, so the reward is unavailable." }
+
+tr_m7_ns_mg_arch03:
+  70: &ysadora_return
+    why: "INFO 291921947429314739 moves the newly spawned Ysadora before the teleport script sets stage 70. INFO 3121173092641829214 accepts both 70 and 75."
+    replace:
+      - { next: 100, action: talk, targets: [tr_m7_ysadora bellette], topic: "outside of space", space: "narsis, guild of mages: arch-mage's chambers", pos: [4319, 4952, 15558], hint: "Speak with Ysadora Bellette in the Arch-Mage’s chambers at the Narsis Mages Guild about being outside of space." }
+  75: *ysadora_return

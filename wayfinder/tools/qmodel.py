@@ -266,6 +266,9 @@ def window_class(conds, qid, s, stages=(), n=None):
 
 
 # ------------------------------------------------------------------ journal model
+MAINLAND_PLUGINS = frozenset({"tr_mainland.esm", "tr_factions.esp"})
+
+
 def load_journal():
     j = json.load(open(os.path.join(RAW, "journal.json")))
     quests = {}
@@ -281,7 +284,9 @@ def load_journal():
             d["finished"] |= bool(s["finished"])
             d["restart"] |= bool(s["restart"])
             d["texts"].append(s["text"])
-        quests[qid] = {"id": q["quest_id"], "idl": qid, "name": name, "name_en": name, "stages": st}
+        # Preserve the first DIAL owner even when later plugins change individual INFOs.
+        mainland = (q.get("origin") or "").lower() in MAINLAND_PLUGINS
+        quests[qid] = {"mainland": mainland, "id": q["quest_id"], "idl": qid, "name": name, "name_en": name, "stages": st}
     if has_ref():
         # grouping, file names and the text heuristics are done on the ENGLISH reference (ids / indices are identical in
         # every localisation); `name`/`texts` stay in the active language for display.
@@ -314,14 +319,22 @@ def make_groups(quests):
     by_name = defaultdict(list)
     for qid, q in quests.items():
         if q["name"]:
-            by_name[(q.get("name_en") or q["name"]).strip().lower()].append(qid)
+            title = (q.get("name_en") or q["name"]).strip().lower()
+            # TR_Factions extends the existing Telvanni vote. Keep its seven
+            # journal IDs in that group without merging unrelated mainland titles.
+            mainland = q.get("mainland", False)
+            if qid.startswith("tr_b7_") and "b7_telvannihort" in quests and title == "telvanni hortator":
+                mainland = False
+            by_name[(mainland, title)].append(qid)
     groups, qgroup, used = {}, {}, set()
-    for nm, ids in sorted(by_name.items()):
+    for (mainland, nm), ids in sorted(by_name.items()):
         ids = sorted(ids)
         if len(ids) == 1:
             key = ids[0]
         else:
             key = sanitize(nm)
+            if mainland and (False, nm) in by_name:
+                key = "tr_mainland_" + key
             if key in quests and key not in ids:
                 key += "_group"
         base, i = key, 2

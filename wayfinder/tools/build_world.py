@@ -210,7 +210,7 @@ def main():
             n = cdisp(c["name"])
         else:
             n = c["region"] or ""
-            if locale != "en" and n and regn.get(n.lower()): n = regn[n.lower()]
+            if n: n = cel.get(n.lower(), cdisp(regn.get(n.lower()) or n))
         return H.region(n) or None
 
     def short(name):
@@ -271,6 +271,16 @@ def main():
                 excluded["marker door id " + idl] += 1
                 if len(excluded_examples[idl]) < 3: excluded_examples[idl].append((src, r["refnum"]))
                 continue
+            # These two Sehutu doors never use their stored teleport destination.
+            # The entrance is conditional on a key, so keep its normal labyrinth path.
+            script = (obj_by_id.get(idl, {}).get("script") or "").lower()
+            if script in ("tr_m4-313_door_conceal_win_sc", "tr_m4-313_door_conceal_lose_sc"):
+                text = scripts[script]["text"]
+                moves = re.findall(r'^\s*player\s*->\s*PositionCell[ ,]+(-?\d+)[ ,]+(-?\d+)[ ,]+(-?\d+)[ ,]+-?\d+[ ,]+"([^"]+)"', text, re.I | re.M)
+                if len(moves) != 1:
+                    raise ValueError("Check Sehutu door script " + script)
+                x, y, z, cell = moves[0]
+                d = {"pos": [int(x), int(y), int(z)], "cell": cell}
             dpos = d.get("pos")
             if not dpos or any(v is None for v in dpos):
                 broken.append((src, r["refnum"], idl, "no destination position")); continue
@@ -538,6 +548,12 @@ def main():
 
     # lattice + thinning chosen to meet the exterior node budget
     lattice_spacing = 4096
+    # Derive samples from occupied LAND cells. Mainland extends far beyond
+    # the old Vvardenfell rectangle. Keep the original x/y iteration order.
+    per_cell = int(CELL / lattice_spacing)
+    samples = sorted((gx * per_cell + x, gy * per_cell + y)
+                     for gx, gy in land
+                     for x in range(per_cell) for y in range(per_cell))
     chosen = None
     for S in (250, 300, 350, 400, 500, 600, 800, 1000):
         kept, rep = thin(S)
@@ -545,15 +561,14 @@ def main():
         pts = [(raw_pts[i][0], raw_pts[i][1]) for i in kept] + [(N["x"][i - 1], N["y"][i - 1]) for i in ext_nodes]
         for (x, y) in pts: occ.setdefault((int(x // 1800), int(y // 1800)), []).append((x, y))
         lat = []
-        for ix in range(int(-230000 // lattice_spacing), int(230000 // lattice_spacing) + 1):
-            for iy in range(int(-230000 // lattice_spacing), int(250000 // lattice_spacing) + 1):
-                x, y = ix * lattice_spacing + lattice_spacing / 2, iy * lattice_spacing + lattice_spacing / 2
-                h = terrain(x, y)
-                if h is None or h < 30: continue
-                cx, cy = int(x // 1800), int(y // 1800)
-                if any((px - x) ** 2 + (py - y) ** 2 < 1800 ** 2 for ax in (cx - 1, cx, cx + 1) for ay in (cy - 1, cy, cy + 1) for (px, py) in occ.get((ax, ay), ())):
-                    continue
-                lat.append((x, y, h + 20))
+        for ix, iy in samples:
+            x, y = ix * lattice_spacing + lattice_spacing / 2, iy * lattice_spacing + lattice_spacing / 2
+            h = terrain(x, y)
+            if h is None or h < 30: continue
+            cx, cy = int(x // 1800), int(y // 1800)
+            if any((px - x) ** 2 + (py - y) ** 2 < 1800 ** 2 for ax in (cx - 1, cx, cx + 1) for ay in (cy - 1, cy, cy + 1) for (px, py) in occ.get((ax, ay), ())):
+                continue
+            lat.append((x, y, h + 20))
         total = len(ext_nodes) + len(kept) + len(lat)
         chosen = (S, kept, rep, lat, total)
         if total <= EXT_BUDGET: break
@@ -643,11 +658,19 @@ def main():
         sroot = find(small[0])
         best = None
         for i in small:
-            p = npos(i)
-            for j in ext_all:
-                if find(j) == sroot: continue
-                d_ = dist3(p, npos(j))
+            # Search the existing spatial index first. A hit within the
+            # radius is globally nearest because near() checks the whole disk.
+            candidates = near(i, min(16384, best[0]) if best else 16384,
+                              lambda j: find(j) != sroot)
+            if candidates:
+                d_, j = candidates[0]
                 if best is None or d_ < best[0]: best = (d_, i, j)
+            elif best is None or best[0] > 16384:
+                p = npos(i)
+                for j in ext_all:
+                    if find(j) == sroot: continue
+                    d_ = dist3(p, npos(j))
+                    if best is None or d_ < best[0]: best = (d_, i, j)
         d_, i, j = best
         c_, wet = seg_cost(npos(i), npos(j), False)
         link(i, j, c_)
@@ -853,6 +876,11 @@ def build_locations(cells, objects, all_refs_by_id, obj_by_id, travel_nodes, doo
     for idl in out:
         nm = obj_by_id[idl].get("name")
         if nm: names[idl] = nm
+    # A locked door's key may never be a direct quest target.
+    for door in doors:
+        key = door.get("key")
+        if key and obj_by_id.get(key, {}).get("name"):
+            names[key] = obj_by_id[key]["name"]
     # missing: needed ids with no placement
     if needed is not None:
         miss = sorted(i for i in needed if i not in out)

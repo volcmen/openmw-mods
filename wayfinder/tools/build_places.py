@@ -42,9 +42,9 @@ def main():
             ext[tuple(c["grid"])] = c
     region_of = {g: (c["region"].lower() if c.get("region") else None) for g, c in ext.items()}
     region_ids = {}                                       # lower id -> display
-    for rid, nm in regn.items(): region_ids[rid] = nm
+    for rid, nm in regn.items(): region_ids[rid] = cel.get(rid, disp(nm))
     for g, r in region_of.items():
-        if r and r not in region_ids: region_ids[r] = r
+        if r and r not in region_ids: region_ids[r] = disp(r)
     have = sorted(g for g, r in region_of.items() if r)
 
     def nearest(gx, gy, pool):
@@ -148,8 +148,10 @@ def main():
         if o:
             e["action"], e["hint"], e["any"] = o["action"], o["hint"], bool(o["any"])
             for rq in o["requires"]:
-                if rq["type"] == "journal" and rq.get("op", ">=") == ">=":
+                if rq["type"] == "journal":
                     g = {"id": rq["id"], "value": rq["value"]}
+                    if rq.get("op", ">=") != ">=":
+                        g["op"] = rq["op"]
                     if g not in e["gates"]: e["gates"].append(g)
                 elif rq["type"] == "stat" and rq.get("text") and rq["text"] not in e["notes"]:
                     e["notes"].append(rq["text"])

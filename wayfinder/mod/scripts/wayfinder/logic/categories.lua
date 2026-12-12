@@ -5,8 +5,8 @@ local M = {}
 
 --- Ordered list; `key` doubles as the l10n key suffix ("cat_<key>").
 M.ORDER = {
-  'main', 'tribunal', 'bloodmoon', 'houses', 'fighters', 'mages', 'thieves', 'temple', 'cult', 'legion',
-  'moragtong', 'company', 'daedric', 'vampire', 'misc',
+  'main', 'tribunal', 'bloodmoon', 'mainland', 'houses', 'fighters', 'mages', 'thieves', 'temple', 'cult', 'legion',
+  'moragtong', 'company', 'daedric', 'vampire', 'misc', 'journal',
 }
 M.RANK = {}
 for i, k in ipairs(M.ORDER) do M.RANK[k] = i end
@@ -57,6 +57,14 @@ function M.classify(gid)
     if gid:find(e[1]) then return e[2] end
   end
   return 'misc'
+end
+
+-- TR_ is used by both Tribunal and Tamriel Rebuilt. Only indexed groups
+-- have reliable category metadata. Avoid guessing a plugin from its ID.
+function M.forGroup(g)
+  if g.journalOnly then return 'journal' end
+  if g.mainland then return 'mainland' end
+  return M.classify(g.id)
 end
 
 return M
