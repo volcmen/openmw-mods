@@ -9,6 +9,11 @@ return { steps = {
       check(c, rec and rec.cost == 0, 'wayfinders_guide cost == 0')
       check(c, rec and rec.alwaysSucceedFlag == true, 'wayfinders_guide alwaysSucceedFlag')
       local i18n = require('scripts.wayfinder.logic.i18n')
+      local settings = c.core.l10n('Wayfinder')
+      for _, code in ipairs(require('scripts.wayfinder.data.locales').available) do
+        assert(settings(code) == i18n.get(code), 'Missing language option ' .. code)
+      end
+      check(c, true, 'OpenMW resolves shared language labels')
       local sight = c.core.magic.spells.records['wayfinders_sight']
       check(c, rec and rec.name == i18n.get('guide_spell_name'), 'Guide name matches automatic UI language')
       check(c, sight and sight.name == i18n.get('spell_name'), 'Sight name matches automatic UI language')

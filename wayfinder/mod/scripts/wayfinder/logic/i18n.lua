@@ -1,12 +1,12 @@
--- Runtime UI strings from Lua tables (not core.l10n): core.l10n follows OpenMW's preferred-locales setting and cannot be
--- forced, but the game data language (Russian Morrowind with an English OpenMW locale) is what decides the right language.
--- Settings-page labels still go through core.l10n (mod/l10n/Wayfinder/*.yaml): the engine renders them.
+-- OpenMW localizes Settings with core.l10n. Read the same catalogs by code for the
+-- journal and HUD, whose language can be selected independently of the engine.
+local catalog = require('scripts.wayfinder.catalog')
 local Compass = require('scripts.wayfinder.logic.compass')
 
 local I = { lang = 'en', pref = 'auto', metaLocale = nil }
 local tables = {}
 for _, code in ipairs(require('scripts.wayfinder.data.locales').available) do
-  tables[code] = require('scripts.wayfinder.logic.strings_' .. code)
+  tables[code] = catalog(code)
 end
 I.tables = tables
 

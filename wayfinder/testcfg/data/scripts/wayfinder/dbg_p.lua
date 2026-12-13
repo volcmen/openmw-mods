@@ -63,12 +63,7 @@ local function firstExt(c)
   local p = c.nav.primary
   if p then for _, s in ipairs(p.route.steps) do if s.space == '@ext' then return s end end end
 end
-local function finish(c, qid)
-  local mod = require('scripts.wayfinder.data.' .. (c.dataLang or 'en') .. '.quests_index')
-  local gid = mod.quest_group[qid]; local file = gid and mod.groups[gid].file
-  local q = file and require('scripts.wayfinder.data.' .. (c.dataLang or 'en') .. '.quests.' .. file)[qid]
-  for stage, st in pairs(q and q.stages or {}) do if st.finished then pcall(function() L.start(c, qid, stage) end) return end end
-end
+
 local function pool(c, tx, ty, area, dmin, dmax, n)
   local out = {}
   for _, ideal in ipairs({ 800, 1000, 1200, 1400, 1700, 2000, 2400, 2800 }) do
@@ -91,7 +86,7 @@ local steps = {
       c.storage.playerSection('SettingsWayfinderDisplay'):set('pathMode', 'always')
       c.core.sendGlobalEvent('WfHour', { h = 11.5 })
       L.start(c, 'a1_1_findspymaster', 5); L.start(c, 'fg_rathunt', 50); L.start(c, 'tr_mhattack', 10)
-      finish(c, 'ms_fargothring'); finish(c, 'ms_lookout') end },
+      L.finish(c, 'ms_fargothring'); L.finish(c, 'ms_lookout') end },
   { at = 3, name = 'select main', run = function(c) L.select(c, 'a1_1_findspymaster') end },
   { at = 5, name = 'tp S1', run = function(c) go(c, S1) end },
   { at = 6, name = 'pitch', run = function(c) pitch(c, 0.08) end },

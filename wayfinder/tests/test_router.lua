@@ -1,22 +1,17 @@
 -- luajit tests/test_router.lua   (run from the project root)
-package.path = "mod/scripts/?.lua;" .. package.path
-
-local WF_LOCALE = os.getenv("WF_LOCALE") or "en"
+local H = dofile('tests/helper.lua')
 local clock = os.clock
 local t0 = clock()
-local world = require("wayfinder.data." .. WF_LOCALE .. ".world")
+local world = require(H.dataPrefix .. "world")
 local t_world = clock() - t0
-local Router = require("wayfinder.logic.router")
-local locations = require("wayfinder.data." .. WF_LOCALE .. ".locations")
-local names = require("wayfinder.data." .. WF_LOCALE .. ".names")
+local Router = require("scripts.wayfinder.logic.router")
+local locations = require(H.dataPrefix .. "locations")
+local names = require(H.dataPrefix .. "names")
 t0 = clock()
 local router = Router.new(world)
 local t_new = clock() - t0
 
-local fails, passes = 0, 0
-local function check(cond, msg)
-  if cond then passes = passes + 1 else fails = fails + 1; print("FAIL: " .. msg) end
-end
+local check = H.ok
 
 local function loc(id, n)
   local l = locations.get(id)
@@ -25,7 +20,7 @@ local function loc(id, n)
   return { space = e[1], x = e[2], y = e[3], z = e[4], id = id }
 end
 
-local spaces = dofile("tests/fixtures/locale_names_" .. WF_LOCALE .. ".lua").space
+local spaces = dofile("tests/fixtures/locale_names_" .. H.locale .. ".lua").space
 local function space_pos(space)
   space = assert(spaces[space], space)
   local list = world.space_nodes[space]
@@ -323,5 +318,4 @@ do
   check(rb == nil and why == "max_expansions exceeded", "max_expansions reported (" .. tostring(why) .. ")")
 end
 
-print(string.format("\n%d checks passed, %d failed", passes, fails))
-os.exit(fails == 0 and 0 or 1)
+H.done('test_router')

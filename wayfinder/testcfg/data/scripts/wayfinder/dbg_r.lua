@@ -15,12 +15,7 @@ local function pick(c, id)
   for _, g in ipairs(list) do if g.id == id then c.log('PICK ' .. id); c.QuestLog.select(id); return end end
   c.log('PICK missing ' .. id .. ' of ' .. #list)
 end
-local function finish(c, qid)
-  local mod = require('scripts.wayfinder.data.' .. (c.dataLang or 'en') .. '.quests_index')
-  local gid = mod.quest_group[qid]; local file = gid and mod.groups[gid].file
-  local q = file and require('scripts.wayfinder.data.' .. (c.dataLang or 'en') .. '.quests.' .. file)[qid]
-  for stage, st in pairs(q and q.stages or {}) do if st.finished then pcall(function() L.start(c, qid, stage) end) return end end
-end
+
 local NEXT = 'mv_skoomacorpse'
 local K = require('openmw.input').KEY
 return { steps = {
@@ -29,7 +24,7 @@ return { steps = {
       c.storage.playerSection('SettingsWayfinderDisplay'):set('pathMode', 'always')
       c.core.sendGlobalEvent('WfHour', { h = 11.5 })
       L.start(c, 'a1_1_findspymaster', 5); L.start(c, 'fg_rathunt', 50)
-      finish(c, 'ms_fargothring'); finish(c, 'ms_lookout') end },
+      L.finish(c, 'ms_fargothring'); L.finish(c, 'ms_lookout') end },
   { at = 4, name = 'select', run = function(c) L.select(c, 'fg_rathunt') end },
   { at = 6, name = 'tp', run = function(c) L.teleport(c, '@ext', B1.x, B1.y, B1.z, B1.yaw) end },
   { at = 14, name = 'list', run = function(c)

@@ -260,7 +260,7 @@ def main():
     lua_msg = "skipped"
     if "--no-lua" not in sys.argv:
         r = subprocess.run(["luajit", os.path.join(ROOT, "tools", "check_quests.lua"),
-                            OUT], capture_output=True, text=True,
+                            OUT], cwd=ROOT, capture_output=True, text=True,
                            env=dict(os.environ, WF_SKIP_PLACES="1"))   # places/starts are built later (build_places.py)
         lua_msg = (r.stdout + r.stderr).strip()
         out["lua_load_test"] = lua_msg

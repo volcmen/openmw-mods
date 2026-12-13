@@ -351,16 +351,4 @@ def make_groups(quests):
             key += "_h"
         groups[key] = {"name": q["id"], "ids": [qid], "hidden": True}
         qgroup[qid] = key
-    for key, g in groups.items():
-        g["file"] = sanitize(key)
-    # unique files
-    seen = {}
-    for key, g in groups.items():
-        f = g["file"]
-        if f in seen:
-            n = 2
-            while "%s_%d" % (f, n) in seen: n += 1
-            f = "%s_%d" % (f, n)
-            g["file"] = f
-        seen[f] = key
     return groups, qgroup

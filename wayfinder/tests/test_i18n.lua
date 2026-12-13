@@ -8,28 +8,6 @@ local Declutter = require('scripts.wayfinder.logic.declutter')
 local Compass = require('scripts.wayfinder.logic.compass')
 local U = require('scripts.wayfinder.logic.utf8x')
 
--- key parity between languages and with the yaml files
-local en, ru = I18n.tables.en, I18n.tables.ru
-local n = 0
-for k in pairs(en) do n = n + 1; H.ok(ru[k] ~= nil, 'ru has key ' .. k) end
-for k in pairs(ru) do H.ok(en[k] ~= nil, 'en has key ' .. k) end
-H.ok(n > 150, 'string tables are populated')
-local function yamlKeys(path)
-  local keys, c = {}, 0
-  for line in io.lines(path) do local k = line:match('^([%w_]+):') if k then keys[k] = true; c = c + 1 end end
-  return keys, c
-end
-local ey, ec = yamlKeys('mod/l10n/Wayfinder/en.yaml'); local ry, rc = yamlKeys('mod/l10n/Wayfinder/ru.yaml')
-H.eq(ec, rc, 'en.yaml and ru.yaml have the same number of keys')
-for k in pairs(ey) do H.ok(ry[k], 'ru.yaml has ' .. k); H.ok(en[k] ~= nil, 'strings_en has ' .. k) end
--- placeholders must match
-for k, v in pairs(en) do
-  local a, b = {}, {}
-  for p in v:gmatch('{(%w+)}') do a[p] = true end
-  for p in ru[k]:gmatch('{(%w+)}') do b[p] = true end
-  for p in pairs(a) do H.ok(b[p] or k:match('^rt_door') or k == 'hint_get_for' or k == 'rt_travel_plain', 'ru ' .. k .. ' keeps {' .. p .. '}') end
-end
-
 -- selection
 H.eq(I18n.configure('auto', 'ru'), 'ru', 'auto follows data locale'); H.eq(I18n.get('btn_close'), 'Закрыть', 'ru string')
 H.eq(I18n.configure('en', 'ru'), 'en', 'explicit English beats ru data'); H.eq(I18n.get('btn_close'), 'Close', 'en string')

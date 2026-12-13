@@ -13,7 +13,10 @@ H.eq(options[1], 'auto')
 for i, code in ipairs(registry.available) do
   H.eq(options[i+1], code)
   H.eq(I.configure('auto', code), code)
-  for _, item in ipairs(options) do H.ok(I.tables[code][item], code .. ' option ' .. item) end
+  for _, lang in ipairs(registry.available) do
+    H.eq(I.get(lang), I.tables.en[lang], code .. ' option ' .. lang)
+    if code ~= 'en' then H.eq(rawget(I.tables[code], lang), nil, 'shared label ' .. lang) end
+  end
   for key in pairs(I.tables.en) do H.ok(I.tables[code][key], code .. ' key ' .. key) end
 end
 

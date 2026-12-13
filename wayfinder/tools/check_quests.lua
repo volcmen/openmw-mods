@@ -1,5 +1,6 @@
 -- luajit tools/check_quests.lua [<locale data dir>...] : loads every generated quest file of each locale dir and checks shape invariants.
 -- Without arguments: every locale listed in mod/scripts/wayfinder/data/locales.lua (data/<locale>/).
+package.path = "mod/?.lua;" .. package.path
 local base = "mod/scripts/wayfinder/data"
 local dirs = {}
 for i = 1, #arg do dirs[#dirs + 1] = arg[i] end
@@ -51,10 +52,13 @@ local function checkobj(f, where, o)
   if type(o.hint) ~= "string" or o.hint == "" then err(f, "%s hint", where) end
   if not (type(o.confidence) == "number" and o.confidence >= 0 and o.confidence <= 3) then err(f, "%s confidence", where) end
 end
-local seen = {}
+local seen, packs = {}, {}
 for key, g in pairs(idx.groups) do
-  nfiles = nfiles + 1
-  local ok, m = pcall(dofile, dir .. "/quests/" .. g.file .. ".lua")
+  if not packs[g.file] then
+    nfiles = nfiles + 1
+    packs[g.file] = { pcall(dofile, dir .. "/quests/" .. g.file .. ".lua") }
+  end
+  local ok, m = unpack(packs[g.file])
   if not ok then err(g.file, "load failed: %s", tostring(m)) else
     for _, id in ipairs(g.ids) do
       local q = m[id]
@@ -101,11 +105,10 @@ if not os.getenv("WF_SKIP_PLACES") then
         or not ACT[e.action] or type(e.any) ~= "boolean" then err("starts", "%s shape", gid) end
       for _, g in ipairs(e.gates) do if not idx.quest_group[g.id] or type(g.value) ~= "number" then err("starts", "%s gate", gid) end end
     end
-    nfiles = nfiles + 0
     print(string.format("places/starts [%s]: %d areas, %d starts", dir, (function() local n = 0 for _ in pairs(P.areas) do n = n + 1 end return n end)(), ns))
   end
 end
-print(string.format("luajit load test [" .. dir .. "]: %d group files, %d stages, %d objectives, %d errors", nfiles, nstages, nobjs, #errs))
+print(string.format("luajit load test [" .. dir .. "]: %d quest packs, %d stages, %d objectives, %d errors", nfiles, nstages, nobjs, #errs))
 for i = 1, math.min(#errs, 30) do print("  " .. errs[i]) end
 return #errs
 end

@@ -17,26 +17,7 @@ local markers = { sCancel = 'Annulla' }
 H.eq(Locale.detect({available={'en','it'}, getGMST=function(id) return markers[id] end}).locale, 'it')
 H.eq(I18n.configure('auto', 'it'), 'it')
 H.eq(I18n.configure('ru', 'it'), 'ru', 'explicit UI selection')
-local yaml = {}
-for line in io.lines('mod/l10n/Wayfinder/it.yaml') do
-  local key = line:match('^([%w_]+):')
-  if key then H.ok(not yaml[key], 'unique key ' .. key) yaml[key] = true end
-end
-local function placeholders(s)
-  local args = {}
-  for arg in s:gmatch('{(%w+)}') do args[#args+1] = arg end
-  table.sort(args)
-  return table.concat(args, ',')
-end
-for key, v in pairs(I18n.tables.en) do
-  H.ok(yaml[key] and I18n.tables.it[key], 'Italian key ' .. key)
-  H.eq(placeholders(I18n.tables.it[key]), placeholders(v), key)
-end
-for key in pairs(yaml) do H.ok(I18n.tables.en[key], 'known YAML key ' .. key) end
-for key in pairs(I18n.tables.it) do H.ok(yaml[key], 'known Lua key ' .. key) end
-
-local source = require(en .. 'quests.ms_matchmaker')
-local before = source.ms_matchmaker.stages[50].objectives
+local before = default:quest('ms_matchmaker').stages[50].objectives
 local size, original = #before, before[1].hint
 H.eq(#data:quest('ms_matchmaker').stages[50].objectives, size+3, 'Italian additional steps')
 H.eq(#before, size, 'English module unchanged')

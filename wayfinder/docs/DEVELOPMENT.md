@@ -5,7 +5,9 @@ Wayfinder has two halves:
 - **`tools/`** — Python generators that read the game's ESM files (the load order in your `openmw.cfg`) and write the Lua data
   modules in `mod/scripts/wayfinder/data/<locale>/`. Raw extracts go to `build/` (git-ignored; never commit game data).
 - **`mod/`** — the OpenMW data directory players install: `wayfinder.omwscripts`, scripts, textures, l10n.
-  `scripts/wayfinder/logic/` is pure Lua 5.1 with no `openmw.*` requires, so it runs under LuaJIT in the tests.
+  The settings page uses OpenMW localization. The HUD, journal and spells read the same YAML
+  files by language code through `catalog.lua`. LuaJIT tests provide a reader for the flat catalog
+  format in `tests/openmw/markup.lua`. OpenMW uses its built-in YAML parser.
 
 The interface between them is [`DATA_CONTRACT.md`](DATA_CONTRACT.md) — change it first when the data shape changes.
 
@@ -26,6 +28,11 @@ tools/build_all.sh --cfg FILE   # another openmw.cfg
 
 The script extracts, builds quests, validates, builds the world graph, places and quest starts, loads every module with LuaJIT
 and runs the test suites per locale. Reports land in `build/reports/<locale>/`.
+
+The quest generator assigns groups to 32 packs per edition. Shared rules live in `data/rules/`.
+Rebuild one locale at a time with `--only` or use the sequential build above. Commit the updated
+index, localized packs and shared rules together. Run `luajit tools/check_quests.lua` to verify
+all native editions after a partial rebuild.
 
 Hand-written corrections live in `overrides/` (YAML): `quests.yaml` and `quests.d/` for objectives, `world.yaml` for the route
 graph, `hints_<locale>.yaml` for custom text and `locale_manual_<locale>.yaml` for exceptional mappings.

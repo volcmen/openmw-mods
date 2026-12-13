@@ -4,12 +4,8 @@ local content = require('openmw.content')
 
 -- LOAD has no player settings. Share the content detector with PLAYER
 -- so spell records and automatic UI selection follow the same edition.
-local ENGLISH = {
-  spell_name = "Wayfinder's Sight",
-  spell_desc = 'Reveals the way to your current quest destination as a trail in the world.',
-  guide_spell_name = "Wayfinder's Guide",
-  guide_spell_desc = 'Opens the Wayfinder quest window.',
-}
+local catalog = require('scripts.wayfinder.catalog')
+local ENGLISH = catalog('en')
 local function chooseStrings()
   local okL, locales = pcall(require, 'scripts.wayfinder.data.locales')
   if not okL or type(locales) ~= 'table' then return ENGLISH, 'en', 'no locales' end
@@ -22,7 +18,7 @@ local function chooseStrings()
   local Locale = require('scripts.wayfinder.logic.locale')
   local choice = Locale.choose(locales, 'auto', function(key) return content.gameSettings.records[key] end, readName)
   local best = choice.locale
-  local okS, strings = pcall(require, 'scripts.wayfinder.logic.strings_' .. best)
+  local okS, strings = pcall(catalog, best)
   if not okS then return ENGLISH, best, 'no strings ' .. best end
   return strings, best, choice.reason
 end

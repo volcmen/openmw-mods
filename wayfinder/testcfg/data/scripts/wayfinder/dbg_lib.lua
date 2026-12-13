@@ -8,6 +8,12 @@ function L.start(c, id, stage)
   L.quests(c)[id]:addJournalEntry(stage)
   c.log(string.format('started %s stage %d', id, stage))
 end
+function L.finish(c, qid)
+  local q = c.state.data:quest(qid)
+  for stage, st in pairs(q and q.stages or {}) do
+    if st.finished then pcall(L.start, c, qid, stage); return end
+  end
+end
 function L.select(c, gid)
   local ok = c.state:select(gid)
   c.log(string.format('select %s -> %s (selected=%s)', gid, tostring(ok), tostring(c.state.selected)))

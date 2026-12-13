@@ -33,9 +33,11 @@ See [Wayfinder development](wayfinder/docs/DEVELOPMENT.md) for rebuilding data a
 
 ## Translate Wayfinder
 
-1. Start with [en.yaml](wayfinder/mod/l10n/Wayfinder/en.yaml). Edit or add a file alongside it
-   using the locale code. Keep the keys, double quotes and placeholders such as `{count}`.
-2. Run `python3 wayfinder/assets/gen_strings.py` and include the generated Lua strings.
+1. Copy [en.yaml](wayfinder/mod/l10n/Wayfinder/en.yaml) to a new file named for your locale.
+   Remove the shared language names from your copy and add your language’s own name once in
+   `en.yaml`. Keep the other keys, double quotes and placeholders such as `{count}`.
+2. Run `uv run wayfinder/tools/check_strings.py`. The settings, spells, HUD and journal read
+   the YAML files directly.
 3. Add the native data or declare a translation fallback in the locale metadata. Run
    `uv run tools/write_locales.py` from `wayfinder/` to update both language selectors.
    Add a detection test and follow the [localization contract](wayfinder/docs/DATA_CONTRACT.md).

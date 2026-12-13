@@ -34,7 +34,8 @@ local function enc(v, out)
 end
 
 local W = require(pre .. "world")
-local idx = require(pre .. "quests_index")
+local data = require("scripts.wayfinder.logic.data").new({prefix=pre})
+local idx = data:index()
 local loc = require(pre .. "locations")
 local cats = require("scripts.wayfinder.logic.categories")
 
@@ -55,10 +56,9 @@ table.sort(gids)
 for _, gid in ipairs(gids) do
   local g = idx.groups[gid]
   if not g.hidden and not g.unobtainable then
-    local m = dofile("mod/scripts/wayfinder/data/" .. locale .. "/quests/" .. g.file .. ".lua")
     local o
     for _, id in ipairs(g.ids) do
-      local q = m[id]
+      local q = data:quest(id)
       if q and q.start and q.start.objectives and q.start.objectives[1] then o = q.start.objectives[1]; break end
     end
     local r = { cat = cats.forGroup({id = gid, mainland = g.mainland}), obj = o or false }
