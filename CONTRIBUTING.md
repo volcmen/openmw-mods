@@ -60,10 +60,8 @@ mise run check
 the PR head commit. After a tool or dependency update, rerun `mise install` and `mise run setup`.
 
 Ruff enables ALL with two docstring conflicts resolved and trailing commas handled
-by the formatter. `tools/ruff-baseline.txt` tracks pre-existing findings by file, rule,
-message and source fingerprint. New occurrences fail, even in an existing file.
-After resolving findings, run `mise run prune` and stage the smaller baseline.
-Use `mise exec -- ruff check` to see the full backlog. ty treats all rules as errors.
+by the formatter. Both hooks run `ruff check` directly over the whole project.
+Every finding fails the check. ty treats all rules as errors.
 Selene denies all Lua 5.1 lints, including high cyclomatic complexity.
 Generated world tables and golden fixtures skip Lua formatting and linting.
 LuaJIT parses every tracked Lua file in the test run.
