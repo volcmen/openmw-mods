@@ -104,8 +104,8 @@ def run(folder: Path, locale: str, scenario: str, mod: Path, timeout: int) -> tu
     ]
     log = folder / "run.log"
     try:
-        status = asyncio.run(_launch(cmd, env, log, timeout))
-    except asyncio.TimeoutError:
+        status = asyncio.run(asyncio.wait_for(_launch(cmd, env, log), timeout))
+    except TimeoutError:
         return 0, [f"Timeout after {timeout}s"]
     count, failures = validate(log.read_text(errors="replace"), locale, scenario)
     if status:
@@ -121,13 +121,13 @@ def _openmw() -> Path:
     return Path(executable).absolute()
 
 
-async def _launch(cmd: list[str], env: dict[str, str], log: Path, timeout: int) -> int:
+async def _launch(cmd: list[str], env: dict[str, str], log: Path) -> int:
     with log.open("wb") as out:
         proc = await asyncio.create_subprocess_exec(
             _openmw(), *cmd, env=env, stdout=out, stderr=asyncio.subprocess.STDOUT
         )
         try:
-            return await asyncio.wait_for(proc.wait(), timeout)
+            return await proc.wait()
         finally:
             if proc.returncode is None:
                 proc.kill()

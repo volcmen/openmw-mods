@@ -1,6 +1,6 @@
 # Copyright (c) 2026 volcmen
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = ["pyyaml", "typing-extensions; python_version < '3.12'"]
 # ///
 """Wayfinder quest generator.  Run:  uv run tools/build_quests.py.

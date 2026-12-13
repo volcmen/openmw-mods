@@ -31,6 +31,7 @@ mise run setup
 ```
 
 Setup installs locked Python dependencies and registers prek for this repository.
+The development tools require Python 3.11 or newer for Pillow 13. mise supplies the pinned version.
 Git must be able to find mise. The hooks use local executables and never run tests,
 build archives, download dependencies or rewrite staged files.
 

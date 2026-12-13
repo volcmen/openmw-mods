@@ -1,11 +1,11 @@
 [project]
 name = "openmw-mods"
 version = "0.0.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 
 [dependency-groups]
 dev = [
-    "pillow",
+    "pillow>=13.0.0",
     "pyhamcrest>=2.1.0",
     "python-xlib",
     "pyyaml",
@@ -14,7 +14,7 @@ dev = [
 ]
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 line-length = 110
 
 [tool.ruff.lint]
@@ -24,7 +24,7 @@ ignore = ["D203", "D213", "COM812"]
 
 [tool.ty.environment]
 python = ".venv"
-python-version = "3.10"
+python-version = "3.11"
 extra-paths = ["wayfinder", "wayfinder/tools"]
 
 [tool.ty.rules]

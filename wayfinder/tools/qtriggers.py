@@ -14,8 +14,7 @@ from qmodel import MAINLAND_PLUGINS, RAW, ckey, eval_journal, has_ref, lc, norm_
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-
-    from typing_extensions import Self
+    from typing import Self
 
 Record = dict[str, Any]
 
