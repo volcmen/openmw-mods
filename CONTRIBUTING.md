@@ -64,8 +64,8 @@ by the formatter. `tools/ruff-baseline.txt` tracks pre-existing findings by file
 message and source fingerprint. New occurrences fail, even in an existing file.
 After resolving findings, run `mise run prune` and stage the smaller baseline.
 Use `mise exec -- ruff check` to see the full backlog. ty treats all rules as errors.
-Selene denies all Lua 5.1 lints. Local comments mark the existing complexity
-exceptions. Generated world tables and golden fixtures skip Lua formatting and linting.
+Selene denies all Lua 5.1 lints, including high cyclomatic complexity.
+Generated world tables and golden fixtures skip Lua formatting and linting.
 LuaJIT parses every tracked Lua file in the test run.
 
 Manual lint and CI also run `mise run lua-check`. LuaLS checks Wayfinder runtime
