@@ -3,6 +3,21 @@
 -- (straight line to the nearest target in the same space, nothing otherwise).
 -- Routes are recomputed only on: space change, objective/selection/settings change (signature), or the player moving
 -- more than `moveThreshold` units in the exterior. Never per frame.
+---@class WayfinderNav
+---@field world? table
+---@field real boolean
+---@field router table
+---@field RouterModule table
+---@field moveThreshold number
+---@field names? table<string, string>
+---@field describeFn? fun(route: table): string[]
+---@field lastFrom? table
+---@field sig? string
+---@field rev integer
+---@field secondary table[]
+---@field pending table[]
+---@field primary? {objective: table, route: table, wp: table?}
+---@field log fun(message: string)
 local Nav = {}
 Nav.__index = Nav
 
@@ -44,15 +59,15 @@ function Fallback.describe(route)
 end
 
 --- opts: world (table|nil), router (module|nil, injected for tests), log (function), moveThreshold
+---@return WayfinderNav
 function Nav.new(opts)
   opts = opts or {}
   local self = setmetatable({}, Nav)
-  self.log = opts.log or function() end
+  self.log = opts.log or function(_message) end
   self.world = opts.world
   self.moveThreshold = opts.moveThreshold or 300
   self.real = false
   self.RouterModule = Fallback
-  self.router = nil
   local RM = opts.router
   if RM == nil and self.world then
     local ok, mod = pcall(require, 'scripts.wayfinder.logic.router')
@@ -202,7 +217,7 @@ function Nav:update(from, ctx)
   self.lastFrom = { space = from.space, x = from.x, y = from.y, z = from.z }
   local settings = ctx.settings or {}
   local obj, route = self:routeFor(from, ctx.objectives or {}, settings, ctx.hasItem, 4)
-  if obj then
+  if obj and route then
     self.primary = { objective = obj, route = route, wp = Nav.waypointOf(route, from.space) }
   else
     self.primary = nil

@@ -17,19 +17,7 @@
 -- Step kinds: "door" | "travel" | "teleport" (do something at x,y,z in `space`) and "walk" (the final step: go to the
 -- target; with walk_waypoints also intermediate exterior waypoints). steps[1] is always what to head for next.
 
-local Heap
-do
-  -- sibling module path derived from our own module name (works for "scripts.wayfinder.logic.router" in OpenMW and
-  -- "wayfinder.logic.router" in tests); falls back to the runtime path when loaded without a name (dofile)
-  -- Lua loaders pass the module name as a top-level vararg.
-  -- selene: allow(undefined_variable)
-  local base = (...) and tostring(...):match('^(.*)%.[^.]+$') or 'scripts.wayfinder.logic'
-  local ok, mod = pcall(require, base .. '.heap')
-  if not ok then
-    error('wayfinder router: cannot load heap module: ' .. tostring(mod))
-  end
-  Heap = mod
-end
+local Heap = require('scripts.wayfinder.logic.heap')
 
 local Router = {}
 Router.__index = Router

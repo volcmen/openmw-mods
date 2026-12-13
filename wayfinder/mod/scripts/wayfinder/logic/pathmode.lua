@@ -15,7 +15,9 @@ function M.new(opts)
   }, M)
 end
 
---- @return alpha, want, edge ('cast' | 'expired' | nil)
+---@return number alpha
+---@return boolean want
+---@return "cast"|"expired"|nil edge
 function M:update(dt, mode, spellActive)
   local edge
   spellActive = spellActive and true or false

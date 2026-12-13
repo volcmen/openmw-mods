@@ -7,6 +7,7 @@ local function isMain(o)
   return not o.derived and not o.prereqOf
 end
 
+---@param objectives table[]
 function M.group(objectives)
   local res = { primary = nil, subs = {}, alts = {} }
   local pIdx

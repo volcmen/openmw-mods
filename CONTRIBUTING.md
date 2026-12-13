@@ -65,8 +65,13 @@ message and source fingerprint. New occurrences fail, even in an existing file.
 After resolving findings, run `mise run prune` and stage the smaller baseline.
 Use `mise exec -- ruff check` to see the full backlog. ty treats all rules as errors.
 Selene denies all Lua 5.1 lints. Local comments mark the existing complexity
-exceptions and a module loader vararg. Generated world tables and golden fixtures
-skip Lua formatting and linting. LuaJIT parses every tracked Lua file in the test run.
+exceptions. Generated world tables and golden fixtures skip Lua formatting and linting.
+LuaJIT parses every tracked Lua file in the test run.
+
+Manual lint and CI also run `mise run lua-check`. LuaLS checks Wayfinder runtime
+modules in LuaJIT mode, with the mod directory as the module root. Warnings and
+errors fail the check. The generated world and rule directories are validated
+separately by the data checks.
 
 The **Validate** job runs shared suites once. A suite that uses `H.locale`, `H.dataPrefix`
 or `WF_LOCALE` runs for each full world. Test translation overlays with a dedicated suite

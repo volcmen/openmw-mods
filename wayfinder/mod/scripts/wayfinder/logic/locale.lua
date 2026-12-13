@@ -27,7 +27,8 @@ function M.prefix(locale)
   return 'scripts.wayfinder.data.' .. tostring(locale) .. '.'
 end
 
---- @return matches, probed  number of probe ids whose live name equals names[id], and how many had a live name
+---@return integer matches Probe IDs whose live names match
+---@return integer probed Probe IDs with live names
 function M.score(names, live, ids)
   local m, p = 0, 0
   for _, id in ipairs(ids or M.PROBES) do
@@ -90,6 +91,15 @@ local function settingsLocale(available, get)
   return best
 end
 
+---@class WayfinderLocale
+---@field locale string
+---@field reason string
+---@field scores table<string, integer>
+---@field probed integer
+---@field liveFallback boolean
+---@field gmst string
+
+---@return WayfinderLocale
 function M.choose(locales, pref, getGMST, live)
   local ok, text = pcall(getGMST, 'sMonthMorningstar')
   local gmst = ok and type(text) == 'string' and text or ''

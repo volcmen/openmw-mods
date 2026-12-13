@@ -25,9 +25,16 @@ local SPAN = math.pi -- visible compass span (180 degrees)
 local TICKS, LABELS, SECONDARY, DOTS = 25, 9, 3, 30
 local CAMERA_Z_OFFSET = 40 -- raise world marker above the waypoint
 
+--- OpenMW UI elements returned by ui.create.
+---@class WayfinderElement
+---@field layout table
+---@field update fun(self: WayfinderElement)
+---@field destroy fun(self: WayfinderElement)
+
 local Hud = {}
 local S = {
   dbg = {},
+  ---@type WayfinderElement?
   el = nil,
   layerName = 'HUD',
   normalized = nil,
@@ -563,7 +570,7 @@ function Hud.update(view)
       if ahead > 0 then
         local dist = math.sqrt(tx * tx + ty * ty + tz * tz)
         local size, a = Dots.perspective(dist)
-        if size then
+        if size and a then
           local px, py = project(v3(p.x, p.y, pz), cpos, cvec)
           if px > 0 and px < S.layerSize.x and py > 0 and py < S.layerSize.y then
             n = n + 1

@@ -58,7 +58,7 @@ local function npcOf(label)
   return label and label:match('%((.-)%)%s*$')
 end
 
---- @param ctx { world=, names=, tr=function(key,args) }
+---@param ctx {world: table?, names: table<string, string>?, tr: fun(key: string, args?: table): string}
 function M.describe(route, ctx)
   local out = {}
   if not route then

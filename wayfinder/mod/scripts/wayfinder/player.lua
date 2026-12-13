@@ -68,18 +68,8 @@ local function liveName(id)
 end
 
 --- Data locale: explicit setting, else probed from the game (see logic/locale.lua). Decided once per session.
-local dataChoice, meta = nil, {}
+local meta = {}
 local dataPrefix = Locale.prefix(locales.default)
-local function chooseData(pref)
-  if dataChoice then
-    return dataChoice
-  end
-  dataChoice = Locale.choose(locales, pref, core.getGMST, liveName)
-  dataPrefix = Locale.prefix(dataChoice.locale)
-  local okM, m = pcall(require, dataPrefix .. 'meta')
-  meta = okM and type(m) == 'table' and m or {}
-  return dataChoice
-end
 
 local v3 = util.vector3
 local SPELL_ID = 'wayfinders_sight'
@@ -323,7 +313,7 @@ local cfg = {}
 local settingsRev = 0
 local lastGive = -100
 local syncJournalBar -- forward declaration
-local function loadSettings()
+local function loadSettings(choice)
   for k, default in pairs(DEFAULTS) do
     local v
     for _, sec in pairs(sections) do
@@ -341,16 +331,23 @@ local function loadSettings()
   if cfg.debug then
     debugFlag = true
   end
-  I18n.configure(cfg.language, chooseData(cfg.dataLanguage).locale)
+  if not choice then
+    choice = Locale.choose(locales, cfg.dataLanguage, core.getGMST, liveName)
+    dataPrefix = Locale.prefix(choice.locale)
+    local ok, metadata = pcall(require, dataPrefix .. 'meta')
+    meta = ok and type(metadata) == 'table' and metadata or {}
+  end
+  I18n.configure(cfg.language, choice.locale)
   lastGive = -100
   if syncJournalBar then
     syncJournalBar()
   end
+  return choice
 end
-loadSettings()
+local dataChoice = loadSettings()
 for _, sec in pairs(sections) do
   sec:subscribe(async:callback(function()
-    loadSettings()
+    loadSettings(dataChoice)
     settingsRev = settingsRev + 1
   end))
 end
@@ -432,7 +429,8 @@ local state = State.new({
     return JournalTitle.resolve(core.dialogue.journal.records, id, dataChoice.locale)
   end,
 })
-local nav = nil
+---@type WayfinderNav?
+local nav
 local places = Places.new(data)
 local discover = Discover.new({ data = data, state = state, places = places })
 
@@ -1232,6 +1230,9 @@ QuestLog.init({
   end,
   --- Side query: route for any quest, without touching the active navigation state.
   routeFor = function(group, objectives)
+    if not nav then
+      return { lines = {}, none = true }
+    end
     if cur.group and cur.group.id == group.id and nav.primary and lastResolve.settings == settingsRev then
       local r = nav.primary.route
       return { lines = nav:describe(r), relaxed = r.relaxed and true or false }
@@ -1520,7 +1521,7 @@ local function hudView()
     units = cfg.distanceUnits,
     player = { x = pos.x, y = pos.y, z = pos.z },
   }
-  if wp then
+  if nav and p and wp then
     local w = { x = wp.x, y = wp.y, z = wp.z, kind = wp.kind, label = wp.label, final = wp.final }
     -- the HUD line names the step ("Enter X", "Leave towards X", "Boat to X"), not just X: a bare name read as
     -- "you are here" or "the objective is there". Described once per route, not per frame.

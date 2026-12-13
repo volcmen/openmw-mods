@@ -21,10 +21,39 @@ local v2 = util.vector2
 local TEX = 'textures/wayfinder/'
 
 local QL = {}
-local D = nil
-local S = { el = nil, opening = false }
+--- Player callbacks installed by QL.init before the first window opens.
+---@class WayfinderJournal
+---@field state table
+---@field discover table
+---@field l10n fun(key: string, args?: table): string
+---@field log fun(message: string)
+---@field currentArea fun(): string?
+---@field loadPrefs fun(): table?
+---@field savePrefs fun(prefs: table)
+---@field loadGeometry fun(): table?
+---@field saveGeometry fun(geometry: table)
+---@field objectivesFor fun(group: table): table[]
+---@field routeRevision fun(): string
+---@field routeFor fun(group: table, objectives: table[]): table
+---@field toggleTracked fun(id: string)
+---@field setHidden fun(id: string, hidden: boolean)
+---@field markDone fun(key: string, done: boolean)
+---@field isMarked fun(key: string): boolean
+---@field debug fun(): boolean
+---@field journalFor fun(group: table): table[]
+---@field setActive fun(id: string)
+---@field changed fun()
+
+---@type WayfinderJournal
+local D
+local S = {
+  ---@type WayfinderElement?
+  el = nil,
+  opening = false,
+}
 local updateTitle -- forward declaration (defined with the window lifecycle)
 
+---@param deps WayfinderJournal
 function QL.init(deps)
   D = deps
 end
@@ -906,8 +935,9 @@ local function docBlocks(g)
     local indent = sub and 22 or 0
     local aw = sub and 0 or 24
     local mk = (o.derived or o.prereqOf) and markKeyOf(o) or nil
+    local markKey = o.markedDone and o.key or mk
     local markLabel = D.l10n(o.markedDone and 'btn_mark_undo' or 'btn_mark_done')
-    local markW = (mk or o.markedDone) and (textWidthOf(markLabel) + 10) or 0
+    local markW = markKey and (textWidthOf(markLabel) + 10) or 0
     local textW = w - indent - aw - 8 - markW
     local txt = Text.safe(Text.stripMarkup(o.hint ~= '' and o.hint or (o.targetName or '')))
     if o.markedDone then
@@ -941,9 +971,9 @@ local function docBlocks(g)
         )
       end
       c[#c + 1] = para(txt, textW, col, v2(DOC_M + indent + aw + 4, 6))
-      if markW > 0 then
+      if markKey then
         c[#c + 1] = clickable(markLabel, DOC_M + w - markW, 6, markW, function()
-          D.markDone(o.markedDone and o.key or mk, not o.markedDone)
+          D.markDone(markKey, not o.markedDone)
           QL.refreshAfterChange()
         end)
       end
@@ -1196,10 +1226,10 @@ end
 local function updateButtons()
   updateKeyHint()
   local g = S.sel and D.state:group(S.sel)
-  local canActive = g
+  local activeOk = g
+    and D.state.selected ~= g.id
     and not g.journalOnly
     and (D.state:isActive(g) or (g.unstarted and g.status == 'available'))
-  local activeOk = canActive and D.state.selected ~= g.id
   S.btnActive:set(D.l10n('btn_set_active'), activeOk and true or false)
   local tracked = g and D.state:isTracked(g.id)
   S.btnTrack:set(
@@ -2015,13 +2045,13 @@ end
 
 local function destroyWindow()
   QL._hideTip()
-  if not S.el then
+  local el = S.el
+  if not el then
     return
   end
   saveGeometry()
   S.winDrag = nil
   S.searchFocus = false
-  local el = S.el
   S.el = nil
   el:destroy()
   if S.hereSaved then

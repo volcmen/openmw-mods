@@ -129,20 +129,15 @@ local function mapCase(s, f)
   return table.concat(out)
 end
 
---- Case-insensitive helpers for Latin, Latin-1 and Cyrillic.
+--- Map ASCII as well as accented and Cyrillic letters in mixed strings.
 function U.lower(s)
-  return mapCase(s, lowerCp) or s:lower()
+  local mapped = mapCase(s, lowerCp)
+  return (mapped or s):lower()
 end
+
 function U.upper(s)
-  return mapCase(s, upperCp) or s:upper()
-end
--- ASCII part must still be mapped for mixed strings
-local rawLower, rawUpper = U.lower, U.upper
-function U.lower(s)
-  return (rawLower(s):gsub('%u', string.lower))
-end
-function U.upper(s)
-  return (rawUpper(s):gsub('%l', string.upper))
+  local mapped = mapCase(s, upperCp)
+  return (mapped or s):upper()
 end
 
 --- True when the string contains Cyrillic characters.

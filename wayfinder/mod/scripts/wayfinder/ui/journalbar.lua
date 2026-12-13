@@ -15,7 +15,11 @@ local LH = math.ceil(FS * Measure.LINE_H)
 local BORDER = 2
 
 local JB = {}
-local S = { el = nil, deps = nil }
+local S = {
+  ---@type WayfinderElement?
+  el = nil,
+  deps = nil,
+}
 
 function JB.init(deps)
   S.deps = deps
@@ -173,10 +177,10 @@ function JB.show(opts)
 end
 
 function JB.hide()
-  if not S.el then
+  local el = S.el
+  if not el then
     return
   end
-  local el = S.el
   S.el = nil
   el:destroy()
 end
