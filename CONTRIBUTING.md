@@ -19,12 +19,54 @@ Keep game assets, raw plugin extracts, saves and machine-specific configs out of
 4. Open a pull request against `main`. Describe the player-visible change, the checks you ran
    and any in-game testing that remains. Resolve conversations and update the branch before merging.
 
-On Ubuntu, install Git, Bash, Python 3.10+, LuaJIT, ShellCheck and coreutils. Then run
+## Install the checks
+
+Install Git, Bash, coreutils, LuaJIT and [mise](https://mise.jdx.dev/). Review `mise.toml`
+and run these commands once per clone from the repository root.
 
 ```sh
-./tools/check.sh
-./tools/prepare-release.sh wayfinder-v0.0.0 --smoke
+mise trust
+mise install
+mise run setup
 ```
+
+Setup installs locked Python dependencies and registers prek for this repository.
+Git must be able to find mise. The hooks use local executables and never run tests,
+build archives, download dependencies or rewrite staged files.
+
+- **Pre-commit and pre-push** check branch names, file integrity, dependency lock,
+  Python with Ruff and ty, Lua with StyLua and Selene, shell scripts with ShellCheck
+  and workflows with jactionlint. The hooks check changed Lua and shell files.
+  Python checks scan the project so changes across modules are caught.
+- **Commit-msg** uses committed to enforce [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
+  Use an imperative subject of at most 72 characters without a trailing period.
+  Leave a blank line before the body and wrap it at 100 characters.
+  For example, `fix(wayfinder): keep the journal selection after scrolling`.
+- **Branches** use `type/kebab-case`, for example `fix/journal-scroll` or
+  `test/wayfinder-language-e2e`. Use the same types as commit messages in
+  [committed.toml](committed.toml). The default branch and Dependabot's GitHub
+  Actions branches are exempt. Push checks the destination branch.
+
+## Run checks manually
+
+```sh
+mise run lint
+mise run test
+mise run check
+```
+
+`lint` checks all tracked sources. `test` runs the Python and Lua suites and data checks.
+`check` runs both and builds and verifies a temporary player archive. CI also checks
+the PR head commit. After a tool or dependency update, rerun `mise install` and `mise run setup`.
+
+Ruff enables ALL with two docstring conflicts resolved and trailing commas handled
+by the formatter. `tools/ruff-baseline.txt` tracks pre-existing findings by file, rule,
+message and source fingerprint. New occurrences fail, even in an existing file.
+After resolving findings, run `mise run prune` and stage the smaller baseline.
+Use `mise exec -- ruff check` to see the full backlog. ty treats all rules as errors.
+Selene denies all Lua 5.1 lints. Local comments mark the existing complexity
+exceptions and a module loader vararg. Generated world tables and golden fixtures
+skip Lua formatting and linting. LuaJIT parses every tracked Lua file in the test run.
 
 The **Validate** job runs shared suites once. A suite that uses `H.locale`, `H.dataPrefix`
 or `WF_LOCALE` runs for each full world. Test translation overlays with a dedicated suite

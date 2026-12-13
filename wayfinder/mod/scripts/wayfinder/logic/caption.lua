@@ -8,11 +8,13 @@ local function fits(text, width, size)
 end
 
 function M.fit(place, hint, suffix, width, size, kind)
-  hint = hint:gsub("%s+", " ")
-  place = place:gsub("%s+", " ")
+  hint = hint:gsub('%s+', ' ')
+  place = place:gsub('%s+', ' ')
   local sep = place ~= '' and hint ~= '' and ': ' or ''
   local line = place .. sep .. hint .. suffix
-  if fits(line, width, size) then return line end
+  if fits(line, width, size) then
+    return line
+  end
 
   -- Keep an entire travel step when it fits on one line. If it does
   -- not, drop the optional provider before shortening the destination.
@@ -21,13 +23,17 @@ function M.fit(place, hint, suffix, width, size, kind)
     step = step:gsub(' %b()$', '')
   end
   local prefix = Measure.truncate(step, width - Measure.width(sep, size), size) .. sep
-  if fits(prefix .. hint .. suffix, width, size) then return prefix .. hint .. suffix end
+  if fits(prefix .. hint .. suffix, width, size) then
+    return prefix .. hint .. suffix
+  end
 
   local words, best = {}, prefix
   for word in hint:gmatch('%S+') do
     words[#words + 1] = word
     local part = prefix .. table.concat(words, ' ') .. '...'
-    if not fits(part .. suffix, width, size) then break end
+    if not fits(part .. suffix, width, size) then
+      break
+    end
     best = part
   end
   if best == prefix then

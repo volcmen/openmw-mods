@@ -82,9 +82,9 @@ done
 echo
 echo "================ per-locale summary ================"
 for l in "${todo[@]}"; do
-  echo "[$l] $(rg -o 'locale=\w+ encoding=\w+' build/reports/$l/build.log | head -1)"
-  rg "oracle agreement|luajit load test|^localisation:|^rows" build/reports/$l/build.log | sed 's/^/    /' | cut -c1-170
+  echo "[$l] $(rg -o 'locale=\w+ encoding=\w+' "build/reports/$l/build.log" | head -1)"
+  rg "oracle agreement|luajit load test|^localisation:|^rows" "build/reports/$l/build.log" | sed 's/^/    /' | cut -c1-170
   echo "    ${summary[$l]}"
-  du -sh mod/scripts/wayfinder/data/$l | sed 's/^/    size: /'
+  du -sh "mod/scripts/wayfinder/data/$l" | sed 's/^/    size: /'
 done
 exit $rc

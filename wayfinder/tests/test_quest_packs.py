@@ -1,12 +1,21 @@
 """Single-language rebuilds must preserve rules needed by other editions."""
-from pathlib import Path
+
+import sys
+
+if sys.version_info >= (3, 12):
+    from typing import override
+else:
+    from typing_extensions import override
+
 import tempfile
 import unittest
+from pathlib import Path
 
 from tools.quest_packs import pack_name, write_packs
 
 
 class QuestPacks(unittest.TestCase):
+    @override
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -15,8 +24,16 @@ class QuestPacks(unittest.TestCase):
         self.rules = self.root / "rules" / self.file
 
     def build(self, code, hint, target="giver"):
-        obj = dict(hint=hint, topic=code, choice=False, space=False,
-                   targets=[target], requires=[], action="talk", next=10)
+        obj = dict(
+            hint=hint,
+            topic=code,
+            choice=False,
+            space=False,
+            targets=[target],
+            requires=[],
+            action="talk",
+            next=10,
+        )
         stage = dict(finished=False, objectives=[obj])
         quests = {"quest": {"start": stage, "stages": {10: stage}}}
         write_packs(self.root / code, {"quest": {"ids": ["quest"]}}, quests)

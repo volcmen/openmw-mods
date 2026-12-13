@@ -8,18 +8,28 @@ local catalog = require('scripts.wayfinder.catalog')
 local ENGLISH = catalog('en')
 local function chooseStrings()
   local okL, locales = pcall(require, 'scripts.wayfinder.data.locales')
-  if not okL or type(locales) ~= 'table' then return ENGLISH, 'en', 'no locales' end
+  if not okL or type(locales) ~= 'table' then
+    return ENGLISH, 'en', 'no locales'
+  end
   local function readName(id)
     for _, list in ipairs({ content.potions, content.miscs, content.ingredients, content.lights }) do
-      local ok, r = pcall(function() return list.records[id] end)
-      if ok and r and type(r.name) == 'string' and r.name ~= '' then return r.name end
+      local ok, r = pcall(function()
+        return list.records[id]
+      end)
+      if ok and r and type(r.name) == 'string' and r.name ~= '' then
+        return r.name
+      end
     end
   end
   local Locale = require('scripts.wayfinder.logic.locale')
-  local choice = Locale.choose(locales, 'auto', function(key) return content.gameSettings.records[key] end, readName)
+  local choice = Locale.choose(locales, 'auto', function(key)
+    return content.gameSettings.records[key]
+  end, readName)
   local best = choice.locale
   local okS, strings = pcall(catalog, best)
-  if not okS then return ENGLISH, best, 'no strings ' .. best end
+  if not okS then
+    return ENGLISH, best, 'no strings ' .. best
+  end
   return strings, best, choice.reason
 end
 local strings, strLocale, strInfo = chooseStrings()
@@ -52,7 +62,14 @@ if template then
     starterSpellFlag = false,
     alwaysSucceedFlag = true,
     effects = {
-      { id = EFFECT_ID, range = content.RANGE.Self, area = 0, duration = 30, magnitudeMin = 1, magnitudeMax = 1 },
+      {
+        id = EFFECT_ID,
+        range = content.RANGE.Self,
+        area = 0,
+        duration = 30,
+        magnitudeMin = 1,
+        magnitudeMax = 1,
+      },
     },
   }
   content.magicEffects.records[GUIDE_EFFECT_ID] = {
@@ -73,7 +90,14 @@ if template then
     starterSpellFlag = false,
     alwaysSucceedFlag = true,
     effects = {
-      { id = GUIDE_EFFECT_ID, range = content.RANGE.Self, area = 0, duration = 2, magnitudeMin = 1, magnitudeMax = 1 },
+      {
+        id = GUIDE_EFFECT_ID,
+        range = content.RANGE.Self,
+        area = 0,
+        duration = 2,
+        magnitudeMin = 1,
+        magnitudeMax = 1,
+      },
     },
   }
 end

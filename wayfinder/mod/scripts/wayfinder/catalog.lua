@@ -7,6 +7,8 @@ end
 local english = read('en')
 local fallback = { __index = english }
 return function(code)
-  if code == 'en' then return english end
+  if code == 'en' then
+    return english
+  end
   return setmetatable(read(code), fallback)
 end

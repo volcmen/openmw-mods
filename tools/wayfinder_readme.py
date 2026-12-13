@@ -1,6 +1,7 @@
 """Prepare the player guides for a release archive without bundling the media."""
-from pathlib import Path
+
 import sys
+from pathlib import Path
 
 
 def prepare(folder, version, edition):

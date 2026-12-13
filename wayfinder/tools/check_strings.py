@@ -1,7 +1,8 @@
 """Validate the YAML catalogs used by OpenMW and Wayfinder."""
+
 import json
-from pathlib import Path
 import re
+from pathlib import Path
 
 MOD = Path(__file__).resolve().parents[1] / "mod"
 
@@ -42,7 +43,9 @@ def main():
         for key, value in strings.items():
             if placeholders(value) != placeholders(reference[key]):
                 raise SystemExit(f"{lang}: placeholder mismatch for {key}")
-    print(f"UI languages {', '.join(locales)} · {len(reference)-len(labels)} keys each · {len(labels)} shared labels")
+    print(
+        f"UI languages {', '.join(locales)} · {len(reference) - len(labels)} keys each · {len(labels)} shared labels"
+    )
 
 
 if __name__ == "__main__":

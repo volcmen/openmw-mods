@@ -12,7 +12,9 @@ return function(name, rows, quests)
   end
   for _, q in pairs(quests) do
     expand(q.start)
-    for _, stage in pairs(q.stages) do expand(stage) end
+    for _, stage in pairs(q.stages) do
+      expand(stage)
+    end
   end
   return quests
 end

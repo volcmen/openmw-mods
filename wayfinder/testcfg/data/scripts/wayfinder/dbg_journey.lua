@@ -3,7 +3,9 @@
 local L = require('scripts.wayfinder.dbg_lib')
 local I = require('scripts.wayfinder.logic.i18n')
 local steps = {}
-local function at(t, name, fn) steps[#steps+1] = { at=t, name=name, run=fn } end
+local function at(t, name, fn)
+  steps[#steps + 1] = { at = t, name = name, run = fn }
+end
 local check = L.check
 local ring, report = 'ms_fargothring', 'a1_1_findspymaster'
 local lang, alternate, area, topic
@@ -30,10 +32,12 @@ end
 
 at(2, 'starting town', function(c)
   lang = I.lang
-  alternate = ({ de='fr', fr='de', en='ru', ru='en' })[lang]
+  alternate = ({ de = 'fr', fr = 'de', en = 'ru', ru = 'en' })[lang]
   area = c.currentAreaKey()
   local available = {}
-  for _, g in ipairs(c.discover:hereUnstarted(area, true)) do available[g.id] = true end
+  for _, g in ipairs(c.discover:hereUnstarted(area, true)) do
+    available[g.id] = true
+  end
   check(c, area and available[ring], 'Fargoth available in starting town')
   check(c, not c.state:select('a1_2_antabolisinformant'), 'locked quest cannot be selected')
   check(c, c.state:select(ring), 'unstarted quest selected')
@@ -57,14 +61,18 @@ at(9, 'hand-in', function(c)
   check(c, c.types.Actor.inventory(c.self):countOf('ring_keley') == 1, 'ring added to inventory')
   target(c, 'fargoth', ' at hand-in')
   local p = c.nav.primary
-  check(c, p and p.objective.action == 'bring' and p.objective.hint:find(topic,1,true), 'translated hand-in topic')
+  check(
+    c,
+    p and p.objective.action == 'bring' and p.objective.hint:find(topic, 1, true),
+    'translated hand-in topic'
+  )
   c.QuestLog.open()
   c.QuestLog.setSearch('___missing___')
   check(c, c.QuestLog.test.snapshot().selected == nil, 'empty search clears selection')
-  local query = ({fr='caius cosades', de='CAIUS COSADES'})[lang] or c.state.data:groupInfo(report).name
+  local query = ({ fr = 'caius cosades', de = 'CAIUS COSADES' })[lang] or c.state.data:groupInfo(report).name
   c.QuestLog.setSearch(query)
   check(c, c.QuestLog.test.snapshot().selected == report, 'search selects Caius')
-  c.QuestLog.setGeometry({ x=10, y=10, w=660, h=580 })
+  c.QuestLog.setGeometry({ x = 10, y = 10, w = 660, h = 580 })
   check(c, c.QuestLog.test.snapshot().stacked, 'narrow journal stacks panes')
   c.QuestLog.close()
   setting(c, alternate)
@@ -89,10 +97,18 @@ at(16, 'Balmora', function(c)
   check(c, c.nav.primary and c.nav.primary.wp.final, 'final approach inside house')
   L.start(c, 'bm_morale', 10)
 end)
-at(17.5, 'select Bloodmoon', function(c) check(c, c.state:select('bm_morale'), 'Bloodmoon selected') end)
+at(17.5, 'select Bloodmoon', function(c)
+  check(c, c.state:select('bm_morale'), 'Bloodmoon selected')
+end)
 at(20, 'Solstheim route', function(c)
   target(c, 'falx carius')
-  check(c, L.firstStep(c, function(s) return c.world.node_service[s.node] == 'boat' end), 'route includes boat')
+  check(
+    c,
+    L.firstStep(c, function(s)
+      return c.world.node_service[s.node] == 'boat'
+    end),
+    'route includes boat'
+  )
   enter(c, 'falx carius')
 end)
 at(24, 'Fort Frostmoth', function(c)
@@ -101,10 +117,18 @@ at(24, 'Fort Frostmoth', function(c)
   check(c, c.nav.primary and c.nav.primary.wp.final, 'final approach inside fort')
   L.start(c, 'tr_mhattack', 10)
 end)
-at(25.5, 'select Tribunal', function(c) check(c, c.state:select('tr_mhattack'), 'Tribunal selected') end)
+at(25.5, 'select Tribunal', function(c)
+  check(c, c.state:select('tr_mhattack'), 'Tribunal selected')
+end)
 at(28, 'Mournhold route', function(c)
   target(c, 'guard_helseth_attack')
-  check(c, L.firstStep(c, function(s) return s.kind == 'teleport' end), 'route includes teleport')
+  check(
+    c,
+    L.firstStep(c, function(s)
+      return s.kind == 'teleport'
+    end),
+    'route includes teleport'
+  )
   enter(c, 'guard_helseth_attack')
 end)
 at(32, 'Mournhold', function(c)
@@ -113,4 +137,4 @@ at(32, 'Mournhold', function(c)
   c.log('scenario JOURNEY complete')
   c.core.quit()
 end)
-return { steps=steps }
+return { steps = steps }

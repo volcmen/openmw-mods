@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 git ls-files -z '*.py' | xargs -0 python3 -m py_compile
-git ls-files -z '*.sh' | xargs -0 shellcheck --severity=warning
+git ls-files -z '*.sh' | xargs -0 shellcheck -x -P SCRIPTDIR
 git ls-files -z '*.lua' | luajit -e '
   for file in io.read("*a"):gmatch("[^%z]+") do assert(loadfile(file)) end
 '

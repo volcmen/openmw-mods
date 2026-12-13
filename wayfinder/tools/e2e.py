@@ -1,10 +1,11 @@
 """Run Wayfinder scenarios in fresh OpenMW profiles. Requires local testcfg configs."""
+
 import argparse
 import os
-from pathlib import Path
 import re
 import subprocess
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST = ROOT / "testcfg"
@@ -19,8 +20,11 @@ ERROR = re.compile(
 
 def validate(log, locale, scenario):
     failures = [line for line in log.splitlines() if ERROR.search(line)]
-    for marker in (f"[Wayfinder] load: spell language={locale} ",
-                   f"[Wayfinder] scenario {scenario.upper()} complete", "Quitting peacefully."):
+    for marker in (
+        f"[Wayfinder] load: spell language={locale} ",
+        f"[Wayfinder] scenario {scenario.upper()} complete",
+        "Quitting peacefully.",
+    ):
         if log.count(marker) != 1:
             failures.append(f"Expected exactly one {marker}")
     detected = re.findall(r"\[Wayfinder\] data locale=(\w+) .*? ui=(\w+) ", log)
@@ -72,14 +76,31 @@ steps[#steps+1] = {at=steps[#steps].at+0.5, name='quit', run=function(c) c.core.
 
 def run(folder, locale, scenario, mod, timeout):
     profile(folder, locale, scenario, mod)
-    env = dict(os.environ, XDG_CONFIG_HOME=str(folder / "xdg"), XDG_DATA_HOME=str(folder / "data"),
-               XDG_CACHE_HOME=str(folder / "cache"), SDL_VIDEODRIVER="offscreen", ALSOFT_DRIVERS="null")
-    cmd = ["openmw", "--replace=config", f"--config={folder / 'config'}", f"--user-data={folder / 'user'}",
-           "--skip-menu", "--start", LANGUAGES[locale], "--no-grab", "--no-sound"]
+    env = dict(
+        os.environ,
+        XDG_CONFIG_HOME=str(folder / "xdg"),
+        XDG_DATA_HOME=str(folder / "data"),
+        XDG_CACHE_HOME=str(folder / "cache"),
+        SDL_VIDEODRIVER="offscreen",
+        ALSOFT_DRIVERS="null",
+    )
+    cmd = [
+        "openmw",
+        "--replace=config",
+        f"--config={folder / 'config'}",
+        f"--user-data={folder / 'user'}",
+        "--skip-menu",
+        "--start",
+        LANGUAGES[locale],
+        "--no-grab",
+        "--no-sound",
+    ]
     log = folder / "run.log"
     with log.open("w") as out:
         try:
-            result = subprocess.run(cmd, env=env, timeout=timeout, stdout=out, stderr=subprocess.STDOUT)
+            result = subprocess.run(
+                cmd, check=False, env=env, timeout=timeout, stdout=out, stderr=subprocess.STDOUT
+            )
         except subprocess.TimeoutExpired:
             return 0, [f"Timeout after {timeout}s"]
     count, failures = validate(log.read_text(errors="replace"), locale, scenario)
