@@ -341,10 +341,11 @@ function Hud.update(view)
     title.visible, title.position = title.text ~= '', v2(center, BAR_H + 2)
     local y = BAR_H + 2 + (title.visible and LINE_H or 0)
     local hint = view.hint or ''
+    local kind = wp and wp.kind
     local cap = S.caption
-    if not cap or cap.width ~= lineW or cap.place ~= place or cap.hint ~= hint or cap.suffix ~= suffix then
-      local line = Caption.fit(place, Text.safe(hint), suffix, lineW, FS)
-      cap = { place = place, hint = hint, suffix = suffix, width = lineW, line = line,
+    if not cap or cap.width ~= lineW or cap.kind ~= kind or cap.place ~= place or cap.hint ~= hint or cap.suffix ~= suffix then
+      local line = Caption.fit(place, Text.safe(hint), suffix, lineW, FS, kind)
+      cap = { kind = kind, place = place, hint = hint, suffix = suffix, width = lineW, line = line,
         lines = line ~= '' and Measure.lines(line, lineW, FS) or 0 }
       S.caption = cap
     end

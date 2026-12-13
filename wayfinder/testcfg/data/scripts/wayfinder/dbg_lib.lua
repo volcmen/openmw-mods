@@ -1,5 +1,8 @@
 -- TEST ONLY helpers shared by the scenario scripts.
 local L = {}
+function L.check(c, ok, label)
+  c.log((ok and 'PASS: ' or 'FAIL: ') .. label)
+end
 function L.quests(c) return c.types.Player.quests(c.self) end
 function L.start(c, id, stage)
   L.quests(c)[id]:addJournalEntry(stage)
@@ -24,9 +27,8 @@ end
 --- Arrival position of a route step (door/travel) via the world graph.
 function L.arrival(c, step)
   local w = c.world
-  local e = w.edges[step.node]
-  if not e then return nil end
-  local to = e[1]
+  local to = step.to_node
+  if not to then return nil end
   return { space = w.node_space[to], x = w.node_x[to], y = w.node_y[to], z = w.node_z[to] }
 end
 function L.teleport(c, space, x, y, z, yaw)

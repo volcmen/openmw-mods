@@ -35,6 +35,10 @@ end }, eventHandlers = {
       print('[Wayfinder][test] weather ' .. r .. ' ' .. tostring(pcall(function() core.weather.changeWeather(r, core.weather.records['Clear']) end)))
     end
   end,
+  WfTestRing = function()
+    local inv = require("openmw.types").Actor.inventory(world.players[1])
+    world.createObject("ring_keley", 1):moveInto(inv)
+  end,
   WfGold = function(d)
     local p = world.players[1]
     local g = world.createObject('gold_001', d.n)

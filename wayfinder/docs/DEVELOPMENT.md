@@ -54,10 +54,31 @@ forms take a fast path through the same required job.
 (`testcfg/openmw.cfg`, `testcfg/cfg_<locale>/openmw.cfg`) hold local paths and are not committed — create them with your own `data=` lines plus
 `data=".../wayfinder/mod"`, `data=".../wayfinder/testcfg/data"` and `content=wayfinder_test.omwscripts`.
 
-For non-keyboard tests, use a fresh test profile and set `testcfg/data/scripts/wayfinder/debug_on.lua` to
-`return require('scripts.wayfinder.dbg_s')`. Run `WF_LANG=fr sh testcfg/run.sh 30` (or use `de`, `ru` or `en`) and check the log for `scenario S complete`,
-no `FAIL:` lines and no script errors. For manual clicks, use `scripts.wayfinder.dbg_seed` instead to start two quests.
-Restore `return nil` after testing.
+### Automated OpenMW checks
+
+From `wayfinder/`, run the following with OpenMW and each edition's local config installed.
+
+```sh
+uv run tools/e2e.py de fr
+uv run tools/e2e.py --scenario journey fr
+uv run tools/e2e.py --mod /path/to/unpacked/Wayfinder
+```
+
+The default matrix runs German, French, English and Russian. Each edition needs
+`openmw.cfg` and `settings.cfg` in its config directory above. Use absolute game data paths,
+the edition's encoding and the three masters. Set the resolution to 1280×720 for the layout tests.
+The runner replaces Wayfinder paths in a private copy, loads a temporary scenario driver and
+keeps the config, saves, storage and logs under the printed `build/openmw-*/` directory.
+It needs an offscreen SDL video driver and a working OpenGL implementation.
+
+- `s` checks localized spells, journal controls, quick actions and deferred opening.
+- `journey` seeds journal stages, adds Fargoth's ring, tests search and language switching,
+  then teleports to quest interiors in Balmora, Fort Frostmoth and Mournhold to check route updates.
+- `g` tests journal geometry, filtering and scrolling after adding 150 journal entries.
+
+A failed assertion, script error, wrong language, incomplete scenario or abnormal exit fails the run.
+For manual clicks, use `scripts.wayfinder.dbg_seed` with `testcfg/run.sh` and restore
+`return nil` in `testcfg/data/scripts/wayfinder/debug_on.lua` afterwards.
 
 ## Release
 

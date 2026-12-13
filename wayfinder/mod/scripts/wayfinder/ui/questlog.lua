@@ -1414,6 +1414,12 @@ end
 
 -- ------------------------------------------------------------------ debug / test hooks (call the same paths as the widgets)
 QL.test = {
+  snapshot = function()
+    local g, list = S.geom, S.list
+    return { selected = S.sel, entries = #S.entries, stacked = S.rects.stacked,
+      geometry = string.format('%d,%d %dx%d', g.x, g.y, g.w, g.h),
+      offset = list.off, maxOffset = math.max(0, list.total - list.h), scrollbar = list:needsBar() }
+  end,
   alts = function(gid, all) S.altOpen[gid] = true; S.altAll[gid] = all and true or nil; setDocument(true) end,
   tooltip = function(i) S.tipRow, S.tipAt = i, core.getRealTime() - 1 end,
   firstCut = function() for i, r in pairs(S.refs or {}) do if r.cut then return i end end end,

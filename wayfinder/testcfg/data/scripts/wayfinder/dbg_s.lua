@@ -1,9 +1,7 @@
 -- Scenario S: non-keyboard triggers (Wayfinder's Guide spell, Journal bar / replacement, Settings quick actions).
 local L = require('scripts.wayfinder.dbg_lib')
 local beforeQuest
-local function check(c, cond, msg)
-  c.log((cond and 'PASS: ' or 'FAIL: ') .. msg)
-end
+local check = L.check
 return { steps = {
   { at = 1.5, name = 'check spells & start quests', run = function(c)
       local rec = c.core.magic.spells.records['wayfinders_guide']

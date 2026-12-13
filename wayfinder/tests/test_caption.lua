@@ -5,7 +5,12 @@ local I = require('scripts.wayfinder.logic.i18n')
 H.eq(C.fit('', '', '', 400, 16), '', 'no phantom text')
 H.eq(C.fit('Balmora', 'Find Caius', '', 400, 16), 'Balmora: Find Caius', 'short')
 H.eq(C.fit('', 'Wait\nfor   a day', '', 400, 16), 'Wait for a day', 'normalise breaks')
-for _, lang in ipairs({'ru', 'en'}) do
+local trip = 'Échassier des marais vers Gnisis (Darvame Hléran)'
+local hint = 'Parler à Capitaine Falx Carius - sujet "moral est bas"'
+H.eq(C.fit(trip, hint, '', 540, 16), trip .. ': ' .. hint, 'complete French travel line')
+local short = C.fit(trip, string.rep('Parler à Carius ', 5), '  [54 m]', 320, 16, 'travel')
+H.ok(short:find('Gnisis', 1, true) and not short:find('(',1,true), 'no partial provider')
+for lang in pairs(I.tables) do
   I.configure(lang, lang)
   H.ok(M.width(I.get('compact_keys'), 16) <= 604, 'compact footer ' .. lang)
   local total = 20
