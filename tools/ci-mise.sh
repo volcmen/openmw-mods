@@ -2,8 +2,8 @@
 # Bootstrap the pinned Linux x64 toolchain on GitHub's Ubuntu runners.
 set -euo pipefail
 
-version=v2026.12.7
-sha256=76af7c63ab8c198f9a3e071839b6b3d1b68697d39e99b9af7d3b3c103abefc1d
+version=v2026.12.15
+sha256=4c77424757584f22625ded67881298f1a7131da2284ad60aab6b765f24c96b2d
 bin=$(mktemp -d "${RUNNER_TEMP:?}/mise-XXXXXXXX")
 curl --fail --silent --show-error --location --retry 3 \
   "https://github.com/jdx/mise/releases/download/$version/mise-$version-linux-x64" -o "$bin/mise"
