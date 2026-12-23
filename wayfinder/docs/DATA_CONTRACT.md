@@ -167,6 +167,17 @@ journal.
   They control visibility without generating a fetch objective. Both register the item for inventory refresh.
   With `unless_item`, `delivered_to` also hides the step when the specified nearby recipient holds the item.
   This observation requires a loaded recipient and does not prove who delivered the item.
+- Objective fields set at load time by the hand-written fixes (`data/objective_fixes.lua`, `logic/outcomes.lua`), never by the
+  generator:
+  - `inactive = true`: the step does not apply at this stage. It is hidden with its prerequisites, and later steps keep their index.
+  - `reportDeath = <id>`: the step reports that actor's death. It appears only once the death was observed and never asks for a kill.
+  - `parallel = true`: errands of one stage that are all required. They are current steps together, not alternatives.
+  - `livingOnly = true`: only living `targets` count. `corpseTarget = true`: the body stays the place to reach.
+  - `hintKey`: UI string (`l10n/Wayfinder/*.yaml`) shown instead of `hint`. Names in it follow each edition of the game
+    (`tests/test_hint_names.lua`).
+  - `stepKey`: stable name used in place of the index in manual progress keys.
+- Resolved steps carry `waiting` (a requirement is unmet) and `alternativeOnly` (another branch while the first one waits). Neither
+  is routed. Manual marks of single requirements use the key `<step key>:req:<index in requires>`.
 - The generated group flag `mainland` is based on the original journal DIAL owner. A TR edit to a base-game
   quest preserves its original category. Unknown expansions still use journal fallback.
 - `requires` item alternatives: `{ type = "item", id = "a", ids = { "a", "b", "c" }, count = 1 }` means ANY of `ids` satisfies the

@@ -95,6 +95,11 @@ Tap **Close** at the bottom of the quest window to return to the game.
 
 Keys can be changed in *Options → Scripts → Wayfinder*, along with the compass, marker, trail, spells, journal integration, route options (travel, teleports), auto-switching after a quest ends and the town notice.
 
+Two settings change what the quest window does:
+
+- *Show excluded quests* (on) lists quests ruled out by your Great House or an earlier choice as locked, with the reason. Turn it off to hide them.
+- *Recover Isobel's hand-in* (off) repairs a Rite of the Wolf Giver stuck at stage 70. It changes the game: it can take one bunch of ripe berries and write a journal entry. Try it on a copy of your save.
+
 ## Limits and compatibility
 
 - Named quests outside your edition's index can appear under **Journal only** once started. They have no route or marker. Some stages require waiting, a faction rank or a dialogue choice. A marker cannot guarantee a quest is available.
