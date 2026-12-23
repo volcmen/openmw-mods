@@ -28,6 +28,7 @@ if #dirs == 0 then
   assert(#dirs > 0, 'no generated locales')
 end
 local failed = 0
+local titles = dofile(base .. '/quest_title_fixes.lua')
 local function checkPlaces(dir, idx, ACT, err)
   -- places.lua / starts.lua (docs/DATA_CONTRACT.md, "Quest discovery"); skipped when env WF_SKIP_PLACES is set (build order)
   if not os.getenv('WF_SKIP_PLACES') then
@@ -65,7 +66,8 @@ local function checkPlaces(dir, idx, ACT, err)
       local ns = 0
       for gid, e in pairs(S) do
         ns = ns + 1
-        if not idx.groups[gid] or idx.groups[gid].hidden then
+        -- a group without a name in the journal is listed under the title that data/quest_title_fixes.lua gives it
+        if not idx.groups[gid] or (idx.groups[gid].hidden and not titles[gid]) then
           err('starts', '%s not a visible group', gid)
         end
         if not (e.area == false or P.areas[e.area]) then
