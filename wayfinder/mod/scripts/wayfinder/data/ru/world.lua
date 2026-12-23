@@ -1567,6 +1567,15 @@ L[3567]={level=10,key="key_ulvil"}
 L[3570]={level=10,key="key_ienasa"}
 L[3571]={level=6,key="key_varoprivate"}
 end)(W.node_lock)
+W.node_lever = {}
+;(function(L)
+L[36]={id="in_dwrv_crank_akula00",pos={-378,2009,1830}}
+L[37]={id="in_dwrv_crank_akula00",pos={-378,2009,1830}}
+L[1534]={id="misc_skull00_shishi",pos={1481,3274,-825}}
+L[2580]={id="in_dwrv_crank_arkn",pos={3184,-14484,3564}}
+L[2581]={id="in_dwrv_crank_arkn",pos={3184,-14484,3564}}
+L[3010]={id="ex_dwrv_crank_dagoth",pos={19404,69113,11773}}
+end)(W.node_lever)
 W.edge_label = {}
 ;(function(L)
 L[3621]={[1]="Силт-страйдер → Балмора",[2]="Силт-страйдер → Хуул",[3]="Силт-страйдер → Маар Ган",[4]="Силт-страйдер → Гнисис"}

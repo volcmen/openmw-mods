@@ -29,6 +29,7 @@ from typing import TYPE_CHECKING, Any, TextIO
 
 import hints
 import locale_map
+import mwscript
 from qmodel import (  # per-locale paths (env WF_LOCALE)
     CACHE,
     OUT,
@@ -62,6 +63,7 @@ DOOR_COST = 150  # walking-unit equivalent of opening a door + loading screen
 TRAVEL_COST = {"strider": 1500, "boat": 1500, "gondola": 800, "guild": 600, "travel": 1500}
 TELEPORT_COST = 400
 PAIR_MAX = 1500  # max distance from a door's arrival point to the paired return door
+LEVER_REACH = 250  # a slab this close to a door covers it (68 to 162 in the game, the next one over 1000)
 ARRIVAL_MERGE = 400  # arrival point within this of an existing travel/arrival/teleport node -> reuse it
 WALK_LAND = 1.15  # off-road factor
 WALK_SWIM = 6.0
@@ -69,6 +71,8 @@ SEG_STEP = 256.0
 CELL = 8192.0
 MAX_LOC = 30
 EXT_BUDGET = 6000
+MOVES = {"move", "moveworld", "rotate", "rotateworld"}
+ACTIVATED = re.compile(r"\bOnActivate\b", re.IGNORECASE)
 
 LOG = []
 
@@ -155,6 +159,13 @@ def load_overrides(path: Path) -> Record:
 
 
 # ------------------------------------------------------------------ Lua emission
+def moved_by(text: str) -> set[str]:
+    """Name the other objects that a script moves once its own object is activated."""
+    if not any(ACTIVATED.search(mwscript.strip_comment(row)) for row in text.splitlines()):
+        return set()
+    return {e.ref for e in mwscript.parse_script(text).events if e.ref is not None and e.cmd in MOVES}
+
+
 def lua_str(s: str) -> str:
     """Quote a string for a Lua source file."""
     out = []
@@ -524,6 +535,28 @@ class WorldBuilder:
                 if r.get("deleted") or not r.get("pos"):
                     continue
                 self.all_refs_by_id[r["id"].lower()].append((sp, r["pos"]))
+
+    def _collect_levers(self) -> None:
+        """Find the doors behind a slab or a dome that only a crank nearby moves aside."""
+        for o in self.objects:
+            script = self.scripts.get((o.get("script") or "").lower())
+            if o["type"] in ("DOOR", "NPC_", "CREA") or not o.get("name") or script is None:
+                continue
+            slabs = [at for i in moved_by(script["text"]) for at in self.all_refs_by_id.get(i, [])]
+            for space, pos in self.all_refs_by_id.get(o["id"].lower(), []) if slabs else []:
+                self._cover_doors({"id": o["id"].lower(), "pos": [rnd(v) for v in pos[:3]]}, space, slabs)
+        for door in self.doors:
+            if door.get("lever"):
+                log(f"  door behind a lever: {door['src']} -> {door['dsp']}: {door['lever']['id']}")
+
+    def _cover_doors(self, lever: Record, space: str, slabs: Iterable[Any]) -> None:
+        near = [at for sp, at in slabs if sp == space]
+        for door in self.doors_by_space[space]:
+            if not any(self.dist3(door["pos"], at) <= LEVER_REACH for at in near):
+                continue
+            old = door.get("lever")
+            if not old or self.dist3(door["pos"], lever["pos"]) < self.dist3(door["pos"], old["pos"]):
+                door["lever"] = lever
 
     def _collect_travel(self) -> None:
         services = {
@@ -1144,6 +1177,10 @@ class WorldBuilder:
             w.write(";(function(L)\n")
             w.writelines(f"L[{int(k)}]={lua_val(v)!s}\n" for k, v in lk[i : i + 500])
             w.write("end)(W.node_lock)\n")
+        w.write("W.node_lever = {}\n;(function(L)\n")
+        levers = [(door["node"], door["lever"]) for door in self.doors if door.get("lever")]
+        w.writelines(f"L[{int(k)}]={lua_val(v)!s}\n" for k, v in levers)
+        w.write("end)(W.node_lever)\n")
         for name, dct in (
             ("edge_label", self.edge_label),
             ("edge_req", self.edge_req),
@@ -1300,6 +1337,7 @@ class WorldBuilder:
         self._register_doors()
         self._pair_doors()
         self._index_references()
+        self._collect_levers()
         self._collect_travel()
         self._link_travel()
         self._prepare_teleports()
@@ -1441,11 +1479,11 @@ class LocationBuilder:
             nm = self.obj_by_id[idl].get("name")
             if nm:
                 self.names[idl] = nm
-        # A locked door's key may never be a direct quest target.
+        # A locked door's key and the lever that opens the way may never be a direct quest target.
         for door in self.doors:
-            key = door.get("key")
-            if key and self.obj_by_id.get(key, {}).get("name"):
-                self.names[key] = self.obj_by_id[key]["name"]
+            for needed in (door.get("key"), door.get("lever", {}).get("id")):
+                if needed and self.obj_by_id.get(needed, {}).get("name"):
+                    self.names[needed] = self.obj_by_id[needed]["name"]
         # missing: needed ids with no placement
         if self.needed is not None:
             miss = sorted(i for i in self.needed if i not in self.out)

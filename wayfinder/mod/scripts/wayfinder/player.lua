@@ -1742,6 +1742,12 @@ end
 local function secondaryWaypoints()
   local sec = {}
   local space = currentSpace()
+  local p = nav and nav.primary
+  local step = p and p.wp and p.wp.space == space and p.route.steps[p.wp.index]
+  if step and step.lever then
+    local at = step.lever.pos
+    sec[1] = { x = at[1], y = at[2], z = at[3], lever = true }
+  end
   for _, s in ipairs(nav and nav.secondary or {}) do
     if s.wp and s.wp.space == space then
       local w = { x = s.wp.x, y = s.wp.y, z = s.wp.z }

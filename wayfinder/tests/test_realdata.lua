@@ -72,4 +72,29 @@ for gid, info in pairs(data:index().groups) do
 end
 print(string.format('resolved %d quest stages, %d errors, %.2fs', n, errors, os.clock() - t0))
 H.eq(errors, 0, 'no resolver errors on real data')
+
+-- doors that a crank uncovers: Arkngthand and Akulakhan's Chamber (two leaves each), Dagoth Ur, the shrine in Shishi
+local space = dofile('tests/fixtures/locale_names_' .. H.locale .. '.lua').space
+local levers = 0
+for node, lever in pairs(world.node_lever) do
+  local what = 'lever ' .. lever.id
+  levers = levers + 1
+  H.eq(world.node_kind[node], 'door', what .. ': belongs to a door')
+  H.ok(data:name(lever.id), what .. ': has a name')
+  local dx, dy = lever.pos[1] - world.node_x[node], lever.pos[2] - world.node_y[node]
+  H.ok(math.sqrt(dx * dx + dy * dy) < 2000, what .. ': within sight of its door')
+end
+H.ok(levers >= 6, 'doors with a lever: ' .. levers)
+for name, crank in pairs({
+  ['arkngthand, hall of centrifuge'] = 'in_dwrv_crank_arkn',
+  ['dagoth ur, outer facility'] = 'ex_dwrv_crank_dagoth',
+}) do
+  local target = { space = space[name], x = 0, y = 0, z = 0 }
+  local route = nav.router:route({ space = '@ext', x = 0, y = 0, z = 0 }, { target }, {})
+  local found
+  for _, step in ipairs(route and route.steps or {}) do
+    found = found or (step.to_space == target.space and step.lever and step.lever.id)
+  end
+  H.eq(found, crank, name .. ': the way in goes by its crank')
+end
 H.done('test_realdata')

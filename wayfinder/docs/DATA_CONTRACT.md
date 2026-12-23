@@ -284,6 +284,11 @@ return { locale = "ru" | "en" | "de" | "fr", encoding = "win1251" | "win1252" | 
 - Space keys are "lowercased cell name" with Unicode-aware lowercasing; `"@ext"` unchanged.
 
 ### World additions
+- `world.node_lever = { [nodeId] = { id = "in_dwrv_crank_arkn", pos = {x,y,z} } }` sparse: a slab or dome covers this door, and only this
+  object, in the same space, moves it aside. Derived, never listed by hand: a named object whose script moves or turns another placed
+  object after `OnActivate`, where that object stands within 250 units of the door. `names.lua` has the lever's name. The router copies
+  the entry to `step.lever`; the route line names the lever before the door, and the compass marks it. A door that leads within its own
+  cell is no route step (the router walks a cell in a straight line), so the lever of the trapdoor in Shishi is in the data only.
 - `world.node_service = { [nodeId] = "strider" | "boat" | "gondola" | "guild" }` sparse (absent / nil = no service; generic travel NPCs have none).
 - `world.edge_label[node][k]` is already in the active language, e.g. "Силт-страйдер → Балмора" / "Silt Strider to Balmora".
 - `world.edge_to_name[node][k]` = destination display name (town / cell short name in the active language) for EVERY edge (door, travel, teleport),

@@ -22,9 +22,10 @@ All notable changes to Wayfinder. Format: [Keep a Changelog](https://keepachange
 
 ### On the way
 
+- Doors behind a slab or a dome name the lever that opens them, and the compass marks it: Arkngthand, Dagoth Ur and the way out of Akulakhan's Chamber.
 - With the target straight ahead but above or below your view, the marker waits at the top or bottom edge. It used to turn into an arrow to the left or right.
 - Looking straight down or up no longer turns the compass round by 180 degrees.
-- The line under the compass no longer ends in "not discussed in the journal yet". The note took the room of the answer to pick; it is still in the quest window.
+- The line under the compass no longer ends in "no previous discussion in your journal, check the dialogue options". The note took the room of the answer to pick; it is still in the quest window.
 
 ### Quest starts
 

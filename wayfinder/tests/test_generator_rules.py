@@ -26,6 +26,7 @@ from hamcrest import (
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import build_places
 import build_quests as bq
+import build_world
 import game_facts
 import hints
 import mwscript
@@ -362,6 +363,55 @@ class Steps(unittest.TestCase):
             assert_that(bq.nameless_place(ctx, ["trigger"]), equal_to("The Cave"))
         assert_that(bq.nameless_place(ctx, ["door"]), none())
         assert_that(bq.nameless_place(ctx, ["nowhere"]), none())
+
+
+CRANK = """begin crank
+if ( OnActivate == 1 )
+    set start to 1
+endif
+if ( start == 1 )
+    Rotate X 20
+    "slab a"->Rotate Z -10
+    Slab_b -> MoveWorld Z 10
+    ;slab_c->Rotate Z 10
+    "guard"->PlayGroup Idle
+endif
+end"""
+
+
+class Levers(unittest.TestCase):
+    """A door behind a slab that a crank moves aside."""
+
+    def test_what_a_crank_moves(self) -> None:
+        """Other objects count, the crank itself, a comment and a sound do not."""
+        assert_that(build_world.moved_by(CRANK), equal_to({"slab a", "slab_b"}))
+        assert_that(build_world.moved_by(CRANK.replace("OnActivate", "GetDisabled")), empty())
+        assert_that(build_world.moved_by(CRANK.replace("if ( OnActivate", ";if ( OnActivate")), empty())
+
+    def test_covered_doors(self) -> None:
+        """The slab must stand at the door, in the same space; the nearest of several cranks is named."""
+        world: Any = object.__new__(build_world.WorldBuilder)
+        world.objects = [
+            {"id": "Crank", "type": "ACTI", "name": "Crank", "script": "Crank"},
+            {"id": "npc", "type": "NPC_", "name": "Somebody", "script": "Crank"},
+            {"id": "nameless", "type": "ACTI", "name": None, "script": "Crank"},
+        ]
+        world.scripts = {"crank": {"text": CRANK}}
+        doors = [
+            {"src": space, "dsp": "tomb", "pos": [x, 0.0, 0.0]}
+            for space, x in (("hall", 100.0), ("hall", 900.0), ("attic", 100.0))
+        ]
+        world.doors = doors
+        world.doors_by_space = {"hall": doors[:2], "attic": doors[2:]}
+        world.all_refs_by_id = {
+            "slab a": [("hall", [0.0, 0.0, 0.0])],
+            "crank": [("hall", [5000.0, 0.0, 0.0]), ("hall", [700.0, 0.4, 0.0])],
+            "npc": [("hall", [110.0, 0.0, 0.0])],
+            "nameless": [("hall", [110.0, 0.0, 0.0])],
+        }
+        world._collect_levers()  # noqa: SLF001
+        assert_that(doors[0]["lever"], equal_to({"id": "crank", "pos": [700, 0, 0]}))
+        assert_that([d.get("lever") for d in doors[1:]], contains_exactly(none(), none()))
 
 
 class Facts(unittest.TestCase):

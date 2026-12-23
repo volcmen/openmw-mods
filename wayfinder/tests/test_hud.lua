@@ -125,4 +125,16 @@ H.ok(look(200, -900, 0).arrow_right, 'behind, right')
 H.ok(look(-200, -900, 0).arrow_left, 'behind, left')
 H.ok(not look(-200, -900, 0).marker_float, 'behind: no marker')
 
+-- the lever that opens the way: a mark of its own beside the door's, whatever the setting for other quests says
+local lever = { { x = 800, y = 800, z = 0, lever = true }, { x = -800, y = 800, z = 0 } }
+seen = look(0, 1000, 0, { secondary = lever, showSecondary = false })
+H.ok(seen.act_activate, 'lever: on the compass')
+H.eq(
+  seen.act_activate and seen.act_activate.position.x > seen.marker.position.x,
+  true,
+  'lever: at its bearing'
+)
+H.ok(look(0, 1000, 0, { secondary = lever }).act_activate, 'lever: beside other quests')
+H.ok(not look(0, 1000, 0, { secondary = { lever[2] } }).act_activate, 'another quest is no lever')
+
 H.done('test_hud')
