@@ -135,4 +135,32 @@ for gid, info in pairs(play.data:load('quests_index').groups) do
 end
 H.ok(pages > 1500, 'pages read: ' .. pages)
 
+-- a topic the journal has not heard of: the page says so, the hint that the HUD shows stays short -----------------------
+local NOTE = I18n.get('hint_topic_undiscussed')
+local objectivesFor = deps.objectivesFor
+for _, heard in ipairs({ false, true }) do
+  local hints = {}
+  deps.objectivesFor = function(group)
+    local ctx = play:context(world)
+    ctx.topicDiscussed = function()
+      return heard
+    end
+    local list = play.resolver:resolve(group, ctx)
+    for _, objective in ipairs(list) do
+      hints[#hints + 1] = objective.hint
+    end
+    return list
+  end
+  open({ a1_1_findspymaster = 10 })
+  local lines, text = page(deps.state:group('ms_fargothring').id)
+  H.eq(
+    text:find(NOTE, 1, true) ~= nil,
+    not heard,
+    'new topic: the page has the note, heard = ' .. tostring(heard)
+  )
+  H.ok(#hints > 0 and not table.concat(hints, '\n'):find(NOTE, 1, true), 'new topic: the hint has no note')
+  clean(lines, 'new topic')
+end
+deps.objectivesFor = objectivesFor
+
 H.done('test_questlog')
