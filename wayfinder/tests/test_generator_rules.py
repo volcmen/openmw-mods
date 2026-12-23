@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -30,6 +32,7 @@ import build_world
 import game_facts
 import hints
 import mwscript
+import qmodel
 import qtriggers
 
 Record = dict[str, Any]
@@ -379,6 +382,17 @@ class Chains(unittest.TestCase):
 
 class Names(unittest.TestCase):
     """What a hint calls its targets."""
+
+    def test_link_marks_stay_out(self) -> None:
+        """A title or a choice is no place for a link; "#" would also start a color code in the window."""
+        answer = mwscript.parse_script('Choice "Two @pink robes#." 1 "No." 2')
+        assert_that(mwscript.choices(answer), equal_to([("Two pink robes.", 1), ("No.", 2)]))
+        title = {"index": 0, "quest_name": True, "text": "@Hvaldur# lives!"}
+        quest = {"quest_id": "Hvaldur", "origin": "Morrowind.esm", "stages": [title]}
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "journal.json").write_text(json.dumps([quest]), encoding="utf-8")
+            with mock.patch.multiple(qmodel, RAW=Path(folder), has_ref=lambda: False):
+                assert_that(qmodel.load_journal()["hvaldur"]["name"], equal_to("Hvaldur lives!"))
 
     def test_nameless_beside_a_name(self) -> None:
         """An invisible helper is not listed next to what the player sees; alone it keeps its id."""

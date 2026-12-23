@@ -58,6 +58,7 @@ A bug-fix release. Your settings and saves carry over unchanged.
 
 - The mainland guidance is built anew with the same rules and goes through the same check. More than 1,700 steps and starts that the game would refuse, or that led nowhere, are corrected.
 - More than 40 mainland quests that could never start, because they waited for themselves, are offered again. Among them are the errands of Alvynu Llervas and Chavana Emalur.
+- Russian game: quest titles and choices no longer show the link marks of the translation, as in "@Хвалдур".
 - Not every mainland quest is reviewed by hand yet. If one sends you the wrong way, please [report it](https://github.com/volcmen/openmw-mods/issues/new/choose).
 
 Thanks to [@TedMosly](https://github.com/volcmen/openmw-mods/pull/7) for the reports and most of the work.

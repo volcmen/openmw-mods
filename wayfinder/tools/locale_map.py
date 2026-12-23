@@ -33,6 +33,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+import mwscript
 import yaml
 from console import report
 
@@ -80,7 +81,7 @@ def choices_of(script: str) -> list[tuple[int, str]]:
     out: list[tuple[int, str]] = []
     for m in re.finditer(r"(?im)^\s*choice\b(.*)$", script or ""):
         for t, n in CHOICE_RE.findall(m.group(1)):
-            out.append((int(n), t))
+            out.append((int(n), mwscript.plain(t)))
     return out
 
 

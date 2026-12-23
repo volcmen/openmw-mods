@@ -37,6 +37,7 @@ else:
 
 
 NUM = re.compile(r"^[+-]?\d+(\.\d+)?$")
+LINK = re.compile(r"@([^@#]*)#")
 LINE_RE = re.compile(
     r'^\s*(?:(?P<ref>"[^"]*"|[^\s,"<>=!()]+?)\s*->\s*)?(?P<cmd>[A-Za-z_][\w]*)(?P<rest>.*)$', re.DOTALL
 )
@@ -328,11 +329,18 @@ def journal_calls(script: Script) -> Iterator[tuple[str, int | None, str | None,
             yield q, None, i.lower(), e
 
 
+def plain(text: str) -> str:
+    """Take the marks of a link off a text: the Russian translations write @words# for a topic."""
+    return LINK.sub(r"\1", text)
+
+
 def choices(script: Script) -> list[tuple[str, int]]:
     """Return list of (text, number) for every Choice command in the script."""
     out = []
     for e in script.events:
         if e.cmd == "choice":
             a = e.args
-            out.extend((a[i], int(float(a[i + 1]))) for i in range(0, len(a) - 1, 2) if NUM.match(a[i + 1]))
+            out.extend(
+                (plain(a[i]), int(float(a[i + 1]))) for i in range(0, len(a) - 1, 2) if NUM.match(a[i + 1])
+            )
     return out

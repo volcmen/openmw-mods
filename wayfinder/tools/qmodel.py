@@ -11,6 +11,8 @@ from collections import defaultdict
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, overload
 
+import mwscript
+
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Sequence
 
@@ -403,7 +405,7 @@ def load_journal() -> dict[str, Record]:
             "mainland": mainland,
             "id": q["quest_id"],
             "idl": qid,
-            "name": name,
+            "name": name and mwscript.plain(name),
             "name_en": name,
             "stages": st,
         }
