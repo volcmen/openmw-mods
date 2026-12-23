@@ -11,10 +11,20 @@ All notable changes to Wayfinder. Format: [Keep a Changelog](https://keepachange
 - A step you cannot do yet, and the branch you did not choose, stay in the list without a marker.
 - Markers follow people and item carriers as they move, and start fresh when you load a save.
 - "Speak to the People" asks for the broadside until Ravani Llethan has told you about it.
+- Every quest of Morrowind, Tribunal and Bloodmoon is now checked against the conditions in the game's own dialogue and scripts. More than 500 steps and starts that the game would refuse, or that led nowhere, are corrected in all languages.
+- Steps say when somebody wants to like you better first, when another question has to come before, and which of several quests opens them.
+- A step ends when its target is dead, when you already carry what it asks for, or when another line has taken its place.
+- Refusals, missed days and the deaths of people you protect are no longer listed as things to do.
+- Hircine's Hunt leads through the glacier one gate after the other. A Show of Power says which lever makes the ashstorm. The rituals, the hunts and the smugglers of Solstheim name places instead of invisible triggers.
+- French game: Nibani Maesa's question about the lost prophecies is no longer suggested before the test. Asked first, it left the main quest without a way on.
+- No hint shows a record id any more.
 
 ### Quest starts
 
 - Locked quests say what is missing: the faction, the rank, the stage of another quest, your clan or an earlier choice.
+- 17 quests are now offered that always stayed locked before, eight of them parts of the main quest. A quest that several journal entries share starts with the person who gives it.
+- Quests wait for everything the game asks for: items, deaths, ranks and earlier quests. The last act of the main quest no longer appears on the first day.
+- All chapters of the main quest are listed under Main Quest.
 - Quests ruled out by your Great House or an earlier choice are listed as locked. Turn off *Show excluded quests* to hide them, as in 2.1.1.
 
 ### Settings

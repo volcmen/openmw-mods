@@ -97,6 +97,10 @@ return {
 -- (cut content, stubs, test quests; 12 groups today). The UI may label such a group instead of showing guidance.
 --   e.g. ["mg_telvanni"] = { name = "...", ids = {...}, file = "<pack>", hidden = false, unobtainable = true }
 
+-- Optional group field `start = "<journal id>"`: the id whose start objectives open a quest that several ids share (one is
+-- given first, the others count votes, donors or dead bandits). `opening_quest` in the generator picks it: a start that kills
+-- nobody and needs no progress in the quest itself. `_openings` in overrides/quests.yaml has the last word.
+
 -- quests/<pack>.lua after expansion
 return {
   ["ms_fargothring"] = {            -- journal id
@@ -162,7 +166,10 @@ journal.
   its parent, and the parent keeps its `dead` require. Objective field `count = n` (kill objectives with n > 1, e.g. "kill 2 mudcrabs").
 - Objective field `failure = true`: the branch is a failure / penalty / aftermath path (NPC dead, expelled, declined ...). The generator
   ranks these objectives last. For mainland groups the resolver excludes marked failure branches and their
-  explicit prerequisites, keeping original indices for manual progress.
+  explicit prerequisites, keeping original indices for manual progress. For the base game the generator leaves out those that no
+  player wants as a step (`_to_avoid`: the death of an ally, a refusal, a missed day); the report on a death stays.
+- A step without a place ("Nothing can be located for this step"), a twin that asks for more than the same words before it, and a
+  kill whose report is gone are left out as well (`drop_idle_steps`). Their journal edges stay in the validator's simulation.
 - Optional `if_item` and `unless_item` are mutually exclusive inventory gates keyed by a lowercase record ID.
   They control visibility without generating a fetch objective. Both register the item for inventory refresh.
   With `unless_item`, `delivered_to` also hides the step when the specified nearby recipient holds the item.
@@ -176,12 +183,23 @@ journal.
   - `hintKey`: UI string (`l10n/Wayfinder/*.yaml`) shown instead of `hint`. Names in it follow each edition of the game
     (`tests/test_hint_names.lua`).
   - `stepKey`: stable name used in place of the index in manual progress keys.
+- A kill, talk, delivery or escort is over once its only target is dead. The resolver drops it with its prerequisites while the stage
+  offers anything else. Actors that are placed more than once are never "over".
 - Resolved steps carry `waiting` (a requirement is unmet) and `alternativeOnly` (another branch while the first one waits). Neither
   is routed. Manual marks of single requirements use the key `<step key>:req:<index in requires>`.
 - The generated group flag `mainland` is based on the original journal DIAL owner. A TR edit to a base-game
   quest preserves its original category. Unknown expansions still use journal fallback.
 - `requires` item alternatives: `{ type = "item", id = "a", ids = { "a", "b", "c" }, count = 1 }` means ANY of `ids` satisfies the
   requirement (`id` = first / most common). Absent `ids` = just `id`.
+- `requires` journal alternatives: `{ type = "journal", id, op, value, any = { {id, op, value}, ... } }`: one of `any` is enough
+  (two variants of a line that ask for different quests). `id/op/value` repeat the first of them. `starts.lua` lists such gates as
+  `gatesAny`. `{ type = "dead", id, ids = { ... }, count = 1 }`: the reply to the death of any of `ids`; it never asks for a kill.
+- Objective field `unless = { { type = "item" | "dead", id, count }, ... }`: the line is over once one of them holds ("I still have
+  no X", "Y is alive", or another line of the same topic answers first). The resolver hides the step, unless the stage would be left
+  without any.
+- Objective field `disposition = n` (50 or more): the least disposition any variant of the reply asks for. The hint says so.
+- Objective field `gossip = { id, value }`: until that quest reaches `value`, everybody answers the topic with the same other news
+  (Bloodmoon's "latest rumors"). The hint names the question that comes first.
 - Stage field `no_text = true`: the index is set by a script/INFO but the journal has no entry for it (no journal text). Such stages exist in
   the data so they get objectives; at run time the engine may or may not keep the index, and `pickStage` (exact stage, else the highest
   defined stage <= the current index) still resolves a current index that has no entry at all. The generator ranks candidates leading

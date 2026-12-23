@@ -54,6 +54,33 @@ See the [contribution guide](../../CONTRIBUTING.md) for prerequisites and langua
 CI runs on pushes to main and pull requests. PRs limited to top-level Markdown and issue
 forms take a fast path through the same required job.
 
+### What checks the guidance
+
+The generator, its validator and the resolver share one reading of the ESM files. A condition that this reading loses is missing
+from all of them, so they agree with each other and are wrong together. Three suites look from outside:
+
+- `tests/test_playthrough.lua` plays every quest the way its steps say, in every native edition. The referee is
+  `tests/fixtures/game_facts*.txt`: conditions, effects and competing lines of each dialogue INFO and script that writes the
+  journal, taken before any objective is built. A step the game refuses, a start that can never open, a dead end and a kill of
+  somebody already dead are findings. Repair the finding, or list it in the test with the reason; an entry that no longer matches
+  fails too.
+- `tests/test_shown_hints.lua` reads every hint and start text for record ids and placeholders.
+- `tests/test_generator_rules.py` and `tests/test_step_rules.lua` hold one small case for each rule of the generator and the
+  resolver that once lost a condition.
+
+`uv run tools/game_facts.py` writes the facts from `build/raw_<locale>`. Run it after a change to `tools/mwscript.py` or
+`tools/qtriggers.py` and read the diff: every changed line is a condition of the game that is now read differently.
+
+### Where a correction belongs
+
+1. The game has the condition and the data does not: `tools/`. One rule repairs every quest and edition, and the playthrough shows
+   the others that had the same defect.
+2. The game files do not say it, or the generated text misleads: `overrides/`, with `why:` naming the INFO, script or source.
+3. A counter, a wait or a state only the running game knows: `data/objective_fixes.lua`, `data/start_fixes.lua` or `logic/`. A key in
+   `objective_fixes.lua` is a hash of the generated rule and is lost when that rule changes.
+
+Rebuild all editions after a change to `tools/` or `overrides/` and commit the data with it. Two runs must give the same files.
+
 ## In-engine smoke runs
 
 `testcfg/run.sh` starts OpenMW with a separate config and user-data dir (it never touches your own config or saves).
