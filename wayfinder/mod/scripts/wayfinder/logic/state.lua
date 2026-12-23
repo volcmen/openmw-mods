@@ -13,7 +13,7 @@
 local Text = require('scripts.wayfinder.logic.text')
 local U = require('scripts.wayfinder.logic.utf8x')
 
-local compare = require('scripts.wayfinder.logic.journalgate')
+local compare = require('scripts.wayfinder.logic.journalgate').compare
 local State = {}
 State.__index = State
 
@@ -571,9 +571,12 @@ function State:unstartedGroups()
       if not name or name == '' then
         name = Text.humanize(gid)
       end
-      local ids = {}
+      -- the journal id that opens the quest comes first: the resolver takes its start step
+      local ids = { info and info.start }
       for _, id in ipairs(info and info.ids or { gid }) do
-        ids[#ids + 1] = id
+        if id ~= ids[1] then
+          ids[#ids + 1] = id
+        end
       end
       local g = {
         id = gid,

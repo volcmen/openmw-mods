@@ -5,6 +5,93 @@ local M = {}
 M.hints = {}
 do
   local T = M.hints
+  T['Take the glowing key from the chest in the outer ring of the maze.'] =
+    "Prendi la Glowing Key dalla cassa nell'anello esterno del labirinto."
+  T['Open the mystical gate in the middle of the outer ring with the glowing key and go on to the inner ring.'] =
+    "Apri con la Glowing Key il portale mistico al centro dell'anello esterno e prosegui nell'anello interno."
+  T['Look into the chest in the inner ring: Heart-Fang then shows his true face.'] =
+    "Guarda nella cassa dell'anello interno: a quel punto Heart-Fang mostra il suo vero volto."
+  T["Take the second glowing key from Heart-Fang's body."] =
+    'Prendi la seconda Glowing Key dal corpo di Heart-Fang.'
+  T['Open the mystical gate of the inner ring with the second key: Karstaag waits in the hall behind it.'] =
+    "Apri con la seconda chiave il portale mistico dell'anello interno: nella sala oltre il portale ti aspetta Karstaag."
+  T["Walk to the far end of the Huntsman's Hall: Hircine appears there."] =
+    "Raggiungi il fondo della Huntsman's Hall: lì appare Hircine."
+  T['Answer Hircine: Strength, Speed or Guile. You will fight the aspect you name.'] =
+    "Rispondi a Hircine: Strength, Speed o Guile. Affronterai l'aspetto che scegli."
+  T["Take the key from the aspect's body and leave through the mystical gate."] =
+    "Prendi la chiave dal corpo dell'aspetto ed esci dal portale mistico."
+  T['As a werewolf, sleep: Hircine calls you in a dream.'] =
+    'Da lupo mannaro, dormi: Hircine ti chiamerà in sogno.'
+  T["Ask Hanarai Assutlanipal in her house in Ald'ruhn about the ash statue; she attacks, kill her."] =
+    "Chiedi ad Hanarai Assutlanipal, nella sua casa ad Ald'ruhn, della statua di cenere; ti attacca, uccidila."
+  T['Ask the wise woman Manirai for the Seizing of the Erabenimsun, the sign of your title.'] =
+    'Chiedi alla saggia Manirai il Seizing of the Erabenimsun, il segno del tuo titolo.'
+  T['Ask the wise woman Sonummu Zabamat in the Zainab camp about trade goods wanted.'] =
+    'Chiedi alla saggia Sonummu Zabamat, nel campo Zainab, quali merci desiderano.'
+  T['Find the tree roots at the bottom of the Raven Rock mine, in the abandoned shaft to the north.'] =
+    'Trova le radici degli alberi in fondo alla miniera di Raven Rock, nel pozzo abbandonato a nord.'
+  T['Follow Rolf Long-Tooth and stay close until he speaks to you. The hunt must end before 6 in the morning.'] =
+    'Segui Rolf Long-Tooth restandogli vicino finché non ti parla. La caccia deve finire prima delle 6 del mattino.'
+  T['Follow the screams to the left: find Grerid Axe-Wife.'] =
+    'Segui le urla sulla sinistra: trova Grerid Axe-Wife.'
+  T['Follow the screams to the right: find Sattir the Bold.'] =
+    'Segui le urla sulla destra: trova Sattir the Bold.'
+  T['Give Baladas Demnevanni Chronicles of Nchuleft, one of the three Dwemer books he wants.'] =
+    'Dai a Baladas Demnevanni Chronicles of Nchuleft, uno dei tre libri dwemer che cerca.'
+  T["Give Baladas Demnevanni Nchunak's Fire and Faith, one of the three Dwemer books he wants."] =
+    "Dai a Baladas Demnevanni Nchunak's Fire and Faith, uno dei tre libri dwemer che cerca."
+  T['Go deeper into the Halls of Penumbra until you find something glowing behind a wall of ice.'] =
+    'Addentrati nelle Halls of Penumbra finché non trovi qualcosa che brilla dietro un muro di ghiaccio.'
+  T['Go northeast to the Cave of Hidden Music and walk into the Chamber of Song.'] =
+    'Vai a nordest, alla Cave of Hidden Music, ed entra nella Chamber of Song.'
+  T['Go west to the Halls of Penumbra and step inside.'] = 'Vai a ovest fino alle Halls of Penumbra ed entra.'
+  T['Help defend the Plaza Brindisi Dorom: kill 4 Hulking Fabricants and 4 Verminous Fabricants.'] =
+    'Aiuta a difendere la Plaza Brindisi Dorom: uccidi 4 Hulking Fabricant e 4 Verminous Fabricant.'
+  T['Keep following Rolf Long-Tooth and kill the werewolves that attack you.'] =
+    'Continua a seguire Rolf Long-Tooth e uccidi i lupi mannari che vi attaccano.'
+  T['Keep following Rolf Long-Tooth until he speaks to you again.'] =
+    'Continua a seguire Rolf Long-Tooth finché non ti parla di nuovo.'
+  T['Kill all five smugglers in the Gandrung Caverns.'] =
+    'Uccidi tutti e cinque i contrabbandieri nelle Gandrung Caverns.'
+  T['Kill the Spirit Bear.'] = 'Uccidi lo Spirit Bear.'
+  T['Look for the wreck of the supply ship on the coast northwest of Raven Rock.'] =
+    'Cerca il relitto della nave dei rifornimenti sulla costa a nordovest di Raven Rock.'
+  T['Or ask Percius Mercius about the debt money: then you can pay Eydis Fire-Eye yourself.'] =
+    'Oppure chiedi a Percius Mercius dei soldi del debito: poi potrai pagare tu stesso Eydis Fire-Eye.'
+  T["Or give Han-Ammu Sanit-Kil's Heart of Fire: all three gifts together persuade him too."] =
+    "Oppure dai ad Han-Ammu Sanit-Kil's Heart of Fire: anche i tre doni insieme lo convincono."
+  T['Or give Han-Ammu the Axe of Airan-Ammu: all three gifts together persuade him too.'] =
+    'Oppure dai ad Han-Ammu la War Axe of Airan Ammu: anche i tre doni insieme lo convincono.'
+  T['Or give Han-Ammu the Robe of Erur-Dan the Wise: all three gifts together persuade him too.'] =
+    'Oppure dai ad Han-Ammu la Robe of Erur-Dan the Wise: anche i tre doni insieme lo convincono.'
+  T['Or kill all five smugglers in the Gandrung Caverns.'] =
+    'Oppure uccidi tutti e cinque i contrabbandieri nelle Gandrung Caverns.'
+  T['Or kill the three Ashlanders who hold Beden Giladren, then talk to him.'] =
+    'Oppure uccidi i tre Ashlander che trattengono Beden Giladren, poi parla con lui.'
+  T['Report to Almalexia that Salas Valor is dead.'] = 'Riferisci ad Almalexia che Salas Valor è morto.'
+  T['Report to Tienius Delitian about the conspirators.'] = 'Fai rapporto a Tienius Delitian sui cospiratori.'
+  T['Report to Turedus Talanian which goods the Zainab want.'] =
+    'Riferisci a Turedus Talanian quali merci vogliono gli Zainab.'
+  T['Return to Athyn Sarethi and ask about "Redoran Hortator"; he owes you for his son.'] =
+    'Torna da Athyn Sarethi e chiedi di "Redoran Hortator": ti è debitore per suo figlio.'
+  T['Return to Fort Frostmoth and report to Captain Carius.'] =
+    'Torna a Fort Frostmoth e fai rapporto al capitano Carius.'
+  T['Return to Rolf Long-Tooth and tell him that Grerid Axe-Wife is dead.'] =
+    'Torna da Rolf Long-Tooth e digli che Grerid Axe-Wife è morta.'
+  T['Return to Rolf Long-Tooth and tell him that Sattir the Bold is dead.'] =
+    'Torna da Rolf Long-Tooth e digli che Sattir the Bold è morto.'
+  T['Return to the Vacant Manor in Mournhold and look for Dovor Oren.'] =
+    'Torna al Vacant Manor di Mournhold e cerca Dovor Oren.'
+  T['Stay away from the Vacant Manor in Mournhold for two days.'] =
+    'Resta lontano dal Vacant Manor di Mournhold per due giorni.'
+  T['Strike any of the hollow stalagmites.'] = 'Colpisci una qualsiasi delle stalagmiti cave.'
+  T['Talk to Olvyne Dobar or Felvan Ienith in the jail of the Royal Palace.'] =
+    'Parla con Olvyne Dobar o Felvan Ienith nella prigione del Royal Palace.'
+  T['Tell Athyn Sarethi your story; before he names you Hortator he wants his son Varvur freed from Venim Manor.'] =
+    'Racconta la tua storia ad Athyn Sarethi: prima di nominarti Hortator vuole che suo figlio Varvur sia liberato dalla Venim Manor.'
+  T['Throw the Flaming Eye of the Lightkeeper at the ice wall in the Halls of Penumbra.'] =
+    'Lancia il Flaming Eye of the Lightkeeper contro il muro di ghiaccio nelle Halls of Penumbra.'
   T['Accept the job from Dhaunayne Aundae in Ashmelech.'] =
     'Accetta il lavoro di Dhaunayne Aundae ad Ashmelech.'
   T['Accept the job from Volrina Quarra in Druscashti.'] = 'Accetta il lavoro di Volrina Quarra a Druscashti.'
@@ -1268,8 +1355,6 @@ do
     "Consegna 200 d'oro a Iulus Truptor per la ricompensa raddoppiata."
   T['Heal the bear with a restore-health spell or potion, or stay with it until it has recovered.'] =
     "Cura l'orso con un incantesimo o una pozione di ripristino salute, oppure resta con lui finché non si è ripreso."
-  T['Help defend the Plaza Brindisi Dorom: kill the attacking fabricants (4 hulkins and 4 vermai).'] =
-    'Aiuta a difendere la Plaza Brindisi Dorom: uccidi le creature fabbricate che attaccano (4 hulkin e 4 vermai).'
   T['Hunt Thelsa Dral in Asha-Ahhe Egg Mine (ask in Khuul for directions; the lake in the mine).'] =
     'Dai la caccia a Thelsa Dral nella Asha-Ahhe Egg Mine (chiedi indicazioni a Khuul; il lago nella miniera).'
   T['Hunt down the assailants who attacked Falco and kill them.'] =
@@ -1724,8 +1809,8 @@ do
     'Porta Ragash fuori da Arvs-Drelen attraverso la porta della torre a Gnisis.'
   T['Leave a 100 gold donation at the Palace shrine in Vivec.'] =
     "Lascia un'offerta di 100 d'oro al santuario del Palazzo a Vivec."
-  T['Leave the Karstangz-Bcharn and go back to Mournhold.'] =
-    'Lascia il Karstangz-Bcharn e torna a Mournhold.'
+  T['Pull only the eastern one of the three levers by the machine and leave the other two down: that makes ashstorms.'] =
+    'Alza solo la leva più a est delle tre accanto alla macchina e lascia abbassate le altre due: così si scatenano le tempeste di cenere.'
   T['Let Sanvyn Llethri fight you and beat you; do not kill him.'] =
     'Lascia che Sanvyn Llethri ti combatta e ti batta; non ucciderlo.'
   T['Look into the rats: find the Khajiit Shunari Eye-Fly in the Temple Gardens of Old Mournhold.'] =

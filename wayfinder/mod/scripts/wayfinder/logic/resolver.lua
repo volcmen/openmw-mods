@@ -38,7 +38,7 @@ local function pickStage(q, stage)
 end
 Resolver.pickStage = pickStage
 
-local compare = require('scripts.wayfinder.logic.journalgate')
+local Gate = require('scripts.wayfinder.logic.journalgate')
 
 function Resolver:displayName(id)
   return (self.data and self.data:name(id)) or Text.humanize(id)
@@ -358,6 +358,20 @@ function Resolver.excluded(obj, objs, dead)
   return obj.inactive or (parent and parent.inactive) or (report and (not dead or (dead(report) or 0) < 1))
 end
 
+--- Whether the line is over: it is heard only with no such item in the pack, or with that actor alive.
+local function isSilenced(ctx, obj, items, seenItem)
+  local silenced = false
+  for _, r in ipairs(obj.unless or {}) do
+    local read = r.type == 'item' and ctx.count or r.type == 'dead' and ctx.dead
+    if r.type == 'item' and not seenItem[r.id] then
+      seenItem[r.id] = true
+      items[#items + 1] = r.id
+    end
+    silenced = silenced or (read and (read(r.id) or 0) >= r.count) or false
+  end
+  return silenced
+end
+
 local function checkConditions(group, ctx, step, obj, items, seenItem)
   local id, stage, objs = step.id, step.stage, step.objs
   local relam, relamDoor, locked = step.relam, step.relamDoor, step.locked
@@ -393,10 +407,12 @@ local function checkConditions(group, ctx, step, obj, items, seenItem)
       blocked = true
     end
   end
+  local silenced = isSilenced(ctx, obj, items, seenItem)
+  blocked = blocked or (silenced and not step.lastResort)
   if group.mainland and obj.prereq_of and objs[obj.prereq_of] and objs[obj.prereq_of].failure then
     blocked = true
   end
-  return blocked, keepTarget
+  return blocked, keepTarget, silenced
 end
 
 local function checkItems(ctx, req, items, seenItem, done, missing)
@@ -451,6 +467,15 @@ local function checkRequirements(ctx, id, reqs, items, seenItem, legacyDone, key
     end
     if req.type == 'item' then
       checkItems(ctx, req, items, seenItem, done, missing)
+    elseif req.type == 'dead' and req.ids then
+      -- a reply to the death of any of them: never a reason to kill somebody
+      local any = not ctx.dead
+      for _, victim in ipairs(req.ids) do
+        any = any or (ctx.dead(victim) or 0) > 0
+      end
+      if not any then
+        blocked, journalOther = true, true
+      end
     elseif req.type == 'dead' then
       local need = req.count or 1
       local have = req.confirmed and need or (ctx.dead and ctx.dead(req.id) or 0)
@@ -461,7 +486,7 @@ local function checkRequirements(ctx, id, reqs, items, seenItem, legacyDone, key
       checkGold(ctx, req, items, seenItem, done, missing)
     elseif req.type == 'journal' and ctx.stageOf then
       local cur = ctx.stageOf(req.id)
-      if not compare(req.op or '>=', cur or 0, req.value or 0) then
+      if not Gate.holds(req, ctx.stageOf) then
         blocked = true
         local op, val = req.op or '>=', req.value or 0
         local needsProgress = op == '>=' or op == '>' or ((op == '==' or op == '=') and (cur or 0) < val)
@@ -721,7 +746,10 @@ local function addProgress(self, ctx, objs, obj, entry, tr)
         -- progress comes from the structured requirement, never from parsing the (localised) hint text
         if need > 1 then
           local nm = self:displayName(obj.targets[1])
-          if req.type == 'dead' then
+          if obj.src == 'override' and (entry.hint or '') ~= '' then
+            -- a reviewed text says where to go: keep it and only add the count
+            entry.hint = string.format('%s (%d/%d).', (entry.hint:gsub('%.$', '')), have, need)
+          elseif req.type == 'dead' then
             entry.hint = tr('hint_kill_progress', { name = nm, have = have, need = need })
           else
             entry.hint = tr('hint_get_progress', { item = nm, have = have, need = need })
@@ -868,14 +896,18 @@ local function appendLocked(self, group, list, shownHints, lockedSteps, tr)
   for _, l in ipairs(lockedSteps) do
     if not shownHints[l.hint] and not seenLocked[l.hint] then
       seenLocked[l.hint] = true
-      local gid = self.data and self.data:groupOf(l.req.id)
-      local info = gid and self.data:groupInfo(gid)
-      local title = info and info.name
-      -- the blocking quest is part of this group: its own steps are already in the list, the note would repeat them
-      if gid and gid == group.id then
-        title = nil
+      local titles, listed = {}, {}
+      for _, r in ipairs(l.req.any or { l.req }) do
+        local gid = self.data and self.data:groupOf(r.id)
+        local info = gid and self.data:groupInfo(gid)
+        local title = info and info.name
+        -- the blocking quest is part of this group: its own steps are in the list, the note would repeat them
+        if title and title ~= '' and gid ~= group.id and not listed[title] then
+          listed[title] = true
+          titles[#titles + 1] = title
+        end
       end
-      if title and title ~= '' then
+      if #titles > 0 then
         local step = l.hint:gsub('%.$', '')
         list[#list + 1] = {
           quest = l.quest,
@@ -884,7 +916,7 @@ local function appendLocked(self, group, list, shownHints, lockedSteps, tr)
           rank = 1000 + l.idx,
           idx = l.idx,
           action = 'note',
-          hint = tr('hint_locked_after', { quest = title, step = step }),
+          hint = tr('hint_locked_after', { quest = table.concat(titles, ' / '), step = step }),
           confidence = 0,
           requires = {},
           any = false,
@@ -947,6 +979,10 @@ local function resolveEntry(self, ctx, group, objs, obj, entry, keepTarget, miss
       .. tr('hint_disposition', { need = obj.disposition })
       .. '.'
   end
+  -- everybody asked tells the same other news until that quest moves on
+  if obj.gossip and ctx.stageOf and (ctx.stageOf(obj.gossip.id) or 0) < obj.gossip.value then
+    entry.hint = ((entry.hint or ''):gsub('%.$', '')) .. ' ' .. tr('hint_gossip') .. '.'
+  end
   if keepTarget then
     entry.deadId = keepTarget
   end
@@ -997,6 +1033,49 @@ local function resolveEntry(self, ctx, group, objs, obj, entry, keepTarget, miss
   end
   addProgress(self, ctx, objs, obj, entry, tr)
   appendObjectives(self, ctx, objs, obj, entry, missing, stageList, tr)
+end
+
+-- "Kill X" with X dead has nothing left to do. The game moves the journal only when the death is reported, or
+-- after a script of its own, so the step would stay first and keep pointing at the body. Only for actors that
+-- exist once: of a kind that is placed several times, one body proves nothing.
+local NEEDS_LIFE = { talk = true, bring = true, escort = true }
+local function isOver(self, ctx, obj)
+  local kill = obj.action == 'kill' and (obj.count or 1) <= 1
+  if not (kill or NEEDS_LIFE[obj.action]) or not ctx.dead or #(obj.targets or {}) == 0 then
+    return false
+  end
+  for _, id in ipairs(obj.targets) do
+    local locs = self.data and self.data:locations(id)
+    if not locs or #locs ~= 1 or (ctx.dead(id) or 0) < 1 then
+      return false
+    end
+  end
+  return true
+end
+
+-- Drop finished kills and talks with the dead while the stage still offers something else, and what was wanted for
+-- them. Alone they stay: an empty quest says less.
+local function dropFinished(list)
+  local other = false
+  for _, e in ipairs(list) do
+    if not e.over and not e.derived and not e.prereqOf then
+      other = true
+      break
+    end
+  end
+  if not other then
+    return list
+  end
+  local gone, out = {}, {}
+  for _, e in ipairs(list) do
+    gone[e.key] = e.over
+  end
+  for _, e in ipairs(list) do
+    if not e.over and not gone[e.parentKey] then
+      out[#out + 1] = e
+    end
+  end
+  return out
 end
 
 -- The same step often comes from several game sources (two dialogue lines, a line and a script) and reached the
@@ -1100,6 +1179,24 @@ local function checkDeposit(deposit, obj, missing, preBlocked)
   return preBlocked
 end
 
+-- deaths that change which steps are shown, without being a kill the step asks for
+local function watchedDeaths(obj, observe)
+  local ids = { obj.reportDeath }
+  for _, r in ipairs(obj.unless or {}) do
+    ids[#ids + 1] = r.type == 'dead' and r.id or nil
+  end
+  for _, r in ipairs(obj.requires or {}) do
+    for _, id in ipairs(r.type == 'dead' and r.ids or {}) do
+      ids[#ids + 1] = id
+    end
+  end
+  for _, id in ipairs(ids) do
+    observe = observe or {}
+    observe[id] = true
+  end
+  return observe
+end
+
 local function showLock(blocked, preBlocked, lockReq, journalOther, group, obj)
   return blocked
     and not preBlocked
@@ -1136,20 +1233,10 @@ local function makeEntry(id, stage, usedStage, i, obj, reqs, key, done, tr)
   return entry
 end
 
---- Resolve objectives of a group.
--- ctx = { space=, from={space,x,y,z}, stageOf=function(id)->stage,started,finished, count=function(itemId)->n,
---         dead=function(recordId)->kills, gold=function()->n, manual=function(objectiveKey)->bool,
---         live=function(recordId)->array of {space?,x,y,z} | nil }
--- Prerequisites (unmet item / dead / gold requires) become `derived` entries listed BEFORE their objective, which is
--- flagged `waiting` (gold never waits: it has no marker, only a note). Explicit prerequisite objectives (`prereq_of`)
--- are moved before their parent, hidden once their requirement is met, and not duplicated by derived entries.
--- @return array of objectives, set of relevant item ids (array)
-function Resolver:resolve(group, ctx)
-  local list, items, seenItem = {}, {}, {}
+--- `lastResort`: also list the steps that some possession or death silences (`unless`).
+local function resolveGroup(self, group, ctx, lastResort)
+  local list, items, seenItem, silenced = {}, {}, {}, false
   local tr = ctx.tr or I18n.get
-  if not group then
-    return list, items
-  end
   local startFound, observe = false, nil
   -- Steps hidden only because another quest must progress first: listed at the end as "After <quest>: <step>"
   -- so the player knows why the step is not available (see lockedNote below).
@@ -1173,14 +1260,19 @@ function Resolver:resolve(group, ctx)
       local relam = id == 'tr_m3_tt_ruinouskeep' and stage == 50
       local locked = relam and ctx.isLocked and ctx.isLocked(relamDoor)
       local stageList = {}
-      local step =
-        { id = id, stage = stage, objs = objs, relam = relam, relamDoor = relamDoor, locked = locked }
+      local step = {
+        id = id,
+        stage = stage,
+        objs = objs,
+        relam = relam,
+        relamDoor = relamDoor,
+        locked = locked,
+        lastResort = lastResort,
+      }
       for i, obj in ipairs(objs) do
-        local preBlocked, keepTarget = checkConditions(group, ctx, step, obj, items, seenItem)
-        if obj.reportDeath then
-          observe = observe or {}
-          observe[obj.reportDeath] = true
-        end
+        local preBlocked, keepTarget, silencedHere = checkConditions(group, ctx, step, obj, items, seenItem)
+        silenced = silenced or silencedHere
+        observe = watchedDeaths(obj, observe)
         local reqs = obj.requires or {}
         local key = id .. ':' .. tostring(usedStage) .. ':' .. (obj.stepKey or i)
         local done = ctx.manual and ctx.manual(key) or false
@@ -1210,10 +1302,12 @@ function Resolver:resolve(group, ctx)
             shownHints[obj.hint] = true
           end
           local entry = makeEntry(id, stage, usedStage, i, obj, reqs, key, done, tr)
+          entry.lastResort = silencedHere or nil
+          entry.over = not obj.prereq_of and isOver(self, ctx, obj) or nil
           resolveEntry(self, ctx, group, objs, obj, entry, keepTarget, missing, stageList, tr)
         end
       end
-      appendStage(list, stageList)
+      appendStage(list, dropFinished(stageList))
     end
   end
   appendLocked(self, group, list, shownHints, lockedSteps, tr)
@@ -1221,6 +1315,29 @@ function Resolver:resolve(group, ctx)
   list.observe = observe
   list.manualUndos = manualUndos -- UI only, never routed or counted as objectives
   markAlternatives(list)
+  return list, items, silenced
+end
+
+--- Resolve objectives of a group.
+-- ctx = { space=, from={space,x,y,z}, stageOf=function(id)->stage,started,finished, count=function(itemId)->n,
+--         dead=function(recordId)->kills, gold=function()->n, manual=function(objectiveKey)->bool,
+--         live=function(recordId)->array of {space?,x,y,z} | nil }
+-- Prerequisites (unmet item / dead / gold requires) become `derived` entries listed BEFORE their objective, which is
+-- flagged `waiting` (gold never waits: it has no marker, only a note). Explicit prerequisite objectives (`prereq_of`)
+-- are moved before their parent, hidden once their requirement is met, and not duplicated by derived entries.
+-- @return array of objectives, set of relevant item ids (array)
+function Resolver:resolve(group, ctx)
+  if not group then
+    return {}, {}
+  end
+  local list, items, silenced = resolveGroup(self, group, ctx, false)
+  for _, o in ipairs(list) do
+    silenced = silenced and o.locked
+  end
+  if silenced then
+    -- nothing else is left: the people of the quest are still the ones to ask
+    list, items = resolveGroup(self, group, ctx, true)
+  end
   return list, items
 end
 

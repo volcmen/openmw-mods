@@ -11,6 +11,17 @@ H.eq(C.classify('mt_db_contact'), 'mages', 'id override')
 H.eq(C.classify('mt_writbaladas', 'Morag Tong: Writ for Baladas'), 'moragtong', 'morag tong')
 H.eq(C.classify('ms_hannat', 'Hannat Zainsubani'), 'misc', 'misc')
 H.eq(C.classify(nil, nil), 'misc', 'nil safe')
+-- quests that several journal ids share are grouped under their title: the ids say what they are
+for _, id in ipairs({ 'a2_3_corpruscure', 'a2_1_meetsulmatuul', 'a2_4_milogone', 'c0_act_c', 'a1_dreams' }) do
+  local found, index = pcall(require, H.dataPrefix .. 'quests_index')
+  for gid, g in pairs(found and index.groups or {}) do
+    for _, own in ipairs(g.ids) do
+      if own == id then
+        H.eq(C.forGroup({ id = gid, ids = g.ids }), 'main', 'main quest chapter: ' .. id)
+      end
+    end
+  end
+end
 -- language independence: classification uses ids only, and equals the golden English-build result for every group
 local golden = dofile('tests/fixtures/categories_golden.lua')
 local ok, idx = pcall(require, H.dataPrefix .. 'quests_index')

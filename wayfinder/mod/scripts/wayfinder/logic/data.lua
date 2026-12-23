@@ -103,23 +103,13 @@ end
 function Data:places()
   return self:load('places')
 end
---- Locale code of a data prefix ('scripts.wayfinder.data.de.' -> 'de'); 'en' when it names none.
-local function localeOf(prefix)
-  return type(prefix) == 'string' and prefix:match('%.(%a%a)%.$') or 'en'
-end
-
---- The hint of a start entry after a fix (data/start_fixes.lua): `hintIf` replaces an exact generated text;
---- `hintScript` + `hintText` ({ [locale] = text }) replace the generated "unknown trigger" hint of that script in
---- any language, because the script id stays in the text.
-local function betterHint(hint, fx, locale)
+--- The hint of a start entry after a fix (data/start_fixes.lua): `hintIf` replaces an exact generated text.
+local function betterHint(hint, fx)
   if type(hint) ~= 'string' then
     return hint
   end
   if fx.hintIf and fx.hintIf[hint] then
     return fx.hintIf[hint]
-  end
-  if fx.hintScript and type(fx.hintText) == 'table' and hint:find(fx.hintScript, 1, true) then
-    return fx.hintText[locale] or fx.hintText.en or hint
   end
   return hint
 end
@@ -160,7 +150,7 @@ function Data:starts()
         e.excludeIfFaction = fx.excludeIfFaction
         e.unlessFaction = fx.unlessFaction
       end
-      e.hint = betterHint(e.hint, fx, localeOf(self.prefix))
+      e.hint = betterHint(e.hint, fx)
       if fx.requireGlobals then
         local r = {}
         for _, v in ipairs(e.requireGlobals or {}) do

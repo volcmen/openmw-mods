@@ -75,7 +75,6 @@ return {
     ['Go to azura spirit.'] = 'Raggiungi lo spirito di Azura.',
     ['Go to fab_cent_fight_watcher.'] = 'Raggiungi il punto da cui assistere alla scena a Bamz-Amschend.',
     ['Go to ex_co_shipwreck.'] = 'Raggiungi il relitto della nave di rifornimento.',
-    ['Go to active_bm_karstaag.'] = 'Raggiungi il Castello Karstaag.',
     ['Go to active_bm_smugglers.'] = G .. ' (covo dei contrabbandieri).',
     ['Go to active_frostattack_unique.'] = G .. '.',
     ['Go to the Cave of Hidden Music.'] = 'Raggiungi la Caverna della Musica Nascosta.',

@@ -53,7 +53,9 @@ def comma_head(name: str) -> str:
 
 def _start_requirements(e: Record, o: Record) -> None:
     for rq in o["requires"]:
-        if rq["type"] == "journal":
+        if rq["type"] == "journal" and rq.get("any"):
+            e["gatesAny"] = [{k: g[k] for k in ("id", "op", "value")} for g in rq["any"]]
+        elif rq["type"] == "journal":
             g = {"id": rq["id"], "value": rq["value"]}
             if rq.get("op", ">=") != ">=":
                 g["op"] = rq["op"]
@@ -310,9 +312,11 @@ class PlaceBuilder:
                             "hint",
                             "any",
                             "gates",
+                            "gatesAny",
                             "notes",
                             "cat",
                         )
+                        if f in e
                     )
                     w.write(f"T[{lua_str(k)}]={{{body}}}\n")
                 w.write("end)(S)\n")

@@ -5,11 +5,20 @@
 #       why: "required, one line: what the generator got wrong and what the source of the fix is"
 #       suppress: [ {field: value, ...} ]   # drop generated objectives whose fields all equal these
 #       replace:  [ objective, ... ]        # discard everything generated for this stage, use these
+#       prepend:  [ objective, ... ]        # add before the (filtered) generated objectives
 #       append:   [ objective, ... ]        # add after the (filtered) generated objectives
 #
 # objective = same fields as the data contract (next, action, targets, space, pos, topic, choice, any,
 # requires, hint, confidence).  Missing fields default to: next=false, space=false, topic=false,
 # choice=false, any=false, requires=[], confidence=3.  Overridden objectives carry src="override".
+
+#
+# _openings: journal ids that open a quest which several ids share, where the generator's own pick
+# (tools/build_quests.py, opening_quest) is not the one the game sends the player to first.
+_openings:
+  # All five councillors answer after the third trial. Dram Bero speaks up only once Crassius, Velanda or
+  # Nevena is dead (INFO 531111061937410765 and its two twins); Crassius is the one who receives anybody.
+  - b6_curiohort
 
 c3_destroydagoth:
   5:
@@ -107,24 +116,46 @@ c0_act_c:
     why: >-
       Stage 15 is the "Sunder found" entry; the remaining piece is Keening in Odrosal (script-set stages 20+ are for
       the false Sunder). Data-only.
+      With both tools the way leads to Dagoth Ur. His own journal (c3_destroydagoth 5) starts only if you let him talk.
     replace:
       - { next: false, action: get, targets: [keening], confidence: 2, hint: "Take Keening from Dagoth Odros in Citadel Odrosal." }
+      - { next: false, action: kill, targets: [dagoth_ur_1], confidence: 2, hint: "Defeat Dagoth Ur in the Facility Cavern." }
+      - { next: false, action: kill, targets: [dagoth_ur_2], confidence: 2, hint: "Defeat Dagoth Ur's second form in Akulakhan's Chamber." }
+      - { next: false, action: goto, targets: [heart_akulakhan], confidence: 2, hint: "Strike the Heart of Lorkhan with Sunder, then with Keening." }
 
   start:
     why: >-
       Generated start was "equip keening". The quest opens with the first Ash Vampire kill, Sunder or Keening;
       UESP "Morrowind:The Citadels of the Sixth House": Vemynal (Sunder) and Odrosal (Keening) are the required citadels.
+      Without a condition the last act of the main quest was offered as a quest to begin on the first day. Vivec sends you
+      into the citadels once you have Wraithguard (b8_meetvivec 50); taking a tool earlier still starts the journal.
     replace:
-      - { next: 15, action: get, targets: [sunder], confidence: 2, hint: "Take Sunder from Dagoth Vemyn in Gate Citadel Vemynal." }
-      - { next: 10, action: get, targets: [keening], confidence: 2, hint: "Take Keening from Dagoth Odros in Gate Citadel Odrosal." }
+      - { next: 15, action: get, targets: [sunder], requires: [ { type: journal, id: b8_meetvivec, op: ">=", value: 50 } ], confidence: 2, hint: "Take Sunder from Dagoth Vemyn in Gate Citadel Vemynal." }
+      - { next: 10, action: get, targets: [keening], requires: [ { type: journal, id: b8_meetvivec, op: ">=", value: 50 } ], confidence: 2, hint: "Take Keening from Dagoth Odros in Gate Citadel Odrosal." }
+
+a2_1_meetsulmatuul:
+  45: &ask_for_the_test
+    why: >-
+      Only "pass the test" ends the visit (60); "lost prophecies" (56) is an optional question. In the French edition
+      INFO 309174525291904929 also needs the index below 56, so that question first leaves the main quest without a way on.
+    suppress: [ { next: 56 } ]
+  51: *ask_for_the_test
+  52: *ask_for_the_test
+  53: *ask_for_the_test
+  54: *ask_for_the_test
+  55: *ask_for_the_test
 
 tr_showpower:
+  80:
+    why: "The machine has no power before the coherer is in the junction box (tr_weathlev1), so 95 is not a step yet."
+    suppress: [ { next: 95 } ]
   90:
     why: >-
-      Generated rank-1 was a conf-0 fallback to the weather machine. Script tr_weathmachine sets 95 when the player
-      leaves; levers act_dwe_lever_a/b/c are in the Skybreak Gallery. Data-only.
+      Script tr_weathmachine sets 95 only for an ashstorm: act_dwe_lever_a up, act_dwe_lever_b and act_dwe_lever_c down
+      (all three start down). In the Skybreak Gallery the levers stand in a row, a in the east. The hint used to send the
+      player out of the ruin with the weather unchanged.
     replace:
-      - { next: 95, action: goto, targets: [act_dwe_weather00], confidence: 2, hint: "Leave the Karstangz-Bcharn and go back to Mournhold." }
+      - { next: 95, action: activate, targets: [act_dwe_lever_a], confidence: 3, hint: "Pull only the eastern one of the three levers by the machine and leave the other two down: that makes ashstorms." }
 
   10: &find_eno
     why: >-
@@ -158,6 +189,10 @@ tr_bamz:
   17: *bamz_watch
 
 tr_sothasil:
+  10: &azura_later
+    why: "Azura appears in Mournhold only after Almalexia's death (script tribend, stage 110)."
+    suppress: [ { next: 110 } ]
+  20: *azura_later
   50:
     why: "Wait/note fallback; Almalexia confronts the player when leaving the Dome of Sotha Sil (almalexia_warrior). Data-only."
     replace:
@@ -180,6 +215,12 @@ bm_stones:
       - { next: false, action: activate, any: true, targets: [act_bm_stone_water_01, act_bm_stone_earth_01, act_bm_stone_tree_01, act_bm_stone_beast_01, act_bm_stone_sun_01, act_bm_stone_wind_01], confidence: 2, hint: "Visit the Skaal standing stones." }
 
 bm_ceremony2:
+  start: &hircine_calls
+    why: >-
+      WereChangeScript writes 10 from the dream played at a change into wolf form while PCWerewolf == 1; the generated
+      steps were the next stages'. Conditions of the start: data/start_fixes.lua.
+    replace:
+      - { next: 10, action: wait, targets: [], confidence: 2, hint: "As a werewolf, sleep: Hircine calls you in a dream." }
   10:
     why: "Script hunterScript spawns skaal_hunter at the activators active_bm_hunter1/2/3 (PlaceAtMe) in the Tombs of Skaalara while bm_ceremony2 >= 10; 12 hunters must die (stage 50). UESP 'Bloodmoon:Dream of Hircine'."
     replace:
@@ -195,10 +236,116 @@ bm_earth:
     suppress:
       - { next: 40 }
       - { next: 50 }
-  30:
-    why: "Generated rank-1 was a conf-0 fallback to a reset activator; the puzzle is striking the stalagmites. Data-only."
+  10:
+    why: "The loop (act_bm_pipe_05) that sets 20 and the reset activator are both invisible: the journal's own words lead there."
     replace:
-      - { next: 40, action: activate, any: true, targets: [act_bm_pipe_05], confidence: 1, hint: "Strike the hollow stalagmites to repeat the notes." }
+      - { next: 20, action: goto, targets: [act_bm_pipe_05], confidence: 3, hint: "Go northeast to the Cave of Hidden Music and walk into the Chamber of Song." }
+  20:
+    why: "Scripts stal1Script to stal3Script set 30 when any of the three is struck."
+    replace:
+      - { next: 30, action: activate, any: true, targets: [act_bm_pipe_01, act_bm_pipe_02, act_bm_pipe_03], confidence: 3, hint: "Strike any of the hollow stalagmites." }
+  30:
+    why: >-
+      stalresetScript checks two strike orders (Act_BM_pipe_02, _03, _01, _03, then _01, _03, _02, _01). UESP names them
+      by position: middle, north, south, north, then south, north, middle, south.
+    replace:
+      - { next: 40, action: activate, any: true, targets: [act_bm_pipe_01, act_bm_pipe_02, act_bm_pipe_03], confidence: 2, hint: "Strike the hollow stalagmites in this order: middle, north, south, north." }
+  40:
+    why: "The second strike order, see stage 30."
+    replace:
+      - { next: 50, action: activate, any: true, targets: [act_bm_pipe_01, act_bm_pipe_02, act_bm_pipe_03], confidence: 2, hint: "Strike the hollow stalagmites in the new order: south, north, middle, south." }
+
+bm_sun:
+  start:
+    why: "The ice wall only gives way at stage 30."
+    suppress: [ { next: 40 } ]
+  10:
+    why: "penumbraScript sets 20 at the entrance; the ice wall is of no use before 30."
+    replace:
+      - { next: 20, action: goto, targets: [active_bm_penumbra], confidence: 3, hint: "Go west to the Halls of Penumbra and step inside." }
+  20:
+    why: "penumbra2Script sets 30 near the ice wall."
+    replace:
+      - { next: 30, action: goto, targets: [active_bm_penumbra2], confidence: 3, hint: "Go deeper into the Halls of Penumbra until you find something glowing behind a wall of ice." }
+  30:
+    why: >-
+      icewallScript breaks the wall only at 30 and only while the player carries ingred_eyeball_unique, which the
+      Lightkeeper Grahl (BM_ice_troll_sun) drops in the same halls.
+    replace:
+      - { next: 40, action: activate, targets: [bm_ice_wall], requires: [ { type: item, id: ingred_eyeball_unique, count: 1 } ], confidence: 3, hint: "Throw the Flaming Eye of the Lightkeeper at the ice wall in the Halls of Penumbra." }
+
+bm_skaalattack:
+  start:
+    why: "The Skaal's thanks (25) and the last two werewolves (30) come after the fight has begun at 20."
+    suppress: [ { next: 25 }, { next: 30 } ]
+
+ms_warlords_a:
+  30:
+    why: "warlord_aScript sets 35 on the second day, once the player is out of the Vacant Manor."
+    replace:
+      - { next: 35, action: wait, targets: [], confidence: 2, hint: "Stay away from the Vacant Manor in Mournhold for two days." }
+  35:
+    why: "warlordoren sets 40 when the body is searched; the others were moved to the palace jail and close the entry."
+    replace:
+      - { next: 40, action: goto, targets: ["dovor oren"], confidence: 2, hint: "Return to the Vacant Manor in Mournhold and look for Dovor Oren." }
+      - { next: 50, action: talk, any: true, targets: ["olvyne dobar", "felvan ienith"], confidence: 2, hint: "Talk to Olvyne Dobar or Felvan Ienith in the jail of the Royal Palace." }
+
+bm_smugglers:
+  80: &smugglers
+    why: "smugDeadScript sets 97 once all five smugglers are dead, whatever was said to Gualtierus Spurius."
+    append:
+      - { next: 97, action: kill, targets: ["mus roscius", sorian, "mol gro-shat", "mazorn gro-gar", "gualtierus spurius"], confidence: 2, hint: "Or kill all five smugglers in the Gandrung Caverns." }
+  90: *smugglers
+  93: &frostmoth
+    why: "cariusGoneScript sets 100 near Fort Frostmoth, which was attacked in the meantime (journal 100)."
+    replace:
+      - { next: 100, action: goto, targets: [active_frostattack_unique], confidence: 3, hint: "Return to Fort Frostmoth and report to Captain Carius." }
+  95:
+    why: "The refusal leaves only the fight: smugDeadScript sets 97 once all five are dead."
+    replace:
+      - { next: 97, action: kill, targets: ["mus roscius", sorian, "mol gro-shat", "mazorn gro-gar", "gualtierus spurius"], confidence: 3, hint: "Kill all five smugglers in the Gandrung Caverns." }
+  97: *frostmoth
+
+bm_bearhunt1:
+  20:
+    why: "Korst only says the Ristaag has failed once the werewolves' side of the hunt (bm_bearhunt2) is under way."
+    suppress: [ { next: 105 }, { next: 80 } ]
+  25: &follow_rolf
+    why: >-
+      Rolf leads the hunt (trackerScript: he walks on only while the player stays within 500 units) and speaks up on his
+      own; the bodies and the heart come later. rolfScript fails the hunt at 6 in the morning.
+    replace:
+      - { next: 30, action: talk, targets: ["rolf long-tooth"], confidence: 3, hint: "Follow Rolf Long-Tooth and stay close until he speaks to you. The hunt must end before 6 in the morning." }
+  30:
+    why: "trackerScript sets 40 near Sattir's body."
+    replace:
+      - { next: 40, action: goto, targets: ["sattir the bold"], confidence: 3, hint: "Follow the screams to the right: find Sattir the Bold." }
+  40:
+    why: "Rolf's greeting at exactly 40 sets 45."
+    replace:
+      - { next: 45, action: talk, targets: ["rolf long-tooth"], confidence: 3, hint: "Return to Rolf Long-Tooth and tell him that Sattir the Bold is dead." }
+  45:
+    why: "As at 25: Rolf walks on and speaks up on his own."
+    replace:
+      - { next: 50, action: talk, targets: ["rolf long-tooth"], confidence: 3, hint: "Keep following Rolf Long-Tooth until he speaks to you again." }
+  50:
+    why: "trackerScript sets 55 near Grerid's body."
+    replace:
+      - { next: 55, action: goto, targets: ["grerid axe-wife"], confidence: 3, hint: "Follow the screams to the left: find Grerid Axe-Wife." }
+  55:
+    why: "Rolf's greeting at exactly 55 sets 60."
+    replace:
+      - { next: 60, action: talk, targets: ["rolf long-tooth"], confidence: 3, hint: "Return to Rolf Long-Tooth and tell him that Grerid Axe-Wife is dead." }
+  60:
+    why: "The werewolves attack on the way (trackerScript sets 70); the bear may also be found first."
+    replace:
+      - { next: 70, action: goto, targets: ["rolf long-tooth"], confidence: 3, hint: "Keep following Rolf Long-Tooth and kill the werewolves that attack you." }
+      - { next: 75, action: kill, targets: [bm_bear_spr_unique], confidence: 2, hint: "Kill the Spirit Bear." }
+  70: &ristaag_end
+    why: "As at 20, and at 80 the heart is already in hand."
+    suppress: [ { next: 105 } ]
+  75: *ristaag_end
+  80: *ristaag_end
 
 tr_killgoblins:
   30:
@@ -228,12 +375,14 @@ tr_shrinedead:
       - { next: 50, action: kill, any: true, targets: [lich_profane_unique], confidence: 2, hint: "Clear the shrine of the Profane." }
 
 bm_bearhunt2:
+  start: *hircine_calls
   50:
     why: "Conf-0 note; Hircine contacts the player on his own (script werechange2script). Data-only."
     replace:
       - { next: 100, action: wait, targets: [], confidence: 2, hint: "Rest or wait; Hircine will contact you." }
 
 bm_frostgiant2:
+  start: *hircine_calls
   70:
     why: "Conf-0 note; Hircine contacts the player on his own (script werechange2script). Data-only."
     replace:
@@ -243,7 +392,17 @@ bm_frostgiant2:
 # Main quest, UESP-checked pass 2
 # ---------------------------------------------------------------------------------------------------------------------
 
+a1_dreams:
+  15:
+    why: "The last dream the main quest brings (script Sleepers); the entry closes with a1_sleepersawake, see there."
+    replace:
+      - { next: false, action: note, targets: [], confidence: 2, hint: "Nothing to do here; carry on with the main quest. This entry closes when Dagoth Ur falls." }
+
 a1_sleepersawake:
+  1: &sleepers_first
+    why: "Azura closes the entry at the end of the main quest (stage 50); until Caius is told there is a real step."
+    suppress: [ { next: 50 } ]
+  3: *sleepers_first
   5: &sleepers_wait
     why: >-
       Generated rank-1 was "goto azura spirit" (conf 1): the only setter of the next stage is the death of Dagoth Ur.
@@ -299,6 +458,25 @@ b2_ahemmusasafe:
   25: *ahemmusa_follow
   30: *ahemmusa_follow
   35: *ahemmusa_follow
+
+b5_sarethihort:
+  start:
+    why: >-
+      The generated rows were "murder a councilor first" (global RedoranMurdered) and a reply that needs rank Archmaster
+      of House Redoran, whom an earlier line already names Hortator. Athyn's vote is the thanks for his son: the story
+      (choice 2, INFO 1981528871510324346) starts hr_rescuesarethi, and its stage 70 opens the vote.
+    replace:
+      - { next: 50, action: talk, targets: ["athyn sarethi"], topic: "Redoran Hortator", requires: [ { type: journal, id: a2_6_incarnate, op: ">=", value: 50 }, { type: journal, id: hr_rescuesarethi, op: ">=", value: 70 } ], confidence: 3, hint: "Return to Athyn Sarethi and ask about \"Redoran Hortator\"; he owes you for his son." }
+      - { next: false, action: talk, targets: ["athyn sarethi"], topic: "Redoran Hortator", choice: "Tell your story and ask to be confirmed as Hortator.", requires: [ { type: journal, id: a2_6_incarnate, op: ">=", value: 50 }, { type: journal, id: hr_rescuesarethi, op: "<", value: 10 } ], confidence: 3, hint: "Tell Athyn Sarethi your story; before he names you Hortator he wants his son Varvur freed from Venim Manor." }
+  5: &athyn_vote
+    why: "Same as the start; a murdered councilor does not close this way (INFOs 1423530265133302510, 16231210523020915328)."
+    replace:
+      - { next: 50, action: talk, targets: ["athyn sarethi"], topic: "Redoran Hortator", requires: [ { type: journal, id: hr_rescuesarethi, op: ">=", value: 70 } ], confidence: 3, hint: "Return to Athyn Sarethi and ask about \"Redoran Hortator\"; he owes you for his son." }
+      - { next: false, action: talk, targets: ["athyn sarethi"], topic: "Redoran Hortator", choice: "Tell your story and ask to be confirmed as Hortator.", requires: [ { type: journal, id: hr_rescuesarethi, op: "<", value: 10 } ], confidence: 3, hint: "Tell Athyn Sarethi your story; before he names you Hortator he wants his son Varvur freed from Venim Manor." }
+  25: *athyn_vote
+  10:
+    why: "The reply behind rank Archmaster of House Redoran is never reached, see start."
+    suppress: [ { src: "info:12781408915510135" } ]
 
 b7_gothrenhort:
   30: &kill_gothren
@@ -389,7 +567,8 @@ _vote_groups:
       - - { quest: b6_omanihort, npc: "velanda omani", topic: "Hlaalu Hortator", voted: [50], hint: "Ask Velanda Omani in Omani Manor (Elmas island) for her vote." }
         - { quest: b6_uleshort, npc: "nevena ules", topic: "Hlaalu Hortator", voted: [50], hint: "Ask Nevena Ules in Ules Manor (near Suran) for her vote." }
     final: { action: talk, targets: ["crassius curio"], topic: "Hlaalu Hortator", hint: "Return to Crassius Curio in Vivec (Hlaalu Plaza) with gold or a kiss for his vote; he then names you Hortator." }
-    book_stages: [ { quest: b6_hlaalubook, stage: 1 }, { quest: b6_hlaalubook, stage: 30 } ]
+    # Curio votes when asked, whoever else has: the others are still needed then, and he names you Hortator at the end
+    book_stages: [ { quest: b6_hlaalubook, stage: 1 }, { quest: b6_hlaalubook, stage: 30 }, { quest: b6_curiohort, stage: 60 }, { quest: b6_curiohort, stage: 65 } ]
 
   - id: telvanni
     why: >-
@@ -405,6 +584,22 @@ _vote_groups:
     final: { action: talk, targets: [aryon], topic: "Telvanni Hortator", hint: "Return to Master Aryon in Tel Vos to be named Hortator of House Telvanni." }
     book_stages: [ { quest: b7_telvannibook, stage: 1 } ]
 
+b4_killwarlovers:
+  5: &gifts
+    why: >-
+      INFO 31615131651299332176 and its two twins write 40 only for the last of three gifts (b4_robe, b4_heartfire and
+      b4_waraxe >= 1 for the other two); the generated steps promised it for the first one.
+    suppress: [ { next: 40 } ]
+    append:
+      - { next: false, action: bring, targets: [han-ammu], topic: "want to be ashkhan", requires: [ { type: item, id: robe_of_erur_dan, count: 1 }, { type: journal, id: b4_robe, op: "<", value: 1 } ], confidence: 1, hint: "Or give Han-Ammu the Robe of Erur-Dan the Wise: all three gifts together persuade him too." }
+      - { next: false, action: bring, targets: [han-ammu], topic: "want to be ashkhan", requires: [ { type: item, id: heart_of_fire, count: 1 }, { type: journal, id: b4_heartfire, op: "<", value: 1 } ], confidence: 1, hint: "Or give Han-Ammu Sanit-Kil's Heart of Fire: all three gifts together persuade him too." }
+      - { next: false, action: bring, targets: [han-ammu], topic: "want to be ashkhan", requires: [ { type: item, id: war_axe_airan_ammu, count: 1 }, { type: journal, id: b4_waraxe, op: "<", value: 1 } ], confidence: 1, hint: "Or give Han-Ammu the Axe of Airan-Ammu: all three gifts together persuade him too." }
+  10: *gifts
+  50:
+    why: "The title is won, but the journal still sends you to Manirai for the Seizing (INFO 2090914198831011425 -> 55)."
+    replace:
+      - { next: 55, action: talk, targets: [manirai], topic: "Seizing of the Erabenimsun", confidence: 3, hint: "Ask the wise woman Manirai for the Seizing of the Erabenimsun, the sign of your title." }
+
 a1_v_vivecinformants:
   1:
     why: >-
@@ -412,11 +607,12 @@ a1_v_vivecinformants:
       is gated on all three, so until they are started nothing was shown. UESP "Morrowind:Vivec Informants": meet
       Addhiranirr (St. Olms Underworks), Huleeya (Black Shalk Cornerclub), Mehra Milo (Hall of Wisdom), then report.
       Each child is offered while its own quest is not started (journal < 1).
+      Caius also wants Progress of Truth and Huleeya's notes in your bag (INFOs 1629619842882527404, 275376449799317721).
     replace:
-      - { next: 50, action: talk, targets: ["caius cosades"], topic: "Orders", requires: [ { type: journal, id: a1_6_addhiranirrinformant, op: ">=", value: 45 }, { type: journal, id: a1_7huleeyainformant, op: ">=", value: 50 }, { type: journal, id: a1_10_mehramilo, op: ">=", value: 50 } ], confidence: 2, hint: "Report to Caius Cosades in Balmora with the three informants' notes." }
-      - { next: 50, action: talk, targets: ["addhiranirr"], topic: "Census and Excise agent", requires: [ { type: journal, id: a1_6_addhiranirrinformant, op: "<", value: 1 } ], confidence: 2, hint: "Find Addhiranirr, hiding in the Underworks of St. Olms canton, Vivec." }
-      - { next: 50, action: talk, targets: [huleeya], topic: "friend's bookstore", requires: [ { type: journal, id: a1_7huleeyainformant, op: "<", value: 1 } ], confidence: 2, hint: "Find Huleeya, the Argonian in the Black Shalk Cornerclub (Foreign Quarter, Vivec)." }
-      - { next: 50, action: talk, targets: ["mehra milo"], requires: [ { type: journal, id: a1_10_mehramilo, op: "<", value: 1 } ], confidence: 2, hint: "Find Mehra Milo in the Library of Vivec (Hall of Wisdom)." }
+      - { next: 50, action: talk, targets: ["caius cosades"], topic: "Orders", requires: [ { type: journal, id: a1_6_addhiranirrinformant, op: ">=", value: 45 }, { type: journal, id: a1_7huleeyainformant, op: ">=", value: 50 }, { type: journal, id: a1_10_mehramilo, op: ">=", value: 50 }, { type: item, id: bk_progressoftruth, count: 1 }, { type: item, id: bk_a1_7_huleeyainformant, count: 1 } ], confidence: 2, hint: "Report to Caius Cosades in Balmora with the three informants' notes." }
+      - { next: false, action: talk, targets: ["addhiranirr"], topic: "Census and Excise agent", requires: [ { type: journal, id: a1_6_addhiranirrinformant, op: "<", value: 1 } ], confidence: 2, hint: "Find Addhiranirr, hiding in the Underworks of St. Olms canton, Vivec." }
+      - { next: false, action: talk, targets: [huleeya], topic: "friend's bookstore", requires: [ { type: journal, id: a1_7huleeyainformant, op: "<", value: 1 } ], confidence: 2, hint: "Find Huleeya, the Argonian in the Black Shalk Cornerclub (Foreign Quarter, Vivec)." }
+      - { next: false, action: talk, targets: ["mehra milo"], requires: [ { type: journal, id: a1_10_mehramilo, op: "<", value: 1 } ], confidence: 2, hint: "Find Mehra Milo in the Library of Vivec (Hall of Wisdom)." }
 
 a1_6_addhiranirrinformant:
   5:
@@ -442,14 +638,16 @@ b6_omanihort:
       with Orvas Dren at Dren Plantation (persuade, blackmail, camonna takeover or kill) first.
     replace:
       - { next: false, action: talk, targets: ["orvas dren druglord"], topic: "Hlaalu Hortator", requires: [ { type: journal, id: b6_drenhortator, op: "<", value: 50 } ], confidence: 2, hint: "Deal with Orvas Dren at the Dren Plantation (north of Vivec) first; his two councillors follow him." }
-      - { next: 50, action: talk, targets: ["velanda omani"], topic: "Hlaalu Hortator", confidence: 2, hint: "Return to Velanda Omani in Omani Manor (Elmas island) once Orvas Dren is dealt with." }
+      - { next: 50, action: talk, targets: ["velanda omani"], topic: "Hlaalu Hortator", requires: [ { type: journal, id: b6_drenhortator, op: ">=", value: 50, any: [ { id: b6_drenhortator, op: ">=", value: 50 }, { id: hh_wincamonna, op: ">=", value: 50 } ] } ], confidence: 2, hint: "Return to Velanda Omani in Omani Manor (Elmas island) once Orvas Dren is dealt with." }
+      - { next: 50, action: talk, targets: ["velanda omani"], topic: "Hlaalu Hortator", requires: [ { type: dead, id: "orvas dren druglord", count: 1 } ], confidence: 2, hint: "Return to Velanda Omani in Omani Manor (Elmas island) once Orvas Dren is dealt with." }
 
 b6_uleshort:
   20:
     why: "Same as b6_omanihort stage 20 (Nevena Ules is Dren's other puppet councillor)."
     replace:
       - { next: false, action: talk, targets: ["orvas dren druglord"], topic: "Hlaalu Hortator", requires: [ { type: journal, id: b6_drenhortator, op: "<", value: 50 } ], confidence: 2, hint: "Deal with Orvas Dren at the Dren Plantation (north of Vivec) first; his two councillors follow him." }
-      - { next: 50, action: talk, targets: ["nevena ules"], topic: "Hlaalu Hortator", confidence: 2, hint: "Return to Nevena Ules in Ules Manor (near Suran) once Orvas Dren is dealt with." }
+      - { next: 50, action: talk, targets: ["nevena ules"], topic: "Hlaalu Hortator", requires: [ { type: journal, id: b6_drenhortator, op: ">=", value: 50, any: [ { id: b6_drenhortator, op: ">=", value: 50 }, { id: hh_wincamonna, op: ">=", value: 50 } ] } ], confidence: 2, hint: "Return to Nevena Ules in Ules Manor (near Suran) once Orvas Dren is dealt with." }
+      - { next: 50, action: talk, targets: ["nevena ules"], topic: "Hlaalu Hortator", requires: [ { type: dead, id: "orvas dren druglord", count: 1 } ], confidence: 2, hint: "Return to Nevena Ules in Ules Manor (near Suran) once Orvas Dren is dealt with." }
 
 a1_sleeperdreamer02:
   1:
@@ -500,6 +698,14 @@ tr_assassins:
       - { next: 90, action: wait, targets: [], confidence: 2, hint: "Wait hidden in Barenziah's chambers until about 9 pm the next evening; three assassins will appear." }
       - { next: 90, action: kill, targets: [hels_assassin1, hels_assassin2, hels_assassin3], confidence: 2, hint: "Kill the three assassins." }
 
+tr_missinghand_01:
+  90:
+    why: >-
+      Salas Valor died before Almalexia spoke of him. Her topic "missing Hand" then goes straight to the reward
+      (tr_missinghand_02 100 or 110, both ask for tr_missinghand_01 == 90); the stage itself has no way on.
+    replace:
+      - { next: false, action: talk, targets: ["almalexia"], topic: "missing Hand", confidence: 3, hint: "Report to Almalexia that Salas Valor is dead." }
+
 tr_mhattack:
   start:
     why: >-
@@ -508,12 +714,13 @@ tr_mhattack:
       initially disabled. UESP "Tribunal:An Attack on Mournhold": wait 24 hours after the Mazed Band.
     replace:
       - { next: 10, action: wait, targets: [], confidence: 2, hint: "Wait a day (rest) after giving Almalexia the Mazed Band, then talk to anyone in Mournhold; creatures attack the Plaza Brindisi Dorom." }
-  20: &fab_kill
+  10: &fab_kill
     why: >-
       Generated rank-1 was the High Ordinator guard (stage 25 is the alternative). Both stages end the same way:
       TribFabAttackCheck sets 30 when 4 fabricant_hulkin_attack and 4 fabricant_verm_attack are dead.
     replace:
-      - { next: 30, action: kill, any: true, targets: [fabricant_hulkin_attack, fabricant_verm_attack], confidence: 2, hint: "Help defend the Plaza Brindisi Dorom: kill the attacking fabricants (4 hulkins and 4 vermai)." }
+      - { next: 30, action: kill, any: true, targets: [fabricant_hulkin_attack, fabricant_verm_attack], confidence: 2, hint: "Help defend the Plaza Brindisi Dorom: kill 4 Hulking Fabricants and 4 Verminous Fabricants." }
+  20: *fab_kill
   25: *fab_kill
 
 ms_barbarianbook_b:
@@ -547,7 +754,7 @@ tr_blade:
       TR_Champion is 0; her stage-30 reply needs TR_Champion >= 100, Karrod gives the piece after the duel). UESP
       "Tribunal:The Blade of Nerevar": Barenziah, then Karrod (second piece), Torasa Aram (shield), then Yagak.
     replace:
-      - { next: 30, action: talk, targets: ["king hlaalu helseth"], topic: "Karrod", requires: [ { type: journal, id: tr_champion, op: "<", value: 10 } ], confidence: 2, hint: "Duel Helseth's champion Karrod: ask King Helseth about Karrod in the Royal Palace (quest Helseth's Champion)." }
+      - { next: false, action: talk, targets: ["king hlaalu helseth"], topic: "Karrod", requires: [ { type: journal, id: tr_champion, op: "<", value: 10 } ], confidence: 2, hint: "Duel Helseth's champion Karrod: ask King Helseth about Karrod in the Royal Palace (quest Helseth's Champion)." }
       - { next: 35, action: talk, targets: [karrod], confidence: 2, requires: [ { type: journal, id: tr_champion, op: ">=", value: 80 } ], hint: "Speak to Karrod (Winged Guar or Royal Palace) for his piece of the blade." }
       - { next: 40, action: talk, targets: ["torasa aram"], topic: "compensation", confidence: 2, hint: "Meanwhile ask Torasa Aram at the Museum of Artifacts (Godsreach) about compensation for the shield." }
   30: *blade_karrod
@@ -562,10 +769,21 @@ tr08_hlaalu:
       Every generated objective was the report to Tienius gated on each conspirator having been warned or executed, so
       nothing was shown until all three were dealt with. UESP "Tribunal:Evidence of Conspiracy": find and kill (or warn)
       Forven Berano, Hloggar the Bloody and Bedal Alen, then report.
-    append:
-      - { next: 100, action: kill, targets: ["forven berano"], requires: [ { type: journal, id: tr08_hlaalu_berano, op: "<", value: 1 }, { type: journal, id: tr08_hlaalu_berano_a, op: "<", value: 1 } ], confidence: 2, hint: "Execute Forven Berano with the royal writ (or warn him)." }
-      - { next: 100, action: kill, targets: ["hloggar the bloody"], requires: [ { type: journal, id: tr08_hlaalu_hloggar, op: "<", value: 1 }, { type: journal, id: tr08_hlaalu_hloggar_a, op: "<", value: 1 } ], confidence: 2, hint: "Execute Hloggar the Bloody with the royal writ (or warn him)." }
-      - { next: 100, action: kill, targets: ["bedal alen"], requires: [ { type: journal, id: tr08_hlaalu_alen, op: "<", value: 1 }, { type: journal, id: tr08_hlaalu_alen_a, op: "<", value: 1 } ], confidence: 2, hint: "Execute Bedal Alen with the royal writ (or warn him)." }
+    replace:
+      - { next: false, action: kill, targets: ["forven berano"], requires: [ { type: journal, id: tr08_hlaalu_berano, op: "<", value: 1 }, { type: journal, id: tr08_hlaalu_berano_a, op: "<", value: 1 } ], confidence: 2, hint: "Execute Forven Berano with the royal writ (or warn him)." }
+      - { next: false, action: kill, targets: ["hloggar the bloody"], requires: [ { type: journal, id: tr08_hlaalu_hloggar, op: "<", value: 1 }, { type: journal, id: tr08_hlaalu_hloggar_a, op: "<", value: 1 } ], confidence: 2, hint: "Execute Hloggar the Bloody with the royal writ (or warn him)." }
+      - { next: false, action: kill, targets: ["bedal alen"], requires: [ { type: journal, id: tr08_hlaalu_alen, op: "<", value: 1 }, { type: journal, id: tr08_hlaalu_alen_a, op: "<", value: 1 } ], confidence: 2, hint: "Execute Bedal Alen with the royal writ (or warn him)." }
+      # one reply for each mix of warned and executed traitors (indices 100 to 170), so any mix is ready to report
+      - next: 170
+        action: talk
+        targets: ["tienius delitian"]
+        topic: "evidence of conspiracy"
+        confidence: 2
+        requires:
+          - { type: journal, id: tr08_hlaalu_alen, op: ">=", value: 1, any: [ { id: tr08_hlaalu_alen, op: ">=", value: 1 }, { id: tr08_hlaalu_alen_a, op: ">=", value: 1 } ] }
+          - { type: journal, id: tr08_hlaalu_berano, op: ">=", value: 1, any: [ { id: tr08_hlaalu_berano, op: ">=", value: 1 }, { id: tr08_hlaalu_berano_a, op: ">=", value: 1 } ] }
+          - { type: journal, id: tr08_hlaalu_hloggar, op: ">=", value: 1, any: [ { id: tr08_hlaalu_hloggar, op: ">=", value: 1 }, { id: tr08_hlaalu_hloggar_a, op: ">=", value: 1 } ] }
+        hint: "Report to Tienius Delitian about the conspirators."
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Bloodmoon main line, UESP-checked
@@ -611,10 +829,84 @@ bm_wildhunt:
     replace:
       - { next: 42, action: talk, targets: [falx carius2], topic: "find our way", confidence: 2, hint: "Find Captain Carius in the glacier maze and ask how to find your way out." }
 
+  10:
+    why: "Nothing in the glacier can be reached before the werewolves come (15 -> 20)."
+    suppress: [ { next: 50 }, { next: 80 }, { next: 92 }, { next: 93 }, { next: 94 } ]
+  40:
+    why: "Join him or fight him; his farewell (55), his death (49) and Heart-Fang (62, 64) follow from the answer."
+    suppress: [ { next: 49 }, { next: 55 }, { next: 62 }, { next: 64 } ]
+  42: &wh_key
+    why: >-
+      The maze one part after the other: mazegate1Script needs key_hircine1 (com_chest_01_hircine, Outer Ring), Carius
+      stops at the gate by himself (55), Heart-Fang greets behind it (60). The generated rows offered the parts of all
+      later stages, and first of all the death of the ally.
+    replace:
+      - { next: 50, action: get, targets: [key_hircine1], confidence: 3, hint: "Take the glowing key from the chest in the outer ring of the maze." }
+  44:
+    why: "He attacks after this answer; the key is needed in any case."
+    replace:
+      - { next: 49, action: kill, targets: [falx carius2], confidence: 3, hint: "Kill Captain Falx Carius." }
+      - { next: 50, action: get, targets: [key_hircine1], confidence: 3, hint: "Take the glowing key from the chest in the outer ring of the maze." }
+  49: *wh_key
+  50: &wh_inner
+    why: "As at 42: Carius says goodbye in front of the gate (55), Heart-Fang greets behind it (60)."
+    replace:
+      - { next: 60, action: activate, targets: [bm_mazegate_01], confidence: 3, hint: "Open the mystical gate in the middle of the outer ring with the glowing key and go on to the inner ring." }
+  55: *wh_inner
+  60:
+    why: "The answer to Heart-Fang decides between 62 and 64."
+    suppress: [ { next: 65 }, { next: 69 }, { next: 70 }, { next: 80 } ]
+  62:
+    why: "hircinechestScript (com_chest_01_hircine2) makes him speak again (65), then he attacks."
+    replace:
+      - { next: 65, action: activate, targets: [com_chest_01_hircine2], confidence: 3, hint: "Look into the chest in the inner ring: Heart-Fang then shows his true face." }
+  64: &wh_fang
+    why: "He attacks as a werewolf; key_hircine2 for the next gate is on him."
+    replace:
+      - { next: 69, action: kill, targets: [tharsten heart-fang2], confidence: 3, hint: "Kill Tharsten Heart-Fang." }
+  65: *wh_fang
+  66: *wh_fang
+  69:
+    why: "As at 64: mazegate2Script needs key_hircine2."
+    replace:
+      - { next: 70, action: get, targets: [key_hircine2], confidence: 3, hint: "Take the second glowing key from Heart-Fang's body." }
+  70:
+    why: "giantScript sets 80 near Karstaag in the Huntsman's Hall, behind the second gate."
+    replace:
+      - { next: 80, action: activate, targets: [bm_mazegate_02], confidence: 3, hint: "Open the mystical gate of the inner ring with the second key: Karstaag waits in the hall behind it." }
+  80:
+    why: "Hircine and his aspects come only after Karstaag's death (82)."
+    suppress: [ { next: 88 }, { next: 89 }, { next: 92 }, { next: 93 }, { next: 94 } ]
+  82:
+    why: "hircine2Script: he appears within 512 units of his place in the hall and speaks (85)."
+    replace:
+      - { next: 85, action: goto, targets: [bm_hircine2], confidence: 3, hint: "Walk to the far end of the Huntsman's Hall: Hircine appears there." }
+  85:
+    why: "The message box of hircine2Script sets 87 (strength), 88 (speed) or 89 (guile)."
+    replace:
+      - { next: 87, action: goto, targets: [bm_hircine2], confidence: 3, hint: "Answer Hircine: Strength, Speed or Guile. You will fight the aspect you name." }
+  87:
+    why: "Only the aspect that was named is enabled."
+    replace:
+      - { next: 92, action: kill, targets: [bm_hircine_straspect], confidence: 3, hint: "Kill Hircine's Aspect of Strength." }
+  88:
+    why: "As at 87."
+    replace:
+      - { next: 93, action: kill, targets: [bm_hircine_spdaspect], confidence: 3, hint: "Kill Hircine's Aspect of Speed." }
+  89:
+    why: "As at 87."
+    replace:
+      - { next: 94, action: kill, targets: [bm_hircine_huntaspect], confidence: 3, hint: "Kill Hircine's Aspect of Guile." }
   90:
     why: "Generated rank-1 was only the Aspect of Strength; the aspect depends on the choice made at stage 85 (87 strength, 88 speed, 89 guile), so any of the three. UESP 'Bloodmoon:Hircine's Hunt'."
     replace:
       - { next: 92, action: kill, any: true, targets: [bm_hircine_straspect, bm_hircine_spdaspect, bm_hircine_huntaspect], confidence: 2, hint: "Defeat the aspect of Hircine you chose (Strength, Speed or Guile), then leave through the gate." }
+  92: &wh_out
+    why: "mazegate3Script needs key_hircine3 from the aspect's body; the way out ends the hunt."
+    replace:
+      - { next: 100, action: activate, targets: [bm_mazegate_03], confidence: 3, hint: "Take the key from the aspect's body and leave through the mystical gate." }
+  93: *wh_out
+  94: *wh_out
 bm_wolfgiver:
   50: &wg_items
     why: >-
@@ -623,7 +915,7 @@ bm_wolfgiver:
       Fallaise, berries to Isobel in the Gloomy Cave.
     replace:
       - { next: 70, action: bring, targets: [glenmoril_witch_cave_2], requires: [ { type: item, id: ingred_wolfsbane_01, count: 1 } ], confidence: 2, hint: "Give wolfsbane petals to Fallaise in the Gloomy Cave." }
-      - { next: 70, action: bring, targets: [glenmoril_witch_cave_3], requires: [ { type: item, id: ingred_belladonna_01, count: 1 }, { type: journal, id: bm_wolfgiver_a, op: "<", value: 10 } ], confidence: 2, hint: "Give ripened belladonna berries to Isobel in the Gloomy Cave." }
+      - { next: false, action: bring, targets: [glenmoril_witch_cave_3], requires: [ { type: item, id: ingred_belladonna_01, count: 1 }, { type: journal, id: bm_wolfgiver_a, op: "<", value: 10 } ], confidence: 2, hint: "Give ripened belladonna berries to Isobel in the Gloomy Cave." }
   60: *wg_items
 
   100:
@@ -647,6 +939,8 @@ bm_wolfgiver:
     why: "Generated alternative 'get Heart of the Wolf' (script-created item, no placement); the heart is handed over by Ettiene in dialogue at stage 100, so it is not a place to walk to. Script WolfenderInnocent."
     suppress:
       - { action: get, targets: [ingred_wolf_heart] }
+    append:  # Fallaise sets 70 even if Isobel still waits for the berries; Ettiene's row needs bm_wolfgiver_a = 10
+      - { next: false, action: bring, targets: [glenmoril_witch_cave_3], requires: [ { type: item, id: ingred_belladonna_01, count: 1 }, { type: journal, id: bm_wolfgiver_a, op: "<", value: 10 } ], confidence: 2, hint: "Give ripened belladonna berries to Isobel in the Gloomy Cave." }
   80:
     why: "Generated alternative 'get Heart of the Wolf' (script-created item, no placement); the heart is handed over by Ettiene in dialogue at stage 100, so it is not a place to walk to. Script WolfenderInnocent."
     suppress:
@@ -768,6 +1062,9 @@ bm_tymvaul:
     replace:
       - { next: 50, action: talk, targets: [tymvaul], topic: "Mantle of Woe", choice: "I've been sent your father. Take", confidence: 3, hint: "Persuade Tymvaul to give you the Mantle of Woe." }
       - { next: 60, action: kill, targets: [tymvaul], confidence: 2, hint: "Or kill Tymvaul." }
+  50:
+    why: "Killing Tymvaul or his father Lassnr now only throws the reconciliation away."
+    suppress: [ { next: 60 }, { next: 110 } ]
   60:
     why: "Drop the generated 'kill Lassnr' alternative (stage 110 is a separate ending reached by attacking him, not a reporting step)."
     suppress:
@@ -919,7 +1216,26 @@ co_5:
     replace:
       - { next: 50, action: talk, targets: ["apronia alfena"], topic: "his saber", confidence: 3, hint: "Ask Apronia Alfena about Elberoth's saber." }
 
+co_3:
+  30: &wreck
+    why: "colonyshipwreck sets 50 near ex_co_shipwreck, an object without a name."
+    suppress: [ { next: 50 } ]
+    append:
+      - { next: 50, action: goto, targets: [ex_co_shipwreck], confidence: 2, hint: "Look for the wreck of the supply ship on the coast northwest of Raven Rock." }
+  35: *wreck
+  40: *wreck
+
 co_10:
+  40:
+    why: "colonyroot1a sets 55 near the roots, objects without a name. The miners say where they are (journal 50)."
+    suppress: [ { next: 55 } ]
+    append:
+      - { next: 55, action: goto, targets: [act_ex_colony_root_3], confidence: 2, hint: "Find the tree roots at the bottom of the Raven Rock mine, in the abandoned shaft to the north." }
+  50:
+    why: "As at 40, but now the miners have said where the roots are."
+    suppress: [ { next: 55 } ]
+    prepend:
+      - { next: 55, action: goto, targets: [act_ex_colony_root_3], confidence: 3, hint: "Find the tree roots at the bottom of the Raven Rock mine, in the abandoned shaft to the north." }
   10: &co_spriggans
     why: "Generated rank-1 was Unel Lloran's 'grove' topic (stage 40) before the Spriggans were dealt with. Script ColonySpriggan4 sets 30 when BM_Spriggan_co1-4 are dead. UESP 'Bloodmoon:Razing the Forest'."
     replace:

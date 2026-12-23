@@ -11,8 +11,6 @@
 --   excludeIfFaction : factions; the quest is not offered while the player belongs to one of them,
 --                      unless the player also belongs to `unlessFaction`
 --   hintIf     : { [generated English hint] = better hint }, applied only while the entry still has that text
---   hintScript, hintText : in every locale, a generated hint that names this script id ("unknown trigger") is
---                replaced by hintText[locale] (hintText.en when the locale has none)
 --   requireGlobals : mwscript globals the starting INFO requires ({global, op, value}); read in game through the
 --                    GLOBAL script globals.lua. Not met -> locked with the reason, or not listed when the setting
 --                    showBlocked is off (the same goes for excludeIfFaction and excludedBy). Value not read yet ->
@@ -42,23 +40,14 @@ local function with(t, name, op, value)
 end
 -- Bloodmoon werewolf quests: WereChangeScript (BMStartUpScript -> WereCheckScript -> WereChangeScript) runs only
 -- while PCWerewolf == 1 and writes them from the dream played at each change into wolf form (a night's first
--- change or a sleeping one) once BM_SkaalAttack >= 30. The generated hint named another script (werechange2script).
+-- change or a sleeping one) once BM_SkaalAttack >= 30. The step itself is written in overrides/quests.yaml.
 -- These fixes state the script's whole condition, so the generated gates are dropped (the TR editions' data infers
 -- bm_bearhunt2 from bm_ceremony2 alone and would lock the dream after the Skaal Ceremony).
-local werewolfHint = {
-  en = 'As a werewolf, sleep: Hircine calls you in a dream.',
-  de = 'Schlafe als Werwolf: Hircine ruft dich im Traum.',
-  fr = 'En loup-garou, dormez : Hircine vous appelle en rêve.',
-  it = 'Da lupo mannaro, dormi: Hircine ti chiamerà in sogno.',
-  ru = 'Станьте оборотнем и поспите: задание продолжится во сне.',
-}
 local SKAAL_ATTACK = { { id = 'bm_skaalattack', op = '>=', value = 30 } }
 local function werewolf(extra)
   local fx = {
     requireGlobals = { { global = 'pcwerewolf', op = '==', value = 1 } },
     resetGates = true,
-    hintScript = 'werechange2script',
-    hintText = werewolfHint,
   }
   for k, v in pairs(extra or {}) do
     fx[k] = v
@@ -143,6 +132,7 @@ local requireFaction = {
   },
   ['hlaalu'] = {
     'hh_bankfraud',
+    'hh_disguisedarmor',
     'hh_eggmine',
     'hh_indesp1',
     'hh_indesp2',
@@ -151,7 +141,22 @@ local requireFaction = {
     'hh_stronghold',
     'hh_winsaryoni',
   },
-  ['imperial cult'] = { 'ic28_urjorad' },
+  ['imperial cult'] = {
+    'ic28_urjorad',
+    'imperial_cult_alms_from_the_argonian_mission',
+    'imperial_cult_alms_from_the_skyrim_mission',
+    'imperial_cult_brandy_for_the_fundraising_dinner',
+    'imperial_cult_buckmoth_alms',
+    'imperial_cult_donation_from_cunius_pelelius',
+    'imperial_cult_gathering_corkbulb_root',
+    'imperial_cult_gathering_marshmerrow',
+    'imperial_cult_gathering_muck',
+    'imperial_cult_gathering_netch_leather',
+    'imperial_cult_gathering_rat_meat',
+    'imperial_cult_gathering_scrib_jelly',
+    'imperial_cult_gathering_willow_anther',
+    'imperial_cult_shirt_and_vest_for_harvest_s_end',
+  },
   ['imperial legion'] = {
     'il_courtesy',
     'il_damsel',
@@ -162,6 +167,7 @@ local requireFaction = {
     'il_widowland',
   },
   ['mages guild'] = {
+    'mg_apprentice',
     'mg_bcshrooms',
     'mg_bethamez',
     'mg_flowers',
@@ -170,12 +176,14 @@ local requireFaction = {
     'mg_killnecro1',
     'mg_killtelvanni',
     'mg_mzuleft',
+    'mg_nchuleftbook',
     'mg_paydues',
     'mg_potion',
     'mg_returnbook',
     'mg_sabotage',
     'mg_soulgem2',
     'mg_staffmagnus',
+    'mg_stealbook',
     'mg_stolenreport',
     'mg_stopcompetition',
     'mg_vampvol2',
@@ -229,6 +237,7 @@ local requireFaction = {
   ['temple'] = { 'tt_assarnibibi', 'tt_felmscleaver', 'tt_mountkand', 'tt_staralor' },
   ['thieves guild'] = {
     'tg_aldruhndefenses',
+    'tg_badgandosa',
     'tg_bitterbribe',
     'tg_brotherbragor',
     'tg_brotherthief',
@@ -238,6 +247,7 @@ local requireFaction = {
     'tg_hostage',
     'tg_killhardheart',
     'tg_killienith',
+    'tg_lootaldruhnmg',
     'tg_manorkey',
     'tg_masterhelm',
     'tg_overduepayments',
@@ -331,13 +341,18 @@ local fixes = {
 local prerequisites = {
   bm_airship_c = { { id = 'bm_airship_a', op = '>=', value = 10 } },
   bm_cursedcaptain_a = { { id = 'bm_cursedcaptain', op = '==', value = 30 } },
-  bm_meadhall_a = { { id = 'bm_meadhall', op = '>=', value = 100 } },
+  -- Bereditte's shop greeting comes before the offer until the trial is over (INFO 1145678002639923126)
+  bm_meadhall_a = {
+    { id = 'bm_meadhall', op = '>=', value = 100 },
+    { id = 'bm_trial', op = '>=', value = 100 },
+  },
   bm_meadhall_b = { { id = 'bm_meadhall', op = '>=', value = 70 } },
   bm_meadhall_c = { { id = 'bm_meadhall', op = '>=', value = 70 } },
   eb_clients = { { id = 'eb_express', op = '>=', value = 50 }, { id = 'eb_pest', op = '>=', value = 40 } },
   ht_minecure = { { id = 'ht_baladasally', op = '>=', value = 100 } },
   ms_gold_kanet_flower = { { id = 'eb_false', op = '>=', value = 60 } },
   mt_db_assernerairan = { { id = 'mt_db_carecalmo', op = '>=', value = 100 } },
+  tg_ss_plutocrats = { { id = 'tg_ss_greedyslaver', op = '>=', value = 100 } },
   tt_hairshirt = { { id = 'tt_supplymonk', op = '>=', value = 100 } },
 }
 -- minimum faction rank (from 0) of the dialogue that starts the quest. Kept only where every INFO that writes
@@ -346,6 +361,7 @@ local prerequisites = {
 -- Purists loaded. Membership is implied: these quests also get requireFaction.
 local minRank = {
   ['fighters guild'] = {
+    fg_bigbosses = 8,
     fg_killbosses = 7,
     fg_killcronies = 7,
     fg_killhardheart = 7,
@@ -361,8 +377,10 @@ local minRank = {
   },
   ['mages guild'] = {
     mg_bethamez = 4,
+    mg_guildmaster = 8,
     mg_joinus = 2,
     mg_mzuleft = 4,
+    mg_science = 4,
     mg_soulgem2 = 7,
     mg_staffmagnus = 6,
     mg_stopcompetition = 2,
@@ -371,12 +389,14 @@ local minRank = {
   ['morag tong'] = {
     mt_db_assernerairan = 7, -- the topic is only taught at rank 7 (Eno's "special duties"); rank 2 needs it started
     mt_db_carecalmo = 2,
+    mt_grandmaster = 8,
     mt_writbaladas = 9,
     mt_writbero = 9,
     mt_writtherana = 9,
     mt_writvarro = 9,
   },
   ['redoran'] = {
+    hr_archmaster = 8,
     hr_dagothtanis = 6,
     hr_guardsarethi = 3,
   },

@@ -9,7 +9,7 @@ local d = Data.new({ prefix = H.dataPrefix })
 H.eq(C.forGroup({ id = 'tr_dbattack' }), 'tribunal', 'Tribunal')
 H.eq(C.forGroup({ id = 'tr_example', mainland = true }), 'mainland', 'plugin origin outranks prefix')
 H.eq(C.forGroup({ id = 'tr_unindexed', journalOnly = true }), 'journal', 'unknown quest')
-local matches = require('scripts.wayfinder.logic.journalgate')
+local matches = require('scripts.wayfinder.logic.journalgate').compare
 H.ok(matches('==', 100, 100) and not matches('==', 110, 100), 'exact prerequisite')
 H.ok(matches('!=', 0, 10) and not matches('!=', 10, 10), 'excluded branch')
 H.ok(matches('<', 5, 10) and not matches('<', 10, 10), 'upper bound')

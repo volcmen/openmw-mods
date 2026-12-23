@@ -1,6 +1,6 @@
 # Slice "temple": tt_ (Temple + pilgrimages), mt_ (Morag Tong), da_ (Daedric shrines), va_ (vampires).
-# Note: the runtime only evaluates `item` and `journal` requires; `dead`/`stat` requires are inert, so
-# "kill X, then report" stages list the kill as its own objective before the report.
+# "Kill X, then report" stages list the kill as its own objective before the report. The generator ties the two together
+# (link_reviewed_kills): the report waits for the death, and the kill leaves the list once it is counted.
 
 # ------------------------------------------------------------------ Daedric shrines
 da_azura:
@@ -9,9 +9,9 @@ da_azura:
     replace:
       - { next: 30, action: activate, targets: [active_dae_azura], requires: [ { type: item, id: "sheogorath's signet ring", count: 1 } ], confidence: 3, hint: "Take Sheogorath's Signet Ring back to the Statue of Azura in her shrine." }
   25:
-    why: "No objective was generated; script DaedraAzura (index 25) makes Azura deliver the failure speech when the statue is activated, which sets 40 (UESP 'Morrowind:Azura's Quest')."
+    why: "No objective was generated; script DaedraAzura (index 25) makes Azura deliver the failure speech when the statue is activated; no script writes an index after it (UESP 'Morrowind:Azura's Quest')."
     replace:
-      - { next: 40, action: activate, targets: [active_dae_azura], confidence: 3, hint: "Return to the Statue of Azura and hear her out." }
+      - { next: false, action: activate, targets: [active_dae_azura], confidence: 3, hint: "Return to the Statue of Azura and hear her out." }
 
 da_boethiah:
   start:
@@ -62,7 +62,7 @@ da_mephala:
     replace:
       - { next: 60, action: activate, targets: [active_velothi_altar_mephala], confidence: 3, hint: "Return to the Altar to Mephala in the Morag Tong hideout under the Vivec arena." }
   55:
-    why: "Generated rank-1 was 'talk to Taros Dral' with an inert 'dead balyn' requirement. Taros's topic (->57) only works once Balyn is dead (dialogue), so kill him first."
+    why: "Generated rank-1 was 'talk to Taros Dral' with a 'dead balyn' requirement. Taros's topic (->57) only works once Balyn is dead (dialogue), so kill him first."
     replace:
       - { next: false, action: kill, targets: ["balyn omavel"], confidence: 3, hint: "Balyn Omavel saw you; kill him in Balmora." }
       - { next: 57, action: talk, targets: ["taros dral"], topic: "sensitive matters", confidence: 3, hint: "Tell Taros Dral in the Vivec arena hideout that Balyn is dead." }
@@ -79,6 +79,9 @@ da_sheogorath:
 
 # ------------------------------------------------------------------ Temple: Four Corners and pilgrimages
 tt_dagonfel:
+  start:
+    why: "Script shrineDagonFel accepts the hearts without the job (generated 'get Daedra's Heart' -> 100); the pilgrimage starts at the Temple."
+    suppress: [ { src: "script:shrinedagonfel" } ]
   10:
     why: "Generated rank-1 was a conf-1 'get Daedra's Heart' with no count and no target statue. Script shrineDagonFel: activate active_dae_malacath_df carrying 4 Daedra's hearts."
     replace:
@@ -201,7 +204,7 @@ tt_compassion:
     replace:
       - {"next": 10, "action": "talk", "targets": ["tuls valen"], "topic": "compassion", "requires": [{"type": "journal", "id": "tt_sevengraces", "op": ">=", "value": 100}], "confidence": 2, "hint": "Talk to Tuls Valen about \"compassion\"."}
   10:
-    why: "Generated rank-1 was 'talk to Tuls Valen' with an inert 'dead bulfim' requirement (that is the report-death branch). Script bulfimScript sets 50 when his Rust Chancre is cured (Cure Blight potion given by Tuls)."
+    why: "Generated rank-1 was 'talk to Tuls Valen' with a 'dead bulfim' requirement (that is the report-death branch). Script bulfimScript sets 50 when his Rust Chancre is cured (Cure Blight potion given by Tuls)."
     replace:
       - { next: 50, action: goto, targets: [bulfim_gra_shugarz], confidence: 2, hint: "Cure Bulfim gra-Shugharz's Rust Chancre in the Maelkashishi shrine (the Cure Blight potion Tuls Valen gave you, or the Rilm's Gift spell)." }
 tt_curingtouch:
@@ -210,7 +213,7 @@ tt_curingtouch:
     replace:
       - {"next": 10, "action": "talk", "targets": ["tharer rotheloth"], "topic": "Lette", "requires": [{"type": "journal", "id": "tt_sevengraces", "op": ">=", "value": 100}], "confidence": 2, "hint": "Talk to Tharer Rotheloth about \"Lette\"."}
   10:
-    why: "Generated rank-1 was the report-death branch (dead lette requirement is inert). Script letteScript sets 50 once Lette's Swamp Fever is cured."
+    why: "Generated rank-1 was the report-death branch (it needs Lette dead). Script letteScript sets 50 once Lette's Swamp Fever is cured."
     replace:
       - { next: 50, action: goto, targets: [lette], confidence: 2, hint: "Cure Lette's swamp fever in Tel Mora (Cure Common Disease potion or spell)." }
 tt_ministryheathen:
@@ -229,7 +232,7 @@ tt_galomdeus:
     replace:
       - {"next": 10, "action": "talk", "targets": ["tharer rotheloth"], "topic": "Galom Daeus", "requires": [{"type": "stat", "text": "Member of Temple, rank Curate or higher"}], "confidence": 2, "hint": "Talk to Tharer Rotheloth about \"Galom Daeus\"."}
   10:
-    why: "Generated rank-1 was 'talk to Tharer Rotheloth' (the dead-raxle requirement is inert at runtime); the kill has to come first (UESP 'Morrowind:Slay Raxle Berne')."
+    why: "Generated rank-1 was 'talk to Tharer Rotheloth' (it needs Raxle dead); the kill has to come first (UESP 'Morrowind:Slay Raxle Berne')."
     replace:
       - { next: false, action: kill, targets: ["raxle berne"], confidence: 3, hint: "Kill the vampire Raxle Berne in the Galom Daeus observatory." }
       - { next: 100, action: talk, targets: ["tharer rotheloth"], topic: "Galom Daeus", confidence: 3, hint: "Report to Tharer Rotheloth in the Molag Mar temple." }
@@ -239,19 +242,19 @@ tt_hassour:
     replace:
       - {"next": 10, "action": "talk", "targets": ["tuls valen"], "topic": "Hassour", "requires": [{"type": "journal", "id": "tt_maargan", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Temple, rank Disciple or higher"}], "confidence": 2, "hint": "Talk to Tuls Valen about \"Hassour\"."}
   10:
-    why: "Generated rank-1 was the report to Tuls Valen (dead requirement is inert); the kill of Dagoth Fovon in Hassour comes first. UESP 'Morrowind:Dark Cult in Hassour' (Bugs): killing him does not update the journal (script BILL_TT_Dagoth_Fovon is unused), so stage 50 is never set and the kill has next=false."
+    why: "Generated rank-1 was the report to Tuls Valen (it needs the death); the kill of Dagoth Fovon in Hassour comes first. UESP 'Morrowind:Dark Cult in Hassour' (Bugs): killing him does not update the journal (script BILL_TT_Dagoth_Fovon is unused), so stage 50 is never set and the kill has next=false."
     replace:
       - { next: false, action: kill, targets: ["dagoth fovon"], confidence: 3, hint: "Kill Dagoth Fovon in the Hassour shrine cave." }
       - { next: 100, action: talk, targets: ["tuls valen"], topic: "Hassour", confidence: 3, hint: "Report to Tuls Valen in the Ald'ruhn temple." }
 tt_mawia:
   10:
-    why: "Generated rank-1 was the report to Tharer Rotheloth (dead requirement is inert); the kill of Delvam Andarys in Mawia comes first. Script BILL_TT_Delvam_Andarys ('not used anymore') is the only setter of stage 50, so the kill has next=false (UESP 'Morrowind:Necromancer in Mawia')."
+    why: "Generated rank-1 was the report to Tharer Rotheloth (it needs the death); the kill of Delvam Andarys in Mawia comes first. Script BILL_TT_Delvam_Andarys ('not used anymore') is the only setter of stage 50, so the kill has next=false (UESP 'Morrowind:Necromancer in Mawia')."
     replace:
       - { next: false, action: kill, targets: ["delvam andarys"], confidence: 3, hint: "Kill the necromancer Delvam Andarys in Mawia." }
       - { next: 100, action: talk, targets: ["tharer rotheloth"], topic: "Delvam Andarys", confidence: 3, hint: "Report to Tharer Rotheloth in the Molag Mar temple." }
 tt_staralor:
   10:
-    why: "Generated rank-1 was the report to Endryn Llethan (dead requirement is inert); Bjadmund in Ihinipalit must be killed first (script sets 60)."
+    why: "Generated rank-1 was the report to Endryn Llethan (it needs the death); Bjadmund in Ihinipalit must be killed first (script sets 60)."
     replace:
       - { next: 60, action: kill, targets: [bjadmund], confidence: 3, hint: "Kill Bjadmund, the cult leader in the Ihinipalit shrine under St. Delyn Canton." }
       - { next: 100, action: talk, targets: ["endryn llethan"], topic: "Ihinipalit", confidence: 3, hint: "Report to Endryn Llethan in the Vivec High Fane." }
@@ -259,7 +262,7 @@ tt_staralor:
 # ------------------------------------------------------------------ Morag Tong
 mt_db_assernerairan:
   10:
-    why: "Generated rank-1 was 'talk to Eno Hlaalu' (dead requirement inert); kill Durus Marius in Assernerairan first (UESP 'Morrowind:Execute Durus Marius')."
+    why: "Generated rank-1 was 'talk to Eno Hlaalu' (it needs the death); kill Durus Marius in Assernerairan first (UESP 'Morrowind:Execute Durus Marius')."
     replace:
       - { next: false, action: kill, targets: ["durus marius"], confidence: 3, hint: "Kill Durus Marius in the Assernerairan shrine beneath St. Olms Canton." }
       - { next: 100, action: talk, targets: ["eno hlaalu"], topic: "Assernerairan", confidence: 3, hint: "Report to Eno Hlaalu in the Vivec arena hideout." }
@@ -269,7 +272,7 @@ mt_db_aldsotha:
     replace:
       - {"next": 10, "action": "talk", "targets": ["eno hlaalu"], "topic": "Ald Sotha", "requires": [{"type": "journal", "id": "mt_db_assernerairan", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Master or higher"}], "confidence": 2, "hint": "Talk to Eno Hlaalu about \"Ald Sotha\"."}
   10:
-    why: "Generated rank-1 was 'talk to Eno Hlaalu' (dead requirement inert); kill Severa Magia in Ald Sotha first (UESP Morag Tong Quests: 'Execute Severa Magia')."
+    why: "Generated rank-1 was 'talk to Eno Hlaalu' (it needs the death); kill Severa Magia in Ald Sotha first (UESP Morag Tong Quests: 'Execute Severa Magia')."
     replace:
       - { next: false, action: kill, targets: ["severa magia"], confidence: 3, hint: "Kill Severa Magia in the lower level of Ald Sotha." }
       - { next: 100, action: talk, targets: ["eno hlaalu"], topic: "Ald Sotha", confidence: 3, hint: "Report to Eno Hlaalu in the Vivec arena hideout." }
@@ -292,6 +295,9 @@ mt_writnavil:
     why: "Generated rank-1 was 'kill Ranes Ienith', who has no placement (PlaceAtPC when Navil is hit). Both scripts write 75 for whichever brother dies first, so target Navil (placed) and Ranes with any=true. UESP 'Writ for Navil and Ranes Ienith': Ranes has no placement, he spawns behind the player in the villa basement once Navil (or Galos Farethi) is attacked, so the marker uses Navil's basement position (space/pos)."
     replace:
       - { next: 80, action: kill, any: true, targets: ["navil ienith", "ranes ienith"], space: "dren plantation, dren's villa", pos: [3807, 3409, 15448], confidence: 3, hint: "Kill the other Ienith brother in the basement of Dren's Villa (Ranes does not exist until you attack Navil or Galos Farethi, then appears behind you)." }
+  80:
+    why: "Both brothers are dead here (each script writes 80 or 90 only when the other one already is), yet the generated list still offered to kill them. Only the report is left (INFO 1618631649565922998)."
+    suppress: [ { next: 85 }, { next: 90 } ]
   85:
     why: "Same as stage 75 (unreported variant)."
     replace:
@@ -316,7 +322,7 @@ mt_db_carecalmo:
     replace:
       - {"next": 10, "action": "talk", "targets": ["eno hlaalu"], "topic": "ultimatum", "requires": [{"type": "journal", "id": "mt_db_darys", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Morag Tong, rank Thrall or higher"}], "confidence": 2, "hint": "Talk to Eno Hlaalu about \"ultimatum\"."}
   50:
-    why: "Generated rank-1 was 'talk to Eno Hlaalu' (dead requirement inert); Carecalmo attacks after the ultimatum and must be killed first (UESP 'Morrowind:Ultimatum for Carecalmo': kill him, take the Belt of Sanguine Martial Craft, report to Eno)."
+    why: "Generated rank-1 was 'talk to Eno Hlaalu' (it needs the death); Carecalmo attacks after the ultimatum and must be killed first (UESP 'Morrowind:Ultimatum for Carecalmo': kill him, take the Belt of Sanguine Martial Craft, report to Eno)."
     replace:
       - { next: false, action: kill, targets: [carecalmo], confidence: 3, hint: "Kill Carecalmo in the Ashalmimilkala shrine (he carries the Belt of Sanguine Martial Craft)." }
       - { next: 100, action: talk, targets: ["eno hlaalu"], topic: "ultimatum", confidence: 3, hint: "Report to Eno Hlaalu in the Vivec arena hideout." }
@@ -324,13 +330,13 @@ mt_db_carecalmo:
 # ------------------------------------------------------------------ Vampires
 va_rimintil:
   10:
-    why: "Generated rank-1 was to talk to Raven Omayn (dead requirement inert); Rimintil in Tel Vos must be killed first (dialogue 'Rimintil' needs Dead rimintil)."
+    why: "Generated rank-1 was to talk to Raven Omayn (it needs the death); Rimintil in Tel Vos must be killed first (dialogue 'Rimintil' needs Dead rimintil)."
     replace:
       - { next: false, action: kill, targets: [rimintil], confidence: 3, hint: "Kill Rimintil in the central tower of Tel Vos." }
       - { next: 100, action: talk, targets: ["raven omayn"], topic: "Rimintil", confidence: 3, hint: "Report to Raven Omayn in the Sadrith Mora council house." }
 va_shashev:
   10:
-    why: "Generated rank-1 was 'bring Shashev's Key to Sirilonwe' with the kill only as an inert requirement; kill Shashev in the Ald Skar Inn (he carries the key) first."
+    why: "Generated rank-1 was 'bring Shashev's Key to Sirilonwe' with the kill only as a requirement; kill Shashev in the Ald Skar Inn (he carries the key) first."
     replace:
       - { next: false, action: kill, targets: [shashev], confidence: 3, hint: "Kill Shashev in the Ald Skar Inn, Ald'ruhn, and take his key." }
       - { next: 100, action: bring, targets: [sirilonwe], topic: "someone killed", requires: [ { type: item, id: key_shashev, count: 1 } ], confidence: 3, hint: "Bring Shashev's Key to Sirilonwe in the Vivec Guild of Mages." }
@@ -338,7 +344,7 @@ va_vampamulet:
   20:
     why: "Generated hint dropped the fifth ingredient: the dialogue also demands a skull (misc_skull00 or misc_skull10), UESP 'Morrowind:The Quarra Amulet'."
     replace:
-      - { next: 30, action: bring, targets: ["volrina quarra"], topic: "raw materials", requires: [ { type: item, id: extravagant_amulet_01, count: 5 }, { type: item, id: ingred_void_salts_01, count: 2 }, { type: item, id: ingred_daedras_heart_01, count: 1 }, { type: item, id: ingred_vampire_dust_01, count: 1 } ], confidence: 3, hint: "Bring Volrina Quarra five extravagant sapphire amulets, two Void Salts, a Daedra's Heart, a Vampire Dust and a skull." }
+      - { next: 30, action: bring, targets: ["volrina quarra"], topic: "raw materials", requires: [ { type: item, id: extravagant_amulet_01, count: 5 }, { type: item, id: ingred_void_salts_01, count: 2 }, { type: item, id: ingred_daedras_heart_01, count: 1 }, { type: item, id: ingred_vampire_dust_01, count: 1 }, { type: item, id: misc_skull00, ids: [misc_skull00, misc_skull10], count: 1 } ], confidence: 3, hint: "Bring Volrina Quarra five extravagant sapphire amulets, two Void Salts, a Daedra's Heart, a Vampire Dust and a skull." }
   40:
     why: "Generated rank-1 was 'kill Cattle' (the stage text says killing the clan's cattle loses a privilege). Quest is done; nothing to do. UESP 'Morrowind:The Quarra Amulet'."
     replace: []
@@ -376,7 +382,7 @@ va_vampchild:
     replace:
       - { next: 66, action: talk, targets: [tusamircil], topic: "family crest", choice: "I'll take it to him.", requires: [ { type: item, id: extravagant_ring_aund_uni, count: 1 } ], confidence: 3, hint: "Accept the potion for Sinyaramen from Tusamircil in Wolverine Hall, Sadrith Mora." }
   100:
-    why: "Generated rank-1 was to report to Dhaunayne (dead kjeld requirement inert); Kjeld in Druscashti must be killed first (dialogue 'Kjeld' needs Dead kjeld)."
+    why: "Generated rank-1 was to report to Dhaunayne (it needs Kjeld dead); Kjeld in Druscashti must be killed first (dialogue 'Kjeld' needs Dead kjeld)."
     replace:
       - { next: false, action: kill, targets: [kjeld], confidence: 3, hint: "Kill Kjeld in the upper level of Druscashti." }
       - { next: 120, action: talk, targets: ["dhaunayne aundae"], topic: "Kjeld", confidence: 3, hint: "Report to Dhaunayne Aundae in Ashmelech." }

@@ -53,14 +53,14 @@ hh_capturespy:
 
 hh_destroyindarysmanor:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Crassius info 'Banden Indarys' needs Dead banden indarys."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Crassius info 'Banden Indarys' needs Dead banden indarys."
     replace:
       - {"next": false, "action": "kill", "targets": ["banden indarys"], "confidence": 2, "hint": "Kill Banden Indarys at Indarys Manor."}
       - {"next": 100, "action": "talk", "targets": ["crassius curio"], "topic": "Banden Indarys", "confidence": 2, "hint": "Report to Crassius Curio."}
 
 hh_destroyteluvirith:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Crassius info needs Dead reynel uvirith."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Crassius info needs Dead reynel uvirith."
     replace:
       - {"next": false, "action": "kill", "targets": ["reynel uvirith"], "confidence": 2, "hint": "Kill Reynel Uvirith in Tel Uvirith."}
       - {"next": 100, "action": "talk", "targets": ["crassius curio"], "topic": "Reynel Uvirith", "confidence": 2, "hint": "Report to Crassius Curio."}
@@ -92,19 +92,19 @@ hh_ebonydelivery:
 
 hh_eggmine:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Nileno info needs Dead kwama queen_hhem."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Nileno info needs Dead kwama queen_hhem."
     replace:
       - {"next": false, "action": "kill", "targets": ["kwama queen_hhem"], "confidence": 2, "hint": "Kill the Kwama queen in the Inanius egg mine."}
       - {"next": 100, "action": "talk", "targets": ["nileno dorvayn"], "topic": "Inanius egg mine", "confidence": 2, "hint": "Report to Nileno Dorvayn."}
   200:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Nileno info (->210) needs Dead kwama queen_hhem."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Nileno info (->210) needs Dead kwama queen_hhem."
     replace:
       - {"next": false, "action": "kill", "targets": ["kwama queen_hhem"], "confidence": 2, "hint": "Take Avon Oran's bribe or not, the queen of the Inanius egg mine still has to die."}
       - {"next": 210, "action": "talk", "targets": ["nileno dorvayn"], "topic": "Inanius egg mine", "confidence": 2, "hint": "Report to Nileno Dorvayn."}
 
 hh_guardmerchant:
   50:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Edryno info needs Dead drarel andus."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Edryno info needs Dead drarel andus."
     replace:
       - {"next": false, "action": "kill", "targets": ["drarel andus"], "confidence": 2, "hint": "Kill the thief Drarel Andus in Ralen Tilvur's shop."}
       - {"next": 100, "action": "talk", "targets": ["edryno arethi"], "topic": "Ralen Tilvur", "confidence": 2, "hint": "Report to Edryno Arethi."}
@@ -117,13 +117,13 @@ hh_indesp2:
 
 hh_indesp4:
   10:
-    why: "Generator rank-1 was only the Sudanit-mine kill branch reported to Nileno and the runtime ignores 'dead'. Stage text 10: either convince Canctunian Ponius or shut down the Sudanit mine (kill Darns Tedalen)."
+    why: "Generator rank-1 was only the Sudanit-mine kill branch reported to Nileno. Stage text 10: either convince Canctunian Ponius or shut down the Sudanit mine (kill Darns Tedalen)."
     replace:
       - {"next": 50, "action": "talk", "targets": ["canctunian ponius"], "confidence": 2, "hint": "Convince Canctunian Ponius at the East Empire Company in Ebonheart to buy ebony only from Hlaalu."}
       - {"next": false, "action": "kill", "targets": ["darns tedalen"], "confidence": 2, "hint": "Alternative: shut down Sudanit Mine by killing Darns Tedalen."}
       - {"next": 110, "action": "talk", "targets": ["nileno dorvayn"], "topic": "ebony trade", "confidence": 2, "hint": "Report to Nileno Dorvayn."}
   20:
-    why: "Generator rank-1 was only the Sudanit-mine kill branch reported to Nileno and the runtime ignores 'dead'. Stage text 10: either convince Canctunian Ponius or shut down the Sudanit mine (kill Darns Tedalen)."
+    why: "Generator rank-1 was only the Sudanit-mine kill branch reported to Nileno. Stage text 10: either convince Canctunian Ponius or shut down the Sudanit mine (kill Darns Tedalen)."
     replace:
       - {"next": 50, "action": "talk", "targets": ["canctunian ponius"], "confidence": 2, "hint": "Convince Canctunian Ponius at the East Empire Company in Ebonheart to buy ebony only from Hlaalu."}
       - {"next": false, "action": "kill", "targets": ["darns tedalen"], "confidence": 2, "hint": "Alternative: shut down Sudanit Mine by killing Darns Tedalen."}
@@ -137,7 +137,7 @@ hh_literacycampaign:
 
 hh_nordsmugglers:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Stage 10 text: find Velfred and end his smuggling; he can be persuaded (->50) or killed (->100). Data: Crassius info needs Dead velfred."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Stage 10 text: find Velfred and end his smuggling; he can be persuaded (->50) or killed (->100). Data: Crassius info needs Dead velfred."
     replace:
       - {"next": 50, "action": "talk", "targets": ["velfred"], "confidence": 2, "hint": "Find Velfred the outlaw and make him pay House Hlaalu respect (or kill him)."}
       - {"next": false, "action": "kill", "targets": ["velfred"], "confidence": 2, "hint": "Alternative: kill Velfred."}
@@ -149,7 +149,7 @@ hh_odirniran:
     replace:
       - {"next": 30, "action": "talk", "targets": ["remasa othril"], "topic": "Odirniran", "confidence": 2, "hint": "Go to Odirniran and speak to the survivors, starting with Remasa Othril."}
   30:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Stage 30 text; Edryno info needs Dead milyn faram."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Stage 30 text; Edryno info needs Dead milyn faram."
     replace:
       - {"next": false, "action": "kill", "targets": ["milyn faram"], "confidence": 2, "hint": "Find and kill the Telvanni necromancer Milyn Faram in Odirniran."}
       - {"next": 100, "action": "talk", "targets": ["edryno arethi"], "topic": "Odirniran", "confidence": 2, "hint": "Report to Edryno Arethi."}
@@ -186,12 +186,12 @@ hh_retaliation:
     replace:
       - {"next": 50, "action": "talk", "targets": ["uryne nirith"], "topic": "murderer's description", "confidence": 2, "hint": "Search Hlaalo Manor in Balmora and ask the servant Uryne Nirith about the murderer's description."}
   50:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Thanelen Velas at the Council Club (Balmora) matches the description (stage 60); killing him gives 110 from Nileno."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Thanelen Velas at the Council Club (Balmora) matches the description (stage 60); killing him gives 110 from Nileno."
     replace:
       - {"next": false, "action": "kill", "targets": ["thanelen velas"], "confidence": 2, "hint": "Kill Thanelen Velas at the Council Club in Balmora."}
       - {"next": 110, "action": "talk", "targets": ["nileno dorvayn"], "topic": "Ralen Hlaalo", "confidence": 2, "hint": "Report to Nileno Dorvayn."}
   60:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Thanelen Velas at the Council Club (Balmora) matches the description (stage 60); killing him gives 110 from Nileno."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Thanelen Velas at the Council Club (Balmora) matches the description (stage 60); killing him gives 110 from Nileno."
     replace:
       - {"next": false, "action": "kill", "targets": ["thanelen velas"], "confidence": 2, "hint": "Kill Thanelen Velas at the Council Club in Balmora."}
       - {"next": 110, "action": "talk", "targets": ["nileno dorvayn"], "topic": "Ralen Hlaalo", "confidence": 2, "hint": "Report to Nileno Dorvayn."}
@@ -202,26 +202,26 @@ hh_stronghold:
     replace:
       - {"next": 210, "action": "talk", "targets": ["dondos driler"], "topic": "guard against bandits", "requires": [{"type": "stat", "text": "Member of Great House Hlaalu, rank House Father or higher"}], "confidence": 3, "hint": "Talk to Dondos Driler about \"guard against bandits\" (third phase)."}
   210:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Dondos info for 270 needs Dead maros gimayn and journal >= 200 (the hired guard Fjorgeir is optional)."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Dondos info for 270 needs Dead maros gimayn and journal >= 200 (the hired guard Fjorgeir is optional)."
     replace:
       - {"next": false, "action": "kill", "targets": ["maros gimayn"], "confidence": 2, "hint": "Find and kill the bandit leader Maros Gimayn in Zainsipilu, across the Odai from the stronghold."}
       - {"next": 270, "action": "talk", "targets": ["dondos driler"], "topic": "guard against bandits", "confidence": 2, "hint": "Tell Dondos Driler the bandits are dead."}
   220:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Dondos info for 270 needs Dead maros gimayn and journal >= 200 (the hired guard Fjorgeir is optional)."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Dondos info for 270 needs Dead maros gimayn and journal >= 200 (the hired guard Fjorgeir is optional)."
     replace:
       - {"next": false, "action": "kill", "targets": ["maros gimayn"], "confidence": 2, "hint": "Find and kill the bandit leader Maros Gimayn in Zainsipilu, across the Odai from the stronghold."}
       - {"next": 270, "action": "talk", "targets": ["dondos driler"], "topic": "guard against bandits", "confidence": 2, "hint": "Tell Dondos Driler the bandits are dead."}
   250:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Dondos info for 270 needs Dead maros gimayn and journal >= 200 (the hired guard Fjorgeir is optional)."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Dondos info for 270 needs Dead maros gimayn and journal >= 200 (the hired guard Fjorgeir is optional)."
     replace:
       - {"next": false, "action": "kill", "targets": ["maros gimayn"], "confidence": 2, "hint": "Find and kill the bandit leader Maros Gimayn in Zainsipilu, across the Odai from the stronghold."}
       - {"next": 270, "action": "talk", "targets": ["dondos driler"], "topic": "guard against bandits", "confidence": 2, "hint": "Tell Dondos Driler the bandits are dead."}
 
 hh_theexterminator:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Edryno's 'game rats' infos need rat_cave_hhte2 (Blighted Game Rat) dead x3 or the rats cured; they live in Yngling Manor Basement, Vivec."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Edryno's 'game rats' infos need rat_cave_hhte2 (Blighted Game Rat) dead x3 or the rats cured; they live in Yngling Manor Basement, Vivec."
     replace:
-      - {"next": false, "action": "kill", "targets": ["rat_cave_hhte2"], "any": true, "confidence": 2, "hint": "Kill the blighted game rats in the basement of Yngling Manor (St. Olms, Vivec) but spare the healthy ones."}
+      - {"next": false, "action": "kill", "targets": ["rat_cave_hhte2"], "any": true, "count": 3, "confidence": 2, "hint": "Kill the blighted game rats in the basement of Yngling Manor (St. Olms, Vivec) but spare the healthy ones."}
       - {"next": 100, "action": "talk", "targets": ["edryno arethi"], "topic": "game rats", "confidence": 2, "hint": "Report to Edryno Arethi."}
 
 hh_twinlamps1:
@@ -244,6 +244,7 @@ hh_wincamonna:
     replace:
       - {"next": 50, "action": "talk", "targets": ["orvas dren druglord"], "topic": "Camonna Tong", "confidence": 2, "hint": "Persuade Orvas Dren to step aside as head of the Camonna Tong."}
       - {"next": false, "action": "kill", "targets": ["orvas dren druglord"], "confidence": 1, "hint": "Alternative: kill Orvas Dren, then tell Duke Dren."}
+      - {"next": 110, "action": "talk", "targets": ["vedam dren"], "topic": "Camonna Tong", "requires": [{"type": "dead", "id": "orvas dren druglord", "count": 1}, {"type": "stat", "text": "Member of Great House Hlaalu"}], "confidence": 3, "hint": "Talk to Duke Vedam Dren about \"Camonna Tong\"."}
 
 hr_archmaster:
   70:
@@ -267,7 +268,7 @@ hr_arobarkidnap:
 
 hr_ashimanumine:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Theldyn info needs Dead shalk_diseased_hram."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Theldyn info needs Dead shalk_diseased_hram."
     replace:
       - {"next": false, "action": "kill", "targets": ["shalk_diseased_hram"], "confidence": 2, "hint": "Kill the diseased shalk in the Ashimanu Mine."}
       - {"next": 100, "action": "talk", "targets": ["theldyn virith"], "topic": "Ashimanu Mine", "confidence": 2, "hint": "Report to Theldyn Virith."}
@@ -278,7 +279,7 @@ hr_attackrethan:
     replace:
       - {"next": 10, "action": "talk", "targets": ["faral retheran"], "topic": "Raynasa Rethan", "requires": [{"type": "journal", "id": "hr_attackuvirith", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Great House Redoran, rank House Brother or higher"}], "hint": "Talk to Faral Retheran about \"Raynasa Rethan\".", "confidence": 2, "unk": 0}
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Faral info needs Dead raynasa rethan."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Faral info needs Dead raynasa rethan."
     replace:
       - {"next": false, "action": "kill", "targets": ["raynasa rethan"], "confidence": 2, "hint": "Kill Raynasa Rethan at Rethan Manor."}
       - {"next": 100, "action": "talk", "targets": ["faral retheran"], "topic": "Raynasa Rethan", "confidence": 2, "hint": "Report to Faral Retheran."}
@@ -289,7 +290,7 @@ hr_attackuvirith:
     replace:
       - {"next": 10, "action": "talk", "targets": ["faral retheran"], "topic": "Reynel Uvirith", "requires": [{"type": "journal", "id": "hr_dagothtanis", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Great House Redoran, rank House Brother or higher"}], "hint": "Talk to Faral Retheran about \"Reynel Uvirith\".", "confidence": 2, "unk": 0}
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Faral info needs Dead reynel uvirith."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Faral info needs Dead reynel uvirith."
     replace:
       - {"next": false, "action": "kill", "targets": ["reynel uvirith"], "confidence": 2, "hint": "Kill Reynel Uvirith in Tel Uvirith."}
       - {"next": 100, "action": "talk", "targets": ["faral retheran"], "topic": "Reynel Uvirith", "confidence": 2, "hint": "Report to Faral Retheran."}
@@ -310,7 +311,11 @@ hr_calderadisrupt:
     replace:
       - {"next": 50, "action": "talk", "targets": ["dahleena"], "topic": "go free", "choice": "Unlock the slaves' bracers.", "requires": [{"type": "item", "id": "key_calderaslaves_01", "count": 1}], "confidence": 3, "hint": "Free Dahleena, the head slave in Caldera (Slave Shack Two), with the Caldera slave key from the Mining Guard Tower."}
       - {"next": false, "action": "kill", "targets": ["dahleena"], "confidence": 1, "hint": "Alternative: kill Dahleena."}
-      - {"next": 100, "action": "talk", "targets": ["garisa llethri"], "topic": "Caldera ebony mines", "confidence": 2, "hint": "Report to Garisa Llethri."}
+      - {"next": 100, "action": "talk", "targets": ["garisa llethri"], "topic": "Caldera ebony mines", "requires": [{"type": "dead", "id": "dahleena", "count": 1}], "confidence": 2, "hint": "Report to Garisa Llethri."}
+  50:
+    why: "Once Dahleena is free Garisa Llethri answers only if she already has the ledger (INFO 1506815143110037420: HR_CalderaCorrupt >= 100); the generated report did not say so."
+    replace:
+      - {"next": 100, "action": "talk", "targets": ["garisa llethri"], "topic": "Caldera ebony mines", "requires": [{"type": "journal", "id": "hr_calderacorrupt", "op": ">=", "value": 100}], "confidence": 3, "hint": "Report to Garisa Llethri."}
   30:
     why: "Same wrong 'go free' key as stage 10 (generator used key_hlormarenslaves_01); the key that unlocks the Caldera slaves is key_calderaslaves_01 (UESP Morrowind:Shut the Mines Down: Mining Guard Tower)."
     replace:
@@ -350,7 +355,7 @@ hr_cultelimination:
     replace:
       - {"next": 10, "action": "talk", "targets": ["theldyn virith"], "topic": "Ashalmawia", "requires": [{"type": "journal", "id": "hr_shishireport", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Great House Redoran, rank House Brother or higher"}], "hint": "Talk to Theldyn Virith about \"Ashalmawia\".", "confidence": 2, "unk": 0}
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Theldyn info needs Dead gordol."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Theldyn info needs Dead gordol."
     replace:
       - {"next": false, "action": "kill", "targets": ["gordol"], "confidence": 2, "hint": "Kill Gordol in Ashalmawia, east of Ald Velothi."}
       - {"next": 100, "action": "talk", "targets": ["theldyn virith"], "topic": "Ashalmawia", "confidence": 2, "hint": "Report to Theldyn Virith."}
@@ -384,6 +389,7 @@ hr_findgiladren:
     why: "Item gold_001 requirement replaced by gold; Manat accepts the 5-drake ransom (Choice 'Pay 5 drakes.' ->70)."
     replace:
       - {"next": 70, "action": "talk", "targets": ["manat shimmabadas"], "topic": "Beden Giladren", "choice": "Pay 5 drakes.", "requires": [{"type": "gold", "count": 5}], "confidence": 3, "hint": "Pay Manat Shimmabadas the 5 drake ransom."}
+      - {"next": 90, "action": "talk", "targets": ["beden giladren"], "requires": [{"type": "dead", "id": "manat shimmabadas", "count": 1}, {"type": "dead", "id": "adairan lalansour", "count": 1}, {"type": "dead", "id": "rasamsi esunarnat", "count": 1}], "confidence": 2, "hint": "Or kill the three Ashlanders who hold Beden Giladren, then talk to him."}
 
 hr_findtharen:
   start:
@@ -419,7 +425,7 @@ hr_honorchallenge:
 
 hr_kagouti:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Theldyn info needs Dead kagouti_hrk."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Theldyn info needs Dead kagouti_hrk."
     replace:
       - {"next": false, "action": "kill", "targets": ["kagouti_hrk"], "confidence": 2, "hint": "Kill the kagouti pack leader in the den between Ald'ruhn and Gnisis."}
       - {"next": 100, "action": "talk", "targets": ["theldyn virith"], "topic": "Kagouti den", "confidence": 2, "hint": "Report to Theldyn Virith."}
@@ -436,25 +442,25 @@ hr_madmilk:
     replace:
       - {"next": 10, "action": "talk", "targets": ["athyn sarethi"], "topic": "Arethan Mandas", "choice": "Continue", "requires": [{"type": "journal", "id": "hr_shurinbaal", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Great House Redoran, rank Lawman or higher"}], "hint": "Talk to Athyn Sarethi about \"Arethan Mandas\" (choose: \"Continue\").", "confidence": 2, "unk": 0}
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Athyn's 'Arethan Mandas' info needs Dead arethan mandas (100) or the Delyna ending (110)."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Athyn's 'Arethan Mandas' info needs Dead arethan mandas (100) or the Delyna ending (110)."
     replace:
       - {"next": false, "action": "kill", "targets": ["arethan mandas"], "confidence": 2, "hint": "Kill the mad lord Arethan Mandas (or restore him with Delyna's locket)."}
       - {"next": 100, "action": "talk", "targets": ["athyn sarethi"], "topic": "Arethan Mandas", "confidence": 2, "hint": "Report to Athyn Sarethi."}
 
 hr_mudcrabnest:
   30:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Drulene's reply (->40) needs Dead mudcrab_hrmudcrabnest x2."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Drulene's reply (->40) needs Dead mudcrab_hrmudcrabnest x2."
     replace:
       - {"next": false, "action": "kill", "targets": ["mudcrab_hrmudcrabnest"], "any": true, "confidence": 2, "hint": "Kill the two mudcrabs southwest of Drulene Falen's herd."}
       - {"next": 40, "action": "talk", "targets": ["drulene falen"], "topic": "hostile mudcrabs", "choice": "Yes", "confidence": 2, "hint": "Tell Drulene Falen the mudcrabs are dead."}
   40:
-    why: "Needs no kill gate; the generator listed a dead requirement the runtime ignores. Report to Neminda."
+    why: "Needs no kill gate; the generator listed a dead requirement. Report to Neminda."
     replace:
       - {"next": 100, "action": "talk", "targets": ["neminda"], "topic": "hostile mudcrabs", "confidence": 2, "hint": "Report to Neminda."}
 
 hr_oldbluefin:
   20:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Theldyn info needs Dead slaughterfish_hr_sfavd."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Theldyn info needs Dead slaughterfish_hr_sfavd."
     replace:
       - {"next": false, "action": "kill", "targets": ["slaughterfish_hr_sfavd"], "confidence": 2, "hint": "Kill Old Blue Fin, the big slaughterfish near Theldyn Virith's area."}
       - {"next": 100, "action": "talk", "targets": ["theldyn virith"], "topic": "Old Blue Fin", "confidence": 2, "hint": "Report to Theldyn Virith."}
@@ -492,14 +498,14 @@ hr_sixthhousebase:
     why: "UESP Morrowind:Ash Statue: Galtis Guvron attacks and has to be killed, then Lloros sends you on to Hanarai (60). Generator pointed at Lloros with a dead requirement for Hanarai."
     replace:
       - {"next": false, "action": "kill", "targets": ["galtis guvron"], "confidence": 2, "hint": "Galtis Guvron attacks you in The Rat in the Pot; kill him."}
-      - {"next": 60, "action": "talk", "targets": ["lloros sarano"], "topic": "ash statue", "confidence": 2, "hint": "Report to Lloros Sarano."}
+      - {"next": 60, "action": "talk", "targets": ["lloros sarano"], "topic": "ash statue", "requires": [{"type": "item", "id": "bk_galtisguvronsnote", "count": 1}], "confidence": 2, "hint": "Report to Lloros Sarano."}
   60:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Lloros' 'ash statue' info (->100) needs Dead hanarai assutlanipal (Hanarai's House, Ald'ruhn)."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Lloros' 'ash statue' info (->100) needs Dead hanarai assutlanipal (Hanarai's House, Ald'ruhn). She is peaceful until asked about the statue (INFO 1430113310772418621 -> 80)."
     replace:
-      - {"next": false, "action": "kill", "targets": ["hanarai assutlanipal"], "confidence": 2, "hint": "Investigate Hanarai Assutlanipal's house in Ald'ruhn; she attacks, kill her."}
+      - {"next": false, "action": "kill", "targets": ["hanarai assutlanipal"], "confidence": 2, "hint": "Ask Hanarai Assutlanipal in her house in Ald'ruhn about the ash statue; she attacks, kill her."}
       - {"next": 100, "action": "talk", "targets": ["lloros sarano"], "topic": "ash statue", "confidence": 2, "hint": "Report to Lloros Sarano."}
   80:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Lloros' 'ash statue' info (->100) needs Dead hanarai assutlanipal (Hanarai's House, Ald'ruhn)."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Lloros' 'ash statue' info (->100) needs Dead hanarai assutlanipal (Hanarai's House, Ald'ruhn)."
     replace:
       - {"next": false, "action": "kill", "targets": ["hanarai assutlanipal"], "confidence": 2, "hint": "Investigate Hanarai Assutlanipal's house in Ald'ruhn; she attacks, kill her."}
       - {"next": 100, "action": "talk", "targets": ["lloros sarano"], "topic": "ash statue", "confidence": 2, "hint": "Report to Lloros Sarano."}
@@ -541,18 +547,18 @@ ht_archmagister:
     why: "UESP Morrowind:Archmagister Gothren: after accepting Magister from Aryon, Gothren (Tel Aruhn, Upper Tower) must be killed; Aryon's 'Magister' info then sets 100. Generator pointed at Aryon with a rank requirement the player only gets by killing Gothren."
     replace:
       - {"next": false, "action": "kill", "targets": ["gothren"], "confidence": 3, "hint": "Kill Archmagister Gothren in the upper tower of Tel Aruhn."}
-      - {"next": 100, "action": "talk", "targets": ["aryon"], "topic": "Magister", "confidence": 3, "hint": "Return to Aryon (Tel Vos) to be named Archmagister."}
+      - {"next": 100, "action": "talk", "targets": ["aryon"], "topic": "Magister", "requires": [{"type": "stat", "text": "Member of Great House Telvanni, rank Archmagister or higher"}], "confidence": 3, "hint": "Return to Aryon (Tel Vos) to be named Archmagister."}
 
 ht_attackindarys:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Aryon info needs Dead banden indarys."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Aryon info needs Dead banden indarys."
     replace:
       - {"next": false, "action": "kill", "targets": ["banden indarys"], "confidence": 2, "hint": "Kill Banden Indarys at Indarys Manor."}
       - {"next": 100, "action": "talk", "targets": ["aryon"], "topic": "Banden Indarys", "confidence": 2, "hint": "Report to Aryon."}
 
 ht_attackrethan:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Aryon info needs Dead raynasa rethan."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Aryon info needs Dead raynasa rethan."
     replace:
       - {"next": false, "action": "kill", "targets": ["raynasa rethan"], "confidence": 2, "hint": "Kill Raynasa Rethan at Rethan Manor."}
       - {"next": 100, "action": "talk", "targets": ["aryon"], "topic": "Raynasa Rethan", "confidence": 2, "hint": "Report to Aryon."}
@@ -568,6 +574,24 @@ ht_dahrkmezalf:
     why: "UESP rank requirement for the start (rank Mouth in House Telvanni, UESP quest page); generated start copied with the missing rank gate."
     replace:
       - {"next": 10, "action": "talk", "targets": ["baladas demnevanni"], "topic": "Dahrk Mezalf", "requires": [{"type": "stat", "text": "Member of Great House Telvanni, rank Mouth or higher"}], "hint": "Talk to Baladas Demnevanni about \"Dahrk Mezalf\".", "confidence": 2, "unk": 0}
+
+ht_dwemerlaw:
+  5: &dwemer_books
+    why: >-
+      Baladas wants three books and only the last one ends the quest (110, 120 or 130); the other two have journals of
+      their own that were never shown, so the first delivery looked like the whole quest. UESP "Morrowind:Dwemer Books".
+    append:
+      - {"next": false, "action": "bring", "targets": ["baladas demnevanni"], "topic": "Chronicles of Nchuleft", "choice": "Yes, here it is", "requires": [{"type": "item", "id": "bk_chroniclesnchuleft", "count": 1}, {"type": "journal", "id": "ht_chroniclesnchuleft", "op": "<", "value": 100}], "confidence": 2, "hint": "Give Baladas Demnevanni Chronicles of Nchuleft, one of the three Dwemer books he wants."}
+      - {"next": false, "action": "bring", "targets": ["baladas demnevanni"], "topic": "Fire and Faith", "choice": "Yes, here it is.", "requires": [{"type": "item", "id": "bk_nchunaksfireandfaith", "count": 1}, {"type": "journal", "id": "ht_fireandfaith", "op": "<", "value": 100}], "confidence": 2, "hint": "Give Baladas Demnevanni Nchunak's Fire and Faith, one of the three Dwemer books he wants."}
+  30: *dwemer_books
+  31: *dwemer_books
+  32: *dwemer_books
+  50: *dwemer_books
+  100:
+    why: "As at 5: with one book delivered the second one does not end the quest yet, and nothing was shown for it."
+    append:
+      - {"next": false, "action": "bring", "targets": ["baladas demnevanni"], "topic": "Chronicles of Nchuleft", "choice": "Yes, here it is", "requires": [{"type": "item", "id": "bk_chroniclesnchuleft", "count": 1}, {"type": "journal", "id": "ht_chroniclesnchuleft", "op": "<", "value": 100}, {"type": "journal", "id": "ht_fireandfaith", "op": "<", "value": 100}], "confidence": 2, "hint": "Give Baladas Demnevanni Chronicles of Nchuleft, one of the three Dwemer books he wants."}
+      - {"next": false, "action": "bring", "targets": ["baladas demnevanni"], "topic": "Fire and Faith", "choice": "Yes, here it is.", "requires": [{"type": "item", "id": "bk_nchunaksfireandfaith", "count": 1}, {"type": "journal", "id": "ht_fireandfaith", "op": "<", "value": 100}, {"type": "journal", "id": "ht_chroniclesnchuleft", "op": "<", "value": 100}], "confidence": 2, "hint": "Give Baladas Demnevanni Nchunak's Fire and Faith, one of the three Dwemer books he wants."}
 
 ht_eddieamulet:
   start:
@@ -634,21 +658,21 @@ ht_odirniran:
     replace:
       - {"next": 30, "action": "talk", "targets": ["milyn faram"], "topic": "Odirniran", "confidence": 2, "hint": "Go to Odirniran and find Milyn Faram."}
   30:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Milyn's 'Odirniran' info (->50) needs Dead remasa othril; Vedelea Othril must be spared."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Milyn's 'Odirniran' info (->50) needs Dead remasa othril; Vedelea Othril must be spared."
     replace:
       - {"next": false, "action": "kill", "targets": ["remasa othril"], "confidence": 2, "hint": "Kill Remasa Othril in Odirniran (leave Vedelea alone)."}
       - {"next": 50, "action": "talk", "targets": ["milyn faram"], "topic": "Odirniran", "confidence": 2, "hint": "Tell Milyn Faram that Remasa is dead."}
 
 ht_shishi:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Faves Andas' 'Shishi' info (->50) needs Dead brerama selas; Shishi is a besieged stronghold."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Faves Andas' 'Shishi' info (->50) needs Dead brerama selas; Shishi is a besieged stronghold."
     replace:
       - {"next": false, "action": "kill", "targets": ["brerama selas"], "confidence": 2, "hint": "Go to Shishi and kill the Redoran commander Brerama Selas."}
       - {"next": 50, "action": "talk", "targets": ["faves andas"], "topic": "Shishi", "confidence": 2, "hint": "Tell Faves Andas that Brerama Selas is dead."}
 
 ht_slaverebellion:
   10:
-    why: "Generator rank-1 was the report to the giver, but the victim must die first and the runtime ignores 'dead' requirements (resolver.lua only evaluates item/journal), so the compass never pointed at the victim. Data: Felisa info needs Dead eleedal_lei (100); alternative free him with the Abebaal slave key (15 -> 50)."
+    why: "Generator rank-1 was the report to the giver, but the victim must die first. Data: Felisa info needs Dead eleedal_lei (100); alternative free him with the Abebaal slave key (15 -> 50)."
     replace:
       - {"next": false, "action": "kill", "targets": ["eleedal_lei"], "confidence": 2, "hint": "Put down the slave rebellion in the Abebaal Egg Mine by killing the slave leader Eleedal-Lei."}
       - {"next": 100, "action": "talk", "targets": ["felisa ulessen"], "topic": "slave rebellion", "confidence": 2, "hint": "Report to Felisa Ulessen."}
@@ -662,7 +686,7 @@ ht_stronghold:
   20:
     why: "Stage 20 needs the two grand soul gems filled with strong Daedra souls (Local hasSoul) as well as the contract; hint was silent on the souls."
     replace:
-      - {"next": 50, "action": "bring", "targets": ["llunela hleran"], "topic": "stronghold", "choice": "Yes, here they are.", "requires": [{"type": "item", "id": "bk_stronghold_c_hlaalu", "count": 1}], "confidence": 3, "hint": "Fill both grand soul gems with strong Daedra souls (Storm Atronach or better) and bring them with the construction contract."}
+      - {"next": 50, "action": "bring", "targets": ["llunela hleran"], "topic": "stronghold", "choice": "Yes, here they are.", "requires": [{"type": "stat", "text": "Member of Great House Telvanni, rank Mouth or higher"}, {"type": "item", "id": "bk_stronghold_c_hlaalu", "count": 1}], "confidence": 3, "hint": "Fill both grand soul gems with strong Daedra souls (Storm Atronach or better) and bring them with the construction contract."}
   90:
     why: "Generator rank-1 jumped to the Animunculi talk (->210, needs Master rank). Stage 90 starts script Strong_Build1_T: wait for phase one (100)."
     replace:
@@ -678,7 +702,7 @@ ht_stronghold:
   200:
     why: "Raised from conf 1. Data: Llunela's 'Dwemer Animunculi' info (needs rank Master) sets 210."
     replace:
-      - {"next": 210, "action": "talk", "targets": ["llunela hleran"], "topic": "Dwemer Animunculi", "confidence": 2, "hint": "Ask Llunela Hleran about \"Dwemer Animunculi\" (you must be a Master)."}
+      - {"next": 210, "action": "talk", "targets": ["llunela hleran"], "topic": "Dwemer Animunculi", "requires": [{"type": "stat", "text": "Member of Great House Telvanni, rank Master or higher"}], "confidence": 2, "hint": "Ask Llunela Hleran about \"Dwemer Animunculi\" (you must be a Master)."}
 
 ht_theranaclothes:
   10:

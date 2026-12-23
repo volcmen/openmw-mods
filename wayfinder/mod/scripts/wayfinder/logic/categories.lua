@@ -147,7 +147,15 @@ function M.forGroup(g)
   if g.mainland then
     return 'mainland'
   end
-  return M.classify(g.id)
+  local key = M.classify(g.id)
+  -- Quests that share a journal title are grouped under that title ("corprus_cure"): their journal ids tell the rest.
+  for _, id in ipairs(key == 'misc' and g.ids or {}) do
+    local own = M.classify(id)
+    if own ~= 'misc' then
+      return own
+    end
+  end
+  return key
 end
 
 return M

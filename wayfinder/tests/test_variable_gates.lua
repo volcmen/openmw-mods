@@ -62,18 +62,8 @@ if H.locale == nil or H.locale == 'en' then
   -- every new English hint has its Italian text
   local fixes = require('scripts.wayfinder.data.objective_fixes')
   local it = require('scripts.wayfinder.data.it.extra').hints
-  for _, h in ipairs({
-    '1273438b82645eab',
-    'd2d09a72efc330d1',
-    '14541668323a3a7f',
-    'efb950b11b2ded4b',
-    '5e64dacdd235ad1b',
-    '844933ecb0d9f13c',
-    '99105bb130696283',
-    '8833776d59d929cf',
-    '7ff83c1ae6e72f72',
-  }) do
-    for _, text in pairs(fixes[h].hintIf) do
+  for id, fix in pairs(fixes) do
+    for _, text in pairs(#id == 16 and fix.hintIf or {}) do
       H.ok(it[text] ~= nil, 'Italian text for: ' .. text)
     end
   end

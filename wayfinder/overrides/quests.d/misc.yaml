@@ -131,7 +131,7 @@ ms_estatesale:
   25:
     why: "Caught lying: Arnsa won't talk, so the dagger has to be stolen from Thendas Manor (journal text 25/30)."
     replace:
-      - { next: 30, action: goto, targets: [], space: "mournhold, thendas manor", confidence: 2, hint: "Steal the Droth Dagger from Thendas Manor." }
+      - { next: 30, action: get, targets: ["silver dagger_droth_unique"], confidence: 2, hint: "Steal the Droth Dagger from Thendas Manor." }
   30:
     why: "Generated 'kill Geon'. Dialogue Geon topic 'Droth Dagger' choice 3 with the dagger sets 70."
     replace:
@@ -206,7 +206,7 @@ mv_poorpilgrim:
   10:
     why: "Generated rank-1 was 'kill Fonus' (host_is_setter on his death script). Dialogue topic 'help a poor pilgrim' choice 'I can escort you to Koal Cave.' accepts (24)."
     replace:
-      - { next: 24, action: talk, targets: ["fonus rathryon"], topic: "help a poor pilgrim", choice: "I can escort you to Koal Cave.", confidence: 2, hint: "Agree to escort Fonus Rathryon to Koal Cave." }
+      - { next: 20, action: talk, targets: ["fonus rathryon"], topic: "help a poor pilgrim", choice: "I can escort you to Koal Cave.", confidence: 2, hint: "Agree to escort Fonus Rathryon to Koal Cave." }
   20:
     why: "Generated stage reminder talk; fonus_rathryon script sets 90 when he is within 400 units of Ex_Cave_Door_01_Koal."
     replace:
@@ -307,6 +307,9 @@ mv_monsterdisease:
     replace: []
 
 mv_slavemule:
+  65:
+    why: "Her death (101), or Vorar walking up to her at his own house (102, 103), is no errand: she waits for an answer."
+    suppress: [ { next: 101 }, { next: 102 }, { next: 103 } ]
   75:
     why: "Generated 'kill Rabinna' (death script). Dialogue Rabinna topic 'hope of escape' choice agrees to take her to Ebonheart (95)."
     replace:
@@ -320,8 +323,10 @@ mv_slavemule:
     replace:
       - { next: 102, action: escort, targets: [rabinna], space: "balmora, vorar helas' house", confidence: 2, hint: "Escort Rabinna to Vorar Helas' house in Balmora." }
   101:
-    why: "Rabinna died on the way; the generated 'go to Rabinna' cannot be done (no setter for a follow-up)."
-    replace: []
+    why: "Rabinna died on the way: Vorar Helas still explains (INFO 215733096575319625) and takes the moon sugar she carried."
+    replace:
+      - { next: 103, action: talk, targets: ["vorar helas"], topic: "Relam Arinith", requires: [ { type: dead, id: rabinna, count: 1 } ], confidence: 3, hint: "Talk to Vorar Helas about \"Relam Arinith\"." }
+      - { next: 109, action: talk, targets: ["vorar helas"], topic: "Vorar's moon sugar", requires: [ { type: item, id: ingred_moon_sugar_01, count: 20 } ], confidence: 2, hint: "Talk to Vorar Helas about \"Vorar's moon sugar\"." }
 
 mv_traderabandoned:
   10:
@@ -365,12 +370,57 @@ town_sadrith:
     why: "Generated rank-1 was the 'Fighter Ring' ending requiring Uleni dead. Dialogue 'Conjuration expert' asked of locals at Wolverine Hall sets 15, leading to Uleni."
     replace:
       - { next: 15, action: talk, targets: ["uleni heleran"], topic: "Conjuration expert", confidence: 2, hint: "Ask someone else in Wolverine Hall (not Uleni) about a Conjuration expert, then speak to Uleni Heleran." }
+  1: &not_uleni_yet
+    why: "Uleni answers about the haunting only once somebody named her as the Conjuration expert (town_sadrith_expert >= 1 in every variant that writes 35), which starts at 10 (she may be killed at any time, so only the talk goes)."
+    suppress: [ { next: 35 } ]
+  6: *not_uleni_yet
+  8: *not_uleni_yet
+
+town_tel_vos:
+  start:
+    why: "Turedus takes a report (35) only after someone in the Zainab camp named the goods (town_tel_vos_wise or town_tel_vos_she); the job itself is 10."
+    suppress: [ { next: 35 } ]
+  10:
+    why: >-
+      The only step was the report, which Turedus answers after the visit to the camp. INFO 2310216424468220905
+      (Sonummu Zabamat, disposition 50) and INFO 4789216531527029884 (any woman of the camp, disposition 50) write the
+      two marks the report asks for; Ashur-Dan's reply does not count.
+    replace:
+      - next: false
+        action: talk
+        targets: ["sonummu zabamat"]
+        topic: "trade goods wanted"
+        requires: [ { type: journal, id: town_tel_vos_wise, op: "<", value: 1 }, { type: journal, id: town_tel_vos_she, op: "<", value: 1 } ]
+        confidence: 3
+        hint: "Ask the wise woman Sonummu Zabamat in the Zainab camp about trade goods wanted."
+      - next: 35
+        action: talk
+        targets: ["turedus talanian"]
+        topic: "work"
+        requires: [ { type: journal, id: town_tel_vos_wise, op: ">=", value: 1, any: [ { id: town_tel_vos_wise, op: ">=", value: 1 }, { id: town_tel_vos_she, op: ">=", value: 1 } ] } ]
+        confidence: 3
+        hint: "Report to Turedus Talanian which goods the Zainab want."
+
+bm_airship:
+  start:
+    why: "Louis Beauchamp in Ald'ruhn hands out the quest (INFO 43758722053027926); the captain's journal lies in the wreck on Solstheim and is no place to begin."
+    suppress: [ { src: "script:airshipjournalscript" } ]
+
+mv_angrytrader:
+  23:
+    why: "The job is taken: Tinos only asks for his glass now (INFO 11953306463129123950 comes before the question that writes 25)."
+    suppress: [ { next: 25 } ]
+
+ms_bouncer:
+  10:
+    why: "Hession pays only at 20 or later, once Denegor is dealt with (INFO 92675220259412680 and its question)."
+    suppress: [ { next: 130 } ]
 
 mv_banditvictim:
-  25:
-    why: "UESP Aeta Wave-Breaker's Jewels + dialogue: Aeta's topic 'some notorious thieves' choice 1 agrees to help (30); generated rank-1 was Dro'Zhirr (c1)."
-    replace:
-      - { next: 30, action: talk, targets: ["aeta wave-breaker"], topic: "some notorious thieves", confidence: 3, hint: "Tell Aeta Wave-Breaker you will recover her jewels." }
+  10: &no_heirlooms
+    why: "Asking about 'family heirlooms' writes 25 (INFO 18805279852651516009), and the offer to help is made only below 20 (INFO 23322234183080623390): that step closed the way it was listed on. Past 20 only Dro'Zhirr leads on."
+    suppress: [ { next: 25 } ]
+  20: *no_heirlooms
 
 mv_cultistvictim:
   45:

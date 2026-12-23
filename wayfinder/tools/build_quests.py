@@ -51,6 +51,7 @@ from qtriggers import (
     guard_conds,
     implied,
     load_dialogue,
+    max_count,
     min_count,
     positive,
     spec_covers,
@@ -58,7 +59,7 @@ from qtriggers import (
 from quest_packs import lua_str, lua_val, write_packs
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Sequence
+    from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 
 ESCORT_ARGS = 5
 CELL_ESCORT_ARGS = 6
@@ -72,6 +73,7 @@ STRONG_CONFIDENCE = 2
 MIN_CHAIN_LENGTH = 4
 CELL_ARG_COUNT = 5
 EXACT_CONFIDENCE = 3
+HIGH_DISPOSITION = 50  # below that a polite stranger gets the answer anyway
 
 OVERRIDES = ROOT / "overrides" / "quests.yaml"
 CAP = 6
@@ -79,6 +81,7 @@ MAX_TARGETS = 40
 
 
 Record = dict[str, Any]
+Gates = tuple[tuple[str, str, int], ...]
 
 
 class OutputStage(TypedDict):
@@ -131,6 +134,7 @@ class Ctx:
     qgroup: dict[str, str]
     parsed: dict[str, mwscript.Script]
     by_topic: dict[str, list[Info]]
+    leads: defaultdict[str, set[str]]
     chains: dict[str, list[tuple[str, list[Record], str]]]
     trig_by_quest: defaultdict[str, list[Record]]
     setters: defaultdict[tuple[str, int], list[Record]]
@@ -169,6 +173,23 @@ def cdisp(ctx: Ctx, esm_name: str) -> str:
     if not esm_name:
         return esm_name
     return ctx.cel.get(esm_name.lower(), esm_name)
+
+
+def nameless_place(ctx: Ctx, ids: Sequence[str]) -> str | None:
+    """Name the place of objects that have no name of their own (invisible triggers, tree roots, a wreck).
+
+    None when one of them has a name, or when none is placed anywhere: the caller then uses the usual list.
+    """
+    if not ids or any((ctx.objs.get(lc(i)) or {}).get("name") for i in ids):
+        return None
+    for space, _x, _y, _z, cell in (p for i in ids for p in ctx.place.get(i, ())):
+        if space != "@ext":
+            return cell_name(ctx, space)
+        if cell in ctx.ext_named:
+            return cdisp(ctx, ctx.ext_named[cell][0])
+        if (region := ctx.typed["REGN"].get(cell)) is not None:
+            return ctx.language.region(cdisp(ctx, region))
+    return None
 
 
 def cell_name(ctx: Ctx, space: str) -> str:
@@ -418,6 +439,79 @@ def build_requires(
     return req, unk
 
 
+def absences(conds: list[Record], interrupted: list[Record], targets: Sequence[str]) -> list[Record]:
+    """List what silences a line: "you still have no X", "Y is still alive", or another line that comes first.
+
+    The person to talk to is left out: the step then says that they are dead, which is better than no step.
+    """
+    limits = [
+        {"type": c["k"], "id": c["name"], "count": n}
+        for c in conds
+        if c["k"] in ("item", "dead") and c.get("src") != "script" and (n := max_count(c)) is not None
+    ]
+    needed = {c["name"] for c in conds if c["k"] == "item" and min_count(c) is not None}
+    out: dict[tuple[str, str], Record] = {}
+    for r in limits + [r for r in interrupted if r["id"] not in needed]:
+        key = (r["type"], r["id"])
+        if r["id"] in targets or r["id"].startswith("gold_"):
+            continue
+        if key not in out or r["count"] < out[key]["count"]:
+            out[key] = r
+    return [out[k] for k in sorted(out)]
+
+
+def interruptions(ctx: Ctx, line: Info, qid: str) -> tuple[list[Record], list[Record]]:
+    """List the possessions and deaths that make another line answer first ("you already have my key").
+
+    The second list holds the opposite, what is asked for before this line is reached ("you don't have it
+    yet").
+    A line that carries the quest on by itself is no interruption: talking to the person still helps.
+    """
+    group = ctx.qgroup.get(qid)
+    choice = is_answer(line)
+    held: list[Record] = []
+    missing: list[Record] = []
+    for e in ctx.by_topic[line.gkey]:
+        if e.order >= line.order:
+            break
+        if (
+            group in ctx.leads.get(e.id, ())
+            or (choice and not is_answer(e))
+            or not spec_covers(e.spec, line.spec)
+        ):
+            continue
+        extra = [
+            c
+            for c in e.conds
+            if not (
+                eval_journal(c, *bounds(line.conds, c["name"])) is True
+                if c["k"] == "journal"
+                else implied(c, line.conds, {})
+            )
+        ]
+        if len(extra) != 1 or extra[0]["k"] not in ("item", "dead"):
+            continue
+        c = extra[0]
+        if (n := min_count(c)) is not None:
+            held.append({"type": c["k"], "id": c["name"], "count": n})
+        elif (n := max_count(c)) is not None:
+            missing.append({"k": c["k"], "name": c["name"], "op": ">=", "val": n})
+    return held, missing
+
+
+def is_answer(line: Info) -> bool:
+    """Tell an answer to a choice from a line of its own."""
+    return any(c["k"] == "function" and c["fn"] == "Choice" for c in line.conds)
+
+
+def merge_absences(a: list[Record], b: list[Record]) -> list[Record]:
+    """Keep what silences every variant of a line: any of them is enough to go on."""
+    other = {(r["type"], r["id"]): r["count"] for r in b}
+    return [
+        dict(r, count=max(r["count"], other[r["type"], r["id"]])) for r in a if (r["type"], r["id"]) in other
+    ]
+
+
 @cache
 def pc_spawned_ids() -> set[str]:
     """Ids that scripts/dialogue create with PlaceAtPC (they appear next to the player)."""
@@ -463,16 +557,16 @@ def escort_arrival(ctx: Ctx, sc: mwscript.Script, hosts: list[str]) -> str | Non
     if not (sc.commands & {"getcurrentaipackage", "getaipackagedone", "aifollow", "aiescort", "ondeath"}):
         return None
     for g in guard_conds_all(sc):
-        if g["k"] == "distance" and g["op"] in ("<", "<=") and g.get("args"):
+        if g["k"] == "distance" and g["op"] in ("<", "<=") and g.get("args") and not g.get("left"):
             a = lc(str(g["args"][0]))
             if a and a != "player" and (a in ctx.place):
                 return a
     return None
 
 
-def _guard_actions(t: Record, hosts: list[str]) -> list[tuple[int, str, Record]]:
+def _guard_actions(conds: list[Record], hosts: list[str]) -> list[tuple[int, str, Record]]:
     found = []
-    for c in t["guard_conds"]:
+    for c in conds:
         k = c["k"]
         if k == "ondeath" and positive(c):
             found.append(
@@ -564,7 +658,8 @@ def _travel_action(cmds: set[str], hosts: list[str]) -> Record:
 def classify_script(ctx: Ctx, t: Record) -> Record:
     """Return dict(action, targets, count, space, pos, conf_cap, how) for a script trigger."""
     sc, hosts = t["sc"], t["hosts"][:12]
-    found = _guard_actions(t, hosts)
+    here = [c for c in t["guard_conds"] if not c.get("left") or c["k"] in mwscript.EVENTS]
+    found = _guard_actions(here, hosts)
     if found:
         found.sort(key=lambda x: x[0])
         _, act, d = found[0]
@@ -616,16 +711,35 @@ def _removed_items(i: Info) -> set[str]:
     return removed
 
 
+def _inherited_spec(info: Info, parents: list[Info]) -> Record:
+    """Complete the filter of an answer with what only the lines that offer the choice say."""
+    spec = dict(info.spec)
+    if not spec["actor"]:
+        spec["actor"] = next((p.spec["actor"] for p in reversed(parents) if p.spec["actor"]), spec["actor"])
+    # the line that offers the choice filters by guild and rank, its answers rarely repeat that
+    for p in parents:
+        same = p.spec["pc_faction"] == spec["pc_faction"]
+        if p.spec["pc_faction"] and (
+            not spec["pc_faction"] or (same and p.spec["pc_rank"] > spec["pc_rank"])
+        ):
+            spec |= {"pc_faction": p.spec["pc_faction"], "pc_rank": p.spec["pc_rank"]}
+    return spec
+
+
+def _silence(ctx: Ctx, t: Record, qid: str, conds: list[Record], ids: list[str]) -> list[Record]:
+    """Add what the lines before this one leave over to its conditions; return what makes them answer."""
+    root, interrupted = t["parents"][0] if t["parents"] else t["info"], []
+    for line in dict.fromkeys((root, t["info"])):
+        held, missing = interruptions(ctx, line, qid)
+        interrupted += held
+        conds += [c for c in missing if c["name"] not in ids]
+    return interrupted
+
+
 def dlg_objective(ctx: Ctx, t: Record, qid: str) -> Record:
     """Derive a candidate objective from a dialogue trigger."""
     i = t["info"]
-    spec = dict(i.spec)
-    # inherit actor from choice parent when the child has none
-    if not spec["actor"]:
-        for p in reversed(t["parents"]):
-            if p.spec["actor"]:
-                spec = dict(spec, actor=p.spec["actor"])
-                break
+    spec = _inherited_spec(i, t["parents"])
     ids, any_, trunc = resolve_speaker(ctx, spec)
     root = t["parents"][0] if t["parents"] else i
     greeting = root.type == "greeting"
@@ -634,6 +748,7 @@ def dlg_objective(ctx: Ctx, t: Record, qid: str) -> Record:
     # bring detection: RemoveItem on player of an item the INFO also requires
     removed = _removed_items(i)
     conds = [c for c in t["conds"] if c.get("src") != "script" or c["k"] != "var"]
+    interrupted = _silence(ctx, t, qid, conds, ids)
     req, unk = build_requires(ctx, conds, qid, spec)
     items = [r["id"] for r in req if r["type"] == "item"]
     bring = [x for x in items if x in removed]
@@ -663,6 +778,8 @@ def dlg_objective(ctx: Ctx, t: Record, qid: str) -> Record:
         # Translation variants of the same reply must not split item alternatives.
         o["_choice_key"] = " > ".join(getattr(x, "en", x) for x in t["choice_texts"])
     o["_trunc"] = trunc
+    if silent := absences(conds, interrupted, ids):
+        o["unless"] = silent
     return o
 
 
@@ -784,7 +901,11 @@ def script_objective(ctx: Ctx, t: Record, qid: str, setters: list[Record]) -> Re
     ]
     req, unk = build_requires(ctx, conds, qid, None)
     space, pos, hint = False, None, ""
-    if act == "kill":
+    where = nameless_place(ctx, targets) if act in ("escort", "goto") else None
+    if where is not None:
+        act = "goto"  # nothing to see and nobody to lead there: the place is what matters
+        hint = ctx.language.goto_cell(where)
+    elif act == "kill":
         cnt = cl.get("count", 1)
         hint = ctx.language.kill(list_names(ctx, targets) if targets else None, cnt)
     elif act == "activate":
@@ -874,7 +995,7 @@ def chain_check(
 
 REFUSE_RE = re.compile(
     (
-        r"(no\b|sorry|maybe|afraid not|i can'?t\b|i cannot|i won'?t|i refuse|i'?m no\b|"
+        r"(no\b|(?:i'?m )?sorry|maybe|afraid not|i can'?t\b|i cannot|i won'?t|i refuse|i'?m no\b|"
         r"never ?mind|not now|decline)"
     ),
     re.IGNORECASE,
@@ -955,9 +1076,7 @@ def script_item_adds(t: Record) -> set[str]:
     return out
 
 
-def journal_gate_redundant(
-    r: Record, setters: list[Record], qid: str | None = None, ctx: Ctx | None = None
-) -> bool:
+def journal_gate_redundant(r: Record, setters: list[Record]) -> bool:
     """Discard journal gates implied by an earlier stage.
 
     Fix M: a journal gate on ANOTHER quest at a stage the player is already in is bogus when every
@@ -968,8 +1087,6 @@ def journal_gate_redundant(
     """
     if r["op"] == "!=":
         return True
-    if ctx is not None and r["op"] in (">=", ">", "==") and ctx.qgroup.get(r["id"]) == ctx.qgroup.get(qid):
-        return True  # sibling id of the same quest (a variant / alternative branch of it), not a prerequisite
     if r["op"] not in (">=", ">") or not setters:
         return False
     for st in setters:
@@ -1097,7 +1214,7 @@ class StageRanker:
             o["_fa"] = bool(FAIL_A.search(txt_n))
             o["_fw"] = bool(FAIL_W.search(txt_n))
             o["_fb"] = bool(FAIL_B.search(txt_n))
-            o["_pen"] = t["kind"] == "dialogue" and penalty_script(t["info"])
+            o["_pen"] = t["kind"] == "dialogue" and o["action"] != "bring" and penalty_script(t["info"])
             o["_gk"] = (
                 o["action"] == "kill" and bool(o["targets"]) and set(o["targets"]) <= self.setter_speakers
             )
@@ -1178,6 +1295,8 @@ class StageRanker:
             o["action"] = "note"
             o["hint"] = self.ctx.language.nothing()
             o["_how"] = "fallback"
+        if o["action"] == "note" and o.get("_how") == "fallback":
+            o["_blank"] = True
         if not os.environ.get("WF_NO_TALKNOTE", "") and o["action"] == "talk" and not o["targets"]:
             # "talk to a <class> about X" with no resolvable NPC: keep the hint, but it is a note, not a
             # place to go
@@ -1208,10 +1327,7 @@ class StageRanker:
             o["requires"] = [
                 r
                 for r in o["requires"]
-                if not (
-                    r["type"] == "journal"
-                    and journal_gate_redundant(r, self.setter_trigs, self.qid, self.ctx)
-                )
+                if not (r["type"] == "journal" and journal_gate_redundant(r, self.setter_trigs))
             ]
         score = float(gscore) - (60 if inherited_only else 0)
         feats = []
@@ -1227,9 +1343,11 @@ class StageRanker:
         self._locate(t, o)
         o["confidence"] = conf
         o["_chain"] = bool(t["parents"])
+        o["_asked"] = any(_advance_state(p, self.qid, 0) == self.s for p in t["parents"])
         o["_score"] = score
         o["_gate"] = glabel
         o["_feats"] = feats
+        o["_avoid"] = self.is_start and "decline" in feats and not self.q["mainland"]
         o["_adds"] = sorted(script_item_adds(t))
         self.cands.append(o)
 
@@ -1250,11 +1368,22 @@ class StageRanker:
             t_["n"] > n_ for t_ in self.trigs
         )
 
-    def _failure(self, o: Record, esc: list[Record], *, kill_ctx: bool) -> str | None:
+    def _escorted(self) -> set[str]:
+        """List whom the player leads somewhere at any point of the quest: their death is never the way on."""
+        return {
+            x
+            for t in self.trigs
+            if t["kind"] == "script" and t["n"] > self.s
+            for o in [self._template(t)]
+            if o["action"] == "escort"
+            for x in o["targets"]
+        }
+
+    def _failure(self, o: Record, led: set[str], *, kill_ctx: bool) -> str | None:
         why = None
         if (
             fix("D")
-            and esc
+            and led
             and self.terminal(o["next"])
             and (o["action"] == "kill" or any(r["type"] == "dead" for r in o["requires"]))
         ):
@@ -1263,7 +1392,7 @@ class StageRanker:
                 if o["action"] == "kill"
                 else {r["id"] for r in o["requires"] if r["type"] == "dead"}
             )
-            if any(e["next"] != o["next"] and xs & set(e["targets"]) for e in esc):
+            if xs & led:
                 why = "kills-escortee"
         if why:
             pass
@@ -1284,6 +1413,21 @@ class StageRanker:
             if o["action"] != "kill" or self.friendly(o, xs):
                 why = "dead-text"
         return why or self._friendly_failure(o, kill_ctx=kill_ctx)
+
+    @staticmethod
+    def _to_avoid(o: Record, why: str, led: set[str]) -> bool:
+        """Tell a failure the player walks into from a report or an ending they may want.
+
+        The game writes "Falco is dead" or "too late" by itself, and a refusal needs no guide: neither is an
+        errand. What reports a death stays, the runtime shows it once that person is dead.
+        """
+        if o["action"] in ("talk", "bring"):
+            return (
+                bool(o["action"] == "talk" and o["choice"])
+                and why in ("text-terminal", "penalty")
+                and not any(r["type"] == "dead" for r in o["requires"])
+            )
+        return why in ("text", "kills-escortee") or bool(set(o["targets"]) & led)
 
     def _friendly_failure(self, o: Record, *, kill_ctx: bool) -> str | None:
         why = None
@@ -1324,6 +1468,7 @@ class StageRanker:
         )
 
         esc = [a for a in self.cands if a["action"] == "escort"]
+        led = {x for a in esc for x in a["targets"]} | self._escorted()
         for o in self.cands:
             # Keep escort objectives ahead of forced greetings from the escorted NPC.
             if (
@@ -1337,11 +1482,12 @@ class StageRanker:
                 o["_score"] -= 200
                 o["_feats"] = o["_feats"] + ["escort_reminder"]
         for o in self.cands:
-            why = self._failure(o, esc, kill_ctx=kill_ctx)
+            why = self._failure(o, led, kill_ctx=kill_ctx)
             if why is not None and why:
                 o["_score"] -= 1000
                 o["_feats"] = o["_feats"] + ["failure:" + why]
                 o["failure"] = True
+                o["_avoid"] = not self.q["mainland"] and self._to_avoid(o, why, led)
 
     def _prioritize_providers(self) -> None:
         # an objective that needs item X which another candidate hands over (AddItem in that
@@ -1407,25 +1553,23 @@ class StageRanker:
                 # first-match alternatives, so
                 # any one of them suffices: only requirements common to ALL of them (stat, item, dead,
                 # journal) are real.
-                if fix("M"):
-                    seen[key]["requires"] = merge_requires(seen[key]["requires"], o["requires"])
-                else:
-                    both_plain = not seen[key].get("_chain") and not o.get("_chain")
-                    seen[key]["requires"] = [
-                        r
-                        for r in seen[key]["requires"]
-                        if (r["type"] == "journal" and r.get("op") != "==")
-                        or r in o["requires"]
-                        or (r["type"] in ("item", "dead") and not both_plain)
-                    ]
-                seen[key]["_alts"] = seen[key].get("_alts", 0) + 1
+                same = next((v for v in seen[key] if not incomparable(v["requires"], o["requires"])), None)
+                if same is None:
+                    # "Bitter Cup done" or "Eydis dead": one gate cannot say that, two equal steps can
+                    seen[key].append(o)
+                    merged.append(o)
+                    continue
+                same["requires"] = merge_requires(same["requires"], o["requires"])
+                if silent := merge_absences(same.pop("unless", []), o.get("unless", [])):
+                    same["unless"] = silent
+                same["_alts"] = same.get("_alts", 0) + 1
                 o["_dup"] = True
                 continue
             if seen.get(key1, 0) >= MAX_ALTERNATIVES:
                 self.diag["dup_dropped"] += 1
                 o["_dup"] = True
                 continue
-            seen[key] = o
+            seen[key] = [o]
             seen[key1] = seen.get(key1, 0) + 1
             merged.append(o)
         return merged
@@ -1457,6 +1601,9 @@ class StageRanker:
                 break
             for t in self.trigs:
                 self._consider(t, relaxed=relaxed)
+            # a question that set this very index is still open: its answers come before anybody else's
+            if relaxed and any(o["_asked"] for o in self.cands):
+                self.cands = [o for o in self.cands if o["_asked"]]
         if fix("N") and self.s:
             self._penalize_failures()
         self._prioritize_providers()
@@ -1469,7 +1616,32 @@ def stage_objectives(ctx: Ctx, qid: str, s: int, *, is_start: bool = False) -> l
     return StageRanker(ctx, qid, s, is_start=is_start).rank()
 
 
+def _one_of(pend_a: list[Record], pend_b: list[Record]) -> Iterator[Record]:
+    """Join gates that only one variant of a line has: one of these quests done, one of these people dead.
+
+    A variant that asks for two quests adds its first one; the gate then opens a little early, never late.
+    """
+    deaths = [[r for r in side if r["type"] == "dead"] for side in (pend_a, pend_b)]
+    if all(deaths):
+        ids = [x for side in deaths for x in side[0].get("ids") or [side[0]["id"]]]
+        yield {"type": "dead", "id": ids[0], "ids": ids, "count": 1}
+    sides = [
+        [r for r in side if r["type"] == "journal" and r["op"] in (">=", ">", "==") and r["value"] > 0]
+        for side in (pend_a, pend_b)
+    ]
+    if not all(sides):
+        return
+    gates = []
+    for first in (side[0] for side in sides):
+        gates += [
+            g for g in first.get("any") or [{k: first[k] for k in ("id", "op", "value")}] if g not in gates
+        ]
+    yield {"type": "journal", **gates[0], "any": gates}
+
+
 def _merge_alternatives(pend_a: list[Record], b: list[Record], used_b: set[int], out: list[Record]) -> None:
+    out.extend(_one_of(pend_a, [c for k, c in enumerate(b) if k not in used_b]))
+    pend_a = [r for r in pend_a if r["type"] == "item"]
     pend_b = [c for k, c in enumerate(b) if k not in used_b and c["type"] == "item"]
     if fix("K") and pend_a and pend_b:
         ids = list(
@@ -1504,6 +1676,23 @@ def _merge_identical_or_item(r: Record, c: Record, out: list[Record]) -> bool:
     return False
 
 
+def incomparable(a: list[Record], b: list[Record]) -> bool:
+    """Tell whether two variants each want something of another kind, a quest here and a death there."""
+
+    def wants(side: list[Record], other: list[Record]) -> set[str]:
+        have = {(r["type"], r.get("id")) for r in other}
+        return {
+            r["type"]
+            for r in side
+            if r["type"] in ("journal", "dead", "item")
+            and (r["type"], r.get("id")) not in have
+            and not (r["type"] == "journal" and (r["op"] not in (">=", ">", "==") or not r["value"]))
+        }
+
+    mine, theirs = wants(a, b), wants(b, a)
+    return bool(mine and theirs and not mine & theirs)
+
+
 def merge_requires(a: list[Record], b: list[Record]) -> list[Record]:
     """Combine requirements for alternative routes to the same objective.
 
@@ -1513,7 +1702,8 @@ def merge_requires(a: list[Record], b: list[Record]) -> list[Record]:
     requirements that
     only one side has, when the other side has item requirements too, are interchangeable ("any soul
     gem"): one item
-    requirement `{id = first, ids = {all ids, first-seen first}}`.
+    requirement `{id = first, ids = {all ids, first-seen first}}`. Journal gates that only one side has, when
+    the other side has some too, become one gate with `any`.
     """
     out, used_b = [], set()
     pend_a = []
@@ -1533,14 +1723,14 @@ def merge_requires(a: list[Record], b: list[Record]) -> list[Record]:
                 used_b.add(k)
                 hit = True
                 break
-            if r["type"] == "journal" and r["op"] == c["op"]:
+            if r["type"] == "journal" and r["op"] == c["op"] and "any" not in r:
                 lo = r["op"] in (">=", ">")
                 if lo or r["op"] in ("<", "<="):
                     out.append(dict(r, value=(min if lo else max)(r["value"], c["value"])))
                     used_b.add(k)
                     hit = True
                     break
-        if not hit and r["type"] == "item":
+        if not hit:
             pend_a.append(r)
     _merge_alternatives(pend_a, b, used_b, out)
     return out
@@ -1548,7 +1738,7 @@ def merge_requires(a: list[Record], b: list[Record]) -> list[Record]:
 
 def _giver_steps(infos_: list[Info]) -> list[Any]:
     chain: list[
-        tuple[list[tuple[tuple[str, str, int], ...]], str]
+        tuple[list[Gates], str]
     ] = []  # steps: [gate variants (engine order), text key]; INFOs with the same reply text are variants
     for i in infos_:
         gates = tuple(
@@ -1562,11 +1752,21 @@ def _giver_steps(infos_: list[Info]) -> list[Any]:
         )
         tk = i.text[:40].lower()
         if chain and (chain[-1][1] == tk or gates in chain[-1][0]):
-            if gates not in chain[-1][0]:
+            # a variant that also asks for a race or a global is a shortcut for a few, not another way in
+            if gates not in chain[-1][0] and all(c["k"] == "journal" for c in i.conds):
                 chain[-1][0].append(gates)
             continue
         chain.append(([gates], tk))
     return chain
+
+
+def _shared_gates(variants: list[Gates]) -> Gates:
+    """Keep the gates every variant of an offer asks for: one variant alone may stand for a finished detour.
+
+    Percius offers "Remove Sjoring's Supporters" with and without the Thieves Guild's Bitter Cup behind you.
+    """
+    shared = tuple(g for g in variants[0] if all(g in v for v in variants))
+    return shared or variants[0]
 
 
 def giver_chains(ctx: Ctx, by_topic: dict[str, list[Info]]) -> Record:
@@ -1622,7 +1822,7 @@ def giver_chains(ctx: Ctx, by_topic: dict[str, list[Info]]) -> Record:
                 prev_quests = {
                     n_ for n_, _, _ in chain[k - 1][0][0]
                 }  # primary variant only (the others are alternatives)
-                nxt = chain[k][0][0]  # primary (first) variant of the step that offers it
+                nxt = _shared_gates(chain[k][0])
                 reqs = [{"type": "journal", "id": n_, "op": op, "value": v} for n_, op, v in nxt]
                 for n_ in sorted(prev_quests):
                     if n_ in ctx.quests:
@@ -1690,7 +1890,7 @@ def add_kill_prereqs(ctx: Ctx, objs: list[Record]) -> list[Record]:
         kills = []
         if o["action"] != "kill" and not o.get("failure") and not (o.get("_notext") and len(objs) > 1):
             for r in o["requires"]:
-                x = r["id"] if r["type"] == "dead" else None
+                x = r["id"] if r["type"] == "dead" and "ids" not in r else None
                 if (
                     not x
                     or x in o["targets"]
@@ -1719,6 +1919,22 @@ def add_kill_prereqs(ctx: Ctx, objs: list[Record]) -> list[Record]:
     return out
 
 
+def opened_by(ctx: Ctx, quest: str, opener: str) -> bool:
+    """Tell whether every way into a quest asks for another quest first.
+
+    The giver's hub topic lists "I have your report" between two offers. Read as an order, it makes Caius wait
+    for the three informants before he sends you to them.
+    """
+    ways = [t for t in ctx.trig_by_quest.get(quest, []) if t["n"] == ctx.stage_list[quest][0]]
+    return bool(ways) and all(
+        any(
+            c["k"] == "journal" and c["name"] == opener and c["op"] in (">=", ">", "==") and c["val"]
+            for c in t["own_conds"]
+        )
+        for t in ways
+    )
+
+
 def apply_chain_gate(ctx: Ctx, qid: str, objs: list[Record]) -> None:
     """Require the giver's previous quest before offering the next one."""
     if not fix("B"):
@@ -1741,6 +1957,7 @@ def apply_chain_gate(ctx: Ctx, qid: str, objs: list[Record]) -> None:
                 if (
                     r["id"] == qid
                     or ctx.qgroup.get(r["id"]) == ctx.qgroup.get(qid)
+                    or opened_by(ctx, r["id"], qid)
                     or any(
                         x["type"] == "journal"
                         and x["id"] == r["id"]
@@ -1868,6 +2085,7 @@ def load_overrides() -> Record:
         return {}
 
     d = strict_load(OVERRIDES.read_text(encoding="utf-8")) or {}
+    d.pop("_openings", None)  # read by load_openings
     groups = d.pop("_vote_groups", None) or []
     out = {str(k).lower(): v for k, v in d.items()}
     # additional per-quest-line files: overrides/quests.d/*.yaml (same format; a quest+stage may be
@@ -1887,6 +2105,52 @@ def load_overrides() -> Record:
     for g in groups:
         expand_vote_group(out, g)
     return out
+
+
+def load_openings() -> set[str]:
+    """Quest ids reviewed by hand as the way into a quest that several journal ids share."""
+    if not OVERRIDES.exists():
+        return set()
+    return {
+        str(q).lower()
+        for q in (strict_load(OVERRIDES.read_text(encoding="utf-8")) or {}).get("_openings") or []
+    }
+
+
+def own_progress(o: Record, ids: Sequence[str]) -> bool:
+    """Tell whether a step needs progress in the quest it is supposed to open."""
+    return any(
+        r["type"] == "journal"
+        and r["id"] in ids
+        and r.get("op", ">=") in (">=", ">", "==")
+        and r["value"] > 0
+        for r in o["requires"]
+    )
+
+
+def opening_quest(ids: Sequence[str], quests: Mapping[str, Any], reviewed: set[str]) -> str:
+    """Pick the journal id whose start opens a shared quest.
+
+    A quest is often split over several journal ids: one is given first, the others count votes, donors or
+    dead tribesmen. The alphabet says nothing about which is which. The way in is a start that needs no
+    progress in the quest itself and kills nobody; among several, the id the other starts wait for.
+    """
+    for i in ids:
+        if i in reviewed:
+            return i
+    ways = [
+        i
+        for i in ids
+        if any(o["action"] != "kill" and not own_progress(o, ids) for o in quests[i]["start"]["objectives"])
+    ]
+    waited = Counter(
+        r["id"]
+        for i in ids
+        for o in quests[i]["start"]["objectives"]
+        for r in o["requires"]
+        if r["type"] == "journal" and r["id"] != i
+    )
+    return max(ways, key=lambda i: (waited[i], -ids.index(i)), default=ids[0])
 
 
 def _vote_requirement(m: Record) -> Record:
@@ -1984,11 +2248,141 @@ def apply_override(ctx: Ctx, qid: str, key: int | str, objs: list[Record], repor
     objs = _suppress_objectives(ctx, spec, objs, report)
     if "replace" in spec:
         objs = [fill_override(ctx, o) for o in spec["replace"] or []]
+    objs[:0] = [fill_override(ctx, o) for o in spec.get("prepend") or []]
     for o in spec.get("append") or []:
         objs.append(fill_override(ctx, o))
     for o in objs:
         o.setdefault("src", "override") if o.get("_ovr") else None
     return objs
+
+
+def _reported_deaths(ctx: Ctx, qid: str, s: int, o: Record) -> dict[str, int]:
+    """Deaths that every line behind a reviewed step asks for, with the number of kills."""
+    shared: dict[str, int] | None = None
+    for t in setters_of(ctx, qid, o["next"]):
+        if t["kind"] != "dialogue" or not set(resolve_speaker(ctx, t["speaker"])[0] or []) & set(
+            o["targets"]
+        ):
+            continue
+        own = [*t["own_conds"], *t["guard_conds"]]
+        for conds in [[*own, *p.conds] for p in t["parents"]] or [own]:
+            if any(eval_journal(c, s, s) is False for c in conds if c["k"] == "journal" and c["name"] == qid):
+                continue
+            deaths = {c["name"]: min_count(c) for c in conds if c["k"] == "dead"}
+            needed: dict[str, int] = {x: n for x, n in deaths.items() if n is not None}
+            shared = needed if shared is None else {x: n for x, n in needed.items() if x in shared}
+    return {} if shared is None else shared
+
+
+def link_reviewed_kills(ctx: Ctx, qid: str, s: int, objs: list[Record]) -> None:
+    """Tie a reviewed "kill X" to the step that reports the death.
+
+    The report waits for the kill and the kill leaves the list once it is done, as add_kill_prereqs
+    arranges for generated steps. Both conditions come from the game's own lines, never from the override.
+    """
+    for i, o in enumerate(objs):
+        if o["action"] == "kill" or not o.get("_ovr") or not isinstance(o["next"], int) or o.get("failure"):
+            continue
+        deaths = _reported_deaths(ctx, qid, s, o)
+        for k in objs:
+            if k["action"] != "kill" or not k.get("_ovr") or "prereq_of" in k:
+                continue
+            if not k["targets"] or any(x not in deaths for x in k["targets"]):
+                continue
+            known = {r["id"] for r in o["requires"] if r["type"] == "dead" and "id" in r}
+            o["requires"] += [
+                {"type": "dead", "id": x, "count": deaths[x]} for x in k["targets"] if x not in known
+            ]
+            k["prereq_of"] = i + 1
+
+
+def add_dialogue_limits(ctx: Ctx, qid: str, objs: list[Record]) -> None:
+    """Note what the speaker wants before any variant of the reply: a disposition, or other gossip."""
+    for o in objs:
+        if o["action"] not in ("talk", "bring") or not isinstance(o["next"], int):
+            continue
+        lines = [
+            [*t["parents"], t["info"]]
+            for t in setters_of(ctx, qid, o["next"])
+            if t["kind"] == "dialogue"
+            and set(o["targets"]) & set(dlg_objective(ctx, t, qid)["targets"])
+            and o["topic"] in (False, (t["parents"] or [t["info"]])[0].topic)
+        ]
+        if not lines:
+            continue
+        need = min(max(line.spec["disp"] for line in chain) for chain in lines)
+        if need >= HIGH_DISPOSITION and not o.get("_says_disposition"):
+            o["disposition"] = need
+        told_first = [gossip(ctx, chain[0]) for chain in lines]
+        if all(told_first):
+            o["gossip"] = told_first[0]
+
+
+def drop_idle_steps(objs: list[Record], dropped_edges: list[list[Any]]) -> list[Record]:
+    """Drop steps that tell the player nothing the others do not, and those that only spoil the quest.
+
+    "Nothing can be located for this step" is worth showing only on its own, and a line that asks for more
+    than its twin leads nowhere the twin does not. The edges stay known to the simulation.
+    """
+
+    def shown(o: Record) -> tuple[object, ...]:
+        return (
+            o["action"],
+            tuple(sorted(o["targets"])),
+            o["topic"],
+            o["choice"],
+            o["space"],
+            o["next"],
+            o["hint"],
+        )
+
+    def idle(k: int, o: Record) -> bool:
+        if o.get("_blank") or o.get("_avoid"):
+            return any(not x.get("_blank") and not x.get("failure") for x in objs)
+        return o["next"] is not False and any(
+            shown(x) == shown(o)
+            and all(r in o["requires"] for r in x["requires"])
+            and (j < k or len(x["requires"]) < len(o["requires"]))
+            for j, x in enumerate(objs)
+            if j != k and x.get("unless", []) == o.get("unless", [])
+        )
+
+    left = [k for k, o in enumerate(objs) if not idle(k, o)]
+    left = [k for k in left if not objs[k].get("prereq_of") or objs[k]["prereq_of"] - 1 in left]
+    dropped_edges += [
+        [o["next"], o["confidence"], [r for r in o["requires"] if r["type"] == "journal"]]
+        for k, o in enumerate(objs)
+        if k not in left and o["next"]
+    ]
+    for k in left:
+        if objs[k].get("prereq_of"):
+            objs[k]["prereq_of"] = left.index(objs[k]["prereq_of"] - 1) + 1
+    return [objs[k] for k in left]
+
+
+@cache
+def _is_anybody(line: Info) -> bool:
+    filters = ("actor", "race", "cls", "faction", "cell", "sex", "pc_faction")
+    return not any(line.spec[f] for f in filters)
+
+
+def gossip(ctx: Ctx, line: Info) -> Record | None:
+    """Find what everybody tells instead until another quest moves on: Bloodmoon's "latest rumors"."""
+    if line.type == "greeting":
+        return None
+    for e in ctx.by_topic[line.gkey]:
+        if e.order >= line.order:
+            return None
+        limits = [c for c in e.conds if c["k"] == "journal"]
+        if (
+            _is_anybody(e)
+            and len(limits) == 1
+            and limits[0]["op"] == "<"
+            and eval_journal(limits[0], *bounds(line.conds, limits[0]["name"])) is not True
+            and all(c in limits or implied(c, line.conds, {}) for c in e.conds)
+        ):
+            return {"id": limits[0]["name"], "value": limits[0]["val"]}
+    return None
 
 
 def load_hint_table(locale_: str) -> dict[str, str]:
@@ -2106,6 +2500,7 @@ def fill_override(ctx: Ctx, o: Record) -> Record:
         msg = f"delivered_to needs unless_item in {where}"
         raise SystemExit(msg)
     d["_ovr"] = True
+    d["_says_disposition"] = "disposition" in en_hint.lower()
     d["_score"] = 1e6
     return d
 
@@ -2193,6 +2588,7 @@ class QuestBuilder:
     def _index_triggers(self) -> None:
         self.ctx.trig_by_quest = defaultdict(list)
         self.ctx.setters = defaultdict(list)
+        self.ctx.leads = defaultdict(set)
         self.unknown_quest_triggers = Counter()
         self.nonexistent = Counter()
         no_text = set()
@@ -2200,6 +2596,9 @@ class QuestBuilder:
             if t["quest"] not in self.ctx.quests:
                 self.unknown_quest_triggers[t["quest"]] += 1
                 continue
+            if t["kind"] == "dialogue":
+                for line in (*t["parents"], t["info"]):
+                    self.ctx.leads[line.id].add(self.qgroup.get(t["quest"], t["quest"]))
             if t["n"] not in self.ctx.quests[t["quest"]]["stages"]:
                 self.nonexistent[(t["quest"], t["n"])] += 1  # Journal to a stage without an entry
                 if not fix("E") or not isinstance(t["n"], int) or t["n"] <= 0:
@@ -2322,6 +2721,9 @@ class QuestBuilder:
                     objs = filter_objs(objs, keep)
                 self.pre.setdefault(qid, {})[str(s)] = json.loads(json.dumps(objs))
                 objs = apply_override(self.ctx, qid, s, objs, self.report_msgs)
+                link_reviewed_kills(self.ctx, qid, s, objs)
+                add_dialogue_limits(self.ctx, qid, objs)
+                objs = drop_idle_steps(objs, self.ctx.diag[qid, s]["dropped_edges"])
                 stages_out[s] = {
                     "finished": sd["finished"],
                     "objectives": objs,
@@ -2336,6 +2738,8 @@ class QuestBuilder:
             apply_moves(self.ctx, qid, 0, st0)
             self.pre.setdefault(qid, {})["start"] = json.loads(json.dumps(st0))
             st0 = apply_override(self.ctx, qid, "start", st0, self.report_msgs)
+            add_dialogue_limits(self.ctx, qid, st0)
+            st0 = drop_idle_steps(st0, self.ctx.diag[qid, "start"]["dropped_edges"])
             self.out_q[qid] = {"stages": stages_out, "start": {"finished": False, "objectives": st0}}
 
     def _normalize_gold(self) -> None:
@@ -2357,6 +2761,7 @@ class QuestBuilder:
         # emit ------------------------------------------------------------------------
         write_packs(OUT, self.groups, self.out_q)
         unobtainable_groups = []
+        reviewed = load_openings()
         idx = ["-- GENERATED by tools/build_quests.py. Do not edit.", "return {", "  groups = {"]
         for key, g in sorted(self.groups.items()):
             # unobtainable: no INFO and no script anywhere sets any stage of any id of the group (cut
@@ -2373,6 +2778,7 @@ class QuestBuilder:
                 unob = True
             if unob:
                 unobtainable_groups.append(key)
+            opening = opening_quest(g["ids"], self.out_q, reviewed)
             idx.append(
                 "    [{}] = {{ name = {}, ids = {}, file = {}, hidden = {}{} }},".format(
                     lua_str(key),
@@ -2381,7 +2787,8 @@ class QuestBuilder:
                     lua_str(g["file"]),
                     lua_val(g["hidden"]),
                     (", unobtainable = true" if unob else "")
-                    + (", mainland = true" if self.ctx.quests[g["ids"][0]]["mainland"] else ""),
+                    + (", mainland = true" if self.ctx.quests[g["ids"][0]]["mainland"] else "")
+                    + (f", start = {lua_str(opening)}" if opening != g["ids"][0] else ""),
                 )
             )
         idx.append("  },")
@@ -2402,7 +2809,7 @@ class QuestBuilder:
                     self.needed.update(lc(x) for x in o["targets"])
                     for r in o["requires"]:
                         if r["type"] in ("item", "dead"):
-                            self.needed.add(lc(r["id"]))
+                            self.needed.update(lc(x) for x in r.get("ids") or [r["id"]])
         (CACHE / "needed_ids.txt").write_text("\n".join(sorted(self.needed)) + "\n", encoding="utf-8")
         REPORTS.mkdir(parents=True, exist_ok=True)
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -2579,11 +2986,15 @@ class QuestBuilder:
         for m in self.report_msgs:
             report("  ", m)
 
-    def run(self) -> None:
-        """Build localized quests, shared rules and review reports."""
+    def collect(self) -> None:
+        """Read the game's own triggers, before any objective is made of them."""
         self._load_names()
         self._load_triggers()
         self._index_triggers()
+
+    def run(self) -> None:
+        """Build localized quests, shared rules and review reports."""
+        self.collect()
         self._prepare_gates()
         self._build_stages()
         self._normalize_gold()

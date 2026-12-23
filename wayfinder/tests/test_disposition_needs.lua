@@ -1,4 +1,4 @@
--- A step whose dialogue needs a high disposition says so (data/objective_fixes.lua `disposition`).
+-- A step whose dialogue needs a high disposition says so (rule field `disposition`, read from the dialogue filter).
 local H = dofile('tests/helper.lua')
 local Data = require('scripts.wayfinder.logic.data')
 local State = require('scripts.wayfinder.logic.state')

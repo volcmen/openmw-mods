@@ -59,11 +59,14 @@ function Discover:regionProgress(region)
   return done, total
 end
 
-local cmp = require('scripts.wayfinder.logic.journalgate')
+local Gate = require('scripts.wayfinder.logic.journalgate')
 
 local function journalBlocked(st, obj)
+  local function stageOf(id)
+    return st:stageOf(id)
+  end
   for _, req in ipairs(obj.requires or {}) do
-    if req.type == 'journal' and not cmp(req.op or '>=', st:stageOf(req.id) or 0, req.value or 0) then
+    if req.type == 'journal' and not Gate.holds(req, stageOf) then
       return true
     end
   end

@@ -22,17 +22,13 @@ local extra = require(it .. 'extra')
 local translator = Italian.new({ tr = tr, extra = extra, enNames = require(en .. 'names') })
 local data = Data.new({ prefix = it, fallbackPrefix = en, translate = translator.translate })
 local default = Data.new({ prefix = en })
--- start fixes: the Italian overlay (extra.lua) and the fix agree on the werewolf hint, no script id is shown "unknown trigger" text
-H.eq(
-  data:starts().bm_ceremony2.hint,
-  require('scripts.wayfinder.data.start_fixes').bm_ceremony2.hintText.it,
-  'Italian werewolf start hint'
-)
-H.eq(
-  data:starts().bm_frostgiant2.hint:find('werechange2script', 1, true),
-  nil,
-  'Italian hint does not name the script'
-)
+for _, id in ipairs({ 'bm_ceremony2', 'bm_bearhunt2', 'bm_frostgiant2' }) do
+  H.eq(
+    data:starts()[id].hint,
+    'Da lupo mannaro, dormi: Hircine ti chiamerà in sogno.',
+    id .. ': Italian start hint'
+  )
+end
 local markers = { sCancel = 'Annulla' }
 H.eq(
   Locale.detect({

@@ -10,8 +10,11 @@ end
 
 local fixes = require('scripts.wayfinder.data.start_fixes')
 local starts = data:starts()
+-- in the French game Bolvyn Venim has only his arena greeting, so nothing there opens the duel
+local closed = { fr = { hr_archmaster = true } }
 for gid in pairs(fixes) do
-  H.ok(starts[gid], 'start entry exists: ' .. gid)
+  local listed = not (closed[H.locale] or {})[gid]
+  H.eq(starts[gid] ~= nil, listed, 'start entry exists: ' .. gid)
 end
 
 local function status(quests)
@@ -124,13 +127,15 @@ do
   H.eq(s0.bm_ceremony2, nil, 'not a werewolf: Hircine quest hidden')
   local s1 = st({}, { pcwerewolf = 1 })
   H.ok(s1.bm_ceremony2 ~= nil, 'werewolf: Hircine quest listed')
-  -- the generated hint of every locale names the script; the fix replaces it in that language
-  local raw = require(H.dataPrefix .. 'starts')
+  -- the dream comes only to a werewolf: every edition says so in its own language, none names the script
+  local dream = {
+    en = 'As a werewolf, sleep: Hircine calls you in a dream.',
+    de = 'Schlafe als Werwolf: Hircine ruft dich im Traum.',
+    fr = 'En loup-garou, dormez : Hircine vous appelle en rêve.',
+    ru = 'Станьте оборотнем и поспите: задание продолжится во сне.',
+  }
   for _, id in ipairs({ 'bm_ceremony2', 'bm_bearhunt2', 'bm_frostgiant2' }) do
-    H.ok(raw[id].hint:find('werechange2script', 1, true), id .. ': generated hint names the script')
-    local want = fixes[id].hintText[H.locale]
-    H.ok(want, id .. ': fix has a hint for ' .. H.locale)
-    H.eq(data:starts()[id].hint, want, id .. ': hint replaced in ' .. H.locale)
+    H.eq(data:starts()[id].hint, dream[H.locale], id .. ': the hint asks for a dream as a werewolf')
   end
   H.eq(st({}).tr_mhattack, 'locked', 'Mournhold attack locked before the Mazed Band')
   H.eq(
@@ -349,7 +354,7 @@ do
       H.ok(e.requireFaction ~= nil, 'a rank always comes with its faction')
     end
   end
-  H.eq(ranked, 34, 'thirty-four quests with a minimum rank')
+  H.eq(ranked, 39, 'thirty-nine quests with a minimum rank')
 end
 
 -- rank taught through the topic: Faral Retheran names Dagoth Tanis only to a House Brother, after the Duel of Honor

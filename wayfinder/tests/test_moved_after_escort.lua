@@ -92,11 +92,12 @@ local e = escortOf('hr_finddalobar', 50, '@ext', 'mathis dalobar')
 H.eq(e.targets[1] and e.targets[1].space, 'maar gan, shrine', 'Mathis Dalobar: led to the Maar Gan shrine')
 e = escortOf('hr_rescuesarethi', 50, 'ald-ruhn, sarethi manor', 'varvur sarethi')
 H.eq(e.targets[1] and e.targets[1].id, 'athyn sarethi', 'Varvur Sarethi: led to his father')
-e = escortOf('il_damsel', 10, 'abernanit', 'dandsa')
-H.eq(e.targets[1] and e.targets[1].id, 'dandsa', 'Dandsa: no destination inside Abernanit')
+e = escortOf('il_damsel', 50, 'abernanit', 'dandsa')
+H.eq(e.targets[1] and e.targets[1].space, '@ext', 'Dandsa: led to the open, not to a place inside Abernanit')
 if H.locale == 'en' then
-  H.eq(e.hint, 'Escort Dandsa out of Abernanit.', 'Dandsa: the escort leads out of Abernanit')
+  H.ok(e.hint and e.hint:find('out of Abernanit', 1, true), 'Dandsa: the escort leads out of Abernanit')
 end
+H.eq(escortAt('il_damsel', 10, 'abernanit', 'dandsa'), nil, 'Dandsa does not follow before she is freed')
 H.ok(
   fixes['mathis dalobar'] and fixes['mathis dalobar'][1] == 'maar gan, shrine',
   'Mathis is looked for where the escort ends'

@@ -237,16 +237,29 @@ ic14_ponius:
     replace:
       - { next: 15, action: talk, targets: ["canctunian ponius"], topic: "1000-drake pledge", choice: "Offer to track down the clerk and recover the gold.", confidence: 3, hint: "Go to Canctunian Ponius in the East Empire Company Hall (Ebonheart) and offer to recover the embezzled gold." }
   15: &ponius_hunt
-    why: "UESP 'Morrowind:Pledge from Canctunian Ponius': find Mossanon in Volmyni Dral's house in Sadrith Mora, get the 2500 gold, take it to Ponius (journal ids ic14_demand/ic14_promise record the result). Generated rank 1 was an optional clue topic or the give-up branch."
+    why: "UESP 'Morrowind:Pledge from Canctunian Ponius': find Mossanon in Volmyni Dral's house in Sadrith Mora, get the 2500 gold, take it to Ponius (journal ids ic14_demand/ic14_promise record the result). Generated rank 1 was an optional clue topic or the give-up branch. Ponius asks once more (18 or 20) before he takes the gold (30)."
     replace:
       - { next: false, action: talk, targets: [mossanon], topic: "embezzled funds", choice: "Promise secrecy, and take the gold.", requires: [ { type: journal, id: ic14_promise, op: "<", value: 5 }, { type: journal, id: ic14_demand, op: "<", value: 5 } ], confidence: 3, hint: "Mossanon is upstairs in Volmyni Dral's house near Wolverine Hall, Sadrith Mora (hints: Shazgob, Okan-Shei, Flacassia, Iniel, any Dunmer woman there). Promise secrecy to get 2500 gold." }
       - { next: false, action: talk, targets: [mossanon], topic: "embezzled funds", choice: "Demand the gold, and make no promises.", requires: [ { type: journal, id: ic14_promise, op: "<", value: 5 }, { type: journal, id: ic14_demand, op: "<", value: 5 } ], confidence: 3, hint: "Alternative with a good disposition: demand the gold without promising secrecy." }
-      - { next: 30, action: bring, targets: ["canctunian ponius"], topic: "embezzled funds", choice: "No. Here's 2500 drakes... all I could recover.", requires: [ { type: gold, count: 2500 }, { type: journal, id: ic14_promise, op: ">=", value: 5 } ], confidence: 3, hint: "Take Mossanon's 2500 gold to Canctunian Ponius (East Empire Company Hall, Ebonheart)." }
-      - { next: 30, action: bring, targets: ["canctunian ponius"], topic: "embezzled funds", choice: "No. Here's 2500 drakes... all I could recover.", requires: [ { type: gold, count: 2500 }, { type: journal, id: ic14_demand, op: ">=", value: 5 } ], confidence: 3, hint: "Take Mossanon's 2500 gold to Canctunian Ponius (East Empire Company Hall, Ebonheart)." }
+      - { next: false, action: bring, targets: ["canctunian ponius"], topic: "embezzled funds", choice: "No. Here's 2500 drakes... all I could recover.", requires: [ { type: gold, count: 2500 }, { type: journal, id: ic14_promise, op: ">=", value: 5 } ], confidence: 3, hint: "Take Mossanon's 2500 gold to Canctunian Ponius (East Empire Company Hall, Ebonheart)." }
+      - { next: false, action: bring, targets: ["canctunian ponius"], topic: "embezzled funds", choice: "No. Here's 2500 drakes... all I could recover.", requires: [ { type: gold, count: 2500 }, { type: journal, id: ic14_demand, op: ">=", value: 5 } ], confidence: 3, hint: "Take Mossanon's 2500 gold to Canctunian Ponius (East Empire Company Hall, Ebonheart)." }
       - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I have the generous pledge.", requires: [ { type: gold, count: 1000 } ], confidence: 2, hint: "Shortcut: keep Mossanon's gold and give Iulus Truptor 1000 gold yourself." }
   18: *ponius_hunt
   20: *ponius_hunt
   25: *ponius_hunt
+
+ic14_demand:
+  1:
+    why: "He refused, and may have paid since for a promise (ic14_promise 5): then there is nothing left to demand."
+    replace:
+      - { next: false, action: talk, targets: [mossanon], topic: "embezzled funds", choice: "Promise secrecy, and take the gold.", requires: [ { type: journal, id: ic14_promise, op: "<", value: 5 }, { type: journal, id: ic14_demand, op: "<", value: 5 } ], confidence: 3, hint: "Mossanon is upstairs in Volmyni Dral's house near Wolverine Hall, Sadrith Mora (hints: Shazgob, Okan-Shei, Flacassia, Iniel, any Dunmer woman there). Promise secrecy to get 2500 gold." }
+      - { next: 5, action: talk, targets: [mossanon], topic: "embezzled funds", choice: "Demand the gold, and make no promises.", requires: [ { type: journal, id: ic14_promise, op: "<", value: 5 }, { type: journal, id: ic14_demand, op: "<", value: 5 } ], confidence: 3, hint: "Alternative with a good disposition: demand the gold without promising secrecy." }
+ic14_promise:
+  1:
+    why: "As ic14_demand 1, the other way round."
+    replace:
+      - { next: 5, action: talk, targets: [mossanon], topic: "embezzled funds", choice: "Promise secrecy, and take the gold.", requires: [ { type: journal, id: ic14_promise, op: "<", value: 5 }, { type: journal, id: ic14_demand, op: "<", value: 5 } ], confidence: 3, hint: "Mossanon is upstairs in Volmyni Dral's house near Wolverine Hall, Sadrith Mora (hints: Shazgob, Okan-Shei, Flacassia, Iniel, any Dunmer woman there). Promise secrecy to get 2500 gold." }
+      - { next: false, action: talk, targets: [mossanon], topic: "embezzled funds", choice: "Demand the gold, and make no promises.", requires: [ { type: journal, id: ic14_promise, op: "<", value: 5 }, { type: journal, id: ic14_demand, op: "<", value: 5 } ], confidence: 3, hint: "Alternative with a good disposition: demand the gold without promising secrecy." }
 
 # ------------------------------------------------------------------ Shrine sergeant chain (Kaye): IC15 .. IC19
 ic16_haunting:
@@ -269,7 +282,7 @@ ic17_witch:
     replace:
       - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic16_haunting, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
   1: &witch
-    why: "Thelsa Dral must be killed first; generated rank 1 was the report to Kaye gated only on 'dead' (the runtime ignores it). Journal 1/10/15 texts, UESP-free data."
+    why: "Thelsa Dral must be killed first; generated rank 1 was the report to Kaye gated only on 'dead'. Journal 1/10/15 texts, UESP-free data."
     replace:
       - { next: 50, action: kill, targets: ["thelsa dral"], confidence: 3, hint: "Hunt Thelsa Dral in Asha-Ahhe Egg Mine (ask in Khuul for directions; the lake in the mine)." }
       - { next: 50, action: talk, targets: [kaye], choice: "The witch Thelsa Dral is dead.", requires: [ { type: dead, id: "thelsa dral", count: 1 } ], confidence: 3, hint: "Report to Kaye once the witch is dead." }

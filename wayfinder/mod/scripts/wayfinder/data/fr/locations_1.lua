@@ -31,10 +31,10 @@ L["act_bm_stone_sun_01"]={{"@ext",-161750,159524,1677}}
 L["act_bm_stone_tree_01"]={{"@ext",-178382,173915,1326}}
 L["act_bm_stone_water_01"]={{"@ext",-208040,192528,1827}}
 L["act_bm_stone_wind_01"]={{"@ext",-178242,205540,85}}
+L["act_dwe_lever_a"]={{"bamz-amschend, galerie briseciel",4272,4008,12320}}
 L["act_dwe_powerbox00"]={{"bamz-amschend, galerie briseciel",4224,3456,12432}}
 L["act_dwe_weather00"]={{"bamz-amschend, galerie briseciel",4224,3424,12320}}
 L["act_ex_colony_root_3"]={{"rocher du corbeau, galerie minière abandonnée",3935,4043,15253}}
-L["active_assassin_unique"]={{"longsanglot, palais royal : appartements de barenziah",372,-350,-91}}
 L["active_bm_hunter1"]={{"solstheim, tombeaux de skaalara",1627,-2628,143}}
 L["active_bm_hunter2"]={{"solstheim, tombeaux de skaalara",-1233,-2753,-152}}
 L["active_bm_hunter3"]={{"solstheim, tombeaux de skaalara",2165,-4112,-784}}
@@ -42,8 +42,6 @@ L["active_bm_karstaag"]={{"solstheim, château karstaag, cavernes de karstaag",-
 L["active_bm_penumbra"]={{"solstheim, salles de penumbra",-119,247,-149}}
 L["active_bm_penumbra2"]={{"solstheim, salles de penumbra",134,7107,-1663}}
 L["active_bm_smugglers"]={{"solstheim, cavernes de gandrung",3972,5178,14334}}
-L["active_bm_stalreset"]={{"solstheim, appartement du chant",4449,9699,11678}}
-L["active_bm_tracker1"]={{"@ext",-172075,196529,962}}
 L["active_cauldron_balyn"]={{"balmora, maison de balyn omarel",126,-131,49}}
 L["active_dae_azura"]={{"sanctuaire d'azura",-635,5149,83}}
 L["active_dae_b_bo_head"]={{"@ext",-65653,-26934,-2008}}
@@ -151,10 +149,10 @@ L["alusaron"]={{"vivec, alusaron, forgeron",3907,3938,15638}}
 L["alvan llarys"]={{"longsanglot, manoir sadri",-28,64,-368}}
 L["alvela saram"]={{"@ext",31764,-101349,3323}}
 L["alveleg"]={{"@ext",-21660,16680,2124}}
-end)(L)
-;(function(L)
 L["alven salas"]={{"sadrith mora, guilde de la morag tong",1110,123,413}}
 L["alveno andules"]={{"vivec, prêteur sur gages hlaalu",-96,-224,-238}}
+end)(L)
+;(function(L)
 L["alvis teri"]={{"balmora, les huit plats",441,674,-232}}
 L["alvor andas"]={{"mine d'abaelun",1504,4832,-992}}
 L["alvos sadri"]={{"kumarahaz",1214,1669,-541}}
@@ -303,10 +301,10 @@ L["atronach_flame_ttmk"]={{"mont kand, caverne",3912,6190,13076}}
 L["atronach_frost_bm"]={{"solstheim, antre d'aesliip, cavernes",-718,2346,-139},{"solstheim, antre d'aesliip, cavernes",-187,2044,-123},{"solstheim, antre d'aesliip, cavernes",384,5824,-113},{"solstheim, antre d'aesliip, cavernes",640,5504,-64},{"solstheim, antre d'aesliip, cavernes",1038,601,-589},{"solstheim, antre d'aesliip, cavernes",1270,4108,-90},{"solstheim, antre d'aesliip, cavernes",1436,485,-158},{"solstheim, antre d'aesliip, cavernes",1878,-1012,-1131},{"solstheim, antre d'aesliip, cavernes",2416,1753,-568},{"solstheim, antre d'aesliip, cavernes",4614,-1174,-1131}}
 L["atronach_frost_gwai_uni"]={{"dubdilla, cavernes inexplorées, niveau inférieur",3328,7584,-512}}
 L["atronach_frost_ttmk"]={{"mont kand, caverne",4326,4962,12063}}
-end)(L)
-;(function(L)
 L["atronach_storm_ttmk"]={{"mont kand, caverne",6540,7706,11583}}
 L["attelivupis catius"]={{"fort silène, intérieur",-7,467,-481}}
+end)(L)
+;(function(L)
 L["atulg gro-largum"]={{"shushisti",-689,0,-108}}
 L["audania afronia"]={{"hinnabi",872,2853,-665}}
 L["audenian valius"]={{"vivec, enchanteur telvanni",87,-274,-92}}
@@ -434,9 +432,12 @@ L["bk_airship_captains_journal"]={{"@ext",-189929,195016,1066}}
 L["bk_ajira1"]={{"balmora, guilde des mages",293,-182,-251}}
 L["bk_ajira2"]={{"balmora, guilde des mages",-313,-1486,-763}}
 L["bk_alen_note"]={{"longsanglot, manoir lléthan",588,1646,-318}}
+L["bk_annotatedanuad"]={{"adanumuran",-1901,2252,260,"com_chest_02_books"},{"balmora, dorisa darvel, bouquiniste",53,-237,-73},{"coeurébène, chapelle impériale",776,-95,58},{"fort molène, appartements de carius",4718,4108,15215},{"fort molène, appartements de carius",4748,4095,15215},{"fort molène, appartements de carius",4772,4105,15215},{"gnisis, temple",858,2289,159},{"la porte des ames, tour de l'aube",320,1396,-35},{"longsanglot, bouquiniste",332,206,-353},{"longsanglot, manoir thendas",-235,-82,-11},{"monastère d'holamayan",843,228,-558},{"monastère d'holamayan",1290,-40,-564},{"odirniran, tour",1101,1476,-678},{"shara",1485,1860,2138},{"temple de longsanglot : bureau du grand chanoine",-1037,-335,-211},{"vivec, archives des hlaalus",-521,-172,-241},{"vivec, aux livres rares de jobasha",544,-543,-395,"com_chest_02_books"},{"vivec, aux livres rares de jobasha",837,-278,-5},{"vivec, aux livres rares de jobasha",860,-274,-5},{"vivec, bibliothèque de vivec",-429,258,-35},{"vivec, bibliothèque de vivec",-410,260,-35},{"vivec, bibliothèque de vivec",215,-57,15},{"vivec, bibliothèque secrète du palais de la justice",-42,293,15},{"vivec, bibliothèque secrète du palais de la justice",74,297,-35},{"vivec, bureau de la garde",-63,-300,-84},{"vivec, grand sanctuaire",-1395,461,-596},{"vivec, manoir curio",440,5,-113},{"vivec, tour telvanni",3806,4199,12239},{"vivec, tour telvanni",3825,4198,12238},{"vivec, tour telvanni",3887,4366,12188},truncated=true}
 L["bk_antecedantsdwemerlaw"]={{"ald'ruhn, chambre du manoir arobar",-667,528,22},{"ald'ruhn, cienne sintieve, alchimiste",-1463,-792,-509},{"ald'ruhn, quartiers privés du manoir arobar",-1560,99,-310},{"ald'ruhn, quartiers privés du manoir ramoran",-936,703,-36},{"galom daeus, entrée",3872,3884,11949},{"gnisis, temple",883,2293,178},{"manoir omani",4635,3032,16206},{"manoir réthan, maison de bérendas",3,154,-145},{"monastère d'holamayan",1038,-38,-594},{"vieux longsanglot : palais téran",-908,-276,7},{"vivec, archives des hlaalus",-541,-173,-235},{"vivec, archives des hlaalus",-534,-172,-235},{"vivec, archives des hlaalus",-528,-173,-235},{"vivec, archives des hlaalus",-504,45,-244},{"vivec, archives des hlaalus",-503,42,-256},{"vivec, archives des rédorans",-815,-298,1},{"vivec, archives des rédorans",-815,-298,7},{"vivec, aux livres rares de jobasha",825,-411,-312},{"vivec, bibliothèque de vivec",-339,-61,22},{"vivec, bibliothèque de vivec",-333,-61,22},{"vivec, bibliothèque de vivec",-327,-62,22},{"vivec, bibliothèque de vivec",-321,-65,22},{"vivec, bibliothèque secrète du palais de la justice",50,125,29},{"vivec, bibliothèque secrète du palais de la justice",51,128,1},{"vivec, bibliothèque secrète du palais de la justice",52,126,7},{"vivec, bibliothèque secrète du palais de la justice",52,126,13},{"vivec, bureau de la garde",-40,-296,-79},{"vivec, bureau de la justice",539,691,-82},{"vivec, grand sanctuaire",1219,815,-592},{"vivec, grand sanctuaire",1478,559,-485},truncated=true}
 L["bk_ashland_hymns"]={{"ald'ruhn, auberge d'ald skar",1470,-614,-447},{"ald'ruhn, codus callonus, bouquiniste",-303,-20,-106},{"vivec, archives des hlaalus",-500,-171,-306},{"vivec, archives des hlaalus",-497,-167,-300}}
 L["bk_auranefrernis1"]={{"vivec, aurane frernis, apothicaire",-278,92,-105,"de_r_chest_01_aurane"}}
+L["bk_auranefrernis2"]={{"vivec, aurane frernis, apothicaire",-25,81,-67}}
+L["bk_auranefrernis3"]={{"vivec, aurane frernis, apothicaire",-144,219,-115,"aurane frernis"}}
 L["bk_bmtrial_unique"]={{"village skaal, hutte de crinière-de-glace",305,293,-184}}
 L["bk_boethiah's glory_unique"]={{"vivec, aux livres rares de jobasha",645,-362,-385}}
 L["bk_boethiahpillowbook"]={{"ald'ruhn, chambre du manoir arobar",-133,-1204,-105,"de_r_chest_01_arobar02"}}
@@ -454,9 +455,10 @@ L["bk_childrensanuad"]={{"ald'ruhn, daynès rédothril, prêteur sur gages",143,
 L["bk_chroniclesnchuleft"]={{"balmora, dorisa darvel, bouquiniste",-416,-178,-112,"dorisa darvel"},{"fort molène, sanctuaire du culte impérial",3280,3559,15984},{"fort molène, sanctuaire du culte impérial",3281,3546,15984},{"fort molène, sanctuaire du culte impérial",3282,3526,15983},{"fort molène, sanctuaire du culte impérial",3282,3552,15984},{"fort molène, sanctuaire du culte impérial",3283,3541,15984},{"fort molène, sanctuaire du culte impérial",3283,3565,15984},{"longsanglot, manoir lléthan",-127,1148,-289},{"molag mar, vasesius viciulus, marchand",4404,3933,16261},{"monastère d'holamayan",1052,-44,-558},{"sulipund",2188,2151,-410},{"temple de longsanglot : bureau du grand chanoine",-972,330,-115},{"temple de longsanglot : bureau du grand chanoine",-966,331,-115},{"temple de longsanglot : bureau du grand chanoine",-959,328,-115},{"temple de longsanglot : bureau du grand chanoine",-953,329,-115},{"temple de longsanglot : bureau du grand chanoine",-947,328,-115},{"temple de longsanglot : bureau du grand chanoine",-941,325,-114},{"tureynulal, bibliothèque de kagrénac",207,-2213,-71},{"vivec, archives des rédorans",-461,-204,-84},{"vivec, archives des rédorans",-461,-197,-84},{"vivec, aux livres rares de jobasha",883,-143,-408,"jobasha"},{"vivec, bibliothèque de vivec",-130,1806,14},{"vivec, bibliothèque de vivec",-129,1794,14},{"vivec, bibliothèque de vivec",-128,1800,14},{"vivec, bibliothèque de vivec",-127,1773,13},{"vivec, bibliothèque de vivec",-127,1788,14},{"vivec, bibliothèque de vivec",-127,1812,14},{"vivec, bibliothèque secrète du palais de la justice",298,318,7},{"vivec, bibliothèque secrète du palais de la justice",300,292,1},{"vivec, bibliothèque secrète du palais de la justice",300,333,1},truncated=true}
 L["bk_clientlist"]={{"vivec, enchanteur telvanni",559,-276,-52}}
 L["bk_colony_toralf"]={{"rocher du corbeau, mine",8390,3545,11636,"toralf_b"}}
-L["bk_commontongue_irano"]={{"longsanglot, palais royal : quartiers des gardes",132,1824,435}}
 end)(L)
 ;(function(L)
+L["bk_commontongue"]={{"longsanglot, bureau secret",3769,3909,15749},{"longsanglot, bureau secret",3774,3997,15747},{"longsanglot, bureau secret",3776,3953,15748},{"longsanglot, bureau secret",4057,4056,15683},{"longsanglot, bureau secret",4149,3857,15683},{"longsanglot, bureau secret",4380,3907,15683},{"longsanglot, bureau secret",4391,3932,15683},{"longsanglot, bureau secret",4400,3954,15683},{"longsanglot, cour du temple",4752,272,229},{"longsanglot, grand bazar",-2127,-1695,25},{"longsanglot, le guar ailé",82,48,-318},{"longsanglot, manoir vide",-226,108,-71},{"longsanglot, villedieu",-335,2669,193},{"longsanglot, villedieu",951,-855,591},{"vieux longsanglot : égouts habités",937,8807,769}}
+L["bk_commontongue_irano"]={{"longsanglot, palais royal : quartiers des gardes",132,1824,435}}
 L["bk_confessions"]={{"ald'ruhn, codus callonus, bouquiniste",-292,-58,-224},{"longsanglot, maison d'ignatius flaccus",-338,59,-94},{"longsanglot, manoir lléthan",-141,1114,-348},{"vivec, aux livres rares de jobasha",464,-493,-399,"jobasha_book_chest"}}
 L["bk_contract_ralen"]={{"vivec, ralen tilvur, forgeron",117,293,-287}}
 L["bk_dbcontract"]={{"vieux longsanglot : manoir moril, bâtiment nord",3,3203,-19,"dandras vules"}}
@@ -479,6 +481,7 @@ L["bk_nchunaksfireandfaith"]={{"balmora, dorisa darvel, bouquiniste",59,-238,-14
 L["bk_notefrombugrol"]={{"@ext",-25655,26072,1463,"bugrol gro-bagul"}}
 L["bk_notetoamaya"]={{"vivec, quartiers de milo",-14,258,-29}}
 L["bk_pilgrimspath"]={{"ald'ruhn, dandéra sélaro, forgeron",-44,521,-83},{"ald'ruhn, lléther vari, enchanteur",419,-827,-498},{"ald'ruhn, temple",3974,4877,15009},{"balmora, temple",4338,3743,15025},{"fort molène, appartements de carius",4694,3873,15121},{"fort molène, appartements de carius",4752,3926,15253},{"fort phalène, intérieur",111,1426,-54},{"longsanglot, bouquiniste",-4,588,-61},{"maar gan, hutte de mabrelle gélès",-310,-58,-35},{"mababi",2060,1439,-350},{"monastère d'holamayan",851,240,-610},{"monastère d'holamayan",978,-45,-610},{"pélagiad, mébestien ence, marchand",410,-348,1032},{"tel branora, fadase selvayn, marchand",-153,215,266},{"tel mora, le pacte",1259,-1,669},{"temple de longsanglot : bureau du grand chanoine",-1073,-344,-206},{"temple de longsanglot : bureau du grand chanoine",-1071,-335,-215},{"vivec, abbaye de saint-délyn le sage ",536,357,-146},{"vivec, aux livres rares de jobasha",468,-178,-375},{"vivec, aux livres rares de jobasha",551,-184,-378},{"vivec, aux livres rares de jobasha",680,-542,-349},{"vivec, bibliothèque de vivec",311,-57,-96},{"vivec, bureau de la garde",-171,-317,-30},{"vivec, bureau de la garde",-169,-308,-40},{"vivec, grand sanctuaire",-1429,460,-609},{"vivec, manoir hanté de saint-olms",7152,449,-397},{"vivec, résidence de hlaren",499,12,-214},{"vivec, simine fralinie, bouquiniste",75,156,-214},{"vivec, tour telvanni",3886,4202,12176},{"vivec, tour telvanni",3914,4200,12127},truncated=true}
+L["bk_progressoftruth"]={{"fort molène, appartements de carius",4675,4062,15243},{"fort molène, sanctuaire du culte impérial",3527,3410,16028},{"longsanglot, manoir lléthan",-453,1482,-354},{"longsanglot, manoir vélas",-79,1351,-102},{"tel uvirith, maison d'arélas",3968,4032,15214},{"vivec, aux livres rares de jobasha",924,90,-129},{"vivec, bibliothèque de vivec",-364,255,22},{"vivec, bibliothèque secrète du palais de la justice",108,295,22},{"vivec, tour telvanni",3940,4363,12245}}
 L["bk_redorancookingsecrets"]={{"ald'ruhn, quartiers privés du manoir lléthri",370,1183,-361,"de_r_chest_01_dinara1"}}
 L["bk_saryonissermons"]={{"ald'ruhn, codus callonus, bouquiniste",-306,266,-187},{"ald'ruhn, lléther vari, enchanteur",422,-818,-507},{"ald'ruhn, maison de guls llervu",68,-657,2},{"ald'ruhn, quartiers privés du manoir ramoran",-928,699,-30},{"balmora, dorisa darvel, bouquiniste",-354,121,-32},{"balmora, meldor, armurier",-89,494,138},{"coeurébène, commission impériale",-564,90,146},{"fort molène, appartements de carius",4681,3930,15122},{"fort molène, appartements de carius",4684,4111,15244},{"fort molène, sanctuaire du culte impérial",4138,3515,15972},{"longsanglot, bouquiniste",25,596,-303},{"longsanglot, bouquiniste",44,587,-110},{"molag mar, hostellerie de saint-véloth",3641,4104,15434},{"plantation dren, cabane de réthan",3901,3804,14738},{"sadrith mora, urtiso faryon, ensorceleur",-9,-166,219},{"suran, auberge de suran",-58,269,364},{"suran, auberge de suran",148,240,413},{"tel branora, fadase selvayn, marchand",-166,218,272},{"tombeau ancestral des gimothran",-503,-1467,784},{"tour de tel fyr, quartiers de fyr",4402,3368,14480},{"vivec, archives des hlaalus",-746,-489,-319},{"vivec, archives des rédorans",-644,-322,5},{"vivec, archives des rédorans",-639,-318,-94},{"vivec, aux livres rares de jobasha",635,-538,-389},{"vivec, aux livres rares de jobasha",643,-316,-383},{"vivec, bibliothèque de vivec",216,-57,-95},{"vivec, bibliothèque secrète du palais de la justice",88,-60,-94},{"vivec, manoir hanté de saint-olms",7147,450,-398},{"vivec, mével férérus, marchand",-907,4299,13009},{"vivec, simine fralinie, bouquiniste",167,147,-210},truncated=true}
 L["bk_secretsdwemeranimunculi"]={{"galom daeus, observatoire",5858,4552,12863}}
@@ -538,6 +541,8 @@ L["bm_imperial guard"]={{"@ext",-175450,142843,966},{"@ext",-175210,141081,1533}
 L["bm_imperial guard_carn1"]={{"@ext",-182952,170621,930}}
 L["bm_imperial guard_carn2"]={{"@ext",-215653,178379,423}}
 L["bm_imperial guard_carn3"]={{"@ext",-151642,164907,162}}
+L["bm_mazegate_01"]={{"solstheim, glacier de mortrag : anneau extérieur",88,-94,-121}}
+L["bm_mazegate_02"]={{"solstheim, glacier de mortrag : anneau intérieur",-35,-222,144}}
 L["bm_mazegate_03"]={{"solstheim, glacier de mortrag : hall du veneur",-364,6160,-753}}
 L["bm_nordic_silver_lgswd_bloodska"]={{"solstheim, tertre de sangskall",-51,-3133,-56}}
 L["bm_reaver_10"]={{"@ext",-203667,176424,205,"bm_ex_reavers"},{"@ext",-203481,176371,209,"bm_ex_reavers"},{"@ext",-183046,197909,964,"bm_ex_reavers"},{"@ext",-182928,197779,971,"bm_ex_reavers"},{"@ext",-170679,219192,858,"bm_ex_reavers"},{"@ext",-170641,165690,406,"bm_ex_reavers"},{"@ext",-170572,219345,836,"bm_ex_reavers"},{"@ext",-170319,165388,233,"bm_ex_reavers"}}
@@ -602,13 +607,13 @@ L["bolnor andrani"]={{"balmora, manoir du conseil hlaalu",165,193,526}}
 L["bolrin"]={{"coeurébène, bureaux de la compagnie de l'empire oriental",653,268,13}}
 L["bols indalen"]={{"longsanglot, halle des artisans",79,1421,-101}}
 L["bolvus ieneth"]={{"ansi",-2483,4526,418}}
+end)(L)
+;(function(L)
 L["bolvyn venim"]={{"ald'ruhn, quartiers privés du manoir vénim",-990,-498,1}}
 L["bolyn elval"]={{"ald'ruhn, quartiers des gardes du manoir arobar",-2548,-111,-374}}
 L["bonebiter_bow_unique"]={{"urshilakus, sépulture de juno",4352,7190,12493,"wraith_sul_senipul"}}
 L["bonemold_founders_helm"]={{"balmora, les huit plats",441,674,-232,"alvis teri"},{"manoir indarys",-368,-592,-1275},{"tel branora, galen bérer, armurier",-191,67,147,"com_chest_02_v_armor05"},{"tombeau ancestral des savel",104,-544,519}}
 L["bonemold_tshield_hrlb"]={{"andasreth, niveau inférieur",1558,3725,-2270,"redoran guard_andasreth"},{"andasreth, niveau inférieur",1573,3472,-2270,"redoran guard_andasreth"},{"andasreth, niveau inférieur",1731,3486,-2270,"redoran guard_andasreth"},{"andasreth, niveau inférieur",1740,3824,-2270,"redoran guard_andasreth"}}
-end)(L)
-;(function(L)
 L["bookskill_heavy armor3"]={{"vivec, guilde des mages",514,238,-495,"de_p_chest_02_sirilonwe"}}
 L["bookskill_restoration1"]={{"ald'ruhn, guilde des mages",1763,1117,-548},{"maar gan, auberge d'andus",-1093,-843,-492,"de_p_chest_02_miles"},{"sadrith mora, llaalam madalas, mage",-101,96,218},{"tombeau ancestral des alas",86,-564,-50}}
 L["boots_apostle_unique"]={{"bérandas, souterrains",-4718,5815,-1986,"warrior dead 01"}}
@@ -754,13 +759,13 @@ L["cirges adrard"]={{"vivec, tour telvanni",3596,5114,12118}}
 L["cirwedh"]={{"vivec, tour telvanni",3678,4037,12111}}
 L["clagius clanler"]={{"balmora, clagius clanler, tailleur",504,449,-115}}
 L["clasomo"]={{"galom daeus, observatoire",3496,4675,12816}}
+end)(L)
+;(function(L)
 L["claymore_chrysamere_unique"]={{"abanabi",-3257,-898,-847,"draramu hloran"}}
 L["claymore_iceblade_unique"]={{"rothéran, arène",336,1532,-496,"llaren terano"}}
 L["cleaverstfelms"]={{"tureynulal, la vessie de clovis",962,-5,36,"mendel eves"}}
 L["clecentor aerius"]={{"pinsun",-1318,3372,-1072}}
 L["clendil"]={{"ald daedroth, aile gauche",-623,501,249}}
-end)(L)
-;(function(L)
 L["clibergus urgelian"]={{"sadrith mora, auberge du passage",3878,4257,1018}}
 L["clilias pullia"]={{"gnisis, auberge de madach",239,380,-128}}
 L["cloudcleaver_unique"]={{"@ext",-27637,37611,1761,"sosia caristiana"}}
@@ -768,6 +773,7 @@ L["cluson"]={{"pinsun",-1675,3382,-1027}}
 L["cocistian quaspus"]={{"fort silène, intérieur",593,-62,-105}}
 L["codus callonus"]={{"ald'ruhn, codus callonus, bouquiniste",-75,352,-218}}
 L["coirtene liore"]={{"arkngthand, galerie céleste",4665,4443,12362}}
+L["com_chest_01_hircine2"]={{"solstheim, glacier de mortrag : anneau intérieur",1082,-398,-217}}
 L["com_chest_02_hhbt"]={{"@ext",-46722,-39454,48}}
 L["com_chest_02_jeanne_u"]={{"vivec, jeanne, marchande",779,150,-234}}
 L["com_chest_02_maryn"]={{"rocher du corbeau, maison d'uryn maren",372,54,22}}
@@ -777,8 +783,15 @@ L["common_shirt_04_c"]={{"@ext",-57055,-31491,155,"ushug gra-olurba"},{"@ext",-2
 L["company guard_unique"]={{"coeurébène, bureaux de la compagnie de l'empire oriental",288,32,8}}
 L["constans atrius"]={{"fort molène, sanctuaire du culte impérial",3411,4093,16401}}
 L["contain_bm_stalhrim_01"]={{"rocher du corbeau, mine",4879,6235,12102},{"solstheim, cavernes de gandrung",3966,3104,14407},{"solstheim, tertre d'eddard",-5,-3814,-74},{"solstheim, tertre de connorflenge",-10,-3815,-72},{"solstheim, tertre de frosselmane",-742,-3093,-74},{"solstheim, tertre de frosselmane",-2,-3809,-75},{"solstheim, tertre de gyldenhul",3790,-617,34110},{"solstheim, tertre de gyldenhul",4356,-86,34110},{"solstheim, tertre de hrothmund",4092,7260,15681},{"solstheim, tertre de kelsedolk",6,-2275,-61},{"solstheim, tertre de kolbjorn",-726,-3075,-60},{"solstheim, tertre de kolbjorn",0,-3795,-67},{"solstheim, tertre de kolbjorn",731,-3070,-71},{"solstheim, tertre de lukesturm",10,-3798,-66},{"solstheim, tertre de sangskall",-734,-3062,-73},{"solstheim, tertre de sangskall",-8,-3812,-66},{"solstheim, tertre de sangskall",740,-3080,-64},{"solstheim, tertre de skogsdrake",-1,-3799,-66},{"solstheim, tertre de stormpfund",4,-3801,-63},{"solstheim, tertre de valbrandr",3681,3729,15942},{"solstheim, tertre de valbrandr",4221,3153,15942},{"solstheim, tertre de valbrandr",4787,3709,15951},{"solstheim, tertre d’himmelhost",7,-3803,-63},{"solstheim, tombeau de glenschul",-13,-3807,-68},{"solstheim, tombeaux de skaalara",-1571,-484,-93},{"solstheim, tombeaux de skaalara",5,-7643,-80}}
+L["corprus_lame_fyr01"]={{"pestarium",2548,3543,68}}
+L["corprus_lame_fyr02"]={{"pestarium",-4561,2303,451}}
+L["corprus_lame_fyr03"]={{"coeur du pestarium",5366,4618,12126}}
+L["corprus_lame_fyr04"]={{"coeur du pestarium",1871,5183,12006}}
 L["corprus_stalker_danar"]={{"vivec, ouvrages inférieurs de saint-olms",4226,5053,119}}
 L["corprus_stalker_fgcs"]={{"tel mora, berwen, marchand",-67,127,420}}
+L["corprus_stalker_fyr01"]={{"pestarium",-1044,1176,173}}
+L["corprus_stalker_fyr02"]={{"pestarium",3379,2194,70}}
+L["corprus_stalker_fyr03"]={{"coeur du pestarium",1713,4565,11970}}
 L["coventina celata"]={{"@ext",-169161,202547,485}}
 L["craeita jullalian"]={{"vivec, guilde des mages",960,704,-480}}
 L["crassius curio"]={{"vivec, manoir curio",492,-216,-491}}
@@ -898,6 +911,8 @@ L["dedaenc"]={{"vivec, halle des potiers de saint-délyn",-392,-1270,-1808}}
 L["deesh-meeus"]={{"shushisti",2752,3771,-1593}}
 L["deldasa thirandus"]={{"vivec, place telvanni",255,-1048,-1004}}
 L["deldrise andoren"]={{"longsanglot, manoir andoren",-44,387,-97}}
+end)(L)
+;(function(L)
 L["delmene helas"]={{"vivec, palais de la sagesse",5241,3047,12698}}
 L["delmon famori"]={{"tin-ahe",704,4786,-591}}
 L["delmus rurvyn"]={{"vivec, halle des potiers de saint-délyn",160,504,-1792}}
@@ -911,8 +926,6 @@ L["deras girando"]={{"vivec, place saint-délyn",858,-30,154}}
 L["derayna llervu"]={{"punammu",-1287,2201,-237}}
 L["derelle ysciele"]={{"vas, entrée",-1264,3017,384}}
 L["dethresa saren"]={{"molag mar, temple",-79,-94,-249}}
-end)(L)
-;(function(L)
 L["detritus caria"]={{"longsanglot, halle des artisans",-70,1244,150}}
 L["deval beleth"]={{"ald'ruhn, tuvéso béleth, forgeron",339,101,-103}}
 L["devas irano"]={{"@ext",27537,-77111,581}}
@@ -1050,6 +1063,8 @@ L["dro'zharim"]={{"tel vos, prison",4170,3016,12676}}
 L["dro'zhirr"]={{"shushisti",2048,3762,-905}}
 L["drodos galen"]={{"sadrith mora, grande salle de tel naga",-374,629,136}}
 L["drolora salen"]={{"@ext",44692,-44121,735}}
+end)(L)
+;(function(L)
 L["dronos llervu"]={{"la porte des ames, tour du crépuscule, niveau inférieur",-422,1502,-100}}
 L["drorayni tharam"]={{"ahinipalit",662,2410,-1405}}
 L["drores arvel"]={{"@ext",94146,168353,1127}}
@@ -1063,8 +1078,6 @@ L["duke's guard"]={{"coeurébène, salle du grand conseil",-258,-249,394}}
 L["duke's guard_tomb"]={{"coeurébène, commission impériale",-538,124,-122}}
 L["duke's guard_tomb2"]={{"coeurébène, commission impériale",-383,289,-124}}
 L["dul gro-dush"]={{"@ext",-80540,90175,1008}}
-end)(L)
-;(function(L)
 L["dular gro-buzga"]={{"ald'ruhn, la marmite du rat",643,-409,-511}}
 L["duldrar saren"]={{"ministère de la vérité, prison",-156,-556,-118}}
 L["duldresi senim"]={{"odibaal",-655,-1271,-955}}
@@ -1202,6 +1215,8 @@ L["ervona barys"]={{"coeurébène, fort noctuelle",1499,2140,275}}
 L["ervyna hlervu"]={{"tel branora, cabane d'ervyna hlervu",-90,-30,12}}
 L["ery"]={{"sadrith mora, auberge du passage",4032,4479,1018}}
 L["esar-don dunsamsi"]={{"@ext",86618,118371,5002}}
+end)(L)
+;(function(L)
 L["esdrufus harsinia"]={{"ashinabi",-8010,158,1159}}
 L["esib-nummu assunudadnud"]={{"gnisis, temple",770,2061,-120}}
 L["estinan"]={{"@ext",123337,-104852,793}}
@@ -1215,8 +1230,6 @@ L["eutei"]={{"saturan",-1926,-1447,-160}}
 L["evesa omalas"]={{"monastère d'holamayan",-920,141,-610}}
 L["evilu indrano"]={{"shushan",-3484,1964,641}}
 L["evo othreloth"]={{"longsanglot, palais royal : salle du trône",461,-15,-123}}
-end)(L)
-;(function(L)
 L["evos goran"]={{"tel branora, maison d'evos goran",28,35,131}}
 L["ex_co_shipwreck"]={{"@ext",-216891,177601,124}}
 L["ex_dae_boethiah_fixed"]={{"@ext",-70752,40042,539}}
@@ -1354,6 +1367,8 @@ L["flaenia amiulusus"]={{"balmora, guilde des guerriers",402,697,-361}}
 L["flamemirror robe"]={{"longsanglot, manoir vélas",6,464,-128,"gavis velas"},{"vivec, tour telvanni",3989,5449,12434,"mavon_drenim_closet"}}
 L["flora_treestump_unique"]={{"@ext",-12745,-70974,-212}}
 L["folms mirel"]={{"caldéra, guilde des mages",817,750,412}}
+end)(L)
+;(function(L)
 L["folsi thendas"]={{"@ext",53156,-47746,1117}}
 L["folvalie omalor"]={{"andasreth, niveau supérieur",1632,3200,-1408}}
 L["folvys andalor"]={{"ald'ruhn, temple",4156,3827,15001}}
@@ -1367,8 +1382,6 @@ L["fore paw"]={{"@ext",94096,169304,1098}}
 L["fork_horripilation_unique"]={{"cabane de grosse tête",8,-121,88}}
 L["foronir"]={{"@ext",123271,-104900,782}}
 L["forstaag the sweltering"]={{"longsanglot, place brindisi dorom",-4674,-488,193}}
-end)(L)
-;(function(L)
 L["forven berano"]={{"longsanglot, cour du temple",952,3043,161}}
 L["forvse nerethi"]={{"vivec, manoir curio",-167,344,-506}}
 L["foryn gilnith"]={{"seyda nihyn, cabane de foryn gilnith",-107,24,22}}
@@ -1506,6 +1519,8 @@ L["gindrala hleran"]={{"@ext",-11937,54293,2382}}
 L["giningil"]={{"sha-adnius",113,845,-207}}
 L["ginur marys"]={{"surirulk",-588,463,-230}}
 L["girara teran"]={{"mallapi",1483,-289,703}}
+end)(L)
+;(function(L)
 L["giras indaram"]={{"molag mar, forteresse des exaltés",3632,4067,15874}}
 L["giren avilo"]={{"surirulk",424,2578,-505}}
 L["giron manas"]={{"tel branora, cabane de giron manas",51,43,25}}
@@ -1519,8 +1534,6 @@ L["glannison"]={{"beshara",3554,3060,91}}
 L["glasha gra-magar"]={{"mzuleft",713,1725,-975}}
 L["glathel"]={{"vivec, cercle de la nation elfique",-279,-275,-247}}
 L["glenmoril_raven"]={{"@ext",-183820,193764,2002}}
-end)(L)
-;(function(L)
 L["glenmoril_witch_altar"]={{"@ext",-183819,193770,1996}}
 L["glenmoril_witch_altar_2"]={{"@ext",-183701,193727,2019}}
 L["glenmoril_witch_cave"]={{"solstheim, caverne sombre",193,934,-179}}
@@ -1658,6 +1671,8 @@ L["hisin deep-raed"]={{"@ext",-37749,53021,2297}}
 L["hjoldir"]={{"@ext",59776,180656,534}}
 L["hjotra the peacock"]={{"dagon fel, auberge du bout du monde",697,2,-123}}
 L["hlaalu guard"]={{"@ext",58304,-92871,731},{"balmora, au rasoir ébréché",135,92,-244},{"balmora, dorisa darvel, bouquiniste",-102,-90,-118},{"balmora, manoir tyravel",289,91,23},{"balmora, manoir tyravel",467,903,13},{"balmora, meldor, armurier",-51,399,7},{"balmora, nalcarya de havreblanc, alchimiste de renom",255,-44,8},{"balmora, nord de la tour de garde ouest",3842,4249,15780},{"balmora, nord de la tour de garde ouest",4388,4394,14987},{"balmora, sud de la tour de garde ouest",4320,4384,15264},{"balmora, sud de la tour de garde ouest",4350,4090,15750},{"balmora, tour de garde est",3749,3996,15797},{"mine de caldéra",2260,5047,82},{"mine de caldéra",4476,2780,125},{"mine de caldéra",4651,6227,125},{"suran, garothmuk gro-muzgub, forgeron",-37,-293,8},{"suran, manoir oran",556,-61,13},{"suran, manoir oran",762,300,263},{"suran, tour de garde",3811,4064,14981}}
+end)(L)
+;(function(L)
 L["hlaalu guard_outside"]={{"@ext",-61597,27251,487},{"@ext",-47247,-37784,256},{"@ext",-24606,-12885,972},{"@ext",-22459,-14094,576},{"@ext",-20191,-13065,170},{"@ext",-17051,-14461,229},{"@ext",55012,-55359,1190},{"@ext",55841,-51038,538}}
 L["hlaalu sharpshooter"]={{"@ext",58630,-92931,1139}}
 L["hlar"]={{"onnissiralis, sanctuaire",-290,2195,-1395}}
@@ -1671,8 +1686,6 @@ L["hlevala madavel"]={{"plantation dren, cabane de hlévala",-60,39,20}}
 L["hlireni indavel"]={{"ald daedroth, antichambre",-204,-2136,993}}
 L["hlodala savel"]={{"manoir réthan",-331,-186,940}}
 L["hloggar the bloody"]={{"vieux longsanglot : égouts ouest",-224,12079,-883}}
-end)(L)
-;(function(L)
 L["hlora long-leg"]={{"dagon fel, tour de sorkvild",3213,1950,15104}}
 L["hloris farano"]={{"sadrith mora, palais du conseil telvanni, salle du conseil",3188,5470,-520}}
 L["hlormar wine-sot"]={{"@ext",-23067,26255,1423}}
@@ -1751,7 +1764,6 @@ L["imperial guard_prisoner"]={{"tel vos, tour centrale",1625,2195,15760}}
 L["imperial templar_ebon"]={{"@ext",11662,-100693,1349}}
 L["imsin the dreamer"]={{"fort silène, intérieur",-566,454,-495}}
 L["in_sotha_sil00"]={{"sotha sil, dôme de sotha sil",4032,4096,12288}}
-L["in_velothismall_ndoor_01_jeanne"]={{"vivec, jeanne, marchande",512,-64,-256}}
 L["indoril cuirass"]={{"@ext",2628,118749,1418,"feril salmyn"},{"@ext",30046,-81171,3022,"ordinator wander"},{"@ext",32200,-97451,634,"ordinator wander"},{"@ext",39181,-95215,1822,"ordinator wander"},{"@ext",45517,-86866,1819,"ordinator wander"},{"la porte des ames, tour de l'aube",-42,1396,145,"ralyn othravel"},{"la porte des ames, tour de l'aube, niveau inférieur",-987,-210,-121,"ferone veran"},{"ministère de la vérité, grand hall des processions",-76,-1260,31,"brelo athelvis"},{"ministère de la vérité, prison",-156,-556,-118,"duldrar saren"},{"vivec, bibliothèque de vivec",-440,455,-70,"ordinator wander"},{"vivec, bureau de la justice",-384,-544,-103,"felmena falavel"},{"vivec, bureaux du chanoine",-171,-135,-99,"ordinator wander"},{"vivec, canaux du quartier étranger",127,-257,-238,"ordinator wander"},{"vivec, caserne des ordonnateurs",-392,103,-343,"nedeni tenim"},{"vivec, complexes de saint-olms ",-701,-535,-104,"ordinator wander"},{"vivec, complexes hlaalus",490,563,-351,"ordinator wander"},{"vivec, complexes rédorans",1772,-304,163,"ordinator wander"},{"vivec, complexes telvannis",-562,-1267,-77,"ordinator wander"},{"vivec, donjon hlaalu",832,-256,-96,"ordinator stationary"},{"vivec, donjon rédoran",338,413,-613,"ordinator wander"},{"vivec, donjon telvanni",-197,752,-108,"ordinator stationary"},{"vivec, forgeron rédoran",-296,28,-114,"ordinator stationary"},{"vivec, halle des tanneurs et mineurs de saint-olms",-553,-221,-115,"ordinator wander"},{"vivec, l'arène, complexes",5010,3326,18108,"ordinator wander"},{"vivec, lucrétinaus olcinius, marchand",3680,4180,13508,"ordinator stationary"},{"vivec, palais de la justice",8,1815,-90,"ordinator wander"},{"vivec, place rédoran",287,418,1506,"ordinator wander"},{"vivec, prison hlaalu",168,264,-104,"ordinator wander_hp"},{"vivec, prison telvanni",3799,4838,14801,"ordinator stationary"},{"vivec, trésorerie des rédorans",-635,313,-288,"ordinator stationary"},truncated=true}
 L["indoril helmet"]={{"@ext",2628,118749,1418,"feril salmyn"},{"@ext",30046,-81171,3022,"ordinator wander"},{"@ext",33642,-99720,1083,"ordinator_high fane"},{"@ext",40281,-85875,2073,"ordinator wander"},{"@ext",95934,164406,1431,"bethes sarothril"},{"ald daedroth, aile gauche",40,479,232,"salvas areleth"},{"gnisis, temple",593,2807,135,"ordinator stationary"},{"la porte des ames, tour de l'aube, niveau inférieur",-1446,51,-105,"de_r_chest_01_ord2"},{"la porte des ames, tour de l'aube, niveau inférieur",-1005,-358,-105,"de_r_chest_01_ord2"},{"velas tombeau ancestral des vélas",-401,876,-185},{"vivec, bibliothèque secrète du palais de la justice",119,524,-121,"ordinator stationary"},{"vivec, canaux de l'arène",1963,-263,-253,"ordinator wander"},{"vivec, canaux rédorans",384,-480,-224,"ordinator wander"},{"vivec, caserne des ordonnateurs",-416,270,-105,"de_r_chest_01_ord2"},{"vivec, caserne des ordonnateurs",421,60,-356,"ordinator stationary"},{"vivec, complexes hlaalus",385,23,-64,"ordinator wander"},{"vivec, complexes inférieurs du quartier étranger",4368,4090,13218,"ordinator wander"},{"vivec, complexes telvannis",-1023,-514,-92,"ordinator wander"},{"vivec, donjon hlaalu",768,-544,-96,"ordinator_wander_hvault"},{"vivec, donjon rédoran",271,343,-364,"ordinator wander"},{"vivec, donjon telvanni",-197,752,-108,"ordinator stationary"},{"vivec, forgeron rédoran",-296,28,-114,"ordinator stationary"},{"vivec, jeanne, marchande",-184,146,-255,"ordinator stationary"},{"vivec, l'arène, complexes",5010,3326,18108,"ordinator wander"},{"vivec, lucrétinaus olcinius, marchand",3680,4180,13508,"ordinator stationary"},{"vivec, palais de la sagesse",4486,3478,12709,"ordinator wander"},{"vivec, place saint-délyn",546,-1159,150,"ordinator wander"},{"vivec, prison rédoran",-1582,53,-113,"ordinator stationary"},{"vivec, prison telvanni",4062,3295,14810,"ordinator stationary"},{"vivec, trésorerie des rédorans",128,0,-256,"ordinator wander"},truncated=true}
 L["indoril pauldron left"]={{"@ext",2628,118749,1418,"feril salmyn"},{"@ext",30046,-81171,3022,"ordinator wander"},{"@ext",32200,-97451,634,"ordinator wander"},{"@ext",39495,-84567,642,"ordinator wander"},{"@ext",110660,-62047,2070,"ordinator wander"},{"la porte des ames, tour de l'aube",96,752,144,"selmen relas"},{"la porte des ames, tour de l'aube, niveau inférieur",-1132,24,-105,"de_r_chest_01_ord2"},{"ministère de la vérité, grand hall des processions",-631,-2882,111,"trevyn fedos"},{"ministère de la vérité, grand hall des processions",1388,-1978,-232,"miara viake"},{"velas tombeau ancestral des vélas",-445,891,-185},{"vivec, bibliothèque secrète du palais de la justice",119,524,-121,"ordinator stationary"},{"vivec, bureau de la justice",-127,-738,-114,"berel sala"},{"vivec, canaux de saint-délyn",2435,3567,12326,"ordinator wander"},{"vivec, canaux rédorans",1408,-480,-224,"ordinator wander"},{"vivec, caserne des ordonnateurs",-413,-19,-361,"de_r_chest_01_ord2"},{"vivec, complexes de saint-olms ",-701,-535,-104,"ordinator wander"},{"vivec, complexes hlaalus",490,563,-351,"ordinator wander"},{"vivec, complexes rédorans",1772,-304,163,"ordinator wander"},{"vivec, complexes telvannis",520,79,-98,"ordinator wander"},{"vivec, donjon hlaalu",1710,-336,-52,"ordinator wander"},{"vivec, donjon rédoran",544,996,-628,"ordinator wander"},{"vivec, donjon telvanni",223,18,-107,"ordinator_wander_tvault"},{"vivec, grand sanctuaire",1299,-296,-600,"ordinator_high fane"},{"vivec, l'arène, cellules",988,8,133,"ordinator wander"},{"vivec, l'arène, salle d'entraînement des guerriers",-544,-259,-120,"ordinator wander"},{"vivec, palais de la justice",0,2240,160,"melvure rindu"},{"vivec, place hlaalu",577,111,101,"ordinator wander"},{"vivec, place telvanni",-134,-1180,-963,"ordinator wander"},{"vivec, prison telvanni",3799,4838,14801,"ordinator stationary"},{"vivec, trésorerie des rédorans",-635,313,-288,"ordinator stationary"},truncated=true}
@@ -1777,6 +1789,7 @@ L["ingred_daedras_heart_01"]={{"@ext",29315,197027,598,"golden saint_staada"},{"
 L["ingred_diamond_01"]={{"@ext",-159364,169026,1122,"bm_chest_piratetreasure"},{"abanabi",-3387,-924,-772},{"ald daedroth, aile gauche",-1733,268,72},{"ald sotha, sanctuaire",4500,4101,13571},{"ashunartès, sanctuaire",2157,1794,-382},{"balmora, nalcarya de havreblanc, alchimiste de renom",-462,354,392,"chest_small_02_nalcarya"},{"balmora, nalcarya de havreblanc, alchimiste de renom",-308,78,85},{"epave inexplorée, pont inférieur",3990,5535,11,"chest_small_02_diamonds"},{"mine d'abaelun",1585,4413,-995,"mervis"},{"onnissiralis, sanctuaire",549,2203,-1277},{"plantation dren, véréthi et dralor",3926,3860,14594,"de_p_chest_02_dralor"},{"sadrith mora, anis séloth, alchimiste",10,161,138,"anis seloth"},{"solstheim, appartement du chant",2276,2612,10692},{"solstheim, château karstaag, appartements de karstaag",97,2173,-198},{"solstheim, fjell",29,224,-175},{"solstheim, fjell",9137,-3516,-2073},{"solstheim, fjell",9146,-3495,-2013},{"solstheim, fjell",9148,-3500,-2069},{"solstheim, fjell",9164,-3480,-2065},{"solstheim, tertre de gyldenhul",4435,-131,34125},{"tel aruhn, entrée de la tour",3841,4111,13684},{"tel mora, niveau inférieur de la tour",148,27,136,"daynali dren"},{"tel uvirith, maison d'omavel",262,-28,271},{"tombeau ancestral des arénim",3007,1941,-1033},{"tombeau ancestral des nélas",356,388,899},{"tombeau ancestral des telvayn",-2015,651,748},{"tusenend, sanctuaire",-3,2157,-893},{"vieux longsanglot : égouts du temple, côté ouest",-6491,-740,-606,"crate_malar_uni"},{"vivec, donjon rédoran",400,102,-575,"chest_small_02_diamonds"},{"vivec, trésorerie des rédorans",-398,-134,-223,"redoran_treas_chest_02"},truncated=true}
 L["ingred_dreugh_wax_01"]={{"@ext",-85239,79405,1004,"fedris tharen"},{"ald'ruhn, guilde des mages",1564,-679,-563},{"ald'ruhn, temple",3868,3749,14993,"danoso andrano"},{"caldéra, guilde des mages",519,-66,780},{"camp des zaïnabs, yourte de la sage femme",99,784,-346},{"gnisis, temple",701,3725,-51},{"gnisis, temple",705,3703,-50},{"gnisis, temple",706,3656,-50},{"gnisis, temple",706,3681,-50},{"gnisis, temple",948,2145,-631,"mehra drora"},{"longsanglot, cour du temple",459,-1912,452,"mehra helas"},{"maar gan, sanctuaire",-1309,1228,779,"salen ravel"},{"sadrith mora, complexe du serval, sanctuaire impérial",-422,417,-46},{"sadrith mora, pierlette rostorard, apothicaire",-130,49,134,"pierlette rostorard"},{"sanni",-972,3882,-326},{"suran, ibarnadad assirnarari, apothicaire",329,-41,93},{"suran, ralds oril, marchand",-15,-218,61},{"tel mora, jolda, apothicaire",-102,-50,128,"jolda"},{"tel vos, services de la tour",4204,3763,16116},{"tombeau ancestral des andrano",1811,6968,14030},{"tombeau ancestral des favel",2378,-492,654},{"tombeau ancestral des hélan",-496,1842,159},{"tombeau ancestral des marvani",172,3708,-1225},{"tombeau ancestral des randas",1507,-1636,814},{"tombeau ancestral des sadryon",988,1885,-77},{"tombeau ancestral des sénim",-1508,4782,957},{"tombeau ancestral des sérano",-2225,1499,1621},{"tombeau ancestral des vandus",384,-124,-785},{"urshilakus, sépulture de juno",4893,7198,12689},{"vivec, sanctuaire du temple rédoran",4517,4395,15927,"relms gilvilo"},truncated=true}
 L["ingred_emerald_pinetear"]={{"@ext",-181487,190963,1063,"sigvatr the strong"}}
+L["ingred_eyeball_unique"]={{"solstheim, salles de penumbra",716,7078,-1634,"bm_ice_troll_sun"}}
 L["ingred_gold_kanet_01"]={{"ald daedroth, aile gauche",-1770,198,71},{"ald daedroth, aile gauche",-1731,265,71},{"ald'ruhn, cienne sintieve, alchimiste",-807,-450,-439},{"caldéra, vérick gémain, marchand",116,60,163},{"caldéra, vérick gémain, marchand",116,64,165},{"fort phalène, intérieur",-609,1562,-112,"peragon"},{"molag mar, forteresse des rédorans",4717,3628,15107},{"molag mar, forteresse des rédorans",4733,3636,15107},{"molag mar, temple",1343,-319,-170},{"sadrith mora, pierlette rostorard, apothicaire",-194,-25,163,"com_basket_01_pierlette"},{"sadrith mora, pierlette rostorard, apothicaire",160,91,214},{"suran, manoir oran",512,-404,60},{"suran, ralds oril, marchand",8,-211,60},{"tel aruhn, entrée de la tour",3903,4362,13700},{"tel branora, niveau supérieur de la tour, quartiers de thérana",-154,624,-712,"gils drelas"},{"tel mora, jolda, apothicaire",-34,-1,193},{"tel mora, niveau inférieur de la tour",148,27,136,"daynali dren"},{"tel uvirith, maison d'arélas",4123,4210,15214},{"tel vos, services de la tour",4552,3843,16067,"andil"},{"tombeau ancestral des gimothran",-127,-94,490},{"tombeau ancestral des héran",1518,868,10},{"tombeau ancestral des indalen",1151,-3875,2155},{"tombeau ancestral des omalen",-767,-1591,714},{"tombeau ancestral des réleth",74,2064,312},{"tombeau ancestral des sadryon",-441,1514,-208},{"tombeau ancestral des salvel",2808,-338,699},{"urshilakus, sépulture de latérus",5846,7077,1785},{"village skaal, hutte du chaman",295,-42,-174},{"vivec, andilu drothan, alchimiste",-215,164,-102,"andilu drothan"}}
 L["ingred_gold_kanet_unique"]={{"@ext",59916,-72464,599,"flora_gold_kanet_02_uni"},{"@ext",59983,-72503,577,"flora_gold_kanet_02_uni"},{"@ext",60014,-72500,553},{"@ext",60044,-72475,587,"flora_gold_kanet_02_uni"},{"@ext",60046,-72554,567,"flora_gold_kanet_01_uni"}}
 L["ingred_guar_hide_girith"]={{"@ext",97574,126151,93,"emul-ran"}}
@@ -1810,6 +1823,8 @@ L["irer nervion"]={{"falasmaryon, niveau inférieur",-1613,7107,-1920}}
 L["irgola"]={{"caldéra, irgola, prêteur sur gages",505,30,-112}}
 L["irinwe"]={{"addadshashanammu, sanctuaire",4020,5135,13200}}
 L["irna maryon"]={{"tel aruhn, entrée de la tour",4291,3930,13633}}
+end)(L)
+;(function(L)
 L["iroroon"]={{"cendremelech",2054,6076,3971}}
 L["irvama othrelas"]={{"@ext",25402,-64409,962}}
 L["irver fevur"]={{"ald'ruhn, entrée du manoir vénim",-556,2262,-167}}
@@ -1823,8 +1838,6 @@ L["ivela uvenim"]={{"milk",-187,-856,-626}}
 L["iveri llothri"]={{"@ext",96671,83755,825}}
 L["ivramie sarandas"]={{"sadrith mora, niveau supérieur de la tour de tel naga",267,190,898}}
 L["ivrosa verethi"]={{"plantation dren, véréthi et dralor",3712,4099,14579}}
-end)(L)
-;(function(L)
 L["ivulen irano"]={{"longsanglot, palais royal : salle du trône",447,274,-127}}
 L["j'dato"]={{"mine d'oeufs d'abebaal",-1672,1176,-1200}}
 L["j'dhannar"]={{"vivec, canaux de saint-olms ",-158,-408,-235}}
@@ -1899,7 +1912,6 @@ L["key_abebaalslaves_01"]={{"mine d'oeufs d'abebaal",2124,3884,-765,"crate_02_ab
 L["key_calderaslaves_01"]={{"caldéra, bureau de la compagnie minière",313,37,137,"stlennius vibato"},{"caldéra, dortoir de la mine",85,-768,88},{"caldéra, tour de garde de la mine",-173,-175,763}}
 L["key_hircine1"]={{"solstheim, glacier de mortrag : anneau extérieur",288,-787,-281,"com_chest_01_hircine"}}
 L["key_hircine2"]={{"solstheim, glacier de mortrag : anneau intérieur",854,-1485,-244,"tharsten heart-fang2"}}
-L["key_hlormarenslaves_01"]={{"hlormaren, dôme",560,-115,337,"de_p_chest_02_brilnosu1"},{"hlormaren, forteresse, niveau inférieur",-839,5751,-367,"de_p_chest_02_avonravel"},{"hlormaren, souterrains",254,-544,-111,"arkming the flayer"}}
 L["key_nelothtelnaga"]={{"sadrith mora, grande salle de tel naga",-374,629,136,"drodos galen"},{"sadrith mora, niveau supérieur de la tour de tel naga",254,819,-382,"endar drenim"},{"sadrith mora, niveau supérieur de la tour de tel naga",256,1333,1062,"neloth"},{"sadrith mora, niveau supérieur de la tour de tel naga",267,190,898,"ivramie sarandas"},{"sadrith mora, quartier général de tel naga",-293,-481,775,"savesea mothryon"},{"sadrith mora, quartier général de tel naga",-233,526,136,"vanel serven"},{"sadrith mora, quartier général de tel naga",-55,238,385,"berengeval"},{"sadrith mora, quartier général de tel naga",807,399,388,"faldan"}}
 L["key_neranomanor"]={{"balmora, club du conseil",442,433,-236,"sovor trandel"},{"balmora, manoir nérano",915,-70,9,"ondres nerano"}}
 L["key_shashev"]={{"ald'ruhn, auberge d'ald skar",908,-693,-492,"shashev"}}
@@ -1963,6 +1975,8 @@ L["leles birian"]={{"@ext",40904,-59790,861}}
 L["leone"]={{"galom daeus, entrée",4045,4131,11851}}
 L["lesley"]={{"nund",541,5263,-2117}}
 L["letreius muco"]={{"vivec, canaux du quartier étranger",29,-1910,-248}}
+end)(L)
+;(function(L)
 L["lette"]={{"@ext",109901,121930,82}}
 L["levus musilchiotus"]={{"assalkushalit, sanctuaire",-28,2778,-1013}}
 L["lich_barilzar"]={{"vieux longsanglot : crypte abandonnée",-5030,1703,471}}
@@ -1975,8 +1989,6 @@ L["lirielle stoine"]={{"ald'ruhn, la marmite du rat",-115,607,0}}
 L["listien bierles"]={{"maar gan, hutte de huleen",-37,722,-504}}
 L["llaalam dredil"]={{"coeurébène, salle du grand conseil",-477,-156,396}}
 L["llaalam madalas"]={{"sadrith mora, llaalam madalas, mage",-9,166,133}}
-end)(L)
-;(function(L)
 L["llaalamu sathren"]={{"vivec, temple hlaalu",-144,-482,-167}}
 L["llaals ores"]={{"tel aruhn, souterrains",-137,-2093,-101}}
 L["llaalsa dralor"]={{"adanumuran",1315,1835,235}}
@@ -2115,6 +2127,8 @@ L["marena gilnith"]={{"longsanglot, grand bazar",-3328,273,57}}
 L["margonet"]={{"tel mora, niveau inférieur de la tour",-124,83,128}}
 L["marielle amedee"]={{"shisti",522,3009,-1117}}
 L["marilia saram"]={{"adanumuran",-1208,2312,175}}
+end)(L)
+;(function(L)
 L["maros gimayn"]={{"zainsipilu",-1588,-594,396}}
 L["marsus tullius"]={{"@ext",95049,19821,752}}
 L["marthe arthe"]={{"mallapi",-767,-317,357}}
@@ -2127,8 +2141,6 @@ L["mastrius"]={{"tombeau ancestral des salvel",1286,-3493,581}}
 L["mathesa helvi"]={{"plantation dren, cabane d'helvi",3529,4467,13980}}
 L["mathis dalobar"]={{"tombeau ancestral des rothan",-2188,2835,-188}}
 L["mathyn bemis"]={{"vivec, tombeaux ancestraux hlaalus",-2469,-255,157}}
-end)(L)
-;(function(L)
 L["matuk gro-magrish"]={{"habinbaes",-1450,3325,-690}}
 L["matus mido"]={{"coeurébène, tour de la salle du grand conseil",-23,748,-630}}
 L["mauhul gor-burish"]={{"ashunartès, sanctuaire",1527,2770,-504}}
@@ -2267,20 +2279,26 @@ L["misc_dwrv_mug00"]={{"arkngthand, cellules de la main creuse",2794,2636,14720,
 L["misc_dwrv_pitcher00"]={{"aleft",1443,-942,-104},{"arkngthand, cellules de la main creuse",2794,2636,14720,"crate_de_dwrv01"},{"arkngthand, cellules de la main creuse",3352,2706,14694,"boss crito"},{"arkngthand, cellules de la main creuse",3493,2700,14772},{"arkngthand, galerie céleste",1631,3864,12058},{"arkngthand, galerie du sang de la terre",1433,-2261,888},{"arkngthand, salle centrifuge",803,1974,-300},{"bamz-amschend, allée du roi",5699,2076,12488},{"bamz-amschend, allée du roi",6152,2068,12488},{"bamz-amschend, oratoire des plaintes",3747,2748,13035},{"bthuand",1380,1800,-300},{"bthuand",1988,-434,-413},{"dagon fel, tour d'andré maul",-1476,-1063,-300},{"dagon fel, tour d'andré maul",-1261,-1244,-314},{"dagon fel, tour de sorkvild",2265,3390,15178},{"druscashti, niveau inférieur",-842,-1488,-1708},{"druscashti, niveau inférieur",1424,855,-965},{"longsanglot, prêteur sur gages",346,271,-253},{"mudan, donjon central",-724,-247,119},{"mudan, donjon central",122,-1045,119},{"mudan, donjon central",697,-508,83},{"mudan, donjon central",978,-216,47},{"mzahnch, niveau inférieur",1289,983,7},{"mzuleft",181,1486,-909},{"nchuleftingth, niveaux inférieurs",739,2805,-441},{"nchuleftingth, niveaux supérieurs",1937,51,-108},{"nchurdamz, intérieur",511,1198,-530},{"tel vos, souterrains",-3028,1378,-3173},{"vivec, prêteur sur gages hlaalu",-69,-69,-177},{"vémynal, forteresse extérieure",124,-1722,71},truncated=true}
 L["misc_fakesoulgem"]={{"habinbaes",-208,105,-498}}
 L["misc_goblet_dagoth"]={{"kogoruhn, dôme de la veille de pollock",3664,4009,17329}}
+end)(L)
+;(function(L)
 L["misc_imp_silverware_pitcher"]={{"caldéra, hodlismod, armurier",-42,-42,-53},{"caldéra, hodlismod, armurier",228,-89,-48},{"caldéra, la pelle de shenk",206,-1535,711},{"caldéra, maison d'elmussa damori",877,-156,538},{"caldéra, maison de surane léoriane",-216,107,526},{"caldéra, maison de surane léoriane",-42,-108,457},{"caldéra, palais du gouverneur",674,6,-62},{"coeurébène, chapelle impériale",436,-234,-483},{"coeurébène, délégation de bordeciel",-58,873,86},{"coeurébène, salle du grand conseil",-864,171,-43},{"coeurébène, salle du grand conseil",-594,-107,-43},{"fort molène, appartements de carius",4136,3846,15189},{"fort molène, armurerie",-52,-569,-62},{"fort molène, armurerie",-51,-552,-62},{"fort molène, quartier général",-27,-365,-54},{"fort molène, quartier général",757,-357,-53},{"fort molène, quartier général",1195,-327,-63},{"fort molène, sanctuaire du culte impérial",3289,3575,16453},{"fort molène, sanctuaire du culte impérial",3506,3430,16457},{"fort molène, sanctuaire du culte impérial",3957,3757,16412},{"fort molène, sanctuaire du culte impérial",3997,3763,16452},{"fort silène, intérieur",-745,925,-438},{"longsanglot, prêteur sur gages",333,288,-251},{"sadrith mora, complexe du serval, guilde des guerriers",-22,165,65},{"sadrith mora, complexe du serval, guilde des mages",225,1020,93},{"seyda nihyn, bureau des taxes et du recensement",489,979,257},{"seyda nihyn, bureau des taxes et du recensement",591,667,264},{"tel vos, tour nord-est",4537,3135,13468},{"tel vos, tour nord-est",4569,3146,13468},{"tel vos, tour nord-est",4890,2803,13447},truncated=true}
 L["misc_lw_bowl"]={{"chun-ook, niveau inférieur",99,-268,-203,"crate_01_limeware_uniqu"},{"epave perdue, pont supérieur",4210,3942,-432},{"fort molène, appartements de carius",3717,4185,15123},{"kumarahaz",-1075,1215,-538},{"longsanglot, prêteur sur gages",-233,342,16},{"manoir indarys, services du manoir",-390,-59,133},{"tel vos, souterrains",-3837,-4318,-3191},{"vivec, l'arène, entrepôt",1314,502,-96,"crate_01_limeware_uniqu"},{"vivec, laboratoire telvanni",2818,-477,-46},{"vivec, prêteur sur gages hlaalu",-222,-116,-184}}
 L["misc_lw_bowl_chapel"]={{"gnaar mok, cabane de caryarel",4208,4165,15157,"caryarel_barrel"},{"longsanglot, manoir lléthan",-78,1188,-93}}
 L["misc_lw_cup"]={{"chun-ook, niveau inférieur",99,-268,-203,"crate_01_limeware_uniqu"},{"dagon fel, tour de sorkvild",3024,1664,15173},{"dagon fel, tour de sorkvild",3037,1649,15173},{"fort molène, appartements de carius",3727,4216,15164},{"fort molène, appartements de carius",3730,4201,15164},{"longsanglot, manoir lléthan",-145,1121,7},{"longsanglot, manoir lléthan",-132,1125,7},{"longsanglot, manoir lléthan",-110,1158,7},{"longsanglot, prêteur sur gages",-225,324,-21},{"longsanglot, prêteur sur gages",-133,-42,-70},{"manoir indarys, services du manoir",-388,61,134},{"tour de tel fyr, quartiers de fyr",4222,3153,14416},{"tour de tel fyr, quartiers de fyr",4239,3163,14416},{"vivec, complexe sud de saint-délyn - deux",-232,-16,-22},{"vivec, complexe sud de saint-délyn - deux",-214,-14,-22},{"vivec, l'arène, entrepôt",1314,502,-96,"crate_01_limeware_uniqu"},{"vivec, prêteur sur gages hlaalu",-228,-253,-181},{"vivec, prêteur sur gages hlaalu",-218,-273,-181}}
+L["misc_skull00"]={{"@ext",-75163,13886,-265},{"@ext",-69143,39166,-220},{"@ext",53888,-50688,192,"elvil vidron"},{"@ext",123482,-114847,215},{"@ext",123666,-114891,201},{"aharunartus",-663,4326,-637},{"ald daedroth, aile gauche",1701,294,78},{"bérandas, souterrains",-5136,5859,-94},{"bérandas, souterrains",-5074,5968,-122},{"bérandas, souterrains",-4724,4903,-100},{"caldéra, guilde des mages",810,593,219},{"coeurébène, bureaux de la compagnie de l'empire oriental",1270,101,59},{"epave dévastée, cabine",4032,3947,842},{"kogoruhn, le coeur saignant",-6691,465,-76},{"mine d'halit",105,162,-42},{"plantation dren, villa dren",3839,2981,15994,"de_p_desk_dren"},{"sadrith mora, complexe du serval, guilde des mages",140,1025,86},{"salmantu, sanctuaire",4756,3189,63},{"salmantu, sanctuaire",4824,3168,67},{"sennananit",-4540,5524,-1446},{"solstheim, frossel",4131,3477,12467},{"tel uvirith, maison de séleth",-215,-63,-180},{"tombeau ancestral des arano",1527,21,-955},{"tureynulal, bibliothèque de kagrénac",-730,-1859,-82},{"tureynulal, bibliothèque de kagrénac",-729,-1894,-81},{"tureynulal, bibliothèque de kagrénac",-631,-1703,-81},{"tureynulal, bibliothèque de kagrénac",204,-2005,-82},{"tureynulal, bibliothèque de kagrénac",209,-2228,-81},{"tureynulal, bibliothèque de kagrénac",216,-1944,-81},{"vieux longsanglot : égouts du temple, côté ouest",-5810,-1692,-518,"crate_andren_uni"},truncated=true}
+L["misc_skull10"]={{"ashirbadon",1190,114,-557},{"ashirbadon",1204,82,-558},{"ashirbadon",1215,54,-561},{"ashirbadon",1226,28,-561},{"ashirbadon",1232,4,-560},{"cavernes de mausur",-1476,1994,-180},{"cavernes de mausur",-1476,2000,-180},{"cavernes de mausur",-1471,2005,-180},{"cavernes de mausur",-1470,1990,-180},{"cavernes de mausur",-1465,1992,-180},{"cavernes de mausur",-1465,2003,-179},{"cavernes de mausur",-1460,1998,-178},{"chun-ook, cabine",-217,-180,-124},{"epave obscure, cabine",4022,4170,-932},{"norenen-dur, les lamentations",4004,5221,2106},{"tel uvirith, maison de séleth",-207,-55,-182},{"tour de tel fyr, quartiers de fyr",3989,4786,14911},{"tour de tel fyr, quartiers de fyr",3990,4885,14957},{"tour de tel fyr, quartiers de fyr",3995,4819,14912},{"tour de tel fyr, quartiers de fyr",4137,3149,14363},{"tour de tel fyr, quartiers de fyr",4150,3152,14410},{"tour de tel fyr, quartiers de fyr",4236,3152,14459},{"tour de tel fyr, quartiers de fyr",4318,4830,14910},{"tour de tel fyr, quartiers de fyr",4320,4847,14952},{"tour de tel fyr, quartiers de fyr",4405,3360,14413},{"tour de tel fyr, quartiers de fyr",4406,3357,14457},{"tour de tel fyr, quartiers de fyr",4407,3442,14414},{"tour de tel fyr, quartiers de fyr",4412,3445,14460},{"vieux longsanglot : égouts du temple, côté ouest",-5810,-1692,-518,"crate_andren_uni"}}
 L["misc_skull_llevule"]={{"tombeau ancestral des andrano",2560,4401,13262}}
 L["misc_skull_oddfrid"]={{"solstheim, tertre de kolbjorn",-15,-3108,-48}}
+L["misc_soulgem_common"]={{"addadshashanammu, sanctuaire",4691,3479,13258,"chest_small_01_soulgem"},{"assalkushalit, sanctuaire",-356,3047,-954},{"aïnab, sanctuaire",5675,5965,156,"chest_small_01_soulgem"},{"balmora, guilde des mages",-503,50,79},{"epave délaissée, pont supérieur",4561,4648,-40,"chest_small_01_soulgem"},{"etrange épave, pont inférieur",4038,4141,13803,"chest_small_01_soulgem"},{"ferme de manat",687,-67,-58},{"longsanglot, halle des artisans",2,209,211,"chest_small_01_soulgem"},{"maelkashisti, sanctuaire",4096,2713,13635},{"manoir arvel",950,171,334},{"plantation dren, villa dren",3839,2981,15994,"de_p_desk_dren"},{"sadrith mora, palais du conseil telvanni, entrée",3446,4939,398},{"sadrith mora, urtiso faryon, ensorceleur",150,-201,480},{"suran, ralds oril, marchand",43,-235,63},{"tel aruhn, férèle athram, marchand",102,150,172},{"tel aruhn, férèle athram, marchand",150,-126,198},{"tel aruhn, niveau supérieur de la tour",-365,-1979,-94},{"tel branora, fadase selvayn, marchand",-38,-224,117,"fadase selvayn"},{"tel branora, fadase selvayn, marchand",173,-116,183},{"tel mora, services de la tour",-577,-318,296},{"tel uvirith, maison de séleth",0,136,64},{"tombeau ancestral des telvayn",268,-126,847},{"tukushapal, sépulcre",3746,4314,12723,"chest_small_01_soulgem"},{"vivec, donjon telvanni",-575,-802,-51,"chest_small_01_soulgem"},{"vivec, donjon telvanni",-539,-791,-56},{"vivec, enchanteur telvanni",102,-183,-64,"chest_small_01_soulgem"},{"vivec, guilde des mages",-586,445,-412},{"vivec, guilde des mages",-584,438,-412},{"vivec, jeanne, marchande",-169,295,-197},{"vivec, lucrétinaus olcinius, marchand",3831,4301,13573},truncated=true}
+L["misc_soulgem_grand"]={{"ald rédaynia, tour",4263,4139,14860},{"ald sotha, sanctuaire",4504,4094,13571},{"bal fel, intérieur du sanctuaire",4107,6297,14614},{"balmora, guilde des mages",-527,50,77},{"dun-ahe",477,722,-1475},{"epave en ruine, cabine",4182,4012,15575},{"hanud",5709,5510,-508},{"kora-dur",-4920,-11523,316},{"longsanglot, halle des artisans",100,98,146,"elbert nermarc"},{"maelkashisti, sanctuaire",3904,3768,13968},{"maelkashisti, sanctuaire",4081,2695,13646},{"manoir ulès",144,1024,-112,"nevena ules"},{"plantation dren, villa dren",3606,3235,15521,"chest_small_dren"},{"sadrith mora, auberge du passage, aile ouest",-927,971,42},{"sadrith mora, grande salle de tel naga",-253,-250,191},{"salmantu, sanctuaire",3158,2872,174},{"tel branora, niveau supérieur de la tour, quartiers de thérana",-200,2418,-711,"felen maryon"},{"tel mora, services de la tour",-585,-307,295},{"tel mora, services de la tour",-200,-392,695},{"tel mora, services de la tour",-192,-387,694},{"tel uvirith, maison d'omavel",148,-188,269},{"tel uvirith, maison de ménas",4244,3974,15779},{"tel uvirith, maison de séleth",54,130,99},{"tel vos, chambres d'aryon",3905,2643,16096},{"tombeau ancestral des vénim",2327,2493,218,"goris the maggot king"},{"tour de tel fyr, quartiers de fyr",4386,3381,14407},{"tour de tel fyr, quartiers de fyr",4395,3373,14407},{"vivec, donjon telvanni",-550,-786,-57},{"vivec, marchand rédoran",-488,-65,-40},{"zebabi",4449,957,373}}
+L["misc_soulgem_greater"]={{"addadshashanammu, sanctuaire",4691,3479,13258,"chest_small_01_soulgem"},{"ashir-dan",1985,1013,-103},{"balmora, guilde des mages",-516,50,82},{"caldéra, guilde des mages",678,887,285},{"coeurébène, bureaux de la compagnie de l'empire oriental",1147,103,59},{"coeurébène, délégation argonienne",238,-553,313},{"coeurébène, délégation de bordeciel",85,-262,101},{"epave délaissée, pont supérieur",4561,4648,-40,"chest_small_01_soulgem"},{"epave maudite, pont inférieur",2999,4754,-440,"chest_small_01_soulgem"},{"habinbaes",938,2167,-640},{"longsanglot, boutique de magie",-1,590,-62},{"longsanglot, halle des artisans",2,209,211,"chest_small_01_soulgem"},{"marandus, niveau supérieur",-1627,3537,-1464},{"mudan, donjon central",-419,-490,74},{"onnissiralis, sanctuaire",537,2190,-1272},{"sadrith mora, palais du conseil telvanni, entrée",3423,4933,401},{"sadrith mora, urtiso faryon, ensorceleur",143,-209,483},{"tel aruhn, maren uvaren, enchanteur",-102,161,260},{"tel branora, fadase selvayn, marchand",-38,-224,117,"fadase selvayn"},{"tel branora, niveau supérieur de la tour, quartiers de thérana",-250,2649,-673},{"tel uvirith, maison d'omavel",173,-170,274},{"tel uvirith, maison de séleth",-8,160,103},{"tour de tel fyr, quartiers de fyr",4404,3378,14411},{"tureynulal, bibliothèque de kagrénac",-2,-1683,-129},{"vivec, donjon telvanni",-575,-802,-51,"chest_small_01_soulgem"},{"vivec, donjon telvanni",-546,-799,-52},{"vivec, enchanteur telvanni",121,-350,-22},{"vivec, laboratoire telvanni",484,-263,-56},{"vivec, mage telvanni",5754,69,-281},{"vivec, marchand rédoran",-494,-55,-35},truncated=true}
+L["misc_soulgem_lesser"]={{"ald'ruhn, guilde des mages",-670,-199,-101,"com_chest_02_mg_supply"},{"balmora, guilde des mages",-532,56,58,"de_p_desk_01_galbedir"},{"balmora, guilde des mages",-515,35,79},{"balmora, guilde des mages",-254,-103,-226,"com_chest_02_mg_supply"},{"caldéra, guilde des mages",718,888,239},{"coeurébène, délégation de bordeciel",415,-119,60},{"dagon fel, heifnir, marchand",345,-83,-114},{"longsanglot, boutique de magie",-274,477,-67},{"longsanglot, halle des artisans",-28,-82,170},{"longsanglot, halle des artisans",251,-28,205},{"maelkashisti, sanctuaire",4097,3425,13700},{"norenen-dur, les lamentations",3498,4719,1815},{"punsabanit",-938,3579,264},{"sadrith mora, grande salle de tel naga",518,955,194},{"sadrith mora, palais du conseil telvanni, entrée",3434,4940,398},{"tel aruhn, férèle athram, marchand",78,141,172},{"tel branora, fadase selvayn, marchand",-38,-224,117,"fadase selvayn"},{"tel branora, niveau supérieur de la tour, quartiers de thérana",-224,2652,-677},{"tel uvirith, maison d'arélas",3994,3955,15253},{"tel uvirith, maison d'omavel",146,-198,270},{"tel uvirith, maison de ménas",4248,4075,15675},{"tel uvirith, maison de ménas",4301,4045,15675},{"tel uvirith, niveau inférieur de la tour",336,305,129},{"valenvaryon, hutte de durz",69,1026,-238},{"vivec, enchanteur telvanni",162,-350,-26},{"vivec, enchanteur telvanni",573,-251,-50},{"vivec, jeanne, marchande",-162,300,-197},{"vivec, laboratoire telvanni",491,-257,-60},{"vivec, mage telvanni",5742,62,-285},{"vivec, marchand rédoran",-482,-45,-39},truncated=true}
 L["misc_soulgem_petty"]={{"addadshashanammu, sanctuaire",4691,3479,13258,"chest_small_01_soulgem"},{"balmora, guilde des mages",-503,40,78},{"caldéra, guilde des mages",684,888,239},{"caldéra, maison de canodia félannus",52,110,-121,"canodia felannus"},{"caldéra, vérick gémain, marchand",-242,86,471},{"epave délaissée, pont supérieur",4561,4648,-40,"chest_small_01_soulgem"},{"longsanglot, boutique de magie",-281,474,-68},{"longsanglot, boutique de magie",-42,577,-66},{"longsanglot, halle des artisans",-55,209,207},{"longsanglot, halle des artisans",252,-12,204},{"longsanglot, halle des artisans",264,-13,204},{"manoir ulès, cabane du contremaître",262,216,-27},{"sadrith mora, urtiso faryon, ensorceleur",122,-227,479},{"suran, ralds oril, marchand",16,-234,62},{"tel aruhn, férèle athram, marchand",79,162,172},{"tel aruhn, maren uvaren, enchanteur",-111,143,256},{"tel uvirith, maison d'omavel",162,-182,270},{"tombeau ancestral des andalor",1247,2451,205},{"tukushapal, sépulcre",3746,4314,12723,"chest_small_01_soulgem"},{"vivec, donjon telvanni",-575,-802,-51,"chest_small_01_soulgem"},{"vivec, enchanteur telvanni",108,-350,-27},{"vivec, enchanteur telvanni",566,-232,-51},{"vivec, ensorceleur telvanni",4604,207,-285},{"vivec, ensorceleur telvanni",4616,196,-285},{"vivec, guilde des mages",-587,458,-413},{"vivec, laboratoire telvanni",499,-229,-60},{"vivec, laboratoire telvanni",528,-262,-60},{"vivec, mage telvanni",5718,66,-285},{"vivec, mage telvanni",5732,63,-285},{"vivec, miun-gei, enchanteur",124,-18,-56},truncated=true}
 L["misc_uniq_egg_of_gold"]={{"mine d'oeufs de poudaï, antre de la reine",5018,5576,409},{"mine d'oeufs de poudaï, antre de la reine",5050,5449,417},{"mine d'oeufs de poudaï, antre de la reine",5077,5567,412},{"mine d'oeufs de poudaï, antre de la reine",5088,5647,413},{"mine d'oeufs de poudaï, antre de la reine",5130,5623,413},{"mine d'oeufs de poudaï, antre de la reine",5139,5648,413},{"mine d'oeufs de poudaï, antre de la reine",5154,5752,417}}
 L["misc_wraithguard_no_equip"]={{"vivec, palais de vivec",1,14,-391,"vivec_god"}}
 L["missamsi timmiriran"]={{"@ext",133765,-45792,167}}
 L["missun akin"]={{"falasmaryon, hutte de missun akin",-81,658,-512}}
 L["missun hainterari"]={{"@ext",13621,120929,719}}
-end)(L)
-;(function(L)
 L["mitanne limax"]={{"longsanglot, le guar ailé",-3,-95,-377}}
 L["miun_gei"]={{"vivec, miun-gei, enchanteur",50,-229,-104}}
 L["mivanu andrelo"]={{"ald'ruhn, maison de goras andrello",496,413,-115}}
@@ -2413,6 +2431,8 @@ L["nevrasa dralor"]={{"@ext",-23718,-46822,376}}
 L["nevrila areloth"]={{"sadrith mora, maison de névrila aréloth",-24,-40,132}}
 L["nevusa veleth"]={{"@ext",-45812,109017,725}}
 L["new_shoes bragor"]={{"pélagiad, mur sud",442,-119,-1523}}
+end)(L)
+;(function(L)
 L["nibani maesa"]={{"camp des urshilakus, yourte de la sage femme",92,242,-155}}
 L["nidara herandus"]={{"ald sotha, niveau supérieur",222,639,-1525}}
 L["niden naros"]={{"vivec, complexe sud de saint-délyn - deux",66,-281,-97}}
@@ -2431,8 +2451,6 @@ L["nirai ashishpalirdan"]={{"@ext",-30417,88090,917}}
 L["nirait shin-ilu"]={{"@ext",-12698,111737,1349}}
 L["niras farys"]={{"sadrith mora, palais du conseil telvanni, salle du conseil",3942,6259,-490}}
 L["nirasa aren"]={{"sadrith mora, maison de nirasa aren",-26,-57,136}}
-end)(L)
-;(function(L)
 L["nireli farys"]={{"@ext",119243,-102108,58}}
 L["nirtunus crunus"]={{"beshara",3766,142,-49}}
 L["nisaba"]={{"hlormaren, souterrains",-980,-1715,-98}}
@@ -2520,6 +2538,9 @@ L["p_detect_creatures_s"]={{"addadshashanammu, sanctuaire",4113,4456,13329},{"as
 L["p_fortify_strength_q"]={{"solstheim, cavernes de gandrung",10491,7543,13609},{"solstheim, cavernes de varstaad",-1095,-4923,215},{"tel uvirith, maison de ménas",4203,4059,15585}}
 L["p_invisibility_s"]={{"@ext",146811,39447,637,"chest_01_v_potion_al_02"},{"ald'ruhn, guilde des mages",1440,-612,-617,"chest_01_v_potion_al_02"},{"balmora, guilde des mages",-444,-719,-747,"chest_01_v_potion_al_02"},{"balmora, nalcarya de havreblanc, alchimiste de renom",-254,-63,21,"chest_01_v_potion_al_04"},{"caldéra, guilde des mages",501,716,160,"chest_01_v_potion_al_03"},{"dushariran, sanctuaire",-94,-1897,343,"de_r_chest_01_potion_al"},{"longsanglot, boutique de magie",60,251,-112,"chest_01_v_potion_al_04"},{"longsanglot, maison d'ignatius flaccus",-564,-464,-358,"chest_01_v_potion_al_02"},{"maba-ilu",-727,383,118,"de_r_chest_01_potion_al"},{"sadrith mora, anis séloth, alchimiste",-92,165,146,"chest_01_v_potion_al_04"},{"sadrith mora, complexe du serval, guilde des mages",-147,703,84,"chest_01_v_potion_al_02"},{"sadrith mora, llaalam madalas, mage",-9,166,133,"llaalam madalas"},{"solstheim, cavernes de gandrung",7040,7575,13315},{"tel aruhn, entrée de la tour",3825,4170,13646,"de_r_chest_01_potion_al"},{"tel branora, niveau supérieur de la tour, quartiers de thérana",-292,746,-704,"chest_01_v_potion_al_03"},{"tel mora, jolda, apothicaire",85,140,229},{"tel mora, niveau inférieur de la tour",80,-47,144,"chest_01_v_daynali"},{"tel uvirith, maison de ménas",3943,4275,15456,"chest_01_v_potion_al_03"},{"tour de tel fyr, quartiers de fyr",3875,4456,14466},{"tour de tel fyr, quartiers de fyr",3877,4442,14466},{"vivec, alchimiste hlaalu",-224,-156,-176,"chest_01_v_potion_al_03"},{"vivec, alchimiste telvanni",3901,4110,15481,"chest_01_v_potion_al_03"},{"vivec, andilu drothan, alchimiste",-310,89,-104,"chest_01_v_potion_al_02"},{"vivec, guilde des mages",1071,777,-485,"chest_01_v_potion_al_03"},{"yasammidan, sanctuaire",-2377,3876,-1641,"de_r_chest_01_potion_al"}}
 L["p_levitation_b"]={{"@ext",32874,-99485,1091,"danso indules"},{"arkngthand, cellules de la main creuse",3352,2706,14694,"boss crito"},{"caverne de massama",-1182,-237,-840},{"gnisis, temple",713,3595,-86},{"ibar-dad",-1754,1830,-1402},{"la porte des ames, tour de l'aube, niveau inférieur",-1361,-1845,-47},{"longsanglot, halle des artisans",-9,242,219},{"longsanglot, halle des artisans",17,-88,182},{"odirniran",-215,3692,-1205},{"sadrith mora, grande salle de tel naga",434,1033,206},{"shallit",-517,16,336},{"shallit",647,-1126,-87},{"shallit",2352,4151,354},{"shallit",2389,4237,354},{"souterrains oubliés d'anudnabia, forge d'hilbongard",3535,7040,-1175},{"tel aruhn, entrée de la tour",4191,3831,13666},{"tel branora, niveau supérieur de la tour, quartiers de thérana",-43,637,-573},{"tel mora, berwen, marchand",-47,-245,172},{"tombeau ancestral des indaren",685,463,81,"tyronius"},{"tukushapal, sépulcre",3709,4289,12732},{"vieux longsanglot : larmes de amun-shae",-1948,9686,1246},{"vieux longsanglot : palais téran",-2187,-496,-733,"contain_corpse_teran"},{"vieux longsanglot : porte de la ville",-2203,358,-137},{"vivec, enchanteur telvanni",200,-354,-14},{"vivec, enchanteur telvanni",212,-344,-14},{"vivec, temple de saint-olms",-592,169,-411},{"vivec, temple de saint-olms",-587,182,-411},{"zebabi",-1264,-1217,444},{"zebabi",4464,964,386}}
+L["p_levitation_c"]={{"ashalmawia, sanctuaire, salles englouties",3545,3876,-2926},{"ashurnibibi, sanctuaire",4186,-2068,-546},{"balmora, temple",4108,3430,14828},{"balmora, temple",4125,3423,14828},{"coeurébène, cavernes souterraines",-18,1001,147},{"coeurébène, cavernes souterraines",-1,1011,149},{"gnisis, arvs-drelen",3353,4279,825},{"norenen-dur, les lamentations",3622,4759,1650},{"palansour",-10,-3075,45},{"palansour",7,-3091,45},{"palansour",2223,-760,215},{"sadrith mora, salle supérieure de tel naga",53,-527,201},{"sadrith mora, salle supérieure de tel naga",69,-545,201},{"shal",1914,1516,-528,"chest_01_v_potion_al_01"},{"shallit",-491,1,374},{"solstheim, rimhull",-728,1338,285,"chest_01_v_potion_al_01"},{"souterrains oubliés d'anudnabia, forge d'hilbongard",2551,5331,-702},{"subdun",-940,-8136,-13},{"sudh",1701,-956,-732,"com_chest_02_sud1"},{"tel aruhn, entrée de la tour",4158,3839,13716},{"tel aruhn, entrée de la tour",4240,3841,13716},{"tel branora, niveau supérieur de la tour, quartiers de thérana",-25,648,-574},{"tombeau ancestral des omaren",4171,-2922,1439},{"vieux longsanglot : manoir moril, cour",-1945,5134,-51},{"vieux longsanglot : palais téran",-1884,-1807,-117},{"vieux longsanglot : passage désert",-684,-1582,1317},{"vivec, alchimiste telvanni",4489,4423,15314},{"vivec, complexes supérieurs du quartier étranger",3658,4383,14864,"chest_01_v_potion_al_01"},{"vivec, miun-gei, enchanteur",242,-174,-25},{"vivec, miun-gei, enchanteur",254,-186,-25},truncated=true}
+L["p_levitation_e"]={{"assemanu, sanctuaire",5932,1241,12116,"de_r_chest_01_assemanu"},{"dubdilla, cavernes inexplorées",5198,-2183,332},{"maelkashisti, sanctuaire, galeries oubliées",3829,3102,11130},{"maelkashisti, sanctuaire, galeries oubliées",3965,3780,13616},{"maelkashisti, sanctuaire, galeries oubliées",3980,3763,13616},{"manoir indarys",469,-695,-1168},{"shallit",647,-1111,-85},{"solstheim, caverne sombre",807,1408,-124},{"solstheim, tertre de gyldenhul",4217,-188,34094},{"subdun, sanctuaire",4087,2874,13370},{"tel mora, niveau inférieur de la tour",120,-101,163,"crate_01_tmtower"},{"tel mora, services de la tour",-591,-373,308},{"tel vos, services de la tour",4214,3764,16172},{"tel vos, services de la tour",4586,3837,15840,"crate_01_telvos"},{"tel vos, tour centrale",1416,2291,15776,"crate_01_tmtower"},{"tombeau ancestral des omaren",3046,-3891,1285},{"valenvaryon, salle du portail",-484,694,-475},{"vivec, grand sanctuaire",976,751,-562},{"vivec, guilde des mages",-260,263,-730,"trebonius artorius"}}
+L["p_levitation_q"]={{"ashalmawia, sanctuaire, salles englouties",3513,3863,-2929},{"ashirbadon",-686,-1422,-449},{"caldéra, irgola, prêteur sur gages",525,135,-34},{"dubdilla, cavernes inexplorées, niveau inférieur",3785,7931,1357},{"dubdilla, cavernes inexplorées, niveau inférieur",4742,3208,-137},{"ibar-dad",-1765,4344,-371},{"odrosal, académie d'entraînement des dwemers",293,-1828,-178},{"shallit",631,-1120,-89},{"subdun, sanctuaire",4061,2913,13367},{"tel aruhn, souterrains",-94,-2336,-1,"mogak gra-ugruma"},{"tel aruhn, souterrains",369,-2124,207,"urzoth gra-bargamph"},{"tel branora, niveau inférieur de la tour",-157,341,781},{"tel branora, niveau supérieur de la tour, quartiers de thérana",-219,2654,-568},{"vieux longsanglot : passage désert",-1023,330,951},{"vivec, grand sanctuaire",1476,501,-592},{"vivec, quartiers de milo",11,253,-17},{"vivec, quartiers de milo",12,266,-17}}
 L["p_levitation_s"]={{"@ext",119016,76369,1364,"mehrunesworshipper_m01"},{"@ext",146811,39447,637,"chest_01_v_potion_al_02"},{"ald'ruhn, guilde des mages",1440,-612,-617,"chest_01_v_potion_al_02"},{"ashirbadon",1243,72,-535,"com_chest_dae_ashirbad"},{"balmora, guilde des mages",-444,-719,-747,"chest_01_v_potion_al_02"},{"balmora, les huit plats",350,-235,-246,"itermerel"},{"balmora, nalcarya de havreblanc, alchimiste de renom",-254,-63,21,"chest_01_v_potion_al_04"},{"coeurébène, cavernes souterraines",-129,1165,151,"furius acilius"},{"dushariran, sanctuaire",-94,-1897,343,"de_r_chest_01_potion_al"},{"falensarano, niveau inférieur",-1956,2910,-1750},{"ibar-dad",-1731,1818,-1403},{"indoranyon",1573,67,-570,"mehrunesworshipper_f01"},{"indoranyon",3109,68,-597,"mehrunesworshipper_m01"},{"longsanglot, boutique de magie",60,251,-112,"chest_01_v_potion_al_04"},{"maba-ilu",-727,383,118,"de_r_chest_01_potion_al"},{"nallit",788,-320,729},{"sadrith mora, anis séloth, alchimiste",-92,165,146,"chest_01_v_potion_al_04"},{"sadrith mora, grande salle de tel naga",431,1012,206},{"shallit",-526,4,337},{"solstheim, solvjord",1378,1557,-69},{"tel branora, niveau supérieur de la tour, quartiers de thérana",-292,746,-704,"chest_01_v_potion_al_03"},{"tel uvirith, maison de ménas",3943,4275,15456,"chest_01_v_potion_al_03"},{"tel vos, services de la tour",4207,3778,16172},{"tour de tel fyr, quartiers de fyr",3882,4500,14467},{"vivec, alchimiste telvanni",3901,4110,15481,"chest_01_v_potion_al_03"},{"vivec, entrepôt de saint-olms",1585,584,-112,"de_p_chest_02_stolms"},{"vivec, grand sanctuaire",220,283,-464,"dileno lloran"},{"vivec, grand sanctuaire",1476,476,-590},{"vivec, temple telvanni",813,353,-213},{"vivec, temple telvanni",826,363,-213},truncated=true}
 L["p_quarrablood_unique"]={{"druscashti, niveau inférieur",317,-1455,-1716,"dwrv_barrel10_quarra_un"}}
 L["p_restore_health_b"]={{"@ext",-21660,16680,2124,"alveleg"},{"ald vélothi, avant-poste",85,682,-74,"com_chest_02_v_trader01"},{"ald'ruhn, temple",3975,3584,14992,"chest_01_v_potion_p_03"},{"balmora, cercle du mur du sud",837,336,-235,"chest_01_v_potion_h_03"},{"balmora, temple",3970,3950,14240,"chest_01_v_potion_p_02"},{"camp des erabenimsuns, yourte d'addut-lamanu",156,518,-190,"chest_01_v_potion_h_01"},{"coeurébène, chapelle impériale",803,-27,16,"chest_01_v_potion_p_03"},{"coeurébène, fort noctuelle",1593,2413,277,"com_chest_02_v_trader02"},{"fort phalène, intérieur",84,947,-102,"com_chest_02_v_trader02"},{"fort silène, intérieur",693,447,-492,"chest_01_v_potion_h_03"},{"gnisis, temple",675,1986,13},{"hla oad, la planque du voleur",3939,4305,14418,"com_chest_02_v_trader01"},{"la porte des ames, tour de l'aube",-466,1629,-112,"chest_01_v_potion_h_02"},{"longsanglot, palais royal : services du culte impérial",577,437,-112,"chest_01_v_potion_p_03"},{"manoir indarys, maison de bérendas",118,-45,38,"uvele berendas"},{"molag mar, forteresse des rédorans",4735,3672,15031},{"pélagiad, fort pélagiad",2678,284,143,"chest_01_v_potion_h_01"},{"rocher du corbeau, marchand",-394,40,16,"chest_01_v_potion_ap_03"},{"sadrith mora, palais du conseil telvanni, entrée",5411,4838,212,"chest_01_v_potion_ap_03"},{"sadrith mora, palais du conseil telvanni, salle du conseil",3129,5203,-426},{"suran, goldyn bélaram, prêteur sur gages",774,-319,27,"com_chest_02_v_trader01"},{"suran, temple de suran",-571,-151,-112,"chest_01_v_potion_p_02"},{"tel aruhn, salles communes de la tour",3130,4514,14378},{"tel vos, services de la tour",4563,4093,16085,"chest_01_v_potion_h_02"},{"vieux longsanglot : égouts du temple",1062,3923,224,"chest_01_v_potion_p_03"},{"vivec, aurane frernis, apothicaire",-34,165,-105,"chest_01_v_potion_ap_03"},{"vivec, complexes supérieurs du quartier étranger",3870,3805,14869,"idonea munia"},{"vivec, grand sanctuaire",987,807,-616,"chest_01_v_potion_ap_04"},{"vivec, marchand rédoran",-553,286,-107,"com_chest_02_v_trader02"},{"vivec, temple de saint-olms",-485,176,-490,"chest_01_v_potion_h_01"},truncated=true}
@@ -2550,6 +2571,7 @@ L["pilun ashapaladdon"]={{"@ext",-64430,107715,723}}
 L["pilus amatius"]={{"@ext",14780,-102582,700}}
 L["plitinius mero"]={{"longsanglot, palais royal : cour",-361,-581,3775}}
 L["potion_comberry_brandy_01"]={{"@ext",75201,-77474,189,"mudcrab_unique"},{"ald'ruhn, chambres du manoir lléthri",-474,632,-39},{"ald'ruhn, cienne sintieve, alchimiste",-721,-211,-373},{"ald'ruhn, quartiers des gardes du manoir arobar",-3275,-442,-304},{"ald'ruhn, quartiers privés du manoir lléthri",678,-391,-245},{"almurbalarammi, sanctuaire",-917,1713,-371,"camas"},{"balmora, guilde de la morag tong",280,382,94},{"balmora, manoir nérano",930,697,94},{"caldéra, la pelle de shenk",256,21,127,"shenk"},{"fort molène, appartements de carius",3726,4179,15211},{"fort phalène, intérieur",-669,1473,-45},{"gnisis, arvs-drelen",3357,4090,843},{"longsanglot, le guar ailé",-96,492,-371,"ra'tesh"},{"maar gan, auberge d'andus",-195,174,-155},{"manoir ulès",570,941,-496},{"molag mar, forteresse des exaltés",3916,5082,15943},{"odirniran, tour",791,929,-693},{"pélagiad, mébestien ence, marchand",811,1,921},{"sadrith mora, anis séloth, alchimiste",51,-181,229},{"sanni",-1367,4879,-283},{"sulipund",1815,1443,-437},{"suran, marché aux esclaves",-183,-100,74},{"tel uvirith, maison de ménas",4131,4003,15541},{"tusenend, sanctuaire",1638,2241,-957},{"vivec, alchimiste hlaalu",-246,196,-147},{"vivec, guilde des mages",1085,882,-404},{"vivec, jeanne, marchande",184,107,-117},{"vivec, les fleurs d'or",-193,-42,23},{"vivec, manoir curio",-563,-119,-167},{"vivec, quincaillerie hlaalu",-320,80,-117},truncated=true}
+L["potion_comberry_wine_01"]={{"@ext",17651,-53422,681,"hrargal the crow"},{"ald'ruhn, cienne sintieve, alchimiste",-766,-1028,-429},{"ald'ruhn, cienne sintieve, alchimiste",-623,-221,-471},{"ald'ruhn, maison de goras andrello",-169,360,-18},{"ald'ruhn, quartiers privés du manoir ramoran",425,1945,267},{"balmora, au verrou de la chance",254,502,-487,"benunius agrudilius"},{"balmora, maison d'hécérinde",-214,217,51},{"caldéra, la pelle de shenk",256,21,127,"shenk"},{"epave abandonnée, cabine",93,-329,37,"com_cupboard_01_booze"},{"fort molène, sanctuaire du culte impérial",4005,3411,16451},{"habinbaes",904,2166,-633},{"l'elfe des mers, cabine",-2,-308,-148,"com_cupboard_01_booze"},{"longsanglot, le guar ailé",-96,492,-371,"ra'tesh"},{"longsanglot, manoir andoren",305,30,-297,"de_r_chest_01_drink01"},{"maar gan, auberge d'andus",-893,-172,-402},{"manoir réthan, maison de turès",270,236,-92},{"odirniran",1599,3695,-1178},{"pélagiad, mébestien ence, marchand",773,10,921},{"seyda nihyn, auberge d'arrile",-257,-261,135,"arrille"},{"tel aruhn, le complot avorté",-97,243,388,"drarayne girith"},{"tel mora, le pacte",-66,-63,446},{"tel mora, radras, forgeron",-246,41,503},{"tel vos, chambres d'aryon",3675,2983,15822},{"vivec, abbaye de saint-délyn le sage ",1351,-11,-469},{"vivec, caserne des ordonnateurs",-202,938,-274},{"vivec, complexe sud de saint-olms - un",-367,-287,47},{"vivec, halle des fermiers et ouvriers de saint-olms",-316,210,-61},{"vivec, maison hlaalu d'edryno aréthi",-162,-112,-57},{"vivec, niveau supérieur nord de saint-olms - un",452,209,-18},{"vivec, temple de saint-olms",-665,104,-412},truncated=true}
 L["potion_cyro_brandy_01"]={{"@ext",-191035,194893,1440,"crate_brandy"},{"ald'ruhn, codus callonus, bouquiniste",-356,-38,-427},{"balmora, cercle du mur du sud",291,537,261,"bacola closcius"},{"balmora, manoir du conseil hlaalu",16,-574,540,"de_r_chest_01_drink01"},{"caldéra, manoir ghorak",-991,-545,389,"scamp_creeper"},{"coeurébène, les six poissons",513,471,11,"agning"},{"fort molène, sanctuaire du culte impérial",4025,3410,16448},{"fort silène, intérieur",682,28,-23},{"gnisis, arvs-drelen",3440,3656,835},{"kora-dur",-4767,-10971,272},{"longsanglot, halle des artisans",64,1555,152,"de_r_chest_01_drink01"},{"longsanglot, manoir andoren",199,-61,-361,"de_r_chest_01_drink01"},{"longsanglot, palais royal : dépôt de la légion",138,773,407,"de_r_chest_01_drink01"},{"maar gan, auberge d'andus",-2,708,98},{"molag mar, forteresse des rédorans",4504,3790,15052},{"plantation dren, cabane de réthan",3903,4015,14805},{"rocher du corbeau, bar",538,568,81,"alcedonia amnis"},{"sadrith mora, guilde de la morag tong",1234,22,460},{"sanni",-1374,4907,-242},{"seyda nihyn, auberge d'arrile",77,-324,234},{"suran, maison des plaisirs terrestres de\r\ndésèle",-332,-569,103},{"tel branora, auberge de séthan",814,-501,124,"llorayna sethan"},{"tel uvirith, maison de ménas",4185,4058,15537},{"tel vos, chambres d'aryon",2880,2385,15813},{"vivec, alchimiste hlaalu",-180,194,-150},{"vivec, cercle de la craie noire",522,-110,-44,"raril giral"},{"vivec, halle des brasseurs et poissonniers de saint-olms",260,68,21},{"vivec, halle des brasseurs et poissonniers de saint-olms",321,67,21},{"vivec, maison hlaalu d'edryno aréthi",-147,-317,-64},{"vivec, prêteur sur gages hlaalu",-441,-429,-113},truncated=true}
 L["potion_cyro_whiskey_01"]={{"ald daedroth, antichambre",-351,-2044,1101},{"ald'ruhn, guilde des guerriers",214,781,-715,"de_p_desk_01_pesesius"},{"balmora, cercle du mur du sud",291,537,261,"bacola closcius"},{"caldéra, guilde des mages",688,892,201},{"caldéra, la pelle de shenk",-93,-1534,746},{"caldéra, manoir ghorak",-991,-545,389,"scamp_creeper"},{"falensarano, niveau inférieur",-2265,792,-1321},{"fort molène, armurerie",300,508,463,"de_p_closet_02_nuncius"},{"fort silène, intérieur",336,364,-414},{"gnisis, mine d'oeufs, niveau inférieur",1909,-5619,393},{"kora-dur",-4767,-10983,270},{"le bel hélas, cabine",-1,-318,-148,"com_cupboard_01_booze"},{"manoir indarys",174,327,-1141},{"manoir réthan, maison de turès",301,226,-97},{"palansour",2507,-926,102},{"pélagiad, maison d'ahnassi",147,-601,742},{"sadrith mora, anis séloth, alchimiste",105,-128,222},{"sadrith mora, maison d'urtisa romayn",106,-243,498},{"sanni",-1390,4619,-289},{"seyda nihyn, bureau des taxes et du recensement",573,682,258},{"suran, ranosa gilvayn, tailleur",-388,242,207},{"tel mora, jolda, apothicaire",115,117,270},{"tel uvirith, maison d'arélas",4152,4224,15259},{"tel uvirith, maison de ménas",4206,4053,15534},{"tel vos, chambres d'aryon",2882,2333,15811},{"vivec, alchimiste hlaalu",-168,192,-152},{"vivec, club sans nom",-1155,224,-230,"com_cupboard_01_booze"},{"vivec, halle des fermiers et ouvriers de saint-olms",-317,133,19},{"vivec, la tête de lézard",416,176,-119,"manara othan"},{"vivec, miun-gei, enchanteur",252,-251,-33},truncated=true}
 L["potion_local_brew_01"]={{"@ext",-189984,195018,1069},{"ald'ruhn, bévène réleth, tailleur",193,-410,-337},{"ald'ruhn, dandéra sélaro, forgeron",261,-112,-25},{"ald'ruhn, maison de galthragoth",-211,470,-187},{"ald'ruhn, quartiers des gardes du manoir saréthi",365,-704,-49},{"ald'ruhn, siège de la morag tong",38,3511,-307},{"balmora, clagius clanler, tailleur",1068,249,-26},{"balmora, meldor, armurier",575,346,-234,"de_p_chest_02_meldor"},{"caldéra, maison de keel-raniur",218,7,-115},{"ferme de niléra",89,-270,-111},{"l'elfe des mers, cabine",-2,-308,-148,"com_cupboard_01_booze"},{"longsanglot, le guar ailé",-96,492,-371,"ra'tesh"},{"longsanglot, prêteur sur gages",-215,-53,-296},{"manoir indarys",162,342,-1139},{"manoir réthan",-341,-268,1554},{"minabi, repaire des brigands",3870,4267,13003},{"odibaal",-668,-1178,-954},{"plantation dren, véréthi et dralor",3961,4334,14653},{"rocher du corbeau, marchand",166,-179,340},{"seyda nihyn, auberge d'arrile",-257,-261,135,"arrille"},{"suran, ibarnadad assirnarari, apothicaire",321,-2,149},{"tel mora, le pacte",24,-227,146},{"vieux longsanglot : manoir moril, bâtiment nord",323,3260,-52},{"vivec, andilu drothan, alchimiste",-264,285,-22},{"vivec, cercle de la craie noire",568,305,43},{"vivec, ensorceleur telvanni",238,324,3},{"vivec, halle des fermiers et ouvriers de saint-olms",-312,121,-62},{"vivec, les fleurs d'or",-193,-63,22},{"vivec, prêteur sur gages hlaalu",-439,-406,-156},{"vos, ferme de mandyn ralas",559,-59,79},truncated=true}
@@ -2561,6 +2583,8 @@ L["procyon nigilius"]={{"sadrith mora, complexe du serval, guilde des mages",203
 L["punibi yahaz"]={{"@ext",-86648,89353,1043}}
 L["pyroil_tar_unique"]={{"norenen-dur, citadelle de myn dhrur",-249,5545,518,"dremora_lord_khash_uni"},{"norenen-dur, les lamentations",3588,4436,-919},{"norenen-dur, les lamentations",3954,4181,-946}}
 L["qorwynn"]={{"indoranyon",2503,3980,-255}}
+end)(L)
+;(function(L)
 L["quarra vampire 1"]={{"tombeau ancestral des alen",338,1263,-356},{"tombeau ancestral des hléran",-338,629,-197},{"tombeau ancestral des sérano",-225,-392,1399}}
 L["quarra vampire 2"]={{"tombeau ancestral des alen",366,1583,-389},{"tombeau ancestral des hléran",-185,1680,-188},{"tombeau ancestral des sérano",-724,430,1798}}
 L["quarra vampire 3"]={{"tombeau ancestral des alen",-720,1176,-272},{"tombeau ancestral des hléran",247,635,-187},{"tombeau ancestral des sérano",-482,264,1765}}
@@ -2583,8 +2607,6 @@ L["radras"]={{"tel mora, radras, forgeron",23,20,141}}
 L["raesa pullia"]={{"fort silène, intérieur",1,504,-121}}
 L["raflod the braggart"]={{"seyda nihyn, auberge d'arrile",-565,-245,398}}
 L["ragash gra-shuzgub"]={{"gnisis, arvs-drelen",2210,6480,0}}
-end)(L)
-;(function(L)
 L["raig"]={{"vivec, guilde des guerriers",-63,-207,-217}}
 L["raishi erarbadon"]={{"@ext",144539,2134,209}}
 L["rakoslod"]={{"bal ur, sanctuaire",1323,3232,-1214}}
@@ -2713,6 +2735,8 @@ L["ruccia conician"]={{"coeurébène, salle du grand conseil",-247,-275,-116}}
 L["rufinus alleius"]={{"coeurébène, commission impériale",-571,258,129}}
 L["rulfim gra-ogdub"]={{"fort silène, prison",473,-246,272}}
 L["rumare"]={{"@ext",111826,-61637,2055}}
+end)(L)
+;(function(L)
 L["runethyne andas"]={{"vos, ferme de runethyne andas",-101,510,-115}}
 L["ruran stoine"]={{"mallapi",-665,1557,10}}
 L["rusty_dagger_unique"]={{"tombeau ancestral des alas",1018,1030,86,"contain_dead_mehrunes00"}}
@@ -2735,8 +2759,6 @@ L["sadryn volos"]={{"ald'ruhn, auberge d'ald skar",585,-1441,37}}
 L["saenus lusius"]={{"fort molène, quartier général",-1451,37,-111}}
 L["saetring"]={{"molag mar, saetring le nordique, forgeron",149,276,-1}}
 L["sakin sanammasour"]={{"suran, auberge de suran",268,506,4}}
-end)(L)
-;(function(L)
 L["sakiran"]={{"camp des urshilakus, yourte de sakiran",-104,598,-250}}
 L["sakulerib"]={{"@ext",77915,84579,821}}
 L["sal pudashara"]={{"@ext",144351,2405,233}}
@@ -2865,6 +2887,8 @@ L["sevisa teran"]={{"vivec, canaux de saint-olms ",2039,294,-220}}
 L["sevyni saryon"]={{"vivec, complexes inférieurs du quartier étranger",4374,3618,13446}}
 L["shaba"]={{"minabi, repaire des brigands",4352,3598,12390}}
 L["shabinbael"]={{"@ext",-28739,150297,707}}
+end)(L)
+;(function(L)
 L["shadbak gra-burbug"]={{"pélagiad, fort pélagiad",2191,15,136}}
 L["shadow_shield"]={{"kogoruhn, le coeur saignant",-6771,2255,-75}}
 L["shagar gra-snagarz"]={{"vivec, canton de saint-olms, manoir yngling ",-597,-393,-251}}
@@ -2887,8 +2911,6 @@ L["shargon odin-ahhe"]={{"@ext",-103613,101321,1844}}
 L["sharkub gro-khashnar"]={{"gnisis, fort darius",0,256,128}}
 L["sharn gra-muzgob"]={{"balmora, guilde des mages",488,-1676,-727}}
 L["sharog gra-ulfish"]={{"hlormaren, souterrains",13,-1015,-104}}
-end)(L)
-;(function(L)
 L["shashev"]={{"ald'ruhn, auberge d'ald skar",908,-693,-492}}
 L["shat gro-shazog"]={{"@ext",-50299,80272,1657}}
 L["shatalg"]={{"@ext",25717,-47702,670}}
@@ -3017,6 +3039,8 @@ L["sunel hlas"]={{"longsanglot, marchand",6,432,-358}}
 L["sur surishpi"]={{"@ext",103337,108507,871}}
 L["surane leoriane"]={{"caldéra, maison de surane léoriane",-172,-272,392}}
 L["surus velvus"]={{"arkngthand, salle centrifuge",-1480,2505,243}}
+end)(L)
+;(function(L)
 L["suryn athones"]={{"vivec, bureau de la justice",444,605,-104}}
 L["suvryn doves"]={{"plantation dren, cabane de doves",3772,4509,14448}}
 L["svadstar"]={{"@ext",-67214,140629,278}}
@@ -3039,8 +3063,6 @@ L["talkin ashar-dad"]={{"@ext",144357,2116,224}}
 L["talmeni drethan"]={{"@ext",-69561,142138,94}}
 L["talms dralor"]={{"gnisis, auberge de madach",-87,518,-128}}
 L["talmsa falas"]={{"odirniran",-95,1772,-1248}}
-end)(L)
-;(function(L)
 L["talsi uvayn"]={{"@ext",30771,-99639,590}}
 L["taluri rothalor"]={{"mine d'yassu",616,4644,224}}
 L["taluro athren"]={{"la porte des ames, tour du crépuscule, niveau inférieur",-934,1397,-121}}
@@ -3169,6 +3191,8 @@ L["tirasie andalen"]={{"@ext",53514,153063,1780}}
 L["tirele aralas"]={{"vivec, halle des tailleurs et teinturiers de saint-olms",240,-131,-96}}
 L["tirer belvayn"]={{"shara",1042,1407,2064}}
 L["tirnur thirano"]={{"suran, maison des plaisirs terrestres de\r\ndésèle",-409,-212,262}}
+end)(L)
+;(function(L)
 L["tirvel balen"]={{"@ext",-193058,160463,1072}}
 L["tis abalkala"]={{"@ext",103898,93014,727}}
 L["tissamsi asharapli"]={{"@ext",27390,121602,786}}
@@ -3191,8 +3215,6 @@ L["tragrim"]={{"cendremelech",1127,5104,3462}}
 L["tralan"]={{"ald'ruhn, guilde des guerriers",-769,219,-500}}
 L["tralas rendas"]={{"maar gan, sanctuaire",-1838,1331,920}}
 L["tralayn vavas"]={{"vivec, complexe nord de saint-olms - un",-143,-147,-113}}
-end)(L)
-;(function(L)
 L["traldrisa tervayn"]={{"vivec, club sans nom",-357,-84,-249}}
 L["trasteve"]={{"hla oad, la planque du voleur",3650,4674,14404}}
 L["travellingnewwoman"]={{"@ext",42720,-63640,953}}
@@ -3321,6 +3343,8 @@ L["vala herennius"]={{"@ext",-65138,21604,113}}
 L["valgeir"]={{"@ext",-156799,144150,158}}
 L["valgeir_b"]={{"rocher du corbeau, mine",2405,1675,12963}}
 L["valund"]={{"aharunartus",-629,-288,-189}}
+end)(L)
+;(function(L)
 L["valveli arelas"]={{"@ext",-58163,26617,19}}
 L["valvesu indaram"]={{"habinbaes",-320,352,-560}}
 L["valvius mevureius"]={{"caldéra, maison de valvius mévureius",4035,4222,15424}}
@@ -3343,8 +3367,6 @@ L["vasesius viciulus"]={{"molag mar, vasesius viciulus, marchand",4291,3845,1619
 L["vatollia apo"]={{"@ext",-80976,93171,2226}}
 L["vaval orethi"]={{"@ext",23011,-54173,1647}}
 L["vaval selas"]={{"vivec, temple de saint-olms",-542,-108,-496}}
-end)(L)
-;(function(L)
 L["vaveli dralas"]={{"sadrith mora, guilde de la morag tong",1229,70,658}}
 L["vaves virith"]={{"kunirai",874,-148,517}}
 L["vavran reni"]={{"ramimilk, sanctuaire",1,1312,-376}}
@@ -3473,6 +3495,8 @@ L["zalabelk saladnius"]={{"@ext",-68921,125630,1289}}
 L["zalit salkatanat"]={{"camp des salits, yourte de zalit",-136,-13,-32}}
 L["zallay subaddamael"]={{"camp des aharasaplits, yourte de zallay",-15,120,-99}}
 L["zallit"]={{"@ext",94759,134725,872}}
+end)(L)
+;(function(L)
 L["zallit assattadaishah"]={{"@ext",21560,34691,1983}}
 L["zanat assarnuridan"]={{"@ext",-15889,97000,763}}
 L["zanmulk sammalamus"]={{"gnisis, temple",818,3573,-112}}

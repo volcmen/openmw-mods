@@ -62,6 +62,9 @@ FUNC_KIND = {
     "getdayspassed": "timer",
     "getdaypassed": "timer",
 }
+# Conditions worth keeping from an early return, and those that report an event ("not activated yet: return").
+STATES = {"journal", "item", "dead", "pccell", "distance"}
+EVENTS = {"onactivate", "ondeath", "onpcequip"}
 
 
 def strip_comment(line: str) -> str:
@@ -229,7 +232,7 @@ def _assign(sc: Script, stack: list[Record], rest: str) -> None:
 def _branch(sc: Script, stack: list[Record], cmd: str, rest: str) -> bool:
     if cmd in ("if", "while"):
         c = parse_cond(rest, sc)
-        stack.append({"prev": [], "cur": c})
+        stack.append({"prev": [], "cur": c, "after": []})
         sc.commands.add(c["fn"])
         return True
     if cmd == "elseif":
@@ -237,7 +240,7 @@ def _branch(sc: Script, stack: list[Record], cmd: str, rest: str) -> bool:
             f = stack[-1]
             if f["cur"] is not None:
                 f["prev"].append(f["cur"])
-            f["cur"] = parse_cond(rest, sc)
+            f["cur"], f["after"] = parse_cond(rest, sc), []
             sc.commands.add(f["cur"]["fn"])
         return True
     if cmd == "else":
@@ -245,7 +248,7 @@ def _branch(sc: Script, stack: list[Record], cmd: str, rest: str) -> bool:
             f = stack[-1]
             if f["cur"] is not None:
                 f["prev"].append(f["cur"])
-            f["cur"] = None
+            f["cur"], f["after"] = None, []
         return True
     if cmd in ("endif", "endwhile"):
         if stack:
@@ -254,20 +257,34 @@ def _branch(sc: Script, stack: list[Record], cmd: str, rest: str) -> bool:
     return False
 
 
-def _guards(stack: list[Record]) -> list[Record]:
-    g = []
+def _leave(stack: list[Record], top: list[Record]) -> None:
+    """Remember what must hold after `if ( GetJournalIndex X < 80 ) return endif`, for the rest of that block.
+
+    Only for facts about the game: a script's own variables and MenuMode say nothing about the quest.
+    """
+    c = stack[-1]["cur"] if stack and not stack[-1]["prev"] else None
+    if c is None:
+        return
+    idle = c["k"] in EVENTS and (c["op"], c["val"]) in (("==", "0"), ("!=", "1"), ("<", "1"))
+    if c["k"] in STATES or idle:
+        (stack[-2]["after"] if len(stack) > 1 else top).append(dict(negate(c), left=True))
+
+
+def _guards(stack: list[Record], top: list[Record]) -> list[Record]:
+    g = list(top)
     for f in stack:
         g.extend(negate(p) for p in f["prev"])
         if f["cur"] is not None:
             g.append(f["cur"])
+        g.extend(f["after"])
     return g
 
 
 def parse_script(text: str) -> Script:
     """Parse script commands and track their enclosing branches."""
     sc = Script()
-    # Each frame keeps previous branch conditions and the current guard.
-    stack = []
+    # Each frame keeps previous branch conditions, the current guard and what its early returns leave.
+    stack, top = [], []
 
     for raw in text.replace("\r", "\n").split("\n"):
         line = strip_comment(raw).strip()
@@ -288,9 +305,10 @@ def parse_script(text: str) -> Script:
             _assign(sc, stack, rest)
             continue
         if cmd == "return":
+            _leave(stack, top)
             continue
         args = tokens(rest)
-        sc.events.append(Event(cmd, ref, args, _guards(stack), line))
+        sc.events.append(Event(cmd, ref, args, _guards(stack, top), line))
     # normalise journal events: ("Journal", quest, index)
     for e in sc.events:
         if e.cmd == "journal" and len(e.args) >= JOURNAL_ARGS:

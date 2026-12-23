@@ -18,6 +18,7 @@ if TYPE_CHECKING:
 Record = dict[str, Any]
 
 MAX_CHAIN_DEPTH = 4
+MAX_CHAINS = 12
 HOST_DEPTH = 2
 
 GREETING_ORDER = re.compile(r"^greeting (\d+)$")
@@ -247,6 +248,16 @@ def _compat(a: str | None, p: Info) -> int:
 def _scope_choices(
     info: Info, places: Record | None, a: str | None, picks: list[tuple[Info, str]]
 ) -> list[tuple[Info, str]]:
+    if places is not None and a is not None:
+        # Slaves of every camp share "go free" and its choice numbers: only the line of the actor's own
+        # cell counts.
+        cells = {r[4] for r in places.get(a, ()) if r[4]}
+        here = [
+            (p, t)
+            for p, t in picks
+            if not p.spec["cell"] or not cells or any(cell.startswith(p.spec["cell"]) for cell in cells)
+        ]
+        picks = here or picks
     # Prefer an explicit matching cell over generic scripted responses.
     if (
         places is not None
@@ -316,7 +327,7 @@ def find_choice_parents(
 def inherit_chains(
     info: Info,
     by_topic: dict[str, list[Info]],
-    limit: int = 6,
+    limit: int = 48,
     places: Record | None = None,
     seen: Sequence[str] = (),
 ) -> list[tuple[list[Info], list[str]]]:
@@ -356,6 +367,8 @@ def guard_conds(guards: list[Record]) -> list[Record]:
             "args": g.get("args", []),
             "src": "script",
         }
+        if g.get("left"):
+            c["left"] = True  # from an early return: a condition, not what the step is about
         if c["val"] is None and k != "var":
             c["k"] = "var"
             c["name"] = g.get("fn")
@@ -393,6 +406,18 @@ def min_count(c: Record) -> int | None:
     return None
 
 
+def max_count(c: Record) -> int | None:
+    """Return the count at which a comparison stops holding; None when it asks for at least something."""
+    v, op = c["val"], c["op"]
+    if v is None:
+        return None
+    if op == "<" and v >= 1:
+        return int(v)
+    if op == "<=" or (op == "==" and v == 0):
+        return int(v) + 1
+    return None
+
+
 # ------------------------------------------------------------------ trigger extraction
 def _dialogue_triggers(
     infos: list[Info],
@@ -408,7 +433,8 @@ def _dialogue_triggers(
         if not calls:
             continue
         stats["dlg_infos"] += 1
-        chains = inherit_chains(i, by_topic, places=places)
+        # some conversations loop, so the short ways come first and the long ones are left out
+        chains = sorted(inherit_chains(i, by_topic, places=places), key=lambda c: len(c[0]))[:MAX_CHAINS]
         for parents, ctexts in chains:
             inh = [
                 dict(c, inh=True)

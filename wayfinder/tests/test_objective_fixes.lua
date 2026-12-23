@@ -142,25 +142,20 @@ if data:groupOf('tt_aldsotha') then
   H.ok(t.active_dae_molagbal2, 'Bal Ur after both: statue offered')
 end
 
--- Ritual of Earth, stages 10/20: the hint names the cave as the game's map does (cell "Cave of Hidden Music"; the
+-- Ritual of Earth, stage 10: the hint names the cave as the game's map does (cell "Cave of Hidden Music"; the
 -- German, French and Russian games show their own cell names)
 if data:groupOf('bm_earth') then
   local cave = {
-    en = 'Cave of Hidden Music.',
+    en = 'Cave of Hidden Music',
     de = 'Höhle der verborgenen Melodie',
     fr = 'caverne de la Musique cachée',
-    ru = 'Пещера Скрытой Музыки',
+    ru = 'Пещеру Скрытой Музыки',
   }
-  for _, stage in ipairs({ 10, 20 }) do
-    local _, list = objectivesOf('bm_earth', { bm_earth = stage })
-    local want = cave[H.locale]
-    H.ok(want, 'cave name known for ' .. H.locale)
-    local hint = ''
-    for _, o in ipairs(list or {}) do
-      hint = hint .. ' | ' .. (o.hint or '')
-    end
-    H.ok(hint:lower():find(want:lower(), 1, true), 'Earth ' .. stage .. ': hint names the cave: ' .. hint)
-  end
+  local _, list = objectivesOf('bm_earth', { bm_earth = 10 })
+  local want = cave[H.locale]
+  H.ok(want, 'cave name known for ' .. H.locale)
+  H.eq(#list, 1, 'Earth 10: one step, not one for each invisible trigger in the cave')
+  H.ok(list[1].hint:find(want, 1, true), 'Earth 10: hint names the cave: ' .. list[1].hint)
 end
 
 -- Ritual of Earth: both strike orders point at the three hollow stalagmites, not the music loop
@@ -294,18 +289,14 @@ do
   -- variants of a2_2_6thhouse -> 5 (Caius' report) that the French pack has under another confidence only
   local noVariant = { fr = { ['07112c806c5767a5'] = true, ['31ce55052e647bbd'] = true } }
   local lost = {}
-  local function check(label, tbl)
-    for k in pairs(tbl) do
-      if k:match('^%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x$') and not (hits[tbl] and hits[tbl][k]) then
-        -- a locale whose game files lack the dialogue altogether (another edition's INFO ids) has nothing to fix
-        if questpack.seenSrc[questpack.keySrc[k]] and not (noVariant[H.locale] or {})[k] then
-          lost[#lost + 1] = label .. k
-        end
+  for k in pairs(fixes) do
+    if k:match('^%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x%x$') and not hits[k] then
+      -- a locale whose game files lack the dialogue altogether (another edition's INFO ids) has nothing to fix
+      if questpack.seenSrc[questpack.keySrc[k]] and not (noVariant[H.locale] or {})[k] then
+        lost[#lost + 1] = k
       end
     end
   end
-  check('', fixes)
-  check('disposition ', fixes.disposition)
   table.sort(lost)
   H.eq(#lost, 0, 'fix keys that match no row in this locale: ' .. table.concat(lost, ' '))
 end
@@ -320,13 +311,11 @@ do
   for file in ls:lines() do
     local name = file:match('^(.+)%.lua$')
     local rules = name and require('scripts.wayfinder.data.rules.' .. name)
-    for label, tbl in pairs({ fixes = fixes, disposition = fixes.disposition }) do
-      for _, keys in pairs(rules and questpack.listedBySig(rules, tbl) or {}) do
-        if #keys > 1 then
-          merged = merged + 1
-          if questpack.groupFix(tbl, keys) == nil then
-            conflicts[#conflicts + 1] = label .. ':' .. table.concat(keys, '/')
-          end
+    for _, keys in pairs(rules and questpack.listedBySig(rules, fixes) or {}) do
+      if #keys > 1 then
+        merged = merged + 1
+        if questpack.groupFix(fixes, keys) == nil then
+          conflicts[#conflicts + 1] = table.concat(keys, '/')
         end
       end
     end

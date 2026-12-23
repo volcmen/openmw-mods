@@ -36,16 +36,17 @@ fg_debtorc:
 
 fg_deseledebt:
   start:
-    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_sottilde >= 100."
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_sottilde >= 100, or tg_bitterbribe >= 100 (Eydis then skips the code book)."
     replace:
-      - {"next": 10, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "debt money", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_sottilde", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Eydis Fire-Eye about \"debt money\".", "confidence": 2}
+      - {"next": 10, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "debt money", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_sottilde", "op": ">=", "value": 100, "any": [{"id": "fg_sottilde", "op": ">=", "value": 100}, {"id": "tg_bitterbribe", "op": ">=", "value": 100}]}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Eydis Fire-Eye about \"debt money\".", "confidence": 2}
       - {"next": 100, "action": "talk", "targets": ["eydis fire-eye"], "space": false, "topic": "debt money", "choice": false, "any": false, "requires": [{"type": "dead", "id": "helviane desele", "count": 1}], "hint": "Talk to Eydis Fire-Eye about \"debt money\".", "confidence": 1}
       - {"next": 70, "action": "talk", "targets": ["helviane desele"], "space": false, "topic": "debt money", "choice": false, "any": false, "requires": [], "hint": "Talk to Helviane Desele about \"debt money\".", "confidence": 1}
   10:
     why: "Generated rank-1 paid the 200 gold from your own pocket (Percius' suggestion). Intended: visit Helviane Desele in Suran, who pays (data: Desele info -> 70; UESP 'Desele's Debt')."
     replace:
       - {"next": 70, "action": "talk", "targets": ["helviane desele"], "space": false, "topic": "debt money", "choice": false, "any": false, "requires": [], "hint": "Ask Helviane Desele in Suran about the debt money.", "confidence": 3}
-      - {"next": 100, "action": "bring", "targets": ["eydis fire-eye"], "space": false, "topic": "debt money", "choice": "Yes, here it is", "any": false, "requires": [{"type": "item", "id": "gold_001", "count": 200}], "hint": "Or pay the 200 gold yourself and hand it over to Eydis Fire-Eye.", "confidence": 1}
+      # Eydis takes the player's own money from index 30 on: Percius has to suggest it first (INFO 2069178102422725560)
+      - {"next": 30, "action": "talk", "targets": ["persius mercius"], "topic": "debt money", "hint": "Or ask Percius Mercius about the debt money: then you can pay Eydis Fire-Eye yourself.", "confidence": 1}
   30:
     why: "Generated rank-1 paid the 200 gold from your own pocket (Percius' suggestion). Intended: visit Helviane Desele in Suran, who pays (data: Desele info -> 70; UESP 'Desele's Debt')."
     replace:
@@ -156,9 +157,6 @@ fg_telasero:
     why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_duniraisupply >= 100."
     replace:
       - {"next": 10, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Sondaale of Shimmerene", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_duniraisupply", "op": ">=", "value": 100}], "hint": "Talk to Hrundi about \"Sondaale of Shimmerene\".", "confidence": 2}
-      - {"next": 30, "action": "talk", "targets": ["sondaale of shimmerene"], "space": false, "topic": false, "choice": false, "any": false, "requires": [], "hint": "Talk to Sondaale of Shimmerene.", "confidence": 2}
-      - {"next": 50, "action": "talk", "targets": ["sondaale of shimmerene"], "space": false, "topic": "travel together", "choice": "Follow me", "any": false, "requires": [], "hint": "Talk to Sondaale of Shimmerene about \"travel together\" (choose: \"Follow me\").", "confidence": 1}
-      - {"next": 70, "action": "escort", "targets": ["sondaale of shimmerene"], "space": "telasero, lower level", "topic": false, "choice": false, "any": false, "requires": [], "hint": "Escort Sondaale of Shimmerene to Telasero, Lower Level.", "confidence": 1}
 
 fg_tenimbounty:
   start:

@@ -69,6 +69,35 @@ for i = 1, #W.node_space do
     end
   end
 end
+-- A start that waits for the quest itself can never be the way into it.
+local function ownProgress(o, ids)
+  for _, r in ipairs(o.requires or {}) do
+    if r.type == 'journal' and (r.value or 0) > 0 and (r.op or '>='):match('^[>=]') then
+      for _, id in ipairs(ids) do
+        if r.id == id then
+          return true
+        end
+      end
+    end
+  end
+  return false
+end
+local function opening(g)
+  local order, first = { g.start or g.ids[1] }, nil
+  for _, id in ipairs(g.ids) do
+    order[#order + 1] = id
+  end
+  for _, id in ipairs(order) do
+    local q = data:quest(id)
+    for _, o in ipairs(q and q.start and q.start.objectives or {}) do
+      if not ownProgress(o, g.ids) then
+        return o
+      end
+      first = first or o
+    end
+  end
+  return first
+end
 local gids = {}
 for gid in pairs(idx.groups) do
   gids[#gids + 1] = gid
@@ -76,29 +105,16 @@ end
 table.sort(gids)
 for _, gid in ipairs(gids) do
   local g = idx.groups[gid]
-  if not g.hidden and not g.unobtainable then
-    local o
-    for _, id in ipairs(g.ids) do
-      local q = data:quest(id)
-      if q and q.start and q.start.objectives and q.start.objectives[1] then
-        o = q.start.objectives[1]
-        break
+  local o = not g.hidden and not g.unobtainable and opening(g)
+  -- nothing in this edition can open the quest: not one to look for (House Redoran's duel in the French game, where
+  -- Bolvyn Venim has only his arena greeting)
+  if o then
+    res.groups[gid] = { cat = cats.forGroup({ id = gid, ids = g.ids, mainland = g.mainland }), obj = o }
+    for i, t in ipairs(o.targets) do
+      if i <= 8 then
+        res.loc[t] = loc.get(t)
       end
     end
-    local r = { cat = cats.forGroup({ id = gid, mainland = g.mainland }), obj = o or false }
-    if o then
-      local ids = {}
-      for i, t in ipairs(o.targets) do
-        if i <= 8 then
-          ids[#ids + 1] = t
-          local l = loc.get(t)
-          if l then
-            res.loc[t] = l
-          end
-        end
-      end
-    end
-    res.groups[gid] = r
   end
 end
 local out = {}

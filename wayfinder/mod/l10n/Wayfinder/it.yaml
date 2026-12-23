@@ -290,6 +290,7 @@ tr_beacon_hall: "Parla con Senillos nella Grande Sala della Fanciulla di Bronzo.
 hint_locked_after: "Dopo «{quest}»: {step}."
 hint_topic_undiscussed: "(nessuna conversazione nel diario su questo argomento, controlla le opzioni di dialogo)"
 hint_disposition: "(serve una disposizione di almeno {need}: prima persuadi o corrompi)"
+hint_gossip: "(finché non chiedi di \"Solstheim\", tutti parlano solo di Fort Frostmoth)"
 hint_actor_moved: "(non è più al suo solito posto: potrebbe essersi spostato)"
 hint_actor_found: "(si è spostato: ora si trova in {place})"
 place_outdoors: "zona all'aperto"

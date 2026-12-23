@@ -111,32 +111,11 @@ local function groupFix(tbl, keys)
   return fx
 end
 
---- Ids of the fixes that were applied (by rule id or by equivalent rule), for tests: hits[table][id] = true.
+--- Ids of the fixes that were applied (by rule id or by equivalent rule), for tests: hits[id] = true.
 -- The ids listed for one game rule in several locales all count once any of them applies.
 local hits = {}
 -- source dialogues of the rows decoded so far, and of every listed fix key (a locale may lack a dialogue altogether)
 local seenSrc, keySrc = {}, {}
-
--- a stage row named by its rule id, or by { src = 'info:<id>' / 'script:<name>' } (the same in every locale's pack)
-local function rowMatches(rules, row, g)
-  if type(g) == 'table' then
-    return g.src ~= nil and rules[row[1]]().src == g.src
-  end
-  return row[1] == g
-end
-
--- `first`: the step a stage waits for, which the generator listed last, goes to the front
-local function moveFirst(stage, rows, rules, list)
-  for k = #(list or {}), 1, -1 do
-    for j, index in ipairs(stage.objectives) do
-      if rowMatches(rules, rows[index], list[k]) then
-        table.remove(stage.objectives, j)
-        table.insert(stage.objectives, 1, index)
-        break
-      end
-    end
-  end
-end
 
 local function expandQuests(quests, expand)
   for id, q in pairs(quests) do
@@ -154,41 +133,31 @@ end
 
 local function decode(name, rows, quests)
   local rules = require('scripts.wayfinder.data.rules.' .. name)
-  -- per fix table: signature -> sorted listed keys of this pack, and signature -> merged fix of those keys
-  local byKey, merged, listedSrc = {}, {}, {}
-  for _, tbl in ipairs({ fixes, type(fixes.disposition) == 'table' and fixes.disposition or {} }) do
-    byKey[tbl], merged[tbl] = listedBySig(rules, tbl), {}
-    for k in pairs(tbl) do
-      if type(k) == 'string' and rules[k] then
-        local r = rules[k]()
-        keySrc[k] = r.src
-        listedSrc[tostring(r.src)] = true
-      end
+  -- signature -> sorted listed keys of this pack, and signature -> merged fix of those keys
+  local bySig, merged, listedSrc = listedBySig(rules, fixes), {}, {}
+  for k in pairs(fixes) do
+    if type(k) == 'string' and rules[k] then
+      local r = rules[k]()
+      keySrc[k] = r.src
+      listedSrc[tostring(r.src)] = true
     end
   end
   -- the fix of a row: its own id first, else the listed rules that are the same game rule (merged)
-  local function lookup(tbl, id, sig)
-    hits[tbl] = hits[tbl] or {}
-    local keys = sig and byKey[tbl][sig]
-    local fx
-    if tbl[id] ~= nil then
-      fx = tbl[id]
+  local function lookup(id, sig)
+    local keys = sig and bySig[sig]
+    local fx = fixes[id]
+    if fx ~= nil then
+      hits[id] = true
     elseif keys then
-      if merged[tbl][sig] == nil then
+      if merged[sig] == nil then
         -- keys that contradict each other (a test fails on that) fall back to the first key
-        merged[tbl][sig] = groupFix(tbl, keys) or tbl[keys[1]]
+        merged[sig] = groupFix(fixes, keys) or fixes[keys[1]]
       end
-      fx = merged[tbl][sig]
-    end
-    if fx == nil then
-      return nil
+      fx = merged[sig]
     end
     -- the listed ids of the same game rule (one per locale) all count as found
-    for _, alias in ipairs(keys or {}) do
-      hits[tbl][alias] = true
-    end
-    if tbl[id] ~= nil then
-      hits[tbl][id] = true
+    for _, alias in ipairs(fx ~= nil and keys or {}) do
+      hits[alias] = true
     end
     return fx
   end
@@ -200,7 +169,7 @@ local function decode(name, rows, quests)
       -- taken before the fixes add requirements to the rule
       seenSrc[obj.src] = true
       local sig = listedSrc[tostring(obj.src)] and sigOf(obj) or nil
-      local fx = lookup(fixes, row[1], sig)
+      local fx = lookup(row[1], sig)
       if fx then
         if fx.action then
           obj.action = fx.action
@@ -238,10 +207,6 @@ local function decode(name, rows, quests)
         end
         obj.requires = reqs
       end
-      local disposition = type(fixes.disposition) == 'table' and lookup(fixes.disposition, row[1], sig)
-      if disposition then
-        obj.disposition = disposition
-      end
       stage.objectives[i] = obj
     end
   end
@@ -271,19 +236,8 @@ local function decode(name, rows, quests)
             for _, index in ipairs(stage.objectives) do
               hashes[rows[index][1]] = true
             end
-            for _, g in ipairs(spec.gated or {}) do
-              -- a rule id, or { src = 'info:<id>' }: the same game dialogue in every locale's pack
-              local h = g
-              if type(g) == 'table' and g.src then
-                h = nil
-                for _, row in ipairs(rows) do
-                  if rules[row[1]]().src == g.src then
-                    h = row[1]
-                    break
-                  end
-                end
-              end
-              if h ~= nil and rowOf[h] and not hashes[h] then
+            for _, h in ipairs(spec.gated or {}) do
+              if rowOf[h] and not hashes[h] then
                 stage.objectives[#stage.objectives + 1] = rowOf[h]
                 hashes[h] = true
               end
@@ -296,7 +250,6 @@ local function decode(name, rows, quests)
                 have[t[1]] = true
               end
             end
-            moveFirst(stage, rows, rules, spec.first)
           end
         end
       end
