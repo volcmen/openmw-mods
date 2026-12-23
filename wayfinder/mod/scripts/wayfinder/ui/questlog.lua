@@ -1053,7 +1053,7 @@ local function docBlocks(g)
     return l
   end
   local function objRow(o, role)
-    -- role: 'primary' | 'sub' | 'alt'
+    -- role: 'primary' | 'then' | 'also' | 'sub' | 'alt'
     local sub = role == 'sub'
     local indent = sub and 22 or 0
     local aw = sub and 0 or 24

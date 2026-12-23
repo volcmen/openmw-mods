@@ -776,6 +776,7 @@ local function appendObjectives(self, ctx, objs, obj, entry, missing, stageList,
         requires = {},
         any = false,
         confidence = entry.confidence,
+        parallel = entry.parallel,
         progress = { have = m.have, need = m.need },
       }
       if m.kind == 'item' then
@@ -1053,9 +1054,10 @@ local function markAlternatives(list)
   -- Prerequisites precede their parent. A blocked primary is not consent
   -- to switch to a different branch (including that branch's prerequisites).
   -- Keep the alternatives visible and their source targets available for scans.
+  -- `parallel` steps are errands of the same stage, not another branch.
   local primarySeen, holdBranch = false, false
   for _, step in ipairs(list) do
-    if holdBranch then
+    if holdBranch and not step.parallel then
       step.alternativeOnly = true
     elseif not primarySeen and not step.derived and not step.prereqOf then
       primarySeen = true
@@ -1120,6 +1122,7 @@ local function makeEntry(id, stage, usedStage, i, obj, reqs, key, done, tr)
     confidence = obj.confidence or 0,
     topic = obj.topic or nil,
     livingOnly = obj.livingOnly,
+    parallel = obj.parallel,
     choice = obj.choice or nil,
     any = obj.any and true or false,
     requires = reqs,

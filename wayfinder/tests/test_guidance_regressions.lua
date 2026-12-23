@@ -2,6 +2,7 @@ local H = dofile('tests/helper.lua')
 local Data = require('scripts.wayfinder.logic.data')
 local Resolver = require('scripts.wayfinder.logic.resolver')
 local State = require('scripts.wayfinder.logic.state')
+local Declutter = require('scripts.wayfinder.logic.declutter')
 local data = Data.new({ prefix = H.dataPrefix, fallbackPrefix = 'scripts.wayfinder.data.en.' })
 local resolver = Resolver.new(data)
 
@@ -49,6 +50,13 @@ if data:groupOf('bm_wolfgiver') then
   local ripe = 'ingred_belladonna_01'
   local greeting = resolve(id, 50, {}, { ingred_wolfsbane_01 = 1 })
   H.eq(greeting[1].targets[1].id, 'glenmoril_witch_cave_3', 'speak to Isobel before handing in petals')
+  local berriesFirst = resolve(id, 60, {}, { [ripe] = 1 })
+  local errand = berriesFirst[#berriesFirst]
+  H.eq(errand.targets[1].id, 'glenmoril_witch_cave_3', 'both errands are listed')
+  H.ok(not errand.waiting and not errand.alternativeOnly, 'the berries can be delivered before the petals')
+  local view = Declutter.group(resolve(id, 60))
+  H.eq(#view.alts, 0, 'neither errand is an optional way to advance')
+  H.eq(#view.rows, 4, 'two errands, each with its ingredient')
   local need = resolve(id, 70, {}, { ingred_belladonna_02 = 1 })
   noKill(need)
   H.eq(need[1].item, ripe, 'unripe berries do not count')
@@ -75,6 +83,16 @@ if data:groupOf('bm_cursedcaptain') then
   H.eq(state:unstartedGroup(report).status, 'available', 'report becomes available')
   state:resync({ bm_cursedcaptain = { stage = 40, started = true } })
   H.eq(state:unstartedGroup(report).status, 'locked', 'exact journal stage required')
+end
+
+if data:groupOf('tr05_people') then
+  -- INFO 4462167731052814420 answers only after Ravani Llethan has mentioned the broadside
+  local before = resolve('tr05_people', 1)
+  H.eq(before[1].item, 'bk_commontongue_irano', 'bring the broadside to Tienius')
+  H.ok(before[2].waiting, 'Tienius has nothing to say without it')
+  local after = resolve('tr05_people', 1, { tr05_people_ravani = 1 })
+  H.eq(after[1].targets[1].id, 'tienius delitian', 'report what Ravani said')
+  H.ok(not after[1].waiting, 'the report needs no broadside')
 end
 
 if data:groupOf('hh_wincamonna') then
