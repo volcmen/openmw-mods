@@ -2,7 +2,7 @@
 
 <img src="docs/media/cover.webp" alt="Wayfinder" width="900">
 
-**English** · [Русский](README.ru.md) · [Nexus Mods](https://www.nexusmods.com/morrowind/mods/61212) · [Download 2.1.1](https://github.com/volcmen/openmw-mods/releases/tag/wayfinder-v2.1.1)
+**English** · [Русский](README.ru.md) · [Nexus Mods](https://www.nexusmods.com/morrowind/mods/61212) · [Download 2.1.2](https://github.com/volcmen/openmw-mods/releases/tag/wayfinder-v2.1.2)
 
 [Watch the 48-second tour](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.0.0/Wayfinder-2.0.0.mp4) · [Russian subtitles](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.0.0/Wayfinder-2.0.0.ru.srt) · [15 gameplay images](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.0.0/Wayfinder-15-Lossless.zip)
 
@@ -65,9 +65,9 @@ Use [OpenMW](https://openmw.org/downloads/) with *Morrowind*, *Tribunal* and *Bl
 
 | Archive | Your game |
 | --- | --- |
-| [Base](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.1.1/wayfinder-2.1.1.zip) | Morrowind and both expansions |
-| [TR](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.1.1/wayfinder-2.1.1-TR.zip) | Also [Tamriel_Data 26.08](https://www.nexusmods.com/morrowind/mods/44537?tab=files) and [Tamriel Rebuilt 26.11.19](https://www.nexusmods.com/morrowind/mods/42145?tab=files) |
-| [TR-Factions](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.1.1/wayfinder-2.1.1-TR-Factions.zip) | Same as TR, with `TR_Factions.esp` enabled |
+| [Base](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.1.2/wayfinder-2.1.2.zip) | Morrowind and both expansions |
+| [TR](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.1.2/wayfinder-2.1.2-TR.zip) | Also [Tamriel_Data 26.08](https://www.nexusmods.com/morrowind/mods/44537?tab=files) and [Tamriel Rebuilt 26.11.19](https://www.nexusmods.com/morrowind/mods/42145?tab=files) |
+| [TR-Factions](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.1.2/wayfinder-2.1.2-TR-Factions.zip) | Same as TR, with `TR_Factions.esp` enabled |
 
 1. Back up your save and profile. Replace the previous Wayfinder directory with a clean copy of **Wayfinder** from one archive.
 2. Add that folder under **Data Directories** in the launcher. In **Content Files**, enable `wayfinder.omwscripts` once.

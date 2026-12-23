@@ -2,7 +2,19 @@
 
 All notable changes to Wayfinder. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [2.1.2] - 2026-12-23
+
+**Wayfinder 2.1.2 · Every quest checked against the game's own dialogue**
+
+A bug-fix release. Your settings and saves carry over unchanged.
+
+### Choose one download
+
+| Edition | Use with | Quest guidance |
+| --- | --- | --- |
+| [Base](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.1.2/wayfinder-2.1.2.zip) | Morrowind, Tribunal and Bloodmoon | English, Русский, Deutsch, Français, Italiano |
+| [TR](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.1.2/wayfinder-2.1.2-TR.zip) | Base game and expansions with Tamriel_Data 26.08 and Tamriel Rebuilt 26.11.19 | English, Русский |
+| [TR-Factions](https://github.com/volcmen/openmw-mods/releases/download/wayfinder-v2.1.2/wayfinder-2.1.2-TR-Factions.zip) | Same as TR with `TR_Factions.esp` enabled | English, Русский |
 
 ### Quest steps
 
@@ -35,13 +47,26 @@ All notable changes to Wayfinder. Format: [Keep a Changelog](https://keepachange
 - A quest waiting for the Threads of the Webspinner or the Oracle says what to bring and whom to ask, not the name of a journal record.
 - Quests wait for everything the game asks for: items, deaths, ranks and earlier quests. The last act of the main quest no longer appears on the first day.
 - All chapters of the main quest are listed under Main Quest, before and after you start them.
+- *Delivery for Bivale Teneran* no longer waits for *The Death of Ralen Hlaalo* and Larrius Varro's story, nor *Pilgrimage to Maar Gan* for *Compassion*.
 - Quests ruled out by your Great House or an earlier choice are listed as locked. Turn off *Show excluded quests* to hide them, as in 2.1.1.
 
 ### Settings
 
 - *Recover Isobel's hand-in* (off by default) repairs a Rite of the Wolf Giver that is stuck at stage 70. It can take one bunch of ripe berries from you and write the missing journal entry, so keep a copy of your save.
 
+### Tamriel Rebuilt
+
+- The mainland guidance is built anew with the same rules and goes through the same check. More than 1,700 steps and starts that the game would refuse, or that led nowhere, are corrected.
+- More than 40 mainland quests that could never start, because they waited for themselves, are offered again. Among them are the errands of Alvynu Llervas and Chavana Emalur.
+- Not every mainland quest is reviewed by hand yet. If one sends you the wrong way, please [report it](https://github.com/volcmen/openmw-mods/issues/new/choose).
+
 Thanks to [@TedMosly](https://github.com/volcmen/openmw-mods/pull/7) for the reports and most of the work.
+
+### Updating from an earlier version
+
+Back up your save and profile. Replace the old **Wayfinder** folder with a clean copy from one archive and enable `wayfinder.omwscripts` once.
+
+[English guide](https://github.com/volcmen/openmw-mods/blob/wayfinder-v2.1.2/wayfinder/README.md) · [Инструкция на русском](https://github.com/volcmen/openmw-mods/blob/wayfinder-v2.1.2/wayfinder/README.ru.md) · [Guida in italiano](https://github.com/volcmen/openmw-mods/blob/wayfinder-v2.1.2/wayfinder/mod/LEGGIMI_IT.md) · [Report a problem](https://github.com/volcmen/openmw-mods/issues/new/choose)
 
 ## [2.1.1] - 2026-12-18
 
