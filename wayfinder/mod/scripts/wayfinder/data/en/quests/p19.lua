@@ -57,7 +57,7 @@ return require('scripts.wayfinder.logic.questpack')('p19', {
   {"725a831c2ffc3efc","Talk to Edryno Arethi about \"Ralen Tilvur\".","Ralen Tilvur",false,false},
   {"e81975c69219847b","Talk to Lalatia Varian about \"Oracle's Quests\" (choose: \"I'll be careful. Let me try. > I swear to dedicate myself to the Oracle's Quests.\").","Oracle's Quests","I'll be careful. Let me try. > I swear to dedicate myself to the Oracle's Quests.",false},
   {"e81975c69219847b","Talk to Lalatia Varian about \"Oracle's Quests\" (choose: \"I am resolved to swear, and defy the risks. > I swear to dedicate myself to the Oracle's Quests.\").","Oracle's Quests","I am resolved to swear, and defy the risks. > I swear to dedicate myself to the Oracle's Quests.",false},
-  {"516d688208f1ba36","Talk to Lalatia Varian about \"Oracle's Quests\" (choose: \"I swear to dedicate myself to the Oracle's Quests.\").","Oracle's Quests","I swear to dedicate myself to the Oracle's Quests.",false},
+  {"241f59ec0e0c16a3","Talk to Lalatia Varian about \"Oracle's Quests\" (choose: \"I swear to dedicate myself to the Oracle's Quests.\").","Oracle's Quests","I swear to dedicate myself to the Oracle's Quests.",false},
   {"36cccbb42d632fcf","Talk to Ajira about \"Staff of Magnus\".","Staff of Magnus",false,false},
   {"7d8c72dd420dd57c","Talk to Ajira about \"Staff of Magnus\".","Staff of Magnus",false,false},
   {"19b4ea0f49d2bfca","Give Galur Rithari's Papers to Skink-in-Tree's-Shade (ask about \"Galur Rithari's papers\") (choose: \"Yes, here they are.\").","Galur Rithari's papers","Yes, here they are.",false},
