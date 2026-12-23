@@ -4,7 +4,7 @@
 -- next; tests/fixtures/game_facts*.txt (tools/game_facts.py) say whether the game would answer. A step the game
 -- refuses, a target that is already dead, a stage without a way on or a start that can never open is a finding.
 --
--- What the facts cannot tell (globals, script locals, distances, hours) counts as true, so a finding is about a
+-- What the facts cannot tell (most globals, script locals, distances, hours) counts as true, so a finding is about a
 -- condition the mod should have known. Each has a key without any text, the same in every language.
 local Data = require('scripts.wayfinder.logic.data')
 local Resolver = require('scripts.wayfinder.logic.resolver')
@@ -16,6 +16,8 @@ local RICH = 1e6
 -- what every new character has on them, and who lies dead in the world from the start
 local AT_START = { bk_a1_1_caiuspackage = 1 }
 local BODIES = { ['tadera andules'] = 1 }
+-- the replies that write CO_Choice 40 and 50 set the global ColonySide in the same script
+local SIDES = { [40] = 1, [50] = 2 }
 local LETTERS = { j = 'stage', d = 'kills', i = 'items', f = 'ranks', g = 'globals' }
 
 -- the referee has its own comparison: it must not repeat a mistake of the mod
@@ -178,6 +180,8 @@ local function holds(c, world)
     return true
   elseif c.store == 'ranks' then
     return (world.ranks[c.id] or -1) >= c.value
+  elseif c.id == 'colonyside' and world.stage then
+    return COMPARE[c.op](SIDES[world.stage.co_choice] or 0, c.value)
   elseif c.store == 'globals' and world.globals[c.id] == nil then
     return true
   elseif c.id == 'gold_001' then
@@ -638,14 +642,15 @@ end
 
 --- Play one quest from its start through everything the mod suggests.
 function Play:quest(gid)
-  local start = self.data:starts()[gid]
-  local world = self:opened(start)
-  local queue, seen, first = { world }, { [signature(world)] = true }, 1
-  local opening = world
+  local queue, seen, first, opening = {}, {}, 1, {}
+  for _, way in ipairs(self:ways(gid)) do
+    local world = self:opened(way)
+    queue[#queue + 1], seen[signature(world)], opening[world] = world, true, true
+  end
   while queue[first] and first <= MAX_STATES do
-    world = queue[first]
+    local world = queue[first]
     first = first + 1
-    if world ~= opening then
+    if not opening[world] then
       world.globals = {} -- they opened the quest; what they are later is anybody's guess
     end
     local nexts, finished = self:advance(gid, world)
@@ -699,20 +704,51 @@ end
 
 -- ------------------------------------------------------------------ starts
 
+--- Every way into the quest that the mod knows, the main one first. "One of these gates" is as many ways.
+function Play:ways(gid)
+  local start = self.data:starts()[gid]
+  local out = {}
+  for _, way in ipairs({ start, unpack(start and start.ways or {}) }) do
+    for _, gate in ipairs(way.gatesAny or { false }) do
+      local one = {}
+      for k, v in pairs(way) do
+        one[k] = v
+      end
+      one.gates = { unpack(way.gates or {}) }
+      one.gates[#one.gates + 1] = gate or nil
+      out[#out + 1] = one
+    end
+  end
+  return out
+end
+
+--- Whether the way goes together with what is already decided ("ColonySide is Falco's").
+local function agrees(way, world)
+  for _, gate in ipairs(way.gates or {}) do
+    local have = world.stage[gate.id] or 0
+    if gate.op == '==' and have > 0 and have ~= gate.value then
+      return false
+    end
+  end
+  return true
+end
+
 --- The least the mod asks for before it offers the quest.
 function Play:opened(start, world, depth)
   world, depth = world or newWorld(), depth or 0
   for _, gate in ipairs(start.gates or {}) do
     satisfy(world, gate.id, gate.op, gate.value)
-    -- a quest that is done was opened before: what it asked for holds too
-    local earlier = self.data:starts()[self.data:groupOf(gate.id)]
-    if earlier and earlier ~= start and depth < 12 then
-      self:opened({ gates = earlier.gates }, world, depth + 1)
-    end
   end
-  local any = (start.gatesAny or {})[1]
-  if any then
-    satisfy(world, any.id, any.op, any.value)
+  -- a quest that is done was opened before: what it asked for holds too
+  for _, gate in ipairs(depth < 12 and start.gates or {}) do
+    if (world.stage[gate.id] or 0) > 0 then
+      for _, way in ipairs(self:ways(self.data:groupOf(gate.id))) do
+        if agrees(way, world) then
+          self:opened({ gates = way.gates }, world, depth + 1)
+          break
+        end
+      end
+    end
   end
   if start.requireFaction then
     world.ranks[start.requireFaction] = start.requireRank or 0
@@ -726,13 +762,86 @@ function Play:opened(start, world, depth)
   return world
 end
 
---- A quest offered to somebody the game would turn away, or offered to nobody at all.
-function Play:start(gid)
-  local start = self.data:starts()[gid]
-  local world, own = self:opened(start), {}
+--- Something that is not so in a new game, and the mod says nothing about when it is.
+local function unexplained(c, start)
+  return c.store == 'globals'
+    and not COMPARE[c.op](0, c.value)
+    and #(start.requireGlobals or {}) == 0
+    and #(start.gates or {}) == 0
+end
+
+function Play:ownIds(gid)
+  local own = {}
   for _, id in ipairs(self.data:groupInfo(gid).ids) do
     own[id] = true
   end
+  return own
+end
+
+function Play:start(gid)
+  for _, way in ipairs(self:ways(gid)) do
+    self:way(gid, way)
+  end
+  self:doors(gid)
+end
+
+-- Conditions of a trigger that stand before the quest: of its line, the choice and the script around it. Nil when the
+-- trigger only continues the quest.
+local function terms(trigger, own)
+  local out = {}
+  for _, line in ipairs({ trigger.line, trigger.offers[1], { conditions = trigger.guards } }) do
+    for _, c in ipairs(line.conditions) do
+      if c.store == 'stage' and own[c.id] then
+        if not holds(c, { stage = {} }) then
+          return nil
+        end
+      elseif c.store then
+        out[#out + 1] = c
+      end
+    end
+  end
+  return out
+end
+
+--- The game lets somebody begin here, and the mod keeps the quest locked over the terms of another line.
+function Play:doors(gid)
+  local own, doors, named = self:ownIds(gid), {}, {}
+  for id in pairs(own) do
+    for _, t in ipairs(self.facts.byQuest[id] or {}) do
+      local world, gates = newWorld(), {}
+      -- a line that ends the quest at once is not a way into it
+      for _, c in ipairs(not (self.facts.final[id] or {})[t.next] and terms(t, own) or {}) do
+        if c.store == 'stage' and (c.op == '==' or c.op:sub(1, 1) == '>') and c.value > 0 then
+          gates[#gates + 1] = c
+        elseif c.id == 'colonyside' then
+          gates[#gates + 1] = { id = 'co_choice', op = '==', value = c.value == 1 and 40 or 50 }
+        elseif c.store ~= 'stage' and not holds(c, world) then
+          world[c.store][c.id] = c.op == '>' and c.value + 1 or c.value
+        end
+      end
+      for _, gate in ipairs(gates) do
+        named[gate.id] = true
+      end
+      if #gates > 0 then
+        doors[#doors + 1] = { trigger = t, world = self:opened({ gates = gates }, world) }
+      end
+    end
+  end
+  for _, door in ipairs(doors) do
+    local group = self:state(door.world):group(gid)
+    for _, lock in ipairs(group and group.locked or {}) do
+      if named[lock.id] then
+        local step =
+          { quest = door.trigger.quest, stageUsed = 'start', idx = door.trigger.next, action = 'talk' }
+        finding(self, 'barred', step, door.world, door.trigger.line.id .. ' needs no ' .. lock.id)
+      end
+    end
+  end
+end
+
+--- A quest offered to somebody the game would turn away, or offered to nobody at all.
+function Play:way(gid, start)
+  local world, own = self:opened(start), self:ownIds(gid)
   local step = { quest = gid, stageUsed = 'start', idx = 0, action = start.action, hint = start.hint }
   for id in pairs(own) do
     if (world.stage[id] or 0) > 0 then
@@ -752,7 +861,7 @@ function Play:start(gid)
         for _, c in ipairs(line.conditions) do
           if c.store == 'stage' and own[c.id] and not holds(c, { stage = {} }) then
             opens = false
-          elseif (c.store == 'stage' or c.store == 'kills' or c.store == 'ranks') and not holds(c, world) then
+          elseif c.store ~= 'items' and (not holds(c, world) or unexplained(c, start)) then
             lacks[#lacks + 1] = c.text
           end
         end

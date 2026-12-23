@@ -2165,7 +2165,7 @@ return {
         end
         state:load(saved and saved.state)
         local selection = state.selected
-        local offer = selection and (state:startsMap() or {})[selection]
+        local offer = selection and state:startOf(selection)
         resync(core.getRealTime(), 'load')
         -- Restore a previously selected offer only after checking this save.
         globalsRead.restoreOffer = offer

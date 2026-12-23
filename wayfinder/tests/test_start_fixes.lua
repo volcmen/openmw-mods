@@ -98,7 +98,7 @@ H.ok(sg.ms_jobashaabolitionist ~= nil, '31 slaves freed: abolitionist quest list
 local names = stg:globalNames()
 H.eq(
   table.concat(names, ','),
-  'colonystate,freedslavescounter,pcwerewolf,skaalattack,vampclan',
+  'colonystate,freedslavescounter,pcwerewolf,plagueactivate,skaalattack,vampclan',
   'globals the player script asks for'
 )
 H.eq(stg:setGlobals({ vampclan = 0 }), false, 'same value: no change, no revision bump')
@@ -269,10 +269,33 @@ do
   g = st({ 'Fighters Guild' })['fg_bigbosses']
   H.eq(g and g.status, 'available', 'Fighters Guild member: guild quest available')
   -- quests with a start that needs no faction: Berwen (Tel Mora) and Tholer Saryoni offer them to anyone
-  for _, id in ipairs({ 'fg_corprusstalker', 'tt_dagonfel', 'mt_db_contact' }) do
+  local anybody = { fg_corprusstalker = 'berwen', tt_dagonfel = 'tholer saryoni', mt_db_contact = 'miun_gei' }
+  for id, giver in pairs(anybody) do
     local o = st({ 'Mages Guild' })[id]
     H.eq(o and o.status, 'available', id .. ': a non-member can start it')
-    H.eq(#data:starts()[id].gates, 0, id .. ': no gate left from the other start line')
+    local start = data:starts()[id]
+    local open = start.giver == giver and start or start.ways[1]
+    H.eq(open.giver, giver, id .. ': who asks anybody')
+    H.eq(#open.gates, 0, id .. ': no gate from the other start line')
+    H.eq(o.step, open.step, id .. ': the page leads with this way')
+  end
+  -- "Member of ..." is a lock where the opening line itself asks for it, and a note where only a quest page says so
+  local books = st({ 'Mages Guild' }).house_telvanni_dwemer_books
+  H.eq(books and books.status, 'locked', 'Baladas only answers House Telvanni')
+  H.eq(#data:starts().house_telvanni_dwemer_books.notes, 0, 'a membership that is checked needs no note')
+  local shoes = st({ 'Mages Guild' }).tt_rilmsshoes
+  H.eq(shoes and shoes.status, 'available', 'whoever heard of the shoes may ask for them')
+  H.eq(#data:starts().tt_rilmsshoes.notes, 1, 'the rank named on the quest page stays a note')
+  -- a gate on a quest without a title of its own says what to do instead of naming the record
+  for id, wanted in pairs({
+    mt_db_darys = 'mt_s_fleetness',
+    imperial_cult_ring_in_darkness = 'ic24_oraclequest',
+  }) do
+    local step
+    for _, lock in ipairs(st({ 'Mages Guild' })[id].locked) do
+      step = step or (lock.id == wanted and lock.step)
+    end
+    H.ok(step and not step:find('_', 1, true), id .. ': the lock is a step, not a record id')
   end
   local h = st({ 'Mages Guild' }).hr_mudcrabnest
   H.eq(h and h.status, 'locked', 'no house yet: house quest locked until joining')
@@ -472,6 +495,74 @@ do
       H.eq(offerOf(qid, true), 'available', qid .. ': offered once they are done')
     end
   end
+end
+
+-- the East Empire Company gives the same assignments on either side: the start follows the choice
+local function opened(gid, quests)
+  local journal = {}
+  for id, stage in pairs(quests) do
+    journal[id] = q(stage)
+  end
+  local st = State.new({
+    data = data,
+    showBlocked = function()
+      return true
+    end,
+  })
+  st:setGlobals({ colonystate = 30, plagueactivate = 0, vampclan = 0 }, true)
+  st:resync(journal)
+  local g = st:group(gid)
+  return g and g.status, st:startOf(gid), g
+end
+if data:starts().co_10 then
+  for _, case in ipairs({
+    { 'co_10', { co_choice = 40, co_9 = 60 }, 'falco galenus' },
+    { 'co_10', { co_choice = 50, co_9a = 90 }, 'carnius magius' },
+    { 'co_11', { co_choice = 40, co_10 = 100 }, 'falco galenus' },
+    { 'co_estate', { co_choice = 40, co_13 = 70 }, 'falco galenus' },
+    { 'co_estate', { co_choice = 50, co_13a = 60 }, 'constans atrius' },
+    { 'east_empire_company_discovery_in_the_mine', { co_choice = 50, co_7 = 100 }, 'carnius magius' },
+  }) do
+    local gid, quests, giver = unpack(case)
+    if data:groupInfo(gid) then
+      local got, start = opened(gid, quests)
+      H.eq(got, 'available', gid .. ' from ' .. giver)
+      H.eq(start.giver, giver, gid .. ': who gives it')
+    end
+  end
+  H.eq((opened('co_10', { co_choice = 40, co_9 = 50 })), 'locked', "Falco's report comes first")
+  local _, _, before = opened('co_5', {})
+  H.eq(
+    before.locked[1].id .. before.locked[1].op .. before.locked[1].need,
+    'co_choice>=40',
+    'before the choice'
+  )
+  H.eq((opened('co_estate', {})), 'locked', 'the estate waits for the last assignment')
+  -- another way into the quest under another journal id: its step has to come first
+  local _, way, g = opened('hortator_and_nerevarine', {
+    a2_6_incarnate = 50,
+    b1_unifyurshilaku = 50,
+    b2_ahemmusasafe = 50,
+    b3_zainabbride = 50,
+    b4_killwarlovers = 50,
+  })
+  if g then
+    H.eq(g.status, 'available', 'the four tribes before the three Houses')
+    H.eq(g.started[1], way.quest, 'the journal id of that way opens it')
+  end
+end
+-- an errand of the Imperial Cult that was given up does not close the next one
+if data:starts().imperial_cult_gathering_muck then
+  H.eq(
+    (opened('imperial_cult_gathering_muck', { ic1_marshmerrow = 1 })),
+    'locked',
+    'marshmerrow not brought yet'
+  )
+  H.eq(
+    (opened('imperial_cult_gathering_muck', { ic1_marshmerrow = 1, ic1_marshmerrow_not = 1 })),
+    'available',
+    'marshmerrow given up'
+  )
 end
 
 H.done('test_start_fixes')

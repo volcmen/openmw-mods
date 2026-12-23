@@ -938,7 +938,7 @@ local function docBlocks(g)
   end)
   local gs = groupState(g)
   local disc = discoverOn() and D.discover or nil
-  local info = g.unstarted and disc and (D.state:startsMap() or {})[g.id] or nil
+  local info = g.unstarted and disc and D.state:startOf(g.id) or nil
   local stateText =
     D.l10n('log_state_line', { state = D.l10n('log_state_' .. gs), cat = D.l10n('cat_' .. Cats.forGroup(g)) })
   local stateH = Measure.height(stateText, w, FS)

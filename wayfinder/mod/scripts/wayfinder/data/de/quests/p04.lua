@@ -46,7 +46,7 @@ return require('scripts.wayfinder.logic.questpack')('p04', {
   {"9377d346f6c2d3bd","„Rohes Ebenerz“ an Carnius Magius übergeben — Thema „Uryn Maren“","Uryn Maren",false,false},
   {"381f6838e91fa47d","Mit Uryn Maren sprechen",false,false,false},
   {"e026162cc61053e9","Mit Carnius Magius sprechen — Thema „Uryn Maren“","Uryn Maren",false,false},
-  {"5953d72507541f96","Mit Carnius Magius sprechen — Thema „Uryn Maren“","Uryn Maren",false,false},
+  {"459747597a5826b3","Mit Carnius Magius sprechen — Thema „Uryn Maren“","Uryn Maren",false,false},
   {"ef1e7470b2c92b57","Mit Uryn Maren sprechen — Thema „die Wache ablenken“","die Wache ablenken",false,false},
   {"ee32b5a5d8db2c02","Jim Stacey töten",false,false,false},
   {"ad04b5f7afb381df","Mit Sjoring Hard-Heart sprechen — Thema „Meisterdieb“","Meisterdieb",false,false},

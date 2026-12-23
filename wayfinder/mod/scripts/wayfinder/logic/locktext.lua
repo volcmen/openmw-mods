@@ -17,6 +17,8 @@ local function globalText(l, tr, names)
     return tr('wf_lock_freed', { have = l.current, need = l.op == '>' and l.need + 1 or l.need })
   elseif l.name == 'skaalattack' then
     return tr('wf_lock_skaal')
+  elseif l.name == 'plagueactivate' then
+    return tr('wf_lock_plague')
   elseif l.name == 'colonystate' then
     return tr('wf_lock_colony', { have = l.current, need = l.need })
   end
@@ -32,7 +34,7 @@ local BY_KIND = {
 local BY_OP = { ['=='] = 'wf_lock_exact', ['>='] = 'wf_lock_stage' }
 
 --- One sentence for a lock.
--- @param l      { kind, name, current?, need?, op?, source? }
+-- @param l      { kind, name, current?, need?, op?, source?, step? }: `step` is the text of the step that opens it
 -- @param tr     function(key, args) -> translated text
 -- @param names  { faction = function(id), actor = function(id) }: names as the installed game shows them
 function M.describe(l, tr, names)
@@ -43,6 +45,9 @@ function M.describe(l, tr, names)
     end
   elseif l.kind == 'choice' and l.source == 'co_choice' and SIDES[l.current] then
     return tr('wf_lock_side', { name = names.actor(SIDES[l.current]) })
+  end
+  if l.step then
+    return l.step
   end
   local key = BY_KIND[l.kind] or (l.kind == 'journal' and BY_OP[l.op])
   if key then

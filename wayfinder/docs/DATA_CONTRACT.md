@@ -200,6 +200,12 @@ journal.
 - Objective field `disposition = n` (50 or more): the least disposition any variant of the reply asks for. The hint says so.
 - Objective field `gossip = { id, value }`: until that quest reaches `value`, everybody answers the topic with the same other news
   (Bloodmoon's "latest rumors"). The hint names the question that comes first.
+- Start objective field `way = true`: this row opens the quest by itself, on other terms than the first row (the other side of the
+  East Empire Company, a second giver). Set by `_ways` in overrides/quests.yaml or in an override row. `starts.lua` repeats these
+  rows as `ways = { {<fields of a start entry>, step, quest?, reportDeath?}, ... }`; `step` is the row's index among the start
+  objectives, `quest` the journal id when it is not the one the quest starts with. `State:startOf` returns the way with the
+  fewest locks, and the resolver lists its step first.
+- The global `ColonySide` becomes a requirement on `co_choice` (40 = Falco, 50 = Carnius): the same reply sets both.
 - Stage field `no_text = true`: the index is set by a script/INFO but the journal has no entry for it (no journal text). Such stages exist in
   the data so they get objectives; at run time the engine may or may not keep the index, and `pickStage` (exact stage, else the highest
   defined stage <= the current index) still resolves a current index that has no entry at all. The generator ranks candidates leading
@@ -344,13 +350,19 @@ return {
     hint = "Talk to Fargoth about \"ring\".",      -- start objective hint (active language)
     any = false,                  -- giver is "any member of a class/faction"
     gates = { { id = "a1_1_findspymaster", value = 10 } },  -- optional op defaults to ">=". Preserve equality, exclusion and upper bounds.
-    notes = { "Member of Great House Telvanni, rank Mouth or higher" },  -- stat requires texts (not checkable), {} if none
+    notes = { "Freed more than 15 slaves" },  -- stat requires texts (not checkable), {} if none
+    requireFaction = "telvanni",  -- the opening line itself only answers members of this faction
+    member = { text = "Member of Great House Telvanni, rank Mouth or higher", rank = 4 },  -- see below
     cat = "misc",                 -- categories.lua forGroup(g) (same value the runtime would compute)
   },
 }
 ```
 Runtime classification of a group nobody started yet: `unstarted` when no id of the group is started; `available` when every gate is
 met using `journalgate.lua` and the recorded comparison, else `locked` (show the gate quests' names). `notes` are shown, never evaluated.
+A gate on a `hidden` quest has no title to show: the lock carries `step`, the hint of the objective that writes the wanted stage.
+`member` is what the start step says about membership. `Data:starts()` adds its text to `notes` unless `requireFaction` and
+`requireRank` (data/start_fixes.lua) already check it. A reviewed step never locks by itself: a quest page says who the quest is
+meant for, while the game often lets anybody begin who has heard of the topic.
 Areas are display/grouping only; nothing is matched by display name at run time.
 
 Generator notes (as built, tools/build_places.py + tools/places_dump.lua, which dumps door edges / quest starts / giver locations / `categories.forGroup` from the generated Lua):

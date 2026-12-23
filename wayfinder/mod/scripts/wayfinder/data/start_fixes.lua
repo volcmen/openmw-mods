@@ -15,6 +15,8 @@
 --                    GLOBAL script globals.lua. Not met -> locked with the reason, or not listed when the setting
 --                    showBlocked is off (the same goes for excludeIfFaction and excludedBy). Value not read yet ->
 --                    locked as pending; with showBlocked off it has no effect unless the entry says `strict`.
+--   ways       : { [i] = fix } for the other ways into the quest (`ways` in starts.lua). A way shares the conditions
+--                above that hold for everybody (factions, globals, excludedBy), not gates, gatesAny and hintIf
 --   noFixedGiver : the start has no single giver, so the entry names none
 --
 -- East Empire Company (Bloodmoon): the starting INFOs require the global ColonySide (1 = Falco Galenus, 2 = Carnius
@@ -54,58 +56,6 @@ local function werewolf(extra)
   end
   return fx
 end
--- Great Houses: the INFOs that start these quests require the player to belong to that house (PC faction), and the
--- three houses exclude each other, so a member of a rival house can never start them (UESP: only one house, except
--- an exploitable glitch that allows Hlaalu plus Redoran or Telvanni; hence `unlessFaction`).
-local houses = {
-  hlaalu = {
-    'hh_bankfraud',
-    'hh_eggmine',
-    'hh_indesp1',
-    'hh_indesp2',
-    'hh_odirniran',
-    'hh_retaliation',
-    'hh_stronghold',
-    'hh_winsaryoni',
-  },
-  redoran = {
-    'hr_archmaster',
-    'hr_attackrethan',
-    'hr_attackuvirith',
-    'hr_calderacorrupt',
-    'hr_clearsarethi',
-    'hr_courier',
-    'hr_finddalobar',
-    'hr_findgiladren',
-    'hr_foundershelm',
-    'hr_guardsarethi',
-    'hr_honorchallenge',
-    'hr_koalcave',
-    'hr_mudcrabnest',
-    'hr_oldbluefin',
-    'hr_shurinbaal',
-    'hr_sixthhousebase',
-    'hr_stronghold',
-    'hr_taxcollector',
-  },
-  telvanni = {
-    'ht_attackindarys',
-    'ht_attackrethan',
-    'ht_baladasally',
-    'ht_blackjinx',
-    'ht_dahrkmezalf',
-    'ht_fleshamulet',
-    'ht_muck',
-    'ht_odirniran',
-    'ht_recruiteddie',
-    'ht_silverdawn',
-    'ht_slaverebellion',
-    'ht_sloadsoap',
-    'ht_spybaladas',
-    'ht_stronghold',
-    'ht_theranaclothes',
-  },
-}
 -- Quest starts whose starting INFOs all require the player to belong to a faction (PC faction), read from the
 -- dialogue of Morrowind/Tribunal/Bloodmoon.esm. Not a member (factions known) -> listed as locked, with the faction.
 local requireFaction = {
@@ -206,6 +156,7 @@ local requireFaction = {
     'hr_courier',
     'hr_finddalobar',
     'hr_findgiladren',
+    'hr_findtharen', -- "Fedris Tharen" is only taught by the duties of a member
     'hr_foundershelm',
     'hr_guardsarethi',
     'hr_honorchallenge',
@@ -261,14 +212,6 @@ local requireFaction = {
 }
 -- Globals read from the conditions shared by every INFO that starts the quest (Morrowind/Tribunal/Bloodmoon.esm).
 local fixes = {
-  -- Berwen (Tel Mora) offers it to anyone: his greeting teaches the topic and the choice INFO writes stage 1. The
-  -- generated gate comes from Hrundi's line (FG_DissaplaMine 100, Fighters Guild only), the other way to start.
-  fg_corprusstalker = { resetGates = true },
-  -- Tholer Saryoni's "Four Corners" INFO has no conditions and the topic is taught by generic INFOs. The generated
-  -- gate (TT_StAralor 100) belongs to Endryn Llethan's "duties" line, which also needs Temple rank 7.
-  tt_dagonfel = { resetGates = true },
-  -- mt_db_contact: Miun-Gei's "Dark Brotherhood" INFO has no conditions and writes MT_DB_Contact 50; only Eno
-  -- Hlaalu's line (stage 10) needs Morag Tong rank 2. So it is in no faction list.
   -- Order of the dreams in WereChangeScript, all inside `if BM_SkaalAttack >= 30` (so all three need that stage):
   -- the Ceremony dream only while BM_Ceremony1 is untouched; the bear hunt dream after either Ceremony part
   -- is done (BM_Ceremony2 100 in the same dream sequence, or BM_Ceremony1 100 when first dreaming); the frost giant
@@ -309,12 +252,28 @@ local fixes = {
   -- vampire clan quests: only for a vampire of that clan (VampClan 1 = Aundae, 2 = Berne)
   va_vamphunter = g('vampclan', '==', 1),
   va_vampcountess = g('vampclan', '==', 2),
+  va_vampchild = g('vampclan', '==', 1),
+  va_vampblood = g('vampclan', '==', 2),
+  -- The plague breaks out once the door to Gedna Relvel's tomb was opened (script PlagueStart)
+  ms_crimsonplague = g('plagueactivate', '==', 1),
   -- Jobasha offers it once more than 30 slaves were freed
   ms_jobashaabolitionist = g('freedslavescounter', '>', 30),
   -- Bloodmoon: the Skaal guard's greeting once the attack on the village is under way
   bm_skaalattack = g('skaalattack', '==', 1),
   -- Raven Rock colony stages
   co_2 = g('colonystate', '==', 2),
+  -- script ColonyTimer: some days after "A Blocked Door"
+  east_empire_company_missing_supply_ship = with(
+    { gates = { { id = 'co_2', op = '>=', value = 90 } } },
+    'colonystate',
+    '==',
+    3
+  ),
+  -- the topic "estate" is only taught after the last assignment of either side
+  co_estate = {
+    gates = { afterChoice[1], { id = 'co_13a', op = '>=', value = 60 } },
+    ways = { { gates = { { id = 'co_13', op = '>=', value = 70 } } } },
+  },
   -- either side, after the choice
   co_4 = either,
   co_5 = either,
@@ -352,7 +311,6 @@ local prerequisites = {
   ht_minecure = { { id = 'ht_baladasally', op = '>=', value = 100 } },
   ms_gold_kanet_flower = { { id = 'eb_false', op = '>=', value = 60 } },
   mt_db_assernerairan = { { id = 'mt_db_carecalmo', op = '>=', value = 100 } },
-  tg_ss_plutocrats = { { id = 'tg_ss_greedyslaver', op = '>=', value = 100 } },
   tt_hairshirt = { { id = 'tt_supplymonk', op = '>=', value = 100 } },
 }
 -- minimum faction rank (from 0) of the dialogue that starts the quest. Kept only where every INFO that writes
@@ -442,19 +400,17 @@ for faction, ranks in pairs(minRank) do
     fixes[q].requireRank = rank
   end
 end
-for house, ids in pairs(houses) do
-  local rivals = {}
-  for other in pairs(houses) do
-    if other ~= house then
-      rivals[#rivals + 1] = other
-    end
-  end
-  table.sort(rivals)
-  for _, q in ipairs(ids) do
-    fixes[q] = fixes[q] or {}
-    fixes[q].excludeIfFaction = rivals
-    -- a known glitch lets a player join Hlaalu and Redoran or Telvanni: a member of the quest's own house keeps it
-    fixes[q].unlessFaction = house
+-- Great Houses: the three exclude each other, so a member of a rival house can never start their quests (UESP: only one
+-- house, except an exploitable glitch that allows Hlaalu plus Redoran or Telvanni: a member of the quest's own house
+-- keeps it).
+local RIVALS = {
+  hlaalu = { 'redoran', 'telvanni' },
+  redoran = { 'hlaalu', 'telvanni' },
+  telvanni = { 'hlaalu', 'redoran' },
+}
+for _, fx in pairs(fixes) do
+  if RIVALS[fx.requireFaction] then
+    fx.excludeIfFaction, fx.unlessFaction = RIVALS[fx.requireFaction], fx.requireFaction
   end
 end
 return fixes

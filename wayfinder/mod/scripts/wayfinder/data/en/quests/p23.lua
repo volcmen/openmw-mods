@@ -55,7 +55,7 @@ return require('scripts.wayfinder.logic.questpack')('p23', {
   {"31d175e9c851e91b","Talk to Arara Uvulas about \"Sload Soap\" (choose: \"Yes, here they are.\").","Sload Soap","Yes, here they are.",false},
   {"7cc7aaa9f8a69ec6","Talk to Arara Uvulas about \"Sload Soap\".","Sload Soap",false,false},
   {"4d7c6cf3d93fb414","Kill a bull netch near Balur Salvu's house (Ascadian Isles, south of Pelagiad) for netch leather and bring it to Synnolian Tunifus.",false,false,false},
-  {"dbeefd17243eb134","Talk to Synnolian Tunifus for the next lay healer task.",false,false,false},
+  {"8841d78aee4e6c4f","Talk to Synnolian Tunifus for the next lay healer task.",false,false,false},
   {"12fb1a9e9165194b","Talk to Din about \"catch some slaughterfish\".","catch some slaughterfish",false,false},
   {"aa63eba1a33d2c00","Escort Din to Gnisis, Temple.",false,false,"gnisis, temple"},
   {"4991304f356ebcd5","Escort Din to Gnisis, Temple.",false,false,"gnisis, temple"},

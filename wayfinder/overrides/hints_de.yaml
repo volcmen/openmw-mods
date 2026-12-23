@@ -1,5 +1,4 @@
 # English override hints and stat requirements. Keep keys identical to quests.yaml and quests.d/.
-"Go to Caius Cosades' house in Balmora and report to him.": "Caius Cosades zu Hause in Balmora Bericht erstatten."
 "Aldyne Arenim can tell you where Addhiranirr hides.": "Aldyne Arenim nach dem Versteck von Addhiranirr fragen."
 "Find Addhiranirr in the Underworks of St. Olms canton (northeast part).": "Addhiranirr im Nordosten des Kanals von St. Olms suchen."
 "Ask Huleeya to follow you to Jobasha's Rare Books.": "Huleeya bitten, Euch zu Jobashas Seltene Bücher zu folgen."
@@ -49,6 +48,9 @@
 "Still to do: be named Nerevarine by the Zainab (Ashkhan Kaushad).": "Anerkennung als Nerevarine bei den Zainab erlangen (Aschkhan Kaushad)."
 "Still to do: become Hortator of House Hlaalu (start with Crassius Curio in Vivec).": "Hortator werden (Fürstenhaus Hlaalu). Zuerst Crassius Curio in Vivec aufsuchen."
 "Still to do: become Hortator of House Telvanni (Master Aryon in Tel Vos).": "Hortator der Telvanni werden (Meister Aryon in Tel Vos)."
+"Still to do: become Hortator of House Redoran (Athyn Sarethi in Ald'ruhn).": "Hortator werden (Haus Redoran). Athyn Sarethi in Ald'ruhn aufsuchen."
+"Tell Nibani Maesa in the Urshilaku camp that all four tribes have named you Nerevarine.": "Nibani Maesa im Urshilaku-Lager berichten, dass Euch alle vier Stämme als Nerevarine anerkennen."
+"Tell Nibani Maesa in the Urshilaku camp that all three Houses have named you Hortator.": "Nibani Maesa im Urshilaku-Lager berichten, dass Euch alle drei Fürstenhäuser zum Hortator ernannt haben."
 "Talk to Danso Indules in the Vivec Temple canton about meeting the archcanon.": "Mit Danso Indules im Tempelbezirk von Vivec über ein Treffen mit dem Erzkanoniker sprechen."
 "With Level 20 and Reputation 50 you can skip the trials and speak to Archcanon Saryoni directly.": "Ab Stufe 20 und Ruf 50 die Prüfungen überspringen und direkt mit Erzkanoniker Saryoni sprechen."
 "Speak to Archcanon Saryoni in his quarters (back door from the Hall of Wisdom in the Vivec Temple canton) about the Temple's doctrine.": "Mit Saryoni in seinen Gemächern über die Tempellehre sprechen. Zugang über die Hintertür der Halle der Weisheit im Tempelbezirk von Vivec."
@@ -558,6 +560,7 @@
 "Put Enamor and the note into Salyn Sarethi's chest in the Tower of Dusk, Ghostgate.": "Enamor und die Notiz im Turm der Abenddämmerung in Geisterpforte in die Truhe legen (Salyn Sarethis Truhe)."
 "Tell Gentleman Jim Stacey it is done.": "Jim Stacey den Erfolg melden."
 "Talk to Gentleman Jim Stacey about \"Enamor\".": "Mit Jim Stacey über „Enamor“ sprechen."
+"Talk to Gentleman Jim Stacey about \"history books\".": "Mit Jim Stacey über „Geschichtsbücher“ sprechen."
 "Take the Hlervu Locket from Venim Manor to Braynas Hlervu.": "Das Hlervu-Medaillon aus dem Haus Venim zu Braynas Hlervu bringen."
 "Take Yngling Half-Troll's ledger from the manor basement to Stacey.": "Das Hauptbuch von Yngling Halbtroll aus dem Keller des Anwesens zu Stacey bringen."
 "Give Yngling's Ledger to Yngling Half-Troll (ask about \"corruption\") (choose: \"Take it.\").": "Yngling Halbtroll auf „Korruption“ ansprechen und den Gegenstand übergeben (Ynglings Hauptbuch)."

@@ -1270,8 +1270,6 @@ do
   T['Go to Ashamanu.'] = 'Raggiungi Ashamanu.'
   T['Go to Assantus Hansar.'] = 'Raggiungi Assantus Hansar.'
   T['Go to Balyn Omavel x2.'] = 'Raggiungi Balyn Omavel x2.'
-  T["Go to Caius Cosades' house in Balmora and report to him."] =
-    'Vai a casa di Caius Cosades a Balmora e fagli rapporto.'
   T['Go to Canctunian Ponius in the East Empire Company Hall (Ebonheart) and offer to recover the embezzled gold.'] =
     "Vai da Canctunian Ponius nella Sala della Compagnia dell'Impero Orientale (Ebonheart) e offriti di recuperare l'oro sottratto."
   T["Go to Chappy's Test guy and Tirvel Balen."] = "Vai da Chappy's Test guy e Tirvel Balen."
@@ -2027,6 +2025,12 @@ do
     'Ancora da fare: diventare Hortator della Casata Hlaalu (comincia da Crassius Curio a Vivec).'
   T['Still to do: become Hortator of House Telvanni (Master Aryon in Tel Vos).'] =
     'Ancora da fare: diventare Hortator della Casata Telvanni (Maestro Aryon a Tel Vos).'
+  T["Still to do: become Hortator of House Redoran (Athyn Sarethi in Ald'ruhn)."] =
+    "Ancora da fare: diventare Hortator della Casata Redoran (Athyn Sarethi ad Ald'ruhn)."
+  T['Tell Nibani Maesa in the Urshilaku camp that all four tribes have named you Nerevarine.'] =
+    "Di' a Nibani Maesa, nell'accampamento Urshilaku, che tutte e quattro le tribù ti hanno riconosciuto come Nerevarine."
+  T['Tell Nibani Maesa in the Urshilaku camp that all three Houses have named you Hortator.'] =
+    "Di' a Nibani Maesa, nell'accampamento Urshilaku, che tutte e tre le Casate ti hanno nominato Hortator."
   T['Strike the Heart of Lorkhan with Sunder, then with Keening.'] =
     'Colpisci Heart of Lorkhan con Sunder, poi con Keening.'
   T['Strike the hollow stalagmites to repeat the notes.'] =

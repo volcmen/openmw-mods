@@ -167,7 +167,7 @@ return require('scripts.wayfinder.logic.questpack')('p14', {
   {"224f898feb94dcbb","Parler à Tholer Saryoni — sujet « Quatre Coins »","Quatre Coins",false,false},
   {"1756a425bdcaaf75","Offrir quatre cœurs de Daedra à la Statue de Malacath dans le sanctuaire de Dagon Fel.",false,false,false},
   {"4b02bff2dda0d7a3","Parler à Endryn Lléthan — sujet « mission »","mission",false,false},
-  {"f0ac59d480fdf02a","Parler à Tholer Saryoni — sujet « Quatre Coins »","Quatre Coins",false,false},
+  {"7b1616d90bbf4791","Parler à Tholer Saryoni — sujet « Quatre Coins »","Quatre Coins",false,false},
 }, {
   ["a1_2_antabolisinformant"]={stages={
     [1]={finished=false,objectives={1,2,3}},

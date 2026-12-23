@@ -167,7 +167,7 @@ return require('scripts.wayfinder.logic.questpack')('p14', {
   {"224f898feb94dcbb","Talk to Tholer Saryoni about \"Four Corners\".","Four Corners",false,false},
   {"1756a425bdcaaf75","Offer four Daedra's Hearts at the Statue of Malacath in the Dagon Fel shrine.",false,false,false},
   {"e18851970aef39f8","Talk to Endryn Llethan about \"duties\".","duties",false,false},
-  {"f0ac59d480fdf02a","Talk to Tholer Saryoni about \"Four Corners\".","Four Corners",false,false},
+  {"7b1616d90bbf4791","Talk to Tholer Saryoni about \"Four Corners\".","Four Corners",false,false},
 }, {
   ["a1_2_antabolisinformant"]={stages={
     [1]={finished=false,objectives={1,2,3}},

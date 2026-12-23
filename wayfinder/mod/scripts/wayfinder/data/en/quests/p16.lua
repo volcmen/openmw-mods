@@ -86,7 +86,7 @@ return require('scripts.wayfinder.logic.questpack')('p16', {
   {"721bba2da580f7ed","Report to Kaye once the witch is dead.",false,"The witch Thelsa Dral is dead.",false},
   {"9ce81644830b0d1b","Kill Thelsa Dral.",false,false,false},
   {"fbb8e0fa9d9a9019","Talk to Kaye (choose: \"The witch Thelsa Dral is dead.\").",false,"The witch Thelsa Dral is dead.",false},
-  {"9a5b79a901bafebc","Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job.",false,false,false},
+  {"9dd30deb6ed41eb7","Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job.",false,false,false},
   {"d713bc8ac16c7c03","Talk to Bedraflod about \"alms for the poor\".","alms for the poor",false,false},
   {"ccac26c3076e983c","Talk to Bedraflod about \"alms for the poor\".","alms for the poor",false,false},
   {"0b69f5158e1c3e9d","Talk to Briring about \"alms for the poor\".","alms for the poor",false,false},

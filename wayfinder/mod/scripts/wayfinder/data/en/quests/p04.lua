@@ -46,7 +46,7 @@ return require('scripts.wayfinder.logic.questpack')('p04', {
   {"9377d346f6c2d3bd","Give Raw Ebony to Carnius Magius (ask about \"Uryn Maren\").","Uryn Maren",false,false},
   {"381f6838e91fa47d","Talk to Uryn Maren.",false,false,false},
   {"e026162cc61053e9","Talk to Carnius Magius about \"Uryn Maren\".","Uryn Maren",false,false},
-  {"5953d72507541f96","Talk to Carnius Magius about \"Uryn Maren\".","Uryn Maren",false,false},
+  {"459747597a5826b3","Talk to Carnius Magius about \"Uryn Maren\".","Uryn Maren",false,false},
   {"ef1e7470b2c92b57","Talk to Uryn Maren about \"distract the guard\".","distract the guard",false,false},
   {"ee32b5a5d8db2c02","Kill Gentleman Jim Stacey.",false,false,false},
   {"89307890834bbf55","Talk to Sjoring Hard-Heart about \"master thief\".","master thief",false,false},

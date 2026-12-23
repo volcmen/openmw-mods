@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEST = ROOT / "testcfg"
-SCENARIOS = {"s": 27, "journey": 46, "g": 13}
+SCENARIOS = {"s": 27, "journey": 48, "g": 13}
 LANGUAGES = {"de": "Seyda Neen", "fr": "Seyda Nihyn", "en": "Seyda Neen", "ru": "Seyda Neen"}
 PLUGINS = ("wayfinder.omwscripts", "wayfinder_test.omwscripts")
 ERROR = re.compile(

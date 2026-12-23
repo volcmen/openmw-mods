@@ -50,6 +50,8 @@ H.eq(default:quest('ms_matchmaker').stages[50].objectives[1].hint, original, 'in
 H.eq(data:world(), default:world(), 'world graph stays shared')
 H.ok(data:starts().ms_estatesale.notes[1]:find('tempeste', 1, true), 'ashstorm warning in visible notes')
 H.eq(#default:starts().ms_estatesale.notes, 0)
+H.ok(default:starts().tt_rilmsshoes.notes[1]:find('Member of', 1, true), 'membership note')
+H.ok(not data:starts().tt_rilmsshoes.notes[1]:find('Member of', 1, true), 'membership note in Italian')
 H.eq(require(en .. 'starts').ms_barbarianbook_b.excludedBy, nil, 'start fixes leave raw tables clean')
 H.eq(data:starts().ms_summoner.giver, 'drathas reyas')
 H.eq(data:quest('ms_summoner').start.objectives[1].targets[1], 'drathas reyas')

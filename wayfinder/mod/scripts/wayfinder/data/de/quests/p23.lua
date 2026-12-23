@@ -55,7 +55,7 @@ return require('scripts.wayfinder.logic.questpack')('p23', {
   {"31d175e9c851e91b","Mit Arara Uvulas sprechen — Thema „Kreckenseife“ — Antwort „Ja, hier sind sie.“","Kreckenseife","Ja, hier sind sie.",false},
   {"e8e8073f48f21989","Mit Arara Uvulas sprechen — Thema „Kreckenseife“","Kreckenseife",false,false},
   {"4d7c6cf3d93fb414","Nahe dem Haus von Balur Salvu südlich von Pelagiad einen Netchbullen töten und Synnolian Tunifus das Netchleder bringen.",false,false,false},
-  {"961d553ae4e8a6aa","Synnolian Tunifus nach der nächsten Aufgabe als Laienheiler fragen.",false,false,false},
+  {"1db20dfc4cc487a3","Synnolian Tunifus nach der nächsten Aufgabe als Laienheiler fragen.",false,false,false},
   {"12fb1a9e9165194b","Mit Din sprechen — Thema „Schlachterfische fangen“","Schlachterfische fangen",false,false},
   {"aa63eba1a33d2c00","Din begleiten > Gnisis, Tempel",false,false,"gnisis, tempel"},
   {"4991304f356ebcd5","Din begleiten > Gnisis, Tempel",false,false,"gnisis, tempel"},

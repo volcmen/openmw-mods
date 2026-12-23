@@ -86,7 +86,7 @@ return require('scripts.wayfinder.logic.questpack')('p16', {
   {"721bba2da580f7ed","Signaler la mort de la sorcière à Kaye.",false,"Thelsa Dral la sorcière est morte.",false},
   {"9ce81644830b0d1b","Tuer Thelsa Dral",false,false,false},
   {"fbb8e0fa9d9a9019","Parler à Kaye — réponse « Thelsa Dral la sorcière est morte. »",false,"Thelsa Dral la sorcière est morte.",false},
-  {"8a382b8ff11eaad3","Demander à Kaye la prochaine mission de gardien du sanctuaire dans les chapelles de Coeurébène.",false,false,false},
+  {"dd8f7b1b652f3248","Demander à Kaye la prochaine mission de gardien du sanctuaire dans les chapelles de Coeurébène.",false,false,false},
   {"d713bc8ac16c7c03","Parler à Bédraflod — sujet « l'aumône pour les pauvres »","l'aumône pour les pauvres",false,false},
   {"ccac26c3076e983c","Parler à Bédraflod — sujet « l'aumône pour les pauvres »","l'aumône pour les pauvres",false,false},
   {"0b69f5158e1c3e9d","Parler à Briring — sujet « l'aumône pour les pauvres »","l'aumône pour les pauvres",false,false},

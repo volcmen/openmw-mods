@@ -68,7 +68,7 @@ return require('scripts.wayfinder.logic.questpack')('p22', {
   {"9d78a1810ee8607e","With 200 gold collected, give it to Iulus Truptor for the doubled reward.",false,"I have DOUBLED our goal!",false},
   {"e79965f9b4b21493","Give Gold to Iulus Truptor (choose: \"Yes, I've reached our goal.\").",false,"Yes, I've reached our goal.",false},
   {"2cdfd5cc6bf259e0","Give Gold to Iulus Truptor (choose: \"I have DOUBLED our goal!\").",false,"I have DOUBLED our goal!",false},
-  {"44ebc974dec604a2","Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission.",false,false,false},
+  {"1d84ef910f6beb1d","Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission.",false,false,false},
   {"da38bd25fdc14cbf","Ask Cienne Sintieve (alchemist, Ald'ruhn) about alms for the poor.","alms for the poor",false,false},
   {"929d139bd457c88b","Talk to Codus Callonus about \"alms for the poor\".","alms for the poor",false,false},
   {"d4edc8c98c5dc153","Talk to Dular gro-Buzga about \"alms for the poor\".","alms for the poor",false,false},

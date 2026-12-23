@@ -45,7 +45,7 @@ return require('scripts.wayfinder.logic.questpack')('p03', {
   {"204b5bc66389335a","Gather five muck from the patch beside Abishpulu Shand's hut near Gnisis and bring it to Synnolian Tunifus.",false,false,false},
   {"7d8cf7471016c514","Optional: ask Chaplain Ogrul for the restoration spell he owes you.","return your favor",false,false},
   {"895f589a9ccf96ca","Give Muck to Synnolian Tunifus.",false,false,false},
-  {"f5f616636d1d0afd","Talk to Synnolian Tunifus for the next lay healer task.",false,false,false},
+  {"c0833dabb1c2f4fc","Talk to Synnolian Tunifus for the next lay healer task.",false,false,false},
   {"fea4ca61cf35c372","Kill the giant betty netch near Gnaar Mok.",false,false,false},
   {"191e541d71c427bf","Kill the giant bull netch near Gnaar Mok.",false,false,false},
   {"3c5163d24ad2b910","Report to Radd Hard-Heart at Fort Moonmoth.","breeding netch",false,false},

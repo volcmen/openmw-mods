@@ -68,7 +68,7 @@ return require('scripts.wayfinder.logic.questpack')('p22', {
   {"9d78a1810ee8607e","Iulus Truptor 200 Gold für die doppelte Belohnung geben.",false,"Ich habe den DOPPELTEN Betrag!",false},
   {"e79965f9b4b21493","„Draken“ an Iulus Truptor übergeben — Antwort „Ja, ich habe unser Ziel erreicht.“",false,"Ja, ich habe unser Ziel erreicht.",false},
   {"2cdfd5cc6bf259e0","„Draken“ an Iulus Truptor übergeben — Antwort „Ich habe den DOPPELTEN Betrag!“",false,"Ich habe den DOPPELTEN Betrag!",false},
-  {"195b528a04faa0dd","Iulus Truptor in den Kapellen von Ebenherz nach dem nächsten Spendenauftrag fragen.",false,false,false},
+  {"87414798378add01","Iulus Truptor in den Kapellen von Ebenherz nach dem nächsten Spendenauftrag fragen.",false,false,false},
   {"da38bd25fdc14cbf","Cienne Sintieve in Ald'ruhn nach Almosen für die Armen fragen (Alchemist).","Almosen für die Armen",false,false},
   {"929d139bd457c88b","Mit Codus Callonus sprechen — Thema „Almosen für die Armen“","Almosen für die Armen",false,false},
   {"d4edc8c98c5dc153","Mit Dular gro-Buzga sprechen — Thema „Almosen für die Armen“","Almosen für die Armen",false,false},

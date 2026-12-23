@@ -401,6 +401,10 @@ def _stat_requirement(ctx: Ctx, c: Record, seen: set[tuple[Any, ...]], req: list
     return 0
 
 
+# "Making a Choice": the replies that write CO_Choice 40 and 50 also set the global ColonySide to 1 and 2
+COLONY_SIDES = {1: 40, 2: 50}
+
+
 def _journal_requirement(c: Record, qid: str, seen: set[tuple[Any, ...]], req: list[Record]) -> None:
     if c["name"] == qid or c["val"] is None:
         return
@@ -433,6 +437,9 @@ def build_requires(
             req.append({"type": k, "id": c["name"], "count": cnt})
         elif k == "function":
             unk += _stat_requirement(ctx, c, seen, req)
+        elif k == "global" and c["name"] == "colonyside" and c["op"] == "==" and c["val"] in COLONY_SIDES:
+            side = {**c, "k": "journal", "name": "co_choice", "val": COLONY_SIDES[c["val"]]}
+            _journal_requirement(side, qid, seen, req)
         elif k in ("global", "local", "not_local") or (k == "var" and c.get("src") == "script"):
             unk += 1
     _faction_requirement(ctx, spec, req)
@@ -2085,7 +2092,8 @@ def load_overrides() -> Record:
         return {}
 
     d = strict_load(OVERRIDES.read_text(encoding="utf-8")) or {}
-    d.pop("_openings", None)  # read by load_openings
+    for key in ("_openings", "_ways"):  # read by load_openings and load_ways
+        d.pop(key, None)
     groups = d.pop("_vote_groups", None) or []
     out = {str(k).lower(): v for k, v in d.items()}
     # additional per-quest-line files: overrides/quests.d/*.yaml (same format; a quest+stage may be
@@ -2115,6 +2123,21 @@ def load_openings() -> set[str]:
         str(q).lower()
         for q in (strict_load(OVERRIDES.read_text(encoding="utf-8")) or {}).get("_openings") or []
     }
+
+
+def load_ways() -> dict[str, set[str]]:
+    """Read which start steps open their quest on other terms than the first one (quest id -> INFO ids)."""
+    if not OVERRIDES.exists():
+        return {}
+    ways = (strict_load(OVERRIDES.read_text(encoding="utf-8")) or {}).get("_ways") or {}
+    return {str(q).lower(): {f"info:{i}" for i in infos} for q, infos in ways.items()}
+
+
+def mark_ways(start: list[Record], infos: set[str]) -> None:
+    """Mark the reviewed start steps that open the quest by themselves."""
+    for o in start:
+        if o.get("src") in infos:
+            o["way"] = True
 
 
 def own_progress(o: Record, ids: Sequence[str]) -> bool:
@@ -2679,6 +2702,7 @@ class QuestBuilder:
         return any(all(eval_journal(c, *bn[c["name"]]) is True for c in jc) for _e, jc in cs)
 
     def _build_stages(self) -> None:
+        ways = load_ways()
         self.ctx.info_shadowed = self.info_shadowed
 
         # objectives ------------------------------------------------------------------
@@ -2738,6 +2762,7 @@ class QuestBuilder:
             apply_moves(self.ctx, qid, 0, st0)
             self.pre.setdefault(qid, {})["start"] = json.loads(json.dumps(st0))
             st0 = apply_override(self.ctx, qid, "start", st0, self.report_msgs)
+            mark_ways(st0, ways.get(qid, set()))
             add_dialogue_limits(self.ctx, qid, st0)
             st0 = drop_idle_steps(st0, self.ctx.diag[qid, "start"]["dropped_edges"])
             self.out_q[qid] = {"stages": stages_out, "start": {"finished": False, "objectives": st0}}

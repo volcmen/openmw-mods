@@ -38,6 +38,7 @@ _, freed = key(global('freedslavescounter', 30, 4, '>='))
 H.eq(freed.need, 30, 'at least 30')
 H.eq(key(global('skaalattack', 1, 0)), 'wf_lock_skaal')
 H.eq(key(global('colonystate', 2, 1)), 'wf_lock_colony')
+H.eq(key(global('plagueactivate', 1, 0)), 'wf_lock_plague')
 H.eq(key(global('othermod', 2, 1)), 'log_locked_after', 'unknown global')
 
 local k, side = key({ kind = 'choice', source = 'co_choice', current = 40, name = 'x' })

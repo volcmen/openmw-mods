@@ -162,6 +162,9 @@ function M.new(opts)
         r.text = reqs[r.text] or r.text
       end
     end
+    if type(o.member) == 'table' then
+      o.member.text = reqs[o.member.text] or o.member.text
+    end
     if type(o.notes) == 'table' then
       for i, n in ipairs(o.notes) do
         if type(n) == 'string' then
@@ -232,6 +235,9 @@ function M.new(opts)
     elseif name == 'starts' then
       for qid, s in pairs(mod) do
         objective(s)
+        for _, way in ipairs(type(s) == 'table' and s.ways or {}) do
+          objective(way)
+        end
         if startHints[qid] and type(s) == 'table' then
           s.hint = startHints[qid]
         end

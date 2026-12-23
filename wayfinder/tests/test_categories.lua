@@ -11,14 +11,34 @@ H.eq(C.classify('mt_db_contact'), 'mages', 'id override')
 H.eq(C.classify('mt_writbaladas', 'Morag Tong: Writ for Baladas'), 'moragtong', 'morag tong')
 H.eq(C.classify('ms_hannat', 'Hannat Zainsubani'), 'misc', 'misc')
 H.eq(C.classify(nil, nil), 'misc', 'nil safe')
--- quests that several journal ids share are grouped under their title: the ids say what they are
-for _, id in ipairs({ 'a2_3_corpruscure', 'a2_1_meetsulmatuul', 'a2_4_milogone', 'c0_act_c', 'a1_dreams' }) do
-  local found, index = pcall(require, H.dataPrefix .. 'quests_index')
-  for gid, g in pairs(found and index.groups or {}) do
-    for _, own in ipairs(g.ids) do
-      if own == id then
-        H.eq(C.forGroup({ id = gid, ids = g.ids }), 'main', 'main quest chapter: ' .. id)
-      end
+-- quests that several journal ids share are grouped under their title: the ids say what they are. Asked with the groups
+-- of a real state, not started and started, as the quest list does
+if pcall(require, H.dataPrefix .. 'quests_index') then
+  local data = require('scripts.wayfinder.logic.data').new({ prefix = H.dataPrefix })
+  local state = require('scripts.wayfinder.logic.state').new({
+    data = data,
+    showBlocked = function()
+      return true
+    end,
+  })
+  state:resync({})
+  local chapters =
+    { 'a2_3_corpruscure', 'a2_1_meetsulmatuul', 'a1_11_zainsubaniinformant', 'a2_4_milogone', 'c0_act_c' }
+  for _, id in ipairs(chapters) do
+    local gid = data:groupOf(id)
+    local group = gid and state:unstartedGroup(gid)
+    if group then
+      H.eq(C.forGroup(group), 'main', 'main quest chapter, not started: ' .. id)
+      local later = require('scripts.wayfinder.logic.state').new({ data = data })
+      later:resync({ [id] = { stage = 1, started = true, finished = false } })
+      H.eq(C.forGroup(later:group(gid)), 'main', 'main quest chapter, started: ' .. id)
+    end
+  end
+  -- no quest of the main story, a faction or an expansion is left under "Miscellaneous"
+  for _, group in ipairs(state:unstartedGroups()) do
+    local kind = C.forGroup(group)
+    for _, id in ipairs(kind == 'misc' and group.started or {}) do
+      H.eq(C.classify(id), 'misc', group.id .. ' by its journal id ' .. id)
     end
   end
 end

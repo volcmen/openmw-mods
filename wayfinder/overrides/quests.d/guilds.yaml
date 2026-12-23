@@ -18,9 +18,9 @@ fg_alofsfarm:
 
 fg_corprusstalker:
   start:
-    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_dissaplamine >= 100."
+    why: "Giver's Orders/jobs dialogue lines in dialogue.json chain the quests (each unlocks only after the previous one is finished); UESP faction quest order agrees. Missing prerequisite: fg_dissaplamine >= 100, for Hrundi's line only: Berwen in Tel Mora asks anybody who greets her (INFO 10697437137811817 has no such condition)."
     replace:
-      - {"next": 1, "action": "talk", "targets": ["berwen"], "space": false, "topic": "Corprus Stalker", "choice": "Yes, I am.", "any": false, "requires": [{"type": "journal", "id": "fg_dissaplamine", "op": ">=", "value": 100}], "hint": "Talk to Berwen about \"Corprus Stalker\" (choose: \"Yes, I am.\").", "confidence": 2}
+      - {"next": 1, "action": "talk", "targets": ["berwen"], "space": false, "topic": "Corprus Stalker", "choice": "Yes, I am.", "any": false, "requires": [], "hint": "Talk to Berwen about \"Corprus Stalker\" (choose: \"Yes, I am.\").", "confidence": 2}
       - {"next": 10, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Corprus Stalker", "choice": false, "any": false, "requires": [{"type": "journal", "id": "fg_dissaplamine", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Hrundi about \"Corprus Stalker\".", "confidence": 1}
       - {"next": 100, "action": "talk", "targets": ["hrundi"], "space": false, "topic": "Corprus Stalker", "choice": false, "any": false, "requires": [{"type": "dead", "id": "corprus_stalker_fgcs", "count": 1}, {"type": "stat", "text": "Member of Fighters Guild"}], "hint": "Talk to Hrundi about \"Corprus Stalker\".", "confidence": 1}
 
@@ -236,9 +236,9 @@ mg_excavation:
 
 mg_guildmaster:
   20:
-    why: "Stage 20 = Skink's letter: UESP 'Arch-Mage' peaceful route is to hand Ocato's letter to Trebonius (data: Trebonius greeting with the item); the duel is the alternative."
+    why: "Stage 20 = Skink's letter: UESP 'Arch-Mage' peaceful route is to hand Ocato's letter to Trebonius (INFO 195031247679408781 raises the rank and writes no journal, so the entry stays open); the duel is the alternative."
     replace:
-      - {"next": 100, "action": "talk", "targets": ["trebonius artorius"], "space": false, "topic": false, "choice": "Here it is.", "any": false, "requires": [{"type": "item", "id": "bk_ocato_recommendation", "count": 1}], "hint": "Give Ocato's letter to Arch-Mage Trebonius in Vivec.", "confidence": 2}
+      - {"next": false, "action": "talk", "targets": ["trebonius artorius"], "space": false, "topic": false, "choice": "Here it is.", "any": false, "requires": [{"type": "item", "id": "bk_ocato_recommendation", "count": 1}], "hint": "Give Ocato's letter to Arch-Mage Trebonius in Vivec.", "confidence": 2}
       - {"next": 50, "action": "talk", "targets": ["trebonius artorius"], "space": false, "topic": "Arch-Mage", "choice": "I will meet you in the Arena.", "any": false, "requires": [], "hint": "Or challenge him to the duel.", "confidence": 2}
 
 mg_paydues:
@@ -454,6 +454,8 @@ tg_ss_enamor:
     why: "Stacey's Enamor info needs TG_SS_Generosity2 >= 100 (or Indrele dead); UESP 'Bal Molagmer, Enamor' follows 'Land Deed'."
     replace:
       - {"next": 10, "action": "talk", "targets": ["stacey"], "space": false, "topic": "Enamor", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_ss_generosity2", "op": ">=", "value": 100}, {"type": "journal", "id": "tg_ss_yngling", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"Enamor\".", "confidence": 2}
+      # INFO 224935963700026344: with Indrele Rathryon dead he skips the land deed
+      - {"next": 10, "action": "talk", "targets": ["stacey"], "topic": "Enamor", "way": true, "requires": [{"type": "dead", "id": "indrele rathryon", "count": 1}, {"type": "journal", "id": "tg_ss_generosity2", "op": "==", "value": 0}, {"type": "journal", "id": "tg_ss_yngling", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"Enamor\".", "confidence": 2}
   10:
     why: "Generated rank-1 was 'talk to Stacey' with no work done. Dagger and note must be put in Salyn Sarethi's chest (script sets enamorInChest; UESP 'Bal Molagmer, Enamor')."
     replace:
@@ -466,11 +468,20 @@ tg_ss_generosity1:
     replace:
       - {"next": 50, "action": "bring", "targets": ["braynas hlervu"], "space": false, "topic": "Hlervu Locket", "choice": false, "any": false, "requires": [{"type": "item", "id": "exquisite_amulet_hlervu1", "count": 1}], "hint": "Take the Hlervu Locket from Venim Manor to Braynas Hlervu.", "confidence": 2}
 
+tg_ss_plutocrats:
+  start:
+    why: "Two lines open it: after Brallion's Ring (INFO 1626491201979523650), or with Brallion dead right after Enamor (INFO 2551120131278414428). The generator kept only what they share."
+    suppress: [ { next: 10 } ]
+    prepend:
+      - {"next": 10, "action": "talk", "targets": ["stacey"], "topic": "history books", "requires": [{"type": "journal", "id": "tg_ss_greedyslaver", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"history books\".", "confidence": 2}
+      - {"next": 10, "action": "talk", "targets": ["stacey"], "topic": "history books", "way": true, "requires": [{"type": "dead", "id": "brallion", "count": 1}, {"type": "journal", "id": "tg_ss_greedyslaver", "op": "==", "value": 0}, {"type": "journal", "id": "tg_ss_enamor", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"history books\".", "confidence": 2}
 tg_ss_yngling:
   start:
     why: "Giver's jobs dialogue lines chain the quests (Habasi, Helende, Stacey); Aengoth's order is from UESP prev/next links. Missing prerequisite: tg_ss_generosity1 >= 100."
     replace:
       - {"next": 10, "action": "talk", "targets": ["stacey"], "space": false, "topic": "corruption", "choice": false, "any": false, "requires": [{"type": "journal", "id": "tg_ss_generosity1", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"corruption\".", "confidence": 2}
+      # INFO 261112441171928989: with Braynas Hlervu dead he skips the first errand
+      - {"next": 10, "action": "talk", "targets": ["stacey"], "topic": "corruption", "way": true, "requires": [{"type": "dead", "id": "braynas hlervu", "count": 1}, {"type": "journal", "id": "tg_ss_generosity1", "op": "==", "value": 0}, {"type": "stat", "text": "Member of Thieves Guild"}], "hint": "Talk to Gentleman Jim Stacey about \"corruption\".", "confidence": 2}
       - {"next": 50, "action": "bring", "targets": ["yngling half-troll"], "space": false, "topic": "corruption", "choice": "Take it.", "any": false, "requires": [{"type": "item", "id": "bk_ynglingledger", "count": 1}], "hint": "Give Yngling's Ledger to Yngling Half-Troll (ask about \"corruption\") (choose: \"Take it.\").", "confidence": 2}
   10:
     why: "Spurious 'Yngling dead' requirement (variant info only). The ledger lies in the basement of Yngling Manor (UESP 'Yngling's Ledger')."

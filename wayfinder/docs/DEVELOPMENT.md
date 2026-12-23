@@ -57,13 +57,17 @@ forms take a fast path through the same required job.
 ### What checks the guidance
 
 The generator, its validator and the resolver share one reading of the ESM files. A condition that this reading loses is missing
-from all of them, so they agree with each other and are wrong together. Three suites look from outside:
+from all of them, so they agree with each other and are wrong together. These suites look from outside:
 
 - `tests/test_playthrough.lua` plays every quest the way its steps say, in every native edition. The referee is
   `tests/fixtures/game_facts*.txt`: conditions, effects and competing lines of each dialogue INFO and script that writes the
-  journal, taken before any objective is built. A step the game refuses, a start that can never open, a dead end and a kill of
-  somebody already dead are findings. Repair the finding, or list it in the test with the reason; an entry that no longer matches
-  fails too.
+  journal, taken before any objective is built. A step the game refuses, a start that can never open, a start kept locked although
+  another line lets the player in, a dead end and a kill of somebody already dead are findings. Repair the finding, or list it in
+  the test with the reason; an entry that no longer matches fails too. Read the INFO or script before writing a reason: "another
+  quest has begun by then" once hid a missing step of the main quest.
+- `tests/test_questlog.lua` opens the real quest window on every quest, before it starts and at each journal entry, and reads the
+  page. `tests/window.lua` stands in for OpenMW's UI. Give a test the groups of a real `State`: a hand-written table with a field
+  the runtime does not have proves nothing.
 - `tests/test_shown_hints.lua` reads every hint and start text for record ids and placeholders.
 - `tests/test_generator_rules.py` and `tests/test_step_rules.lua` hold one small case for each rule of the generator and the
   resolver that once lost a condition.
@@ -106,7 +110,7 @@ keeps the config, saves, storage and logs under the printed `build/openmw-*/` di
 It needs an offscreen SDL video driver and a working OpenGL implementation.
 
 - `s` checks localized spells, journal controls, quick actions and deferred opening.
-- `journey` seeds journal stages, adds Fargoth's ring, tests search and language switching,
+- `journey` seeds journal stages, adds the package for Caius and Fargoth's ring, tests search and language switching,
   then teleports to quest interiors in Balmora, Fort Frostmoth and Mournhold to check route updates.
 - `g` tests journal geometry, filtering and scrolling after adding 150 journal entries.
 

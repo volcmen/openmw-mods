@@ -61,9 +61,9 @@ return {
         end)))
       end
     end,
-    WfTestRing = function()
+    WfTestItem = function(d)
       local inv = require('openmw.types').Actor.inventory(world.players[1])
-      world.createObject('ring_keley', 1):moveInto(inv)
+      world.createObject(d.id, 1):moveInto(inv)
     end,
     WfGold = function(d)
       local p = world.players[1]

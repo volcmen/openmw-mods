@@ -45,7 +45,7 @@ return require('scripts.wayfinder.logic.questpack')('p03', {
   {"204b5bc66389335a","Récolter cinq doses de pulponge près de la hutte d’Abishpulu Shand vers Gnisis et les rapporter à Synnolian Tunifus.",false,false,false},
   {"7d8cf7471016c514","Facultatif, réclamer à Ogrul l'aumônier le sort de guérison promis.","vous rendre service à mon tour",false,false},
   {"895f589a9ccf96ca","Remettre « Pulponge » à Synnolian Tunifus",false,false,false},
-  {"895994914d921817","Demander à Synnolian Tunifus la prochaine tâche de guérisseur laïc.",false,false,false},
+  {"7aff121537bc16ed","Demander à Synnolian Tunifus la prochaine tâche de guérisseur laïc.",false,false,false},
   {"fea4ca61cf35c372","Tuer la femelle netch géante près de Gnaar Mok.",false,false,false},
   {"191e541d71c427bf","Tuer le netch mâle géant près de Gnaar Mok.",false,false,false},
   {"3c5163d24ad2b910","Faire son rapport à Radd Aprecoeur à Fort Phalène.","couple de netchs",false,false},

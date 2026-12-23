@@ -20,6 +20,31 @@ _openings:
   # Nevena is dead (INFO 531111061937410765 and its two twins); Crassius is the one who receives anybody.
   - b6_curiohort
 
+# _ways: start steps (INFO ids) that open their quest on other terms than the first one. The first step stays the
+# start of the quest; the mod offers whichever is open to the player. A step written here says `way: true` instead.
+_ways:
+  # The East Empire Company after "Making a Choice": the same assignments, given by Falco or by Carnius
+  co_4: ["496318281606632531"]
+  co_5: ["50903952315089219"]
+  co_7: ["103805945151372278"]
+  co_8a: ["1818093571381217954"]
+  co_10: ["16103114481709126798"]
+  co_11: ["13854314421121627306"]
+  co_estate: ["6724115091262823093"]
+  # Edwinna Elbert sends a member of the guild; Hasphat only knows of the ruin from the main quest
+  mg_excavation: ["27079209383092919100"]
+  # Skink-in-Tree's-Shade speaks of Trebonius after the cure for vampirism, Edwinna after Bethamez
+  mg_guildmaster: ["258201875962211950"]
+  # Drulene Falen asks for help herself once her mudcrabs are gone
+  hr_guardguarherds: ["2400256751537825895"]
+  # Raven Omayn asks a vampire of clan Berne who already talked about the potion with Raxle Berne
+  va_vampblood2: ["10824318302476431338"]
+  # Tholer Saryoni and Miun-Gei tell anybody; Endryn Llethan and Eno Hlaalu only their own people
+  tt_dagonfel: ["17387101471785030673"]
+  mt_db_contact: ["72392188172573143"]
+  # the four tribes first, or the three Houses first
+  b8_all_nerevarine: ["2474023659324475839"]
+
 c3_destroydagoth:
   5:
     why: >-
@@ -57,24 +82,29 @@ a2_6_incarnate:
       - { next: 50, action: activate, targets: [moon_and_star], confidence: 2, hint: "Find the Cavern of the Incarnate in the Valley of the Wind at dawn or dusk and take the Moon-and-Star." }
 
 a1_1_findspymaster:
+  1: &report_to_caius
+    why: >-
+      Caius takes the package with "Yes > Yes" (INFO 1987530856903725209, ->14). The other two replies only refuse it
+      (11, 12) and lead back to the same talk, so they are no step.
+    suppress:
+      - { next: 11 }
+      - { next: 12 }
   2:
     why: >-
-      Generated rank-1 was the "Yes > No" report branch. Caius's "Yes > Yes" report (->14) is the normal continuation
-      and the cornerclub detour (Bacola) is optional; UESP "Morrowind:Report to Caius Cosades" says to go straight to Caius.
+      As above; the tip from the cornerclub (Bacola, ->5) is optional once Caius's house is known. UESP "Morrowind:Report
+      to Caius Cosades" says to go straight to Caius.
     suppress:
-      - { next: 12 }
       - { next: 11 }
+      - { next: 12 }
       - { next: 5 }
-    append:
-      - { next: 14, action: talk, targets: ["caius cosades"], topic: "Report to Caius Cosades", choice: "Yes > Yes", confidence: 2, hint: "Go to Caius Cosades' house in Balmora and report to him." }
   5:
-    why: >-
-      Bacola's tip is optional (UESP "Morrowind:Report to Caius Cosades"); the quest can go straight to Caius.
+    why: "As above; Bacola's tip (->10) is optional."
     suppress:
       - { next: 10 }
+      - { next: 11 }
       - { next: 12 }
-    append:
-      - { next: 14, action: talk, targets: ["caius cosades"], topic: "Report to Caius Cosades", choice: "Yes > Yes", confidence: 2, hint: "Go to Caius Cosades' house in Balmora and report to him." }
+  10: *report_to_caius
+  11: *report_to_caius
 
 a2_3_corpruscure:
   25:
@@ -467,7 +497,7 @@ b5_sarethihort:
       (choice 2, INFO 1981528871510324346) starts hr_rescuesarethi, and its stage 70 opens the vote.
     replace:
       - { next: 50, action: talk, targets: ["athyn sarethi"], topic: "Redoran Hortator", requires: [ { type: journal, id: a2_6_incarnate, op: ">=", value: 50 }, { type: journal, id: hr_rescuesarethi, op: ">=", value: 70 } ], confidence: 3, hint: "Return to Athyn Sarethi and ask about \"Redoran Hortator\"; he owes you for his son." }
-      - { next: false, action: talk, targets: ["athyn sarethi"], topic: "Redoran Hortator", choice: "Tell your story and ask to be confirmed as Hortator.", requires: [ { type: journal, id: a2_6_incarnate, op: ">=", value: 50 }, { type: journal, id: hr_rescuesarethi, op: "<", value: 10 } ], confidence: 3, hint: "Tell Athyn Sarethi your story; before he names you Hortator he wants his son Varvur freed from Venim Manor." }
+      - { next: false, action: talk, targets: ["athyn sarethi"], topic: "Redoran Hortator", choice: "Tell your story and ask to be confirmed as Hortator.", requires: [ { type: journal, id: a2_6_incarnate, op: ">=", value: 50 }, { type: journal, id: hr_rescuesarethi, op: "<", value: 10 } ], way: true, confidence: 3, hint: "Tell Athyn Sarethi your story; before he names you Hortator he wants his son Varvur freed from Venim Manor." }
   5: &athyn_vote
     why: "Same as the start; a murdered councilor does not close this way (INFOs 1423530265133302510, 16231210523020915328)."
     replace:
@@ -494,6 +524,31 @@ b7_telvannihort:
     replace:
       - { next: 50, action: talk, targets: [aryon], topic: "Telvanni Hortator", confidence: 2, hint: "Return to Master Aryon in Tel Vos to be named Hortator of House Telvanni." }
 
+b8_all_hortator:
+  50:
+    why: >-
+      The entry sums up the three Houses and had no step, so the main quest went quiet between the trials and Vivec.
+      Danso Indules (INFO 10480127003029027954) wants both summaries; Nibani Maesa writes the one that is missing.
+    replace:
+      - { next: false, action: talk, targets: ["sul-matuul"], topic: "counsel of Sul-Matuul", requires: [ { type: journal, id: b1_unifyurshilaku, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: be named Nerevarine by the Urshilaku (Sul-Matuul)." }
+      - { next: false, action: talk, targets: ["sinnammu mirpal"], topic: "safe place", requires: [ { type: journal, id: b2_ahemmusasafe, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: be named Nerevarine by the Ahemmusa (Sinnammu Mirpal)." }
+      - { next: false, action: talk, targets: [kaushad], topic: "Nerevarine", requires: [ { type: journal, id: b3_zainabbride, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: be named Nerevarine by the Zainab (Ashkhan Kaushad)." }
+      - { next: false, action: talk, targets: [manirai], topic: "Nerevarine prophecies", requires: [ { type: journal, id: b4_killwarlovers, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: be named Nerevarine by the Erabenimsun (Manirai)." }
+      - { next: false, action: talk, targets: ["nibani maesa"], topic: "Nerevarine", requires: [ { type: journal, id: b1_unifyurshilaku, op: ">=", value: 50 }, { type: journal, id: b2_ahemmusasafe, op: ">=", value: 50 }, { type: journal, id: b3_zainabbride, op: ">=", value: 50 }, { type: journal, id: b4_killwarlovers, op: ">=", value: 50 }, { type: journal, id: b8_all_nerevarine, op: "<", value: 50 } ], confidence: 3, hint: "Tell Nibani Maesa in the Urshilaku camp that all four tribes have named you Nerevarine." }
+      - { next: false, action: talk, targets: ["danso indules"], topic: "meet the archcanon", requires: [ { type: journal, id: b8_all_nerevarine, op: ">=", value: 50 }, { type: journal, id: b8_meetvivec, op: "<", value: 5 } ], confidence: 3, hint: "Talk to Danso Indules in the Vivec Temple canton about meeting the archcanon." }
+      - { next: false, action: talk, targets: ["tholer saryoni"], topic: "Temple's doctrine", choice: "Continue > Continue > Yes, I will meet with Vivec", requires: [ { type: journal, id: b8_meetvivec, op: "<", value: 5 } ], confidence: 2, hint: "With Level 20 and Reputation 50 you can skip the trials and speak to Archcanon Saryoni directly." }
+
+b8_all_nerevarine:
+  50:
+    why: "The same for the four tribes; the Houses are still to do."
+    replace:
+      - { next: false, action: talk, targets: ["athyn sarethi"], topic: "Redoran Hortator", requires: [ { type: journal, id: b5_redoranhort, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: become Hortator of House Redoran (Athyn Sarethi in Ald'ruhn)." }
+      - { next: false, action: talk, targets: ["crassius curio"], topic: "Hlaalu Hortator", requires: [ { type: journal, id: b6_hlaaluhort, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: become Hortator of House Hlaalu (start with Crassius Curio in Vivec)." }
+      - { next: false, action: talk, targets: [aryon], topic: "Telvanni Hortator", requires: [ { type: journal, id: b7_telvannihort, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: become Hortator of House Telvanni (Master Aryon in Tel Vos)." }
+      - { next: false, action: talk, targets: ["nibani maesa"], topic: "Telvanni Hortator", requires: [ { type: journal, id: b5_redoranhort, op: ">=", value: 50 }, { type: journal, id: b6_hlaaluhort, op: ">=", value: 50 }, { type: journal, id: b7_telvannihort, op: ">=", value: 50 }, { type: journal, id: b8_all_hortator, op: "<", value: 50 } ], confidence: 3, hint: "Tell Nibani Maesa in the Urshilaku camp that all three Houses have named you Hortator." }
+      - { next: false, action: talk, targets: ["danso indules"], topic: "meet the archcanon", requires: [ { type: journal, id: b8_all_hortator, op: ">=", value: 50 }, { type: journal, id: b8_meetvivec, op: "<", value: 5 } ], confidence: 3, hint: "Talk to Danso Indules in the Vivec Temple canton about meeting the archcanon." }
+      - { next: false, action: talk, targets: ["tholer saryoni"], topic: "Temple's doctrine", choice: "Continue > Continue > Yes, I will meet with Vivec", requires: [ { type: journal, id: b8_meetvivec, op: "<", value: 5 } ], confidence: 2, hint: "With Level 20 and Reputation 50 you can skip the trials and speak to Archcanon Saryoni directly." }
+
 b8_meetvivec:
   1:
     why: >-
@@ -502,6 +557,7 @@ b8_meetvivec:
       tribes have named you, then sets stage 5. Until then the remaining Hortator/Nerevarine steps are the objectives.
       UESP "Morrowind:Hortator and Nerevarine" agrees. Level 20 + Reputation 50 skips the trials (Saryoni's own infos).
     replace:
+      - { next: 5, action: talk, targets: ["athyn sarethi"], topic: "Redoran Hortator", requires: [ { type: journal, id: b5_redoranhort, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: become Hortator of House Redoran (Athyn Sarethi in Ald'ruhn)." }
       - { next: 5, action: talk, targets: ["crassius curio"], topic: "Hlaalu Hortator", requires: [ { type: journal, id: b6_hlaaluhort, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: become Hortator of House Hlaalu (start with Crassius Curio in Vivec)." }
       - { next: 5, action: talk, targets: [aryon], topic: "Telvanni Hortator", requires: [ { type: journal, id: b7_telvannihort, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: become Hortator of House Telvanni (Master Aryon in Tel Vos)." }
       - { next: 5, action: talk, targets: ["sul-matuul"], topic: "counsel of Sul-Matuul", requires: [ { type: journal, id: b1_unifyurshilaku, op: "<", value: 50 } ], confidence: 2, hint: "Still to do: be named Nerevarine by the Urshilaku (Sul-Matuul)." }

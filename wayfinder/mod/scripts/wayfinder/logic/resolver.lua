@@ -1234,6 +1234,17 @@ local function makeEntry(id, stage, usedStage, i, obj, reqs, key, done, tr)
 end
 
 --- `lastResort`: also list the steps that some possession or death silences (`unless`).
+--- Indices of the steps as they are tried: the way into the quest that is open to the player comes first.
+local function stepOrder(objs, first)
+  local order = { objs[first] and first or nil }
+  for i in ipairs(objs) do
+    if i ~= first or not objs[first] then
+      order[#order + 1] = i
+    end
+  end
+  return order
+end
+
 local function resolveGroup(self, group, ctx, lastResort)
   local list, items, seenItem, silenced = {}, {}, {}, false
   local tr = ctx.tr or I18n.get
@@ -1269,7 +1280,8 @@ local function resolveGroup(self, group, ctx, lastResort)
         locked = locked,
         lastResort = lastResort,
       }
-      for i, obj in ipairs(objs) do
+      for _, i in ipairs(stepOrder(objs, group.unstarted and id == group.started[1] and group.step)) do
+        local obj = objs[i]
         local preBlocked, keepTarget, silencedHere = checkConditions(group, ctx, step, obj, items, seenItem)
         silenced = silenced or silencedHere
         observe = watchedDeaths(obj, observe)

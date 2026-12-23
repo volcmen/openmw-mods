@@ -114,6 +114,53 @@ local function betterHint(hint, fx)
   return hint
 end
 
+local function joined(a, b)
+  local out = {}
+  for _, list in ipairs({ a or {}, b or {} }) do
+    for _, v in ipairs(list) do
+      out[#out + 1] = v
+    end
+  end
+  return out
+end
+
+--- Conditions of a start fix that hold whoever offers the quest: factions, globals, choices.
+local function fixTerms(e, fx)
+  if fx.requireFaction then
+    e.requireFaction = fx.requireFaction
+    e.requireRank = fx.requireRank
+  end
+  if fx.excludeIfFaction then
+    e.excludeIfFaction = fx.excludeIfFaction
+    e.unlessFaction = fx.unlessFaction
+  end
+  if fx.requireGlobals then
+    e.requireGlobals = joined(e.requireGlobals, fx.requireGlobals)
+  end
+  if fx.excludedBy then
+    e.excludedBy = joined(e.excludedBy, fx.excludedBy)
+  end
+end
+
+--- Conditions of one way into the quest.
+local function fixWay(e, fx)
+  -- the fix first: of two gates on one quest only the first is named ("after the choice", not "after choosing X")
+  e.gates = joined(fx.gates, not fx.resetGates and e.gates or nil)
+  e.gatesAny = fx.gatesAny or e.gatesAny
+  if fx.noFixedGiver then
+    e.giver = nil
+  end
+  e.hint = betterHint(e.hint, fx)
+end
+
+--- "Member of the Temple, rank Curate or higher" is a note for the player as far as the mod does not check it.
+local function noteMembership(e)
+  local member = e.member
+  if member and not (e.requireFaction and (e.requireRank or 0) >= member.rank) then
+    e.notes = joined({ member.text }, e.notes)
+  end
+end
+
 --- Apply shared start corrections to this loader's private copy once.
 function Data:starts()
   local st = self:load('starts')
@@ -128,49 +175,20 @@ function Data:starts()
   for gid, fx in pairs(fixes) do
     local e = st[gid]
     if type(e) == 'table' then
-      local g = {}
-      for _, x in ipairs(not fx.resetGates and e.gates or {}) do
-        g[#g + 1] = x
+      fixTerms(e, fx)
+      fixWay(e, fx)
+      for i, way in ipairs(e.ways or {}) do
+        local own = fx.ways and fx.ways[i] or {}
+        fixTerms(way, fx)
+        fixTerms(way, own)
+        fixWay(way, own)
       end
-      for _, x in ipairs(fx.gates or {}) do
-        g[#g + 1] = x
-      end
-      e.gates = g
-      if fx.gatesAny then
-        e.gatesAny = fx.gatesAny
-      end
-      if fx.noFixedGiver then
-        e.giver = nil
-      end
-      if fx.requireFaction then
-        e.requireFaction = fx.requireFaction
-        e.requireRank = fx.requireRank
-      end
-      if fx.excludeIfFaction then
-        e.excludeIfFaction = fx.excludeIfFaction
-        e.unlessFaction = fx.unlessFaction
-      end
-      e.hint = betterHint(e.hint, fx)
-      if fx.requireGlobals then
-        local r = {}
-        for _, v in ipairs(e.requireGlobals or {}) do
-          r[#r + 1] = v
-        end
-        for _, v in ipairs(fx.requireGlobals) do
-          r[#r + 1] = v
-        end
-        e.requireGlobals = r
-      end
-      if fx.excludedBy then
-        local x = {}
-        for _, v in ipairs(e.excludedBy or {}) do
-          x[#x + 1] = v
-        end
-        for _, v in ipairs(fx.excludedBy) do
-          x[#x + 1] = v
-        end
-        e.excludedBy = x
-      end
+    end
+  end
+  for _, e in pairs(st) do
+    noteMembership(e)
+    for _, way in ipairs(e.ways or {}) do
+      noteMembership(way)
     end
   end
   -- INFO 3216815506253812603 is a report to Thormoor at his watch.

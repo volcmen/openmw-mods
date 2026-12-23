@@ -45,7 +45,7 @@ return require('scripts.wayfinder.logic.questpack')('p03', {
   {"204b5bc66389335a","Fünf Portionen Schlamm bei der Hütte von Abishpulu Shand nahe Gnisis sammeln und Synnolian Tunifus bringen.",false,false,false},
   {"7d8cf7471016c514","Optional Kaplan Ogrul um den versprochenen Wiederherstellungszauber bitten.","für den Gefallen revanchieren",false,false},
   {"895f589a9ccf96ca","„Schlamm“ an Synnolian Tunifus übergeben",false,false,false},
-  {"af88f2e7e4e14893","Synnolian Tunifus nach der nächsten Aufgabe als Laienheiler fragen.",false,false,false},
+  {"17c43c2de84bb0ce","Synnolian Tunifus nach der nächsten Aufgabe als Laienheiler fragen.",false,false,false},
   {"fea4ca61cf35c372","Die riesige Netchkuh bei Gnaar Mok töten.",false,false,false},
   {"191e541d71c427bf","Den Riesen-Netchbulle bei Gnaar Mok töten.",false,false,false},
   {"3c5163d24ad2b910","Radd Hartherz in der Mondfalter-Festung Bericht erstatten.","brütenden Netch",false,false},

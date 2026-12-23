@@ -285,6 +285,17 @@ function State:startsMap()
   return self.data and self.data.starts and self.data:starts() or nil
 end
 
+--- The start of a quest nobody began yet, as it is open to this player: of several ways in, the one the journal allows
+-- or is closest to. Any other quest has its first way.
+function State:startOf(gid)
+  local s = (self:startsMap() or {})[gid]
+  if not s or not s.ways or self.groups[gid] then
+    return s
+  end
+  self:unstartedGroups()
+  return self._unstWay[gid] or s
+end
+
 local function gateName(self, id)
   local gid = self.data and self.data:groupOf(id)
   local info = gid and self:_groupInfo(gid)
@@ -293,6 +304,27 @@ local function gateName(self, id)
     n = Text.humanize(id)
   end
   return n
+end
+
+--- What opens a gate whose quest has no title of its own ("MT_S_Sublime", a ring for Eno Hlaalu): the step itself.
+local function gateStep(self, gate)
+  local gid = self.data and self.data:groupOf(gate.id)
+  local info = gid and self:_groupInfo(gid)
+  local quest = info and info.hidden and self.data:quest(gate.id)
+  if not quest then
+    return nil
+  end
+  local groups = { quest.start }
+  for _, stage in pairs(quest.stages or {}) do
+    groups[#groups + 1] = stage
+  end
+  for _, group in ipairs(groups) do
+    for _, o in ipairs(group.objectives or {}) do
+      if o.next and o.hint and compare(gate.op or '>=', o.next, gate.value or 0) then
+        return o.hint
+      end
+    end
+  end
 end
 
 --- Values of mwscript globals read in game ({ name = number }). Returns true when something changed.
@@ -400,11 +432,19 @@ end
 --- Names of the mwscript globals some start entry depends on.
 function State:globalNames()
   local seen, out = {}, {}
-  for _, s in pairs(self:startsMap() or {}) do
-    for _, r in ipairs(type(s) == 'table' and s.requireGlobals or {}) do
+  local function collect(s)
+    for _, r in ipairs(s.requireGlobals or {}) do
       if type(r.global) == 'string' and not seen[r.global] then
         seen[r.global] = true
         out[#out + 1] = r.global
+      end
+    end
+  end
+  for _, s in pairs(self:startsMap() or {}) do
+    if type(s) == 'table' then
+      collect(s)
+      for _, way in ipairs(s.ways or {}) do
+        collect(way)
       end
     end
   end
@@ -524,6 +564,7 @@ local function startLocks(self, s, showBlocked)
           current = self:stageOf(gate.id) or 0,
           need = gate.value,
           op = gate.op or '>=',
+          step = gateStep(self, gate),
         }
       end
     end
@@ -554,6 +595,18 @@ local function startLocks(self, s, showBlocked)
   return locked
 end
 
+--- The way into the quest with the fewest locks, and these locks; nil when all of them are out of the question.
+local function openWay(self, s, showBlocked)
+  local locked, best = startLocks(self, s, showBlocked), s
+  for _, way in ipairs(s.ways or {}) do
+    local own = startLocks(self, way, showBlocked)
+    if own and (not locked or #own < #locked) then
+      locked, best = own, way
+    end
+  end
+  return locked, best
+end
+
 -- for every group of starts.lua with no started id. Sorted by name; rebuilt when the state revision changes.
 function State:unstartedGroups()
   local show = self.showBlocked and self.showBlocked() or false
@@ -561,10 +614,13 @@ function State:unstartedGroups()
   if self._unst and self._unstRev == rev and self._showBlocked == show then
     return self._unst
   end
-  local list, map = {}, {}
+  local list, map, open = {}, {}, {}
   local starts = self:startsMap()
   for gid, s in pairs(starts or {}) do
-    local locked = not self.groups[gid] and startLocks(self, s, show)
+    local locked
+    if not self.groups[gid] then
+      locked, open[gid] = openWay(self, s, show)
+    end
     if locked then
       local info = self:_groupInfo(gid)
       local name = indexedName(self, info)
@@ -572,7 +628,7 @@ function State:unstartedGroups()
         name = Text.humanize(gid)
       end
       -- the journal id that opens the quest comes first: the resolver takes its start step
-      local ids = { info and info.start }
+      local ids = { open[gid].quest or (info and info.start) }
       for _, id in ipairs(info and info.ids or { gid }) do
         if id ~= ids[1] then
           ids[#ids + 1] = id
@@ -583,6 +639,7 @@ function State:unstartedGroups()
         name = name,
         mainland = info and info.mainland,
         started = ids,
+        step = open[gid].step, -- the start step of the way that is open, when it is not the first one
         unstarted = true,
         hidden = false,
         finished = false,
@@ -603,7 +660,7 @@ function State:unstartedGroups()
     return a.id < b.id
   end)
   self._showBlocked = show
-  self._unst, self._unstMap, self._unstRev = list, map, rev
+  self._unst, self._unstMap, self._unstWay, self._unstRev = list, map, open, rev
   return list
 end
 

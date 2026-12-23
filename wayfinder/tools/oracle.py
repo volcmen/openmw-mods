@@ -75,6 +75,7 @@ def load_overrides_raw() -> tuple[Record, set[str]]:
     for p in paths:
         d = yaml.safe_load(Path(p).read_text(encoding="utf-8")) or {}
         d.pop("_openings", None)
+        d.pop("_ways", None)
         for g in d.pop("_vote_groups", None) or []:
             for tier in g["tiers"]:
                 for m in tier:

@@ -86,7 +86,7 @@ return require('scripts.wayfinder.logic.questpack')('p16', {
   {"721bba2da580f7ed","Nach dem Tod der Hexe Kaye Bericht erstatten.",false,"Die Hexe Thelsa Dral ist tot.",false},
   {"9ce81644830b0d1b","Thelsa Dral töten",false,false,false},
   {"fbb8e0fa9d9a9019","Mit Kaye sprechen — Antwort „Die Hexe Thelsa Dral ist tot.“",false,"Die Hexe Thelsa Dral ist tot.",false},
-  {"57c3d8880c5501b2","Kaye in den Kapellen von Ebenherz nach dem nächsten Auftrag als Schreinwächter fragen.",false,false,false},
+  {"fbed4deae686b092","Kaye in den Kapellen von Ebenherz nach dem nächsten Auftrag als Schreinwächter fragen.",false,false,false},
   {"d713bc8ac16c7c03","Mit Bedraflod sprechen — Thema „Almosen für die Armen“","Almosen für die Armen",false,false},
   {"ccac26c3076e983c","Mit Bedraflod sprechen — Thema „Almosen für die Armen“","Almosen für die Armen",false,false},
   {"0b69f5158e1c3e9d","Mit Briring sprechen — Thema „Almosen für die Armen“","Almosen für die Armen",false,false},

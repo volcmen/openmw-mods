@@ -171,7 +171,7 @@ H.eq(state:unstartedGroup('shared').started[1], 'b_given', 'the opening id is as
 
 -- quests that share a title are filed by their journal ids ------------------------------------------------------
 H.eq(
-  Categories.forGroup({ id = 'corprus_cure', ids = { 'a2_3_corpruscure' } }),
+  Categories.forGroup({ id = 'corprus_cure', started = { 'a2_3_corpruscure' } }),
   'main',
   'a main quest chapter'
 )

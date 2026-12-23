@@ -92,7 +92,7 @@ return require('scripts.wayfinder.logic.questpack')('p09', {
   {"f43f724182b0f725","Talk to Eno Hlaalu about \"Dark Brotherhood\".","Dark Brotherhood",false,false},
   {"8622078372f46dec","Talk to Eno Hlaalu about \"Dark Brotherhood\".","Dark Brotherhood",false,false},
   {"3166d559fe9525ee","Talk to Miun-Gei about \"Dark Brotherhood\".","Dark Brotherhood",false,false},
-  {"9de9b0ec98030ba2","Talk to Miun-Gei about \"Dark Brotherhood\".","Dark Brotherhood",false,false},
+  {"4b663caf7df249a1","Talk to Miun-Gei about \"Dark Brotherhood\".","Dark Brotherhood",false,false},
   {"d7402633b04c0282","Kill Fjol.",false,false,false},
   {"16bc910e6a922dba","Talk to Larrius Varro about \"careless travelers\".","careless travelers",false,false},
   {"3041205ca7f11c26","Talk to Fjol about \"murderous outlaws\".","murderous outlaws",false,false},

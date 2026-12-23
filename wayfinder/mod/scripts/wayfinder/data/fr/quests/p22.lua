@@ -68,7 +68,7 @@ return require('scripts.wayfinder.logic.questpack')('p22', {
   {"9d78a1810ee8607e","Remettre 200 pièces d’or à Iulus Truptor pour doubler la récompense.",false,"J’ai récolté deux fois plus d’or que prévu !",false},
   {"e79965f9b4b21493","Remettre « Or » à Iulus Truptor — réponse « Oui, j’ai atteint l’objectif fixé. »",false,"Oui, j’ai atteint l’objectif fixé.",false},
   {"2cdfd5cc6bf259e0","Remettre « Or » à Iulus Truptor — réponse « J’ai récolté deux fois plus d’or que prévu ! »",false,"J’ai récolté deux fois plus d’or que prévu !",false},
-  {"40e3e543a043d3c3","Demander à Iulus Truptor la prochaine collecte dans les chapelles de Coeurébène.",false,false,false},
+  {"de523c668a971b4a","Demander à Iulus Truptor la prochaine collecte dans les chapelles de Coeurébène.",false,false,false},
   {"da38bd25fdc14cbf","Demander l’aumône pour les pauvres à Cienne Sintiève à Ald’ruhn (alchimiste).","l'aumône pour les pauvres",false,false},
   {"929d139bd457c88b","Parler à Codus Callonus — sujet « l'aumône pour les pauvres »","l'aumône pour les pauvres",false,false},
   {"d4edc8c98c5dc153","Parler à Dular gro-Buzga — sujet « l'aumône pour les pauvres »","l'aumône pour les pauvres",false,false},

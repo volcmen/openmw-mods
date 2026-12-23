@@ -46,7 +46,7 @@ return require('scripts.wayfinder.logic.questpack')('p04', {
   {"9377d346f6c2d3bd","Remettre « Ebonite brute » à Carnius Magius — sujet « Uryn Maren »","Uryn Maren",false,false},
   {"381f6838e91fa47d","Parler à Uryn Maren",false,false,false},
   {"e026162cc61053e9","Parler à Carnius Magius — sujet « Uryn Maren »","Uryn Maren",false,false},
-  {"5953d72507541f96","Parler à Carnius Magius — sujet « Uryn Maren »","Uryn Maren",false,false},
+  {"459747597a5826b3","Parler à Carnius Magius — sujet « Uryn Maren »","Uryn Maren",false,false},
   {"ef1e7470b2c92b57","Parler à Uryn Maren — sujet « distraire le garde »","distraire le garde",false,false},
   {"ee32b5a5d8db2c02","Tuer Jim \" le Gentilhomme \" Stacey",false,false,false},
   {"9e836562d6f6de2e","Parler à Sjoring Hard-Heart — sujet « maître voleur »","maître voleur",false,false},

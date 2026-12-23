@@ -167,7 +167,7 @@ return require('scripts.wayfinder.logic.questpack')('p14', {
   {"224f898feb94dcbb","Mit Tholer Saryoni sprechen — Thema „Vier Säulen“","Vier Säulen",false,false},
   {"1756a425bdcaaf75","Im Schrein von Dagon Fel vier Daedra-Herzen an der Statue opfern (Statue von Malacath).",false,false,false},
   {"c14dbed165195a8d","Mit Endryn Llethan sprechen — Thema „Aufgaben“","Aufgaben",false,false},
-  {"f0ac59d480fdf02a","Mit Tholer Saryoni sprechen — Thema „Vier Säulen“","Vier Säulen",false,false},
+  {"7b1616d90bbf4791","Mit Tholer Saryoni sprechen — Thema „Vier Säulen“","Vier Säulen",false,false},
 }, {
   ["a1_2_antabolisinformant"]={stages={
     [1]={finished=false,objectives={1,2,3}},

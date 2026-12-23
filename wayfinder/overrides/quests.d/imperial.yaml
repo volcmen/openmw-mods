@@ -80,9 +80,9 @@ ic1_marshmerrow:
       - { next: 50, action: bring, targets: ["synnolian tunifus"], requires: [ { type: item, id: ingred_marshmerrow_01, count: 5 } ], confidence: 3, hint: "Collect five marshmerrow (swamp plants around Balur Salvu's farm south of Pelagiad) and deliver them to Synnolian Tunifus in Ebonheart." }
 ic2_muck:
   start:
-    why: "Chain gate: Synnolian starts IC2 only after IC1 reached 50 (dialogue.json)."
+    why: "Chain gate: Synnolian starts IC2 only after IC1 reached 50 (dialogue.json). The ..._not journals are written when the player gives an errand up; the next one is then offered too."
     replace:
-      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic1_marshmerrow, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic1_marshmerrow, op: ">=", value: 50, any: [ { id: ic1_marshmerrow, op: ">=", value: 50 }, { id: ic1_marshmerrow_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
   1:
     why: "Visiting Chaplain Ogrul with the four potions is optional training; the quest ends on delivering 5 muck (journal text). Generated rank 1 was the optional potion drop."
     replace:
@@ -97,7 +97,7 @@ ic3_willow:
   start:
     why: "Chain gate: IC3 starts after IC2 >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic2_muck, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic2_muck, op: ">=", value: 50, any: [ { id: ic2_muck, op: ">=", value: 50 }, { id: ic2_muck_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
   1:
     why: "Hint lacked where to find the anther (stage 1 text): flowers around Gurak gro-Bagrat's house, north of the Foreign Quarter."
     replace:
@@ -106,7 +106,7 @@ ic4_scrib:
   start:
     why: "Chain gate: IC4 starts after IC3 >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic3_willow, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic3_willow, op: ">=", value: 50, any: [ { id: ic3_willow, op: ">=", value: 50 }, { id: ic3_willow_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
   1:
     why: "Hint lacked the source (stage 1 text): Shulk Egg Mine southwest of Balmora."
     replace:
@@ -115,7 +115,7 @@ ic5_corkbulb:
   start:
     why: "Chain gate: IC5 starts after IC4 >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic4_scrib, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic4_scrib, op: ">=", value: 50, any: [ { id: ic4_scrib, op: ">=", value: 50 }, { id: ic4_scrib_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
   1:
     why: "Hint lacked the source (stage 1 text): Ascadian Isles plantations."
     replace:
@@ -124,7 +124,7 @@ ic6_rat:
   start:
     why: "Chain gate: IC6 starts after IC5 >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic5_corkbulb, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic5_corkbulb, op: ">=", value: 50, any: [ { id: ic5_corkbulb, op: ">=", value: 50 }, { id: ic5_corkbulb_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
   1:
     why: "Hint lacked the source (stage 1 text): rats in Vivec's underworks."
     replace:
@@ -133,7 +133,7 @@ ic7_netch:
   start:
     why: "Chain gate: IC7 starts after IC6 >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic6_rat, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
+      - { next: 1, action: talk, targets: ["synnolian tunifus"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic6_rat, op: ">=", value: 50, any: [ { id: ic6_rat, op: ">=", value: 50 }, { id: ic6_rat_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Synnolian Tunifus for the next lay healer task." }
   1:
     why: "Hint lacked the source (stage 1 text): netch near Balur Salvu's house in the Ascadian Isles (bull netch are safer)."
     replace:
@@ -153,7 +153,7 @@ ic9_argonian_alms:
   start:
     why: "Chain gate: Iulus offers the Argonian mission after IC_8_Nord_alms >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic_8_nord_alms, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic_8_nord_alms, op: ">=", value: 50, any: [ { id: ic_8_nord_alms, op: ">=", value: 50 }, { id: ic_8_nord_alms_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
   10:
     why: "Im-Kilaya gave 100 gold (script); the goal is 100 gold ->50 (Iulus choice 3). Generated rank 1 demanded 200."
     replace:
@@ -167,7 +167,7 @@ ic10_buckmoth_alms:
   start:
     why: "Chain gate: Iulus offers Buckmoth alms after IC9_Argonian_alms >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic9_argonian_alms, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic9_argonian_alms, op: ">=", value: 50, any: [ { id: ic9_argonian_alms, op: ">=", value: 50 }, { id: ic9_argonian_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
   1:
     why: >-
       Generated rank 1 asked for 200 gold ->50; the goal is 100 gold (Iulus choice 3 ->50), 200 is the DOUBLED choice (->60).
@@ -185,7 +185,7 @@ ic11_shirt:
   start:
     why: "Chain gate: IC11 starts after IC10_buckmoth_alms >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic10_buckmoth_alms, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic10_buckmoth_alms, op: ">=", value: 50, any: [ { id: ic10_buckmoth_alms, op: ">=", value: 50 }, { id: ic10_buckmoth_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
   1:
     why: "Generated rank 1 was the hand-in; the shirt and vest come from Falanaamo, the Caldera clothier (journal stage 10 text, dialogue 'shirt and vest')."
     replace:
@@ -193,7 +193,7 @@ ic11_shirt:
       - { next: 50, action: bring, targets: ["iulus truptor"], choice: "Yes, I have the shirt and vest for you.", requires: [ { type: item, id: common_shirt_04_c, count: 1 } ], confidence: 2, hint: "Give the red common shirt (with black vest) to Iulus Truptor." }
 ic12_dinner:
   start:
-    why: "Chain gate: IC12 starts after IC11_shirt >= 50 (dialogue.json)."
+    why: "Chain gate: IC12 starts after IC11_shirt >= 50 (dialogue.json). The line for a player who gave the shirt up asks for ic11_shirt_not == 5, which nothing sets."
     replace:
       - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic11_shirt, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
   1:
@@ -208,7 +208,7 @@ ic13_rich:
   start:
     why: "Chain gate: IC13 starts after IC12_dinner >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic12_dinner, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic12_dinner, op: ">=", value: 50, any: [ { id: ic12_dinner, op: ">=", value: 50 }, { id: ic12_dinner_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
   1: &cunius
     why: >-
       UESP 'Morrowind:Donation from Cunius Pelelius': Cunius will not pay on request; blackmail him with the slaves' testimony (Caldera Mine; Olumba gro-Boglar's rumour is optional) or the
@@ -231,7 +231,7 @@ ic14_ponius:
   start:
     why: "Chain gate: IC14 starts after IC13_rich >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic13_rich, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
+      - { next: 1, action: talk, targets: ["iulus truptor"], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic13_rich, op: ">=", value: 50, any: [ { id: ic13_rich, op: ">=", value: 50 }, { id: ic13_rich_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Iulus Truptor in the Ebonheart chapels for the next almoner mission." }
   1:
     why: "UESP 'Morrowind:Pledge from Canctunian Ponius': Ponius never pays at once; he asks you to recover the embezzled gold. Generated rank 1 was the gold hand-in."
     replace:
@@ -266,7 +266,7 @@ ic16_haunting:
   start:
     why: "Chain gate: Kaye offers the haunting after IC15_Missing_Limeware >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic15_missing_limeware, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
+      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic15_missing_limeware, op: ">=", value: 50, any: [ { id: ic15_missing_limeware, op: ">=", value: 50 }, { id: ic15_missing_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
   1:
     why: "Journal text: talk to Nedhelas first. Generated rank 1 was the Kaye report gated on the dead ghost."
     replace:
@@ -280,7 +280,7 @@ ic17_witch:
   start:
     why: "Chain gate: Kaye offers the witch hunt after IC16_Haunting >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic16_haunting, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
+      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic16_haunting, op: ">=", value: 50, any: [ { id: ic16_haunting, op: ">=", value: 50 }, { id: ic16_haunting_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
   1: &witch
     why: "Thelsa Dral must be killed first; generated rank 1 was the report to Kaye gated only on 'dead'. Journal 1/10/15 texts, UESP-free data."
     replace:
@@ -292,12 +292,12 @@ ic18_silver_staff:
   start:
     why: "Chain gate: Kaye offers the staff hunt after IC17_Witch >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic17_witch, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
+      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic17_witch, op: ">=", value: 50, any: [ { id: ic17_witch, op: ">=", value: 50 }, { id: ic17_witch_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
 ic19_restless_spirit:
   start:
     why: "Chain gate: Kaye offers the restless spirit after IC18_Silver_Staff >= 50 (dialogue.json)."
     replace:
-      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic18_silver_staff, op: ">=", value: 50 } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
+      - { next: 1, action: talk, targets: [kaye], requires: [ { type: stat, text: "Member of Imperial Cult" }, { type: journal, id: ic18_silver_staff, op: ">=", value: 50, any: [ { id: ic18_silver_staff, op: ">=", value: 50 }, { id: ic18_silver_not, op: "==", value: 1 } ] } ], confidence: 2, hint: "Talk to Kaye in the Ebonheart chapels for the next shrine sergeant job." }
   10: &spirit
     why: "Journal 10/15: the four smugglers must die in Yasamsi and the amulet (on Ralos Othrenim) be returned; generated rank 1 was the Okur hand-in with 'dead' gates only."
     replace:
@@ -334,7 +334,7 @@ ic28_urjorad:
   start:
     why: "Data: Lalatia offers Urjorad once IC27_Oracle >= 50 (also reached via ic27_oracle_a >= 50 with the other two quests done)."
     replace:
-      - { next: 1, action: talk, targets: ["lalatia varian"], requires: [ { type: stat, text: "Member of Imperial Cult, rank Acolyte or higher" }, { type: journal, id: ic27_oracle, op: ">=", value: 50 } ], confidence: 2, hint: "Greet Lalatia Varian in the Ebonheart chapels." }
+      - { next: 1, action: talk, targets: ["lalatia varian"], requires: [ { type: stat, text: "Member of Imperial Cult, rank Acolyte or higher" }, { type: journal, id: ic27_oracle, op: ">=", value: 50, any: [ { id: ic27_oracle, op: ">=", value: 50 }, { id: ic27_oracle_a, op: ">=", value: 40 } ] } ], confidence: 2, hint: "Greet Lalatia Varian in the Ebonheart chapels." }
   1:
     why: "UESP 'Morrowind:The Scroll of Fiercely Roasting': scroll lies on Urjorad's body on a ledge in the shrine; killing Carecalmo and Meryaran is the optional harder route (stage 55)."
     replace:

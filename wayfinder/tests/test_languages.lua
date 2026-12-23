@@ -34,7 +34,7 @@ local cases = {
     item = 'Gravierter Ring der Heilung',
     zero = '5',
     other = 'fr',
-    caius = 'Caius Cosades zu Hause in Balmora Bericht erstatten.',
+    nibani = 'Nibani Maesa im Urshilaku-Lager berichten, dass Euch alle vier Stämme als Nerevarine anerkennen.',
     yes = 'Ja. > Ja',
     path = 'Weiter > Weiter > Weiter',
     category = 'Haus Redoran: Test',
@@ -48,7 +48,7 @@ local cases = {
     item = 'Anneau gravé de Guérison',
     zero = '1',
     other = 'de',
-    caius = 'Faire son rapport à Caïus Cosadès chez lui à Balmora.',
+    nibani = 'Dire à Nibani Maesa, au camp des Urshilakus, que les quatre tribus vous reconnaissent comme Nérévarine.',
     yes = 'Oui. > Oui.',
     path = 'Continuez. > Poursuivez. > Poursuivez.',
     category = 'Maison Rédoran : Test',
@@ -77,14 +77,17 @@ local function checkData(code, t)
   H.eq(ring.topic, t.ring)
   H.ok(ring.hint:find(t.item, 1, true))
   H.ok(ring.hint:find(ring.choice, 1, true))
-  local report
-  for _, objective in ipairs(data:quest('a1_1_findspymaster').stages[5].objectives) do
-    if objective.src == 'override' then
-      report = objective
+  local report = data:quest('a1_1_findspymaster').stages[5].objectives[1]
+  H.eq(report.choice, t.yes)
+  H.ok(report.hint:find(t.yes, 1, true))
+  -- a reviewed step takes its text from overrides/hints_<locale>.yaml
+  local reviewed
+  for _, objective in ipairs(data:quest('b8_all_hortator').stages[50].objectives) do
+    if objective.src == 'override' and objective.targets[1] == 'nibani maesa' then
+      reviewed = objective
     end
   end
-  H.eq(report.hint, t.caius)
-  H.eq(report.choice, t.yes)
+  H.eq(reviewed.hint, t.nibani)
   H.eq(data:quest('hr_madmilk').start.objectives[1].choice, false, 'merged prompt')
   H.eq(data:quest('ic29_crusher').start.objectives[1].choice, t.path, 'ordered choices')
   H.eq(next(data.errors), nil)

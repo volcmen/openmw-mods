@@ -9,12 +9,25 @@ from types import SimpleNamespace
 from typing import Any
 from unittest import mock
 
-from hamcrest import assert_that, contains_exactly, empty, equal_to, has_entries, has_length, is_, none
+from hamcrest import (
+    assert_that,
+    contains_exactly,
+    empty,
+    equal_to,
+    has_entries,
+    has_key,
+    has_length,
+    is_,
+    is_not,
+    none,
+)
 
 # the tools import each other by bare name, as when they are run as scripts
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import build_places
 import build_quests as bq
 import game_facts
+import hints
 import mwscript
 import qtriggers
 
@@ -246,6 +259,54 @@ class Openings(unittest.TestCase):
         ctx: Any = SimpleNamespace(trig_by_quest={"informant": ways}, stage_list={"informant": [1, 50]})
         assert_that(bq.opened_by(ctx, "informant", "a1"), is_(True))
         assert_that(bq.opened_by(ctx, "informant", "a2"), is_(False))
+
+
+class Ways(unittest.TestCase):
+    """A quest that the game opens in more than one place."""
+
+    def test_side_of_the_colony(self) -> None:
+        """The global that remembers the choice is worth its journal entry; other globals stay unknown."""
+        ctx: Any = SimpleNamespace()
+        falco, unknown = bq.build_requires(ctx, [cond("global", "colonyside", "==", 1)], "q", None)
+        assert_that(falco, contains_exactly(journal("co_choice", 40, "==")))
+        assert_that(unknown, equal_to(0))
+        nothing, unknown = bq.build_requires(ctx, [cond("global", "random100", "<", 50)], "q", None)
+        assert_that(nothing, empty())
+        assert_that(unknown, equal_to(1))
+
+    def test_membership(self) -> None:
+        """The line's own faction filter locks the quest; a rank or the word of a quest page stays a note."""
+        temple = {
+            "id": "Temple",
+            "name": "Tribunal Temple",
+            "ranks": [{"name": "Layman"}, {"name": "Novice"}],
+        }
+        for language in (hints.get("en"), hints.get("ru"), hints.get("de")):
+            members = build_places.memberships([temple], language)
+            text = language.member_of("Tribunal Temple", "Novice")
+            asked = {"requires": [{"type": "stat", "text": text}]}
+            entry: Record = {"gates": [], "notes": []}
+            build_places.start_requirements(entry, asked | {"src": "info:1"}, members)
+            assert_that(
+                entry, has_entries(requireFaction="temple", member={"text": text, "rank": 1}, notes=empty())
+            )
+            entry = {"gates": [], "notes": []}
+            build_places.start_requirements(entry, asked | {"src": "override"}, members)
+            assert_that(entry, is_not(has_key("requireFaction")))
+            assert_that(entry, has_entries(member={"text": text, "rank": 1}))
+            entry = {"gates": [], "notes": []}
+            anyone = {
+                "requires": [{"type": "stat", "text": language.member_of("Tribunal Temple")}],
+                "src": "info:1",
+            }
+            build_places.start_requirements(entry, anyone, members)
+            assert_that(entry, equal_to({"gates": [], "notes": [], "requireFaction": "temple"}))
+
+    def test_only_reviewed_lines(self) -> None:
+        """The first start stays the start; only a listed line counts as another way."""
+        start: list[Record] = [{"src": "info:1"}, {"src": "info:2"}, {"src": "script:x"}]
+        bq.mark_ways(start, {"info:2"})
+        assert_that([o["src"] for o in start if o.get("way")], contains_exactly("info:2"))
 
 
 class Steps(unittest.TestCase):

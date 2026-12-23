@@ -17,14 +17,17 @@ All notable changes to Wayfinder. Format: [Keep a Changelog](https://keepachange
 - Refusals, missed days and the deaths of people you protect are no longer listed as things to do.
 - Hircine's Hunt leads through the glacier one gate after the other. A Show of Power says which lever makes the ashstorm. The rituals, the hunts and the smugglers of Solstheim name places instead of invisible triggers.
 - French game: Nibani Maesa's question about the lost prophecies is no longer suggested before the test. Asked first, it left the main quest without a way on.
+- Main quest: once the Houses or the tribes have named you, the journal says what is still to do and where to go next. It used to stay empty until you found Danso Indules.
 - No hint shows a record id any more.
 
 ### Quest starts
 
 - Locked quests say what is missing: the faction, the rank, the stage of another quest, your clan or an earlier choice.
 - 17 quests are now offered that always stayed locked before, eight of them parts of the main quest. A quest that several journal entries share starts with the person who gives it.
+- A quest with several ways in follows the one open to you. The East Empire Company works on Falco's side to the end, an Imperial Cult errand you gave up no longer blocks the next, and Edwinna Elbert sends you to Nchuleftingth without the main quest. Four Corners names Tholer Saryoni if you are not a Diviner of the Temple.
+- A quest waiting for the Threads of the Webspinner or the Oracle says what to bring and whom to ask, not the name of a journal record.
 - Quests wait for everything the game asks for: items, deaths, ranks and earlier quests. The last act of the main quest no longer appears on the first day.
-- All chapters of the main quest are listed under Main Quest.
+- All chapters of the main quest are listed under Main Quest, before and after you start them.
 - Quests ruled out by your Great House or an earlier choice are listed as locked. Turn off *Show excluded quests* to hide them, as in 2.1.1.
 
 ### Settings

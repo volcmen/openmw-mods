@@ -476,6 +476,8 @@ hr_rescuesarethi:
     why: "UESP Morrowind:Rescue Varvur Sarethi: follows Guard Sarethi Manor, rank Lawman; Athyn's plain 'Varvur Sarethi' info sets 10. Generator took the Hortator variant gated on a2_6_incarnate."
     replace:
       - {"next": 10, "action": "talk", "targets": ["athyn sarethi"], "topic": "Varvur Sarethi", "requires": [{"type": "journal", "id": "hr_guardsarethi", "op": ">=", "value": 100}, {"type": "stat", "text": "Member of Great House Redoran, rank Lawman or higher"}], "confidence": 2, "hint": "Talk to Athyn Sarethi about \"Varvur Sarethi\"."}
+      # INFO 1981528871510324346: the Nerevarine who asks him to be named Hortator is sent for his son, Redoran or not
+      - {"next": 10, "action": "talk", "targets": ["athyn sarethi"], "topic": "Redoran Hortator", "way": true, "requires": [{"type": "journal", "id": "a2_6_incarnate", "op": ">=", "value": 50}], "confidence": 2, "hint": "Tell Athyn Sarethi your story; before he names you Hortator he wants his son Varvur freed from Venim Manor."}
 
 hr_shurinbaal:
   start:

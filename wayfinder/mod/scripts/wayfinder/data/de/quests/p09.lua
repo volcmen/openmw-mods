@@ -92,7 +92,7 @@ return require('scripts.wayfinder.logic.questpack')('p09', {
   {"f43f724182b0f725","Mit Eno Hlaalu sprechen — Thema „Dunkle Bruderschaft“","Dunkle Bruderschaft",false,false},
   {"5a318f266f798e69","Mit Eno Hlaalu sprechen — Thema „Dunkle Bruderschaft“","Dunkle Bruderschaft",false,false},
   {"3166d559fe9525ee","Mit Miun-Gei sprechen — Thema „Dunkle Bruderschaft“","Dunkle Bruderschaft",false,false},
-  {"9de9b0ec98030ba2","Mit Miun-Gei sprechen — Thema „Dunkle Bruderschaft“","Dunkle Bruderschaft",false,false},
+  {"4b663caf7df249a1","Mit Miun-Gei sprechen — Thema „Dunkle Bruderschaft“","Dunkle Bruderschaft",false,false},
   {"d7402633b04c0282","Fjol töten",false,false,false},
   {"16bc910e6a922dba","Mit Larrius Varro sprechen — Thema „unvorsichtige Reisende“","unvorsichtige Reisende",false,false},
   {"3041205ca7f11c26","Mit Fjol sprechen — Thema „gnadenlose Banditen“","gnadenlose Banditen",false,false},

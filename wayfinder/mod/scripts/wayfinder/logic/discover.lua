@@ -150,8 +150,7 @@ function Discover:placeOf(g, here)
   if here and self:isHere(g, here) then
     return here
   end
-  local info = self.state:startsMap()
-  local s = info and info[g.id]
+  local s = self.state:startOf(g.id)
   if g.unstarted then
     return s and s.area or nil
   end
@@ -169,8 +168,7 @@ function Discover:isHere(g, area)
   if not area then
     return false
   end
-  local info = self.state:startsMap()
-  local s = info and info[g.id]
+  local s = self.state:startOf(g.id)
   if g.unstarted then
     for _, a in ipairs(s and s.areas or {}) do
       if a == area then

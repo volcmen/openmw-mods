@@ -92,7 +92,7 @@ return require('scripts.wayfinder.logic.questpack')('p09', {
   {"f43f724182b0f725","Parler à Eno Hlaalu — sujet « Confrérie noire »","Confrérie noire",false,false},
   {"ef233bc01b7ccb88","Parler à Eno Hlaalu — sujet « Confrérie noire »","Confrérie noire",false,false},
   {"3166d559fe9525ee","Parler à Miun-Gei — sujet « Confrérie noire »","Confrérie noire",false,false},
-  {"9de9b0ec98030ba2","Parler à Miun-Gei — sujet « Confrérie noire »","Confrérie noire",false,false},
+  {"4b663caf7df249a1","Parler à Miun-Gei — sujet « Confrérie noire »","Confrérie noire",false,false},
   {"d7402633b04c0282","Tuer Fjol",false,false,false},
   {"16bc910e6a922dba","Parler à Larrius Varro — sujet « voyageurs imprudents »","voyageurs imprudents",false,false},
   {"3041205ca7f11c26","Parler à Fjol — sujet « hors-la-loi sanguinaires »","hors-la-loi sanguinaires",false,false},

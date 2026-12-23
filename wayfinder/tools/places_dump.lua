@@ -98,6 +98,28 @@ local function opening(g)
   end
   return first
 end
+-- Start steps that open the quest on other terms than the first one (overrides: `_ways`, or `way: true` in a step).
+local function otherWays(g, main)
+  local ways = {}
+  for _, id in ipairs(g.ids) do
+    local q = data:quest(id)
+    for i, o in ipairs(q and q.start and q.start.objectives or {}) do
+      if o.way and o ~= main then
+        o.step = i
+        o.quest = id ~= (g.start or g.ids[1]) and id or nil
+        ways[#ways + 1] = o
+      end
+    end
+  end
+  return ways
+end
+local function locate(o)
+  for i, t in ipairs(o.targets) do
+    if i <= 8 then
+      res.loc[t] = loc.get(t)
+    end
+  end
+end
 local gids = {}
 for gid in pairs(idx.groups) do
   gids[#gids + 1] = gid
@@ -109,11 +131,15 @@ for _, gid in ipairs(gids) do
   -- nothing in this edition can open the quest: not one to look for (House Redoran's duel in the French game, where
   -- Bolvyn Venim has only his arena greeting)
   if o then
-    res.groups[gid] = { cat = cats.forGroup({ id = gid, ids = g.ids, mainland = g.mainland }), obj = o }
-    for i, t in ipairs(o.targets) do
-      if i <= 8 then
-        res.loc[t] = loc.get(t)
-      end
+    local ways = otherWays(g, o)
+    res.groups[gid] = {
+      cat = cats.forGroup({ id = gid, ids = g.ids, mainland = g.mainland }),
+      obj = o,
+      ways = #ways > 0 and ways or nil,
+    }
+    locate(o)
+    for _, way in ipairs(ways) do
+      locate(way)
     end
   end
 end

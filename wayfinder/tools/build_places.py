@@ -13,6 +13,7 @@ import json
 import math
 from typing import TYPE_CHECKING, Any, Literal
 
+import hints
 from build_world import lc, lua_str, lua_val
 from console import report
 from process import run_tool
@@ -20,6 +21,9 @@ from qmodel import LOC, OUT, RAW, REPORTS, ROOT, cell_names
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
+
+    from hints_en import En
+    from hints_ru import Ru
 
 Record = dict[str, Any]
 
@@ -51,7 +55,31 @@ def comma_head(name: str) -> str:
     return name.split(",", 1)[0].strip()
 
 
-def _start_requirements(e: Record, o: Record) -> None:
+def memberships(factions: Sequence[Record], language: En | Ru) -> dict[str, Record]:
+    """Say what every "Member of <faction>, rank <rank> or higher" means, in the words of this edition."""
+    out: dict[str, Record] = {}
+    for f in factions:
+        name, faction = f["name"] or f["id"], lc(f["id"])
+        for i, rank in enumerate(f["ranks"]):
+            text = language.member_of(name, rank["name"])
+            out[text] = out[text.removesuffix(language.higher)] = {"faction": faction, "rank": i}
+        out[language.member_of(name)] = {"faction": faction, "rank": 0}
+    return out
+
+
+def _membership(e: Record, text: str, asked: Record, *, own_filter: bool) -> None:
+    """Lock the quest when the opening line itself turns strangers away; otherwise only say who is expected.
+
+    A reviewed step repeats what a quest page says; the game often lets anybody begin who heard of the topic.
+    """
+    if own_filter:
+        e["requireFaction"] = asked["faction"]
+    if not own_filter or asked["rank"] > 0:
+        e["member"] = {"text": text, "rank": asked["rank"]}
+
+
+def start_requirements(e: Record, o: Record, members: dict[str, Record]) -> None:
+    """Sort what a start step asks for into gates, membership and notes."""
     for rq in o["requires"]:
         if rq["type"] == "journal" and rq.get("any"):
             e["gatesAny"] = [{k: g[k] for k in ("id", "op", "value")} for g in rq["any"]]
@@ -61,8 +89,21 @@ def _start_requirements(e: Record, o: Record) -> None:
                 g["op"] = rq["op"]
             if g not in e["gates"]:
                 e["gates"].append(g)
+        elif rq["type"] == "stat" and rq.get("text") in members:
+            _membership(e, rq["text"], members[rq["text"]], own_filter=o.get("src") != "override")
         elif rq["type"] == "stat" and rq.get("text") and rq["text"] not in e["notes"]:
             e["notes"].append(rq["text"])
+
+
+def _way(e: Record, o: Record) -> Record:
+    """Keep what another way into a quest needs: its start step, journal id, and the death that opens it."""
+    e["step"] = o["step"]
+    if o.get("quest"):
+        e["quest"] = o["quest"]
+    for rq in o["requires"]:
+        if rq["type"] == "dead":
+            e["reportDeath"] = rq["id"]
+    return e
 
 
 class PlaceBuilder:
@@ -77,6 +118,7 @@ class PlaceBuilder:
             for o in loadj("objects.json")
             if o["type"] == "REGN" and not o.get("deleted")
         }
+        self.members = memberships(loadj("factions.json"), hints.get(LOC))
         self.D = lua_dump()
 
     def disp(self, text: str) -> str:
@@ -223,51 +265,56 @@ class PlaceBuilder:
             return self.ext_area(location[1], location[2])[0]
         return self.space_area.get(sp)
 
+    def _entry(self, o: Record) -> Record:
+        """Describe where one start step takes place and what it asks for."""
+        e: Record = {
+            "area": False,
+            "areas": [],
+            "giver": False,
+            "space": False,
+            "pos": False,
+            "action": "note",
+            "hint": "",
+            "any": False,
+            "gates": [],
+            "notes": [],
+        }
+        e["action"], e["hint"], e["any"] = o["action"], o["hint"], bool(o["any"])
+        start_requirements(e, o, self.members)
+        tg = o["targets"]
+        ls = []
+        if tg:
+            e["giver"] = tg[0]
+            if e["any"]:
+                ls = [self.loc[t][0] for t in tg if self.loc.get(t)]
+            else:
+                ls = list(self.loc.get(tg[0]) or [])
+        elif o["action"] == "goto" and o.get("space"):
+            ls = [[o["space"], *list(o.get("pos") or [0, 0, 0])]]
+        if ls:
+            e["space"] = ls[0][0]
+            e["pos"] = (
+                [round(v) for v in ls[0][1:4]]
+                if len(ls[0]) >= LOCATION_FIELDS and (o.get("pos") or tg)
+                else False
+            )
+            for location in ls:
+                a = self.area_of_loc(location)
+                if a is not None and a not in e["areas"] and len(e["areas"]) < MAX_AREAS:
+                    e["areas"].append(a)
+            if e["areas"]:
+                e["area"] = e["areas"][0]
+        return e
+
     def _collect_starts(self) -> None:
 
         self.starts = {}
         for gid in sorted(self.D["groups"]):
             r = self.D["groups"][gid]
-            o = r["obj"]
-            e = {
-                "area": False,
-                "areas": [],
-                "giver": False,
-                "space": False,
-                "pos": False,
-                "action": "note",
-                "hint": "",
-                "any": False,
-                "gates": [],
-                "notes": [],
-                "cat": r["cat"],
-            }
-            if o:
-                e["action"], e["hint"], e["any"] = o["action"], o["hint"], bool(o["any"])
-                _start_requirements(e, o)
-                tg = o["targets"]
-                ls = []
-                if tg:
-                    e["giver"] = tg[0]
-                    if e["any"]:
-                        ls = [self.loc[t][0] for t in tg if self.loc.get(t)]
-                    else:
-                        ls = list(self.loc.get(tg[0]) or [])
-                elif o["action"] == "goto" and o.get("space"):
-                    ls = [[o["space"], *list(o.get("pos") or [0, 0, 0])]]
-                if ls:
-                    e["space"] = ls[0][0]
-                    e["pos"] = (
-                        [round(v) for v in ls[0][1:4]]
-                        if len(ls[0]) >= LOCATION_FIELDS and (o.get("pos") or tg)
-                        else False
-                    )
-                    for location in ls:
-                        a = self.area_of_loc(location)
-                        if a is not None and a not in e["areas"] and len(e["areas"]) < MAX_AREAS:
-                            e["areas"].append(a)
-                    if e["areas"]:
-                        e["area"] = e["areas"][0]
+            e = self._entry(r["obj"])
+            e["cat"] = r["cat"]
+            if r.get("ways"):
+                e["ways"] = [_way(self._entry(o), o) for o in r["ways"]]
             self.starts[gid] = e
 
     def _write_areas(self) -> None:
@@ -313,8 +360,11 @@ class PlaceBuilder:
                             "any",
                             "gates",
                             "gatesAny",
+                            "requireFaction",
+                            "member",
                             "notes",
                             "cat",
+                            "ways",
                         )
                         if f in e
                     )

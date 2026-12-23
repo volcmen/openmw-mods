@@ -56,7 +56,7 @@ return require('scripts.wayfinder.logic.questpack')('p23', {
   {"31d175e9c851e91b","Parler à Arara Uvulas — sujet « savon de sload » — réponse « Oui, tenez. »","savon de sload","Oui, tenez.",false},
   {"619561590da98013","Parler à Arara Uvulas — sujet « savon de sload »","savon de sload",false,false},
   {"4d7c6cf3d93fb414","Tuer un netch mâle près de chez Balur Salvu au sud de Pélagiad et rapporter le cuir de netch à Synnolian Tunifus.",false,false,false},
-  {"fa2b117b26528c55","Demander à Synnolian Tunifus la prochaine tâche de guérisseur laïc.",false,false,false},
+  {"6a2f0f13ee95a4cd","Demander à Synnolian Tunifus la prochaine tâche de guérisseur laïc.",false,false,false},
   {"12fb1a9e9165194b","Parler à Din — sujet « pêcher des poissons carnassiers »","pêcher des poissons carnassiers",false,false},
   {"aa63eba1a33d2c00","Escorter Din > Gnisis, temple",false,false,"gnisis, temple"},
   {"4991304f356ebcd5","Escorter Din > Gnisis, temple",false,false,"gnisis, temple"},
