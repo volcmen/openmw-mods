@@ -20,6 +20,11 @@ All notable changes to Wayfinder. Format: [Keep a Changelog](https://keepachange
 - Main quest: once the Houses or the tribes have named you, the journal says what is still to do and where to go next. It used to stay empty until you found Danso Indules.
 - No hint shows a record id any more.
 
+### On the way
+
+- With the target straight ahead but above or below your view, the marker waits at the top or bottom edge. It used to turn into an arrow to the left or right.
+- Looking straight down or up no longer turns the compass round by 180 degrees.
+
 ### Quest starts
 
 - Locked quests say what is missing: the faction, the rank, the stage of another quest, your clan or an earlier choice.

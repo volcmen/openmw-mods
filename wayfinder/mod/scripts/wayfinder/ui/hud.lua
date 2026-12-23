@@ -24,6 +24,7 @@ local TEX = 'textures/wayfinder/'
 local SPAN = math.pi -- visible compass span (180 degrees)
 local TICKS, LABELS, SECONDARY, DOTS = 25, 9, 3, 30
 local CAMERA_Z_OFFSET = 40 -- raise world marker above the waypoint
+local AHEAD = math.rad(30) -- a target within this bearing is ahead, not to the side
 
 --- OpenMW UI elements returned by ui.create.
 ---@class WayfinderElement
@@ -488,45 +489,68 @@ local function updateCompass(view, cpos, yaw)
   end
 end
 
-local function updateMarker(view, cpos, fx, fy, fz)
-  -- floating marker -------------------------------------------------------------
-  local mk = S.marker.props
-  local showM = false
-  if view.showMarker and view.wp then
-    local wp = view.wp
-    local tx, ty, tz = wp.x - cpos.x, wp.y - cpos.y, wp.z + CAMERA_Z_OFFSET - cpos.z
-    local ahead = tx * fx + ty * fy + tz * fz
-    if ahead > 20 then
-      local px, py = project(v3(wp.x, wp.y, wp.z + CAMERA_Z_OFFSET), cpos, v3(fx, fy, fz))
-      if px > 18 and px < S.layerSize.x - 18 and py > 34 and py < S.layerSize.y - LINE_H - 8 then
-        showM = true
-        local door = (wp.kind == 'door')
-        local trav = (wp.kind == 'travel' or wp.kind == 'teleport')
-        mk.visible = true
-        S.dbg.markerX, S.dbg.markerY = px, py
-        mk.position = v2(px, py)
-        mk.resource = trav and tex.travel or (door and tex.door or tex.float)
-        mk.color = (door or trav) and S.colDoor or S.colPrimary
-        mk.size = (door or trav) and v2(34, 34) or v2(32, 40)
-        local d = view.player and Compass.dist3d(view.player, wp) or math.sqrt(tx * tx + ty * ty + tz * tz)
-        local mt = S.markerText.props
-        mt.visible = true
-        mt.text = Compass.formatDistance(d, view.units)
-        local badgeW = Measure.width(mt.text, FS) + 24
-        local bx = clamp(px, badgeW / 2, S.layerSize.x - badgeW / 2)
-        mt.position = v2(bx, py + 2)
-        S.markerBack.props.visible = true
-        S.markerBack.props.position = v2(bx, py)
-        S.markerBack.props.size = v2(badgeW, LINE_H + 5)
-      end
+--- The highest place of the marker's tip: below the compass and its text where they are in the way.
+local function markerTop(px)
+  local c = S.compass.props
+  if not c.visible or math.abs(px - S.layerSize.x / 2) > c.size.x / 2 then
+    return 40
+  end
+  return c.position.y + S.back.size.y + 40
+end
+
+--- Where the marker stands: on the target or, while the target is ahead but above or below the view, at that edge.
+-- nil = to the side or behind, where an arrow shows the way to turn. Ahead goes by the bearing, like the compass:
+-- for a player who looks at the ground the screen has no place for a door on the next floor.
+local function markerSpot(tx, ty, tz, wp, cpos, fwd, yaw)
+  local w, bottom = S.layerSize.x, S.layerSize.y - LINE_H - 8
+  if tx * fwd.x + ty * fwd.y + tz * fwd.z > 20 then
+    local px, py = project(v3(wp.x, wp.y, wp.z + CAMERA_Z_OFFSET), cpos, fwd)
+    if px > 18 and px < w - 18 then
+      return px, clamp(py, markerTop(px), bottom)
+    elseif py > 0 and py < S.layerSize.y then
+      return nil
     end
   end
-  if not showM then
-    mk.visible = false
-    S.markerText.props.visible = false
-    S.markerBack.props.visible = false
+  local flat = math.sqrt(tx * tx + ty * ty)
+  -- right above or below the player no bearing means anything
+  local rel = flat < 40 and 0 or Compass.relative(Compass.bearing(cpos.x, cpos.y, wp.x, wp.y), yaw)
+  if math.abs(rel) > AHEAD then
+    return nil
   end
-  return showM
+  local px = w * (0.5 + rel / AHEAD * 0.25)
+  local above = math.atan(tz / math.max(flat, 1)) > math.asin(clamp(fwd.z, -1, 1))
+  return px, above and markerTop(px) or bottom
+end
+
+local function updateMarker(view, cpos, fx, fy, fz, yaw)
+  -- floating marker -------------------------------------------------------------
+  local mk, mt, back = S.marker.props, S.markerText.props, S.markerBack.props
+  local wp = view.showMarker and view.wp
+  local tx, ty, tz, px, py
+  if wp then
+    tx, ty, tz = wp.x - cpos.x, wp.y - cpos.y, wp.z + CAMERA_Z_OFFSET - cpos.z
+    px, py = markerSpot(tx, ty, tz, wp, cpos, v3(fx, fy, fz), yaw)
+  end
+  local shown = px ~= nil
+  mk.visible, mt.visible, back.visible = shown, shown, shown
+  if not (wp and px) then
+    return false
+  end
+  local door = (wp.kind == 'door')
+  local trav = (wp.kind == 'travel' or wp.kind == 'teleport')
+  S.dbg.markerX, S.dbg.markerY = px, py
+  mk.position = v2(px, py)
+  mk.resource = trav and tex.travel or (door and tex.door or tex.float)
+  mk.color = (door or trav) and S.colDoor or S.colPrimary
+  mk.size = (door or trav) and v2(34, 34) or v2(32, 40)
+  local d = view.player and Compass.dist3d(view.player, wp) or math.sqrt(tx * tx + ty * ty + tz * tz)
+  mt.text = Compass.formatDistance(d, view.units)
+  local badgeW = Measure.width(mt.text, FS) + 24
+  local bx = clamp(px, badgeW / 2, S.layerSize.x - badgeW / 2)
+  mt.position = v2(bx, py + 2)
+  back.position = v2(bx, py)
+  back.size = v2(badgeW, LINE_H + 5)
+  return true
 end
 
 local function updateEdge(view, cpos, fx, fy, fz, yaw, showM)
@@ -618,10 +642,15 @@ function Hud.update(view)
   end
   local fx, fy, fz = f.x / fl, f.y / fl, f.z / fl
   local yaw = Compass.yawOfVector(fx, fy)
+  if math.abs(fz) > 0.9 then
+    -- looking down or up: the middle of the view has next to no bearing, but its upper or lower edge lies ahead
+    local edge = camera.viewportToWorldVector(v2(0.5, fz < 0 and 0 or 1))
+    yaw = Compass.yawOfVector(edge.x, edge.y)
+  end
   view.debugYaw = yaw
 
   updateCompass(view, cpos, yaw)
-  local showM = updateMarker(view, cpos, fx, fy, fz)
+  local showM = updateMarker(view, cpos, fx, fy, fz, yaw)
   updateEdge(view, cpos, fx, fy, fz, yaw, showM)
   local n = updateTrail(view, cpos, fx, fy, fz)
   S.dbg.dotsShown, S.dbg.yaw, S.dbg.markerShown = n, yaw, showM
