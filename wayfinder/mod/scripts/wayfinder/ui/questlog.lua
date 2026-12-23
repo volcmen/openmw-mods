@@ -1043,6 +1043,9 @@ local function docBlocks(g)
     local markW = markKey and (textWidthOf(markLabel) + 10) or 0
     local textW = w - indent - aw - 8 - markW
     local txt = Text.safe(Text.stripMarkup(o.hint ~= '' and o.hint or (o.targetName or '')))
+    if o.topicUndiscussed then
+      txt = txt:gsub('%.$', '') .. ' ' .. D.l10n('hint_topic_undiscussed') .. '.'
+    end
     if o.markedDone then
       txt = txt .. ' ' .. D.l10n('log_marked_done')
     end

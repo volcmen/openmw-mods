@@ -968,8 +968,7 @@ local function resolveEntry(self, ctx, group, objs, obj, entry, keepTarget, miss
   if obj.action == 'talk' and obj.topic and ctx.topicDiscussed and type(obj.src) == 'string' then
     local infoId = obj.src:match('^info:(.+)$')
     if infoId and ctx.topicDiscussed(infoId, obj.topic) == false then
-      entry.topicUndiscussed = true
-      entry.hint = ((entry.hint or ''):gsub('%.$', '')) .. ' ' .. tr('hint_topic_undiscussed') .. '.'
+      entry.topicUndiscussed = true -- the quest window says so; the line under the compass has no room for it
     end
   end
   if obj.disposition then
@@ -988,6 +987,7 @@ local function resolveEntry(self, ctx, group, objs, obj, entry, keepTarget, miss
   end
   if actorStatus(self, ctx, obj, entry, tr) then
     targets, missing = {}, {}
+    entry.topicUndiscussed = nil
   elseif anyStale then
     describeStaleTarget(self, obj, entry, targets, tr)
   end
