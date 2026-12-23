@@ -497,7 +497,7 @@ local function buildEntries()
     end
   end
   S.entries, S.questIdx = out, order
-  S.listRev = st.rev
+  S.listRev = st:viewRev()
   S.entryOf = {}
   for i, e in ipairs(out) do
     if e.gid then
@@ -1227,7 +1227,7 @@ function setDocument(keepOffset)
   end
   S.noSel.props.visible = false
   local routeRev = D.routeRevision and D.routeRevision()
-  if S.docFor ~= g.id or S.docRev ~= D.state.rev or S.docRouteRev ~= routeRev then
+  if S.docFor ~= g.id or S.docRev ~= D.state:viewRev() or S.docRouteRev ~= routeRev then
     S.docRouteRev = routeRev
     local locked = g.unstarted and g.status == 'locked'
     S.docObjectives = not locked and not g.journalOnly and D.objectivesFor(g) or {}
@@ -1235,7 +1235,7 @@ function setDocument(keepOffset)
     S.docRoute = not locked and D.routeFor(g, S.docObjectives) or nil
     stat('route.sidequery', now() - t1)
     S.docJournal = D.journalFor(g) or {}
-    S.docFor, S.docRev = g.id, D.state.rev
+    S.docFor, S.docRev = g.id, D.state:viewRev()
   end
   local blocks = docBlocks(g)
   local heights = {}
@@ -2224,7 +2224,7 @@ function QL.onFrame(dt)
   if not S.el then
     return
   end
-  if S.listRev ~= D.state.rev and not S.winDrag then
+  if S.listRev ~= D.state:viewRev() and not S.winDrag then
     QL.refreshAfterChange()
   end
   if S.winDrag then

@@ -119,4 +119,17 @@ H.eq(st3:activeGroups()[1].id, 'ms_fargothring', 'seeded recency')
 local st4 = State.new({ data = require('scripts.wayfinder.logic.data').new({ prefix = 'nonexistent.' }) })
 st4:resync({ foo_bar = { stage = 1, started = true } })
 H.eq(#st4:activeGroups(), 1, 'no data: id groups')
+-- a kill refreshes the views that count kills, but not the route (rev is part of its signature)
+do
+  local s2 = State.new({ data = data })
+  s2:resync({})
+  local rev, view = s2.rev, s2:viewRev()
+  H.ok(s2:noteDeath('Mudcrab', 'ref1'), 'new death')
+  H.eq(s2.rev, rev, 'the route is kept')
+  H.ok(s2:viewRev() ~= view, 'cached views are renewed')
+  view = s2:viewRev()
+  H.ok(not s2:noteDeath('mudcrab', 'ref1'), 'the same body again')
+  H.eq(s2:viewRev(), view, 'nothing new')
+end
+
 H.done('test_state')

@@ -73,8 +73,9 @@ end
 --- Areas of the CURRENT objectives of an active group: { primary = areaKey|nil, list = {keys}, set = {key=true} }.
 -- Cheap and static: stage objectives -> their first target ids -> first locations (no live scan). Cached per state revision.
 function Discover:currentAreas(g)
-  if self.cacheRev ~= self.state.rev then
-    self.cache, self.cacheRev = {}, self.state.rev
+  local rev = self.state:viewRev()
+  if self.cacheRev ~= rev then
+    self.cache, self.cacheRev = {}, rev
   end
   local c = self.cache[g.id]
   if c then

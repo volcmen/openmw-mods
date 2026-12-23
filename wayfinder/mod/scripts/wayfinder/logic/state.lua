@@ -39,11 +39,18 @@ function State.new(opts)
   self.manual = {} -- objective or requirement key -> true: requirements marked done by the player (persisted)
   self.synced = false
   self.rev = 0 -- bumped whenever anything nav/ui relevant changes
+  self.killRev = 0 -- bumped on every observed death (see viewRev)
   return self
 end
 
 local function bump(self)
   self.rev = self.rev + 1
+end
+
+--- Revision for cached views that also read kill counts. A death must not bump `rev`: that rebuilds the route, and
+-- most kills have nothing to do with the followed quests (player.lua forces a refresh for those that do).
+function State:viewRev()
+  return self.rev + self.killRev -- both only grow, so the sum changes with either
 end
 
 --- Seed recency from journal order (array of quest ids, oldest first).
@@ -205,8 +212,7 @@ function State:noteDeath(recordId, objId)
     self.deadRefs[k] = true
   end
   self.kills[recordId] = (self.kills[recordId] or 0) + 1
-  -- Invalidate both availability and current-area caches on new evidence.
-  bump(self)
+  self.killRev = self.killRev + 1
   return true
 end
 
@@ -546,7 +552,8 @@ end
 -- for every group of starts.lua with no started id. Sorted by name; rebuilt when the state revision changes.
 function State:unstartedGroups()
   local show = self.showBlocked and self.showBlocked() or false
-  if self._unst and self._unstRev == self.rev and self._showBlocked == show then
+  local rev = self:viewRev()
+  if self._unst and self._unstRev == rev and self._showBlocked == show then
     return self._unst
   end
   local list, map = {}, {}
@@ -588,7 +595,7 @@ function State:unstartedGroups()
     return a.id < b.id
   end)
   self._showBlocked = show
-  self._unst, self._unstMap, self._unstRev = list, map, self.rev
+  self._unst, self._unstMap, self._unstRev = list, map, rev
   return list
 end
 

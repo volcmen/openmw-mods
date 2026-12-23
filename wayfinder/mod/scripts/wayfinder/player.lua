@@ -764,6 +764,9 @@ local function collectIds(w, list)
     end
     for _, id in ipairs(o.scanIds or {}) do
       w[id] = true
+      if o.livingOnly then
+        relevantDead[id] = true -- the step moves on to the next living target
+      end
     end
     for _, id in ipairs(o.liveIds or {}) do
       w[id] = true
