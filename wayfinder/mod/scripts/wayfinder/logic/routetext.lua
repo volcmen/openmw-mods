@@ -84,6 +84,11 @@ function M.describe(route, ctx)
         end
         txt = txt .. ' (' .. extra .. ')'
       end
+      -- a slab covers the door until the crank nearby is turned: that comes first
+      local lever = s.lever and names and names[s.lever.id]
+      if lever then
+        txt = tr('rt_lever', { item = lever, door = txt })
+      end
     elseif s.kind == 'travel' then
       local k = edgeIndex(world, s)
       local svc = world and world.node_service and s.node and world.node_service[s.node]

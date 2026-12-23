@@ -68,7 +68,7 @@ from all of them, so they agree with each other and are wrong together. These su
 - `tests/test_questlog.lua` opens the real quest window on every quest, before it starts and at each journal entry, and reads the
   page. `tests/window.lua` stands in for OpenMW's UI. Give a test the groups of a real `State`: a hand-written table with a field
   the runtime does not have proves nothing.
-- `tests/test_hud.lua` draws the real HUD through a pinhole camera: where the marker and the side arrow stand.
+- `tests/test_hud.lua` draws the real HUD through a pinhole camera: where the marker, the side arrow and the lever's mark stand.
 - `tests/test_shown_hints.lua` reads every hint and start text for record ids and placeholders.
 - `tests/test_generator_rules.py` and `tests/test_step_rules.lua` hold one small case for each rule of the generator and the
   resolver that once lost a condition.

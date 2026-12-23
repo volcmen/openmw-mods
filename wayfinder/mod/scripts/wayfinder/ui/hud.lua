@@ -118,6 +118,7 @@ function Hud.create()
       dot = texture('dot'),
       note = texture('act_note'),
       wait = texture('act_wait'),
+      lever = texture('act_activate'),
       arrowL = texture('arrow_left'),
       arrowR = texture('arrow_right'),
       up = texture('caret_up'),
@@ -380,11 +381,12 @@ end
 local function updateSecondary(view, cpos, yaw, barW, pad, mid)
   local wp = view.wp
   local sn = 0
-  if view.showSecondary then
-    for _, sp in ipairs(view.secondary or {}) do
-      if sn == SECONDARY then
-        break
-      end
+  for _, sp in ipairs(view.secondary or {}) do
+    if sn == SECONDARY then
+      break
+    end
+    -- the lever belongs to the selected quest, not to the other quests that this setting turns off
+    if view.showSecondary or sp.lever then
       local rel = Compass.relative(Compass.bearing(cpos.x, cpos.y, sp.x, sp.y), yaw)
       local x, _, a = Compass.place(rel, SPAN, barW, 0.35)
       x = pad + clamp(x, 9, barW - 9)
@@ -399,6 +401,9 @@ local function updateSecondary(view, cpos, yaw, barW, pad, mid)
         sn = sn + 1
         local m = S.secondary[sn].props
         m.visible, m.position, m.alpha = true, v2(x, mid), 0.8 * a
+        m.resource = sp.lever and tex.lever or tex.marker
+        m.color = sp.lever and S.colDoor or S.colSecondary
+        m.size = sp.lever and v2(16, 16) or v2(14, 14)
       end
     end
   end
@@ -622,7 +627,7 @@ end
 --[[ view = {
   hudVisible = bool, showCompass, showMarker, showDots, showSecondary = bool, widthPct = number, units = 'meters'...,
   player = {x,y,z}, wp = {x,y,z,kind,label,final} | nil, title = string|nil, hint = string|nil,
-  secondary = { {x,y,z} ... }, dots = { {x,y,z} ... },
+  secondary = { {x,y,z,lever} ... }, dots = { {x,y,z} ... },
 } ]]
 function Hud.update(view)
   if not S.el then

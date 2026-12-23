@@ -474,6 +474,7 @@ do
     edge_label = { [3] = { [1] = 'Silt Strider to Far' } },
     edge_req = { [7] = { [1] = 'token' } },
     node_lock = { [1] = { level = 50, key = 'k' } },
+    node_lever = { [1] = { id = 'crank', pos = { 5, 6, 7 } } },
     walk = { { 3, 1000, 6, 5000 }, false, { 1, 1000, 4, 19000 }, { 3, 19000 }, false, { 1, 5000 }, false },
     space_nodes = { ['@ext'] = { 1, 3, 4, 6 }, a = { 2, 5 }, b = { 7 } },
   }
@@ -498,6 +499,7 @@ do
       .. ')'
   )
   check(r1 and r1.steps[1].lock and r1.steps[1].lock.key == 'k', 'lock table is passed through on the step')
+  check(r1 and r1.steps[1].lever and r1.steps[1].lever.id == 'crank', 'lever is passed through on the step')
   -- a door found missing in game (opts.blocked) is never used; nothing else changes
   local rb = R:route(from, { tgt }, {
     has_item = function(id)

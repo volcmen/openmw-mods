@@ -258,6 +258,7 @@ local function build_result(st, tv, cost)
           label = label,
           node_label = w.node_label[node] or nil,
           lock = w.node_lock[node],
+          lever = w.node_lever and w.node_lever[node],
           to_space = w.node_space[nxt],
           to_node = nxt,
           requires = req,

@@ -53,4 +53,20 @@ H.ok(
 )
 H.ok(not describe(tele, {}):find('misc_x', 1, true), 'teleport: no record id as the requirement')
 
+-- a door behind a slab: the lever comes first, with its name or not at all
+local told = {}
+local function trAll(key, args)
+  told[key] = args or {}
+  return key
+end
+local shut = { kind = 'door', label = 'Vault', lever = { id = 'crank_x', pos = { 1, 2, 3 } } }
+local function first(leverNames)
+  told = {}
+  return RouteText.describe({ steps = { shut } }, { names = leverNames, tr = trAll })[1]
+end
+H.eq(first({ crank_x = 'Dwarven Crank' }), 'rt_lever', 'lever: the step starts with it')
+H.eq(told.rt_lever.item, 'Dwarven Crank', 'lever: by its name')
+H.eq(told.rt_lever.door, 'rt_door_enter', 'lever: then the door')
+H.eq(first({}), 'rt_door_enter', 'lever without a name: the door alone, no record id')
+
 H.done('test_routetext_names')

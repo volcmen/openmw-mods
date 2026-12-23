@@ -1571,6 +1571,15 @@ L[3565]={level=10,key="key_ulvil"}
 L[3568]={level=10,key="key_ienasa"}
 L[3569]={level=6,key="key_varoprivate"}
 end)(W.node_lock)
+W.node_lever = {}
+;(function(L)
+L[32]={id="in_dwrv_crank_akula00",pos={-378,2009,1830}}
+L[33]={id="in_dwrv_crank_akula00",pos={-378,2009,1830}}
+L[1519]={id="misc_skull00_shishi",pos={1481,3274,-825}}
+L[2578]={id="in_dwrv_crank_arkn",pos={3184,-14484,3564}}
+L[2579]={id="in_dwrv_crank_arkn",pos={3184,-14484,3564}}
+L[3000]={id="ex_dwrv_crank_dagoth",pos={19404,69113,11773}}
+end)(W.node_lever)
 W.edge_label = {}
 ;(function(L)
 L[3617]={[1]="Schlickschreiter > Balmora",[2]="Schlickschreiter > Khuul",[3]="Schlickschreiter > Maar Gan",[4]="Schlickschreiter > Gnisis"}
