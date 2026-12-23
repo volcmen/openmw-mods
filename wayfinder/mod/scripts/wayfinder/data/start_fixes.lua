@@ -14,7 +14,10 @@
 --   hintScript, hintText : in every locale, a generated hint that names this script id ("unknown trigger") is
 --                replaced by hintText[locale] (hintText.en when the locale has none)
 --   requireGlobals : mwscript globals the starting INFO requires ({global, op, value}); read in game through the
---                    GLOBAL script globals.lua. Not met -> the quest is not listed; value unknown -> no effect.
+--                    GLOBAL script globals.lua. Not met -> locked with the reason, or not listed when the setting
+--                    showBlocked is off (the same goes for excludeIfFaction and excludedBy). Value not read yet ->
+--                    locked as pending; with showBlocked off it has no effect unless the entry says `strict`.
+--   noFixedGiver : the start has no single giver, so the entry names none
 --
 -- East Empire Company (Bloodmoon): the starting INFOs require the global ColonySide (1 = Falco Galenus, 2 = Carnius
 -- Magius). "Making a Choice" sets it together with the journal: Journal CO_Choice 40 + ColonySide 1 (Falco),

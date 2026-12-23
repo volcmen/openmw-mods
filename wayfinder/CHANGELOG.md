@@ -4,6 +4,25 @@ All notable changes to Wayfinder. Format: [Keep a Changelog](https://keepachange
 
 ## [Unreleased]
 
+### Quest steps
+
+- The Rite of the Wolf Giver follows both errands: petals for Fallaise and ripe belladonna for Isobel. The marker leads to a ripe plant or to the nearest barrow that has some, then back to Isobel and Ettiene.
+- An ally's death is no longer offered as a step. Duels to a yield, partial deliveries and optional items say so.
+- A step you cannot do yet, and the branch you did not choose, stay in the list without a marker.
+- Markers follow people and item carriers as they move, and start fresh when you load a save.
+- "Speak to the People" asks for the broadside until Ravani Llethan has told you about it.
+
+### Quest starts
+
+- Locked quests say what is missing: the faction, the rank, the stage of another quest, your clan or an earlier choice.
+- Quests ruled out by your Great House or an earlier choice are listed as locked. Turn off *Show excluded quests* to hide them, as in 2.1.1.
+
+### Settings
+
+- *Recover Isobel's hand-in* (off by default) repairs a Rite of the Wolf Giver that is stuck at stage 70. It can take one bunch of ripe berries from you and write the missing journal entry, so keep a copy of your save.
+
+Thanks to [@TedMosly](https://github.com/volcmen/openmw-mods/pull/7) for the reports and most of the work.
+
 ## [2.1.1] - 2026-12-18
 
 **Wayfinder 2.1.1 · Quest fixes from Tribunal and Bloodmoon**

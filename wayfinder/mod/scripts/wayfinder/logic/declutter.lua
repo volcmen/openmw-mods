@@ -1,6 +1,7 @@
 -- Objective declutter for the quest window (pure Lua 5.1).
 -- The resolver lists prerequisites (derived entries and explicit `prereq_of` objectives) BEFORE their parent.
--- Result: { primary = objective|nil, subs = prerequisites of the primary, alts = merged other ways to advance }.
+-- Result: { primary = objective|nil, subs = prerequisites of the primary, rows = the current steps in display order,
+-- alts = merged other ways to advance }. Errands flagged `parallel` like the primary are current steps too.
 local M = {}
 
 local function isMain(o)
@@ -57,7 +58,9 @@ function M.group(objectives)
   local seen = {}
   for i = pIdx + 1, #objectives do
     local o = objectives[i]
-    if isMain(o) then
+    if o.parallel and res.primary.parallel then
+      res.rows[#res.rows + 1] = { o = o, role = isMain(o) and 'also' or 'sub' }
+    elseif isMain(o) then
       local k = (o.action or '') .. '|' .. (o.hint or '') .. '|' .. (o.targetName or '')
       if not seen[k] then
         seen[k] = true

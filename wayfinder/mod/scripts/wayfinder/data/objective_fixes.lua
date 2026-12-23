@@ -336,6 +336,7 @@ local fixes = {
     { 'b5_ramoranhort', '>=', 50 },
     { 'b5_sarethihort', '>=', 50 }
   ), -- b5_venimhort -> 30
+  ['3bd3f476d31ef4cc'] = needs({ 'tr05_people_ravani', '>=', 1 }), -- tr05_people -> 100
   ['a60ae18b29f36c2c'] = needs({ 'bm_wolfgiver_a', '==', 10 }), -- bm_wolfgiver -> 80
   ['7668c4ba3826f34f'] = needs({ 'ht_chroniclesnchuleft', '>=', 100 }), -- ht_dwemerlaw -> 110
   ['cfb2f402491a3657'] = needs({ 'ht_chroniclesnchuleft', '>=', 100 }), -- ht_dwemerlaw -> 110 (fr)
@@ -533,6 +534,10 @@ function fixes.wolfGiver(stages)
         requires = {},
       },
     }
+  end
+  -- The petals and the berries are two errands of one stage, neither is an alternative to the other.
+  for _, obj in ipairs(stages[60] and stages[60].objectives or {}) do
+    obj.parallel = true
   end
 end
 

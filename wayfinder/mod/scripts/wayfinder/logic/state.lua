@@ -39,11 +39,18 @@ function State.new(opts)
   self.manual = {} -- objective or requirement key -> true: requirements marked done by the player (persisted)
   self.synced = false
   self.rev = 0 -- bumped whenever anything nav/ui relevant changes
+  self.killRev = 0 -- bumped on every observed death (see viewRev)
   return self
 end
 
 local function bump(self)
   self.rev = self.rev + 1
+end
+
+--- Revision for cached views that also read kill counts. A death must not bump `rev`: that rebuilds the route, and
+-- most kills have nothing to do with the followed quests (player.lua forces a refresh for those that do).
+function State:viewRev()
+  return self.rev + self.killRev -- both only grow, so the sum changes with either
 end
 
 --- Seed recency from journal order (array of quest ids, oldest first).
@@ -205,8 +212,7 @@ function State:noteDeath(recordId, objId)
     self.deadRefs[k] = true
   end
   self.kills[recordId] = (self.kills[recordId] or 0) + 1
-  -- Invalidate both availability and current-area caches on new evidence.
-  bump(self)
+  self.killRev = self.killRev + 1
   return true
 end
 
@@ -406,6 +412,11 @@ function State:globalNames()
   return out
 end
 
+--- Faction name as the installed game shows it, else a readable form of its id.
+function State:factionLabel(id)
+  return self.factionName and self.factionName(id) or Text.humanize(id)
+end
+
 -- Keep every indexed start in the journal. Distinguish an unmet condition
 -- from choices that exclude a branch in the current playthrough.
 local function branchLocks(self, s, locked, showBlocked)
@@ -413,7 +424,7 @@ local function branchLocks(self, s, locked, showBlocked)
   if not (s.unlessFaction and self.factions and self.factions[s.unlessFaction]) then
     for _, f in ipairs(s.excludeIfFaction or {}) do
       if self.factions and self.factions[f] then
-        local name = (self.factionName and self.factionName(f)) or Text.humanize(f)
+        local name = self:factionLabel(f)
         locked[#locked + 1] = { id = 'rival:' .. f, kind = 'rival', name = name }
         conflict.faction = true
       end
@@ -456,7 +467,7 @@ local function factionLocks(self, s, locked, seen)
   -- the starting dialogue needs a faction the player is not in (only once factions were read)
   local fac = s.requireFaction
   if fac and self.factions and not self.factions[fac] then
-    local n = (self.factionName and self.factionName(fac)) or Text.humanize(fac)
+    local n = self:factionLabel(fac)
     seen[n] = true
     locked[#locked + 1] = { id = 'faction:' .. fac, kind = 'faction', name = n }
   elseif
@@ -467,7 +478,7 @@ local function factionLocks(self, s, locked, seen)
     and self.factionExpelled[fac]
   then
     -- still listed among the player's factions, but expelled: the starting dialogue refuses them
-    local base = (self.factionName and self.factionName(fac)) or Text.humanize(fac)
+    local base = self:factionLabel(fac)
     local n = (self.expelledName and self.expelledName(fac, base)) or (base .. ' (expelled)')
     seen[n] = true
     locked[#locked + 1] = { id = 'expelled:' .. fac, kind = 'expelled', name = n }
@@ -482,7 +493,7 @@ local function factionLocks(self, s, locked, seen)
     and self.factionRanks[fac]
   if have and have < need then
     local n = (self.factionRankName and self.factionRankName(fac, need))
-      or ((self.factionName and self.factionName(fac)) or Text.humanize(fac)) .. ' ' .. (need + 1)
+      or self:factionLabel(fac) .. ' ' .. (need + 1)
     seen[n] = true
     locked[#locked + 1] =
       { id = 'rank:' .. fac .. ':' .. need, kind = 'rank', name = n, current = have + 1, need = need + 1 }
@@ -546,7 +557,8 @@ end
 -- for every group of starts.lua with no started id. Sorted by name; rebuilt when the state revision changes.
 function State:unstartedGroups()
   local show = self.showBlocked and self.showBlocked() or false
-  if self._unst and self._unstRev == self.rev and self._showBlocked == show then
+  local rev = self:viewRev()
+  if self._unst and self._unstRev == rev and self._showBlocked == show then
     return self._unst
   end
   local list, map = {}, {}
@@ -588,7 +600,7 @@ function State:unstartedGroups()
     return a.id < b.id
   end)
   self._showBlocked = show
-  self._unst, self._unstMap, self._unstRev = list, map, self.rev
+  self._unst, self._unstMap, self._unstRev = list, map, rev
   return list
 end
 

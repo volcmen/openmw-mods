@@ -14,6 +14,7 @@ local U = require('scripts.wayfinder.logic.utf8x')
 local Cats = require('scripts.wayfinder.logic.categories')
 local Places = require('scripts.wayfinder.logic.places')
 local Declutter = require('scripts.wayfinder.logic.declutter')
+local LockText = require('scripts.wayfinder.logic.locktext')
 local WL = require('scripts.wayfinder.logic.winlayout')
 local SV = require('scripts.wayfinder.ui.scrollview')
 
@@ -497,7 +498,7 @@ local function buildEntries()
     end
   end
   S.entries, S.questIdx = out, order
-  S.listRev = st.rev
+  S.listRev = st:viewRev()
   S.entryOf = {}
   for i, e in ipairs(out) do
     if e.gid then
@@ -761,42 +762,21 @@ local function para(text, w, color, extra)
   return label(text, { wrap = true, size = v2(w, Measure.height(text, w, FS)), color = color, pos = extra })
 end
 
-local function requirementText(l)
-  local tr = D.l10n
-  if l.kind == 'report' then
-    return tr('wf_lock_report', { name = l.name })
-  elseif l.kind == 'journal' and l.op == '==' then
-    return tr('wf_lock_exact', { name = l.name, have = l.current, need = l.need })
-  elseif l.kind == 'global' then
-    if l.name == 'pcwerewolf' then
-      return tr(l.current == nil and 'wf_lock_wolf_pending' or 'wf_lock_wolf')
-    elseif l.current == nil then
-      return tr('wf_lock_pending', { name = l.name })
-    elseif l.name == 'vampclan' then
-      return tr('wf_lock_clan', { clan = l.need == 1 and 'Aundae' or 'Berne' })
-    elseif l.name == 'freedslavescounter' then
-      return tr('wf_lock_freed', { have = l.current, need = l.need + 1 })
-    elseif l.name == 'skaalattack' then
-      return tr('wf_lock_skaal')
-    elseif l.name == 'colonystate' then
-      return tr('wf_lock_colony', { have = l.current, need = l.need })
-    end
-  elseif l.kind == 'choice' and l.source == 'co_choice' then
-    return tr('wf_lock_side', { name = l.current == 40 and 'Falco Galenus' or 'Carnius Magius' })
-  elseif l.kind == 'choice' or l.kind == 'rival' or l.kind == 'faction' or l.kind == 'rank' then
-    return tr('wf_lock_' .. l.kind, { name = l.name, have = l.current, need = l.need })
-  elseif l.kind == 'journal' and l.op == '>=' then
-    return tr('wf_lock_stage', { name = l.name, have = l.current, need = l.need })
-  end
-  return tr('log_locked_after', { list = l.name })
-end
+local lockNames = {
+  faction = function(id)
+    return D.state:factionLabel(id)
+  end,
+  actor = function(id)
+    return D.state.data:name(id) or Text.humanize(id)
+  end,
+}
 
 local function startDetails(g, info, disc, section, textBlock)
   -- status, then where the quest starts
   if g.status == 'locked' then
     section(D.l10n('wf_lock_title'))
     for _, l in ipairs(g.locked or {}) do
-      textBlock(requirementText(l), C.warn)
+      textBlock(LockText.describe(l, D.l10n, lockNames), C.warn)
     end
   else
     local hasNotes = info and info.notes and #info.notes > 0
@@ -1053,7 +1033,7 @@ local function docBlocks(g)
     return l
   end
   local function objRow(o, role)
-    -- role: 'primary' | 'sub' | 'alt'
+    -- role: 'primary' | 'then' | 'also' | 'sub' | 'alt'
     local sub = role == 'sub'
     local indent = sub and 22 or 0
     local aw = sub and 0 or 24
@@ -1227,7 +1207,7 @@ function setDocument(keepOffset)
   end
   S.noSel.props.visible = false
   local routeRev = D.routeRevision and D.routeRevision()
-  if S.docFor ~= g.id or S.docRev ~= D.state.rev or S.docRouteRev ~= routeRev then
+  if S.docFor ~= g.id or S.docRev ~= D.state:viewRev() or S.docRouteRev ~= routeRev then
     S.docRouteRev = routeRev
     local locked = g.unstarted and g.status == 'locked'
     S.docObjectives = not locked and not g.journalOnly and D.objectivesFor(g) or {}
@@ -1235,7 +1215,7 @@ function setDocument(keepOffset)
     S.docRoute = not locked and D.routeFor(g, S.docObjectives) or nil
     stat('route.sidequery', now() - t1)
     S.docJournal = D.journalFor(g) or {}
-    S.docFor, S.docRev = g.id, D.state.rev
+    S.docFor, S.docRev = g.id, D.state:viewRev()
   end
   local blocks = docBlocks(g)
   local heights = {}
@@ -2224,7 +2204,7 @@ function QL.onFrame(dt)
   if not S.el then
     return
   end
-  if S.listRev ~= D.state.rev and not S.winDrag then
+  if S.listRev ~= D.state:viewRev() and not S.winDrag then
     QL.refreshAfterChange()
   end
   if S.winDrag then

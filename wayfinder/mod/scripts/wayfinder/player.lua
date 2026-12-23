@@ -27,6 +27,7 @@ local JournalBar = require('scripts.wayfinder.ui.journalbar')
 local L10N = 'Wayfinder'
 local I18n = require('scripts.wayfinder.logic.i18n')
 local U8 = require('scripts.wayfinder.logic.utf8x')
+local Text = require('scripts.wayfinder.logic.text')
 local JournalTitle = require('scripts.wayfinder.logic.journaltitle')
 local Locale = require('scripts.wayfinder.logic.locale')
 local Translation = require('scripts.wayfinder.logic.translation')
@@ -445,7 +446,7 @@ state.factionName = function(id)
     local r = core.factions and core.factions.records and core.factions.records[id]
     return r and r.name
   end)
-  return ok and type(n) == 'string' and n ~= '' and n or nil
+  return ok and type(n) == 'string' and n ~= '' and Text.factionName(n) or nil
 end
 -- "Faction: rank title" for a rank counted from 0 (the record's rank list starts at 1)
 state.factionRankName = function(id, rank)
@@ -563,7 +564,7 @@ local foundActors, searchAsked, searchEpoch = {}, {}, 0
 local ASK_EVERY = 60
 local refreshFound = {} -- ids whose last answer is old enough to ask again
 local RouteChecks = require('scripts.wayfinder.logic.routechecks')
-local DOOR_MATCH, DOOR_MOVED = 250, 2000
+local DoorMatch = require('scripts.wayfinder.logic.doormatch')
 -- where a door node leads, from the world graph
 local function doorDest(node)
   local w = data:world()
@@ -584,64 +585,37 @@ local function doorDest(node)
   return nil
 end
 
--- Match a loaded teleport door by record, proximity and destination.
+-- Where a loaded door leads, as logic/doormatch.lua reads it (nil when this game version cannot tell).
+local function doorLeadsTo(d)
+  if not (types.Door and types.Door.destCell) then
+    return nil
+  end
+  if types.Door.isTeleport and not types.Door.isTeleport(d) then
+    return { teleport = false }
+  end
+  local w = data:world()
+  local cell = types.Door.destCell(d)
+  local space = cell and Space.of(cell, w)
+  local exit = types.Door.destPosition and types.Door.destPosition(d)
+  return {
+    teleport = true,
+    space = space and Space.known(w, space) and space or nil,
+    x = exit and exit.x,
+    y = exit and exit.y,
+  }
+end
+
 -- nil means that there was not enough evidence to blacklist the route.
 local function doorPresent(wp)
   local w = data:world()
   local ref = w and w.node_ref and w.node_ref[wp.node]
-  ref = type(ref) == 'string' and ref ~= '' and ref:lower() or nil
-  local dest = doorDest(wp.node)
-  local any, uncertain = false, false
-  local function matches(d)
-    if d.enabled == false then
-      return false
-    end
-    local p = d.position
-    local dx, dy, dz = p.x - wp.x, p.y - wp.y, p.z - (wp.z or p.z)
-    local dist = dx * dx + dy * dy + dz * dz
-    local limit = ref and DOOR_MOVED or DOOR_MATCH
-    if dist >= limit * limit then
-      return false
-    end
-    if ref and d.recordId:lower() ~= ref then
-      return false
-    end
-    if not dest or not types.Door or not types.Door.destCell then
-      return ref and dist < DOOR_MATCH * DOOR_MATCH or nil
-    end
-    if types.Door.isTeleport and not types.Door.isTeleport(d) then
-      return false
-    end
-    local cell = types.Door.destCell(d)
-    local space = cell and Space.of(cell, w)
-    if not space or not Space.known(w, space) then
-      return nil
-    end
-    if space ~= dest.space then
-      return false
-    end
-    -- All exterior cells share '@ext'. Compare the exit point as well when
-    -- several doors in this room could be copies of the same record.
-    if space == '@ext' and types.Door.destPosition and dest.x and dest.y then
-      local exit = types.Door.destPosition(d)
-      if exit and Compass.dist2d(exit.x, exit.y, dest.x, dest.y) > DOOR_MOVED then
-        return nil
-      end
-    end
-    return true
-  end
-  for _, d in ipairs(nearby.doors) do
-    any = true
-    local ok, here = pcall(matches, d)
-    if ok and here then
-      return true
-    elseif not ok or here == nil then
-      uncertain = true
-    end
-  end
-  if any and not uncertain then
-    return false
-  end
+  return DoorMatch.present(nearby.doors, {
+    x = wp.x,
+    y = wp.y,
+    z = wp.z,
+    ref = type(ref) == 'string' and ref ~= '' and ref:lower() or nil,
+    dest = doorDest(wp.node),
+  }, doorLeadsTo)
 end
 
 local function walkable(wp)
@@ -791,6 +765,9 @@ local function collectIds(w, list)
     end
     for _, id in ipairs(o.scanIds or {}) do
       w[id] = true
+      if o.livingOnly then
+        relevantDead[id] = true -- the step moves on to the next living target
+      end
     end
     for _, id in ipairs(o.liveIds or {}) do
       w[id] = true

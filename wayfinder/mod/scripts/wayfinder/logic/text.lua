@@ -22,6 +22,19 @@ function M.humanize(id)
   return (s:gsub('^%l', string.upper))
 end
 
+--- The French edition stores faction names ready for "membre ...": "de la guilde des Voleurs", "du Temple". Return them
+--- as a plain name ("Guilde des Voleurs", "Temple"); names of the other editions come back unchanged.
+function M.factionName(name)
+  local s = name:gsub('^%s+', '')
+  for _, article in ipairs({ '^de la ', "^de l'", '^du ', '^des ' }) do
+    local bare, n = s:gsub(article, '')
+    if n > 0 then
+      return (bare:gsub('^%l', string.upper))
+    end
+  end
+  return s
+end
+
 --- Replace characters the Morrowind fonts have no glyph for (they render as blanks or underscores) by safe ones.
 local SAFE = {
   ['\226\134\146'] = '>',

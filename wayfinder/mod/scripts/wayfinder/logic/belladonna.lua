@@ -90,6 +90,12 @@ function B.new()
     pending = nil
     return changed
   end
+  local function request(site, now, ask)
+    if not pending or now >= retry then
+      seq, pending, retry = seq + 1, site, now + 4
+      ask(site, seq)
+    end
+  end
   function cache.targets(from, nearby, types, now, ask)
     local x, y = -178262, 184011 -- outside Gloomy Cave
     local skipped = {}
@@ -103,7 +109,7 @@ function B.new()
         end
       end
     end
-    local best, dist
+    local best, dist, picked, pickedDist
     for i, s in ipairs(sites) do
       local found = known[i]
       -- An emptied/disabled plant in the active grid overrides the old snapshot.
@@ -115,20 +121,24 @@ function B.new()
           end
         end
       end
-      if not found or found.expires <= now or found.points == false or #found.points > 0 then
-        local d = (x - s[1]) ^ 2 + (y - s[2]) ^ 2
+      local d = (x - s[1]) ^ 2 + (y - s[2]) ^ 2
+      if not (found and found.points and #found.points == 0) then
         if not dist or d < dist then
           best, dist = i, d
         end
+      elseif found.expires <= now and (not pickedDist or d < pickedDist) then
+        picked, pickedDist = i, d
       end
+    end
+    local found = best and known[best]
+    if best and (not found or found.expires <= now) then
+      request(best, now, ask)
+    elseif picked then
+      -- Look at a picked patch again in the background. The marker returns to it only once plants are confirmed.
+      request(picked, now, ask)
     end
     if not best then
       return {}
-    end
-    local found = known[best]
-    if (not found or found.expires <= now) and (not pending or now >= retry) then
-      seq, pending, retry = seq + 1, best, now + 4
-      ask(best, seq)
     end
     if found and found.points and #found.points > 0 then
       return found.points
