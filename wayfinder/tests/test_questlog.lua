@@ -2,7 +2,7 @@
 -- their own suites; this one reads the finished page, so it also covers what lies between them (ui/questlog.lua).
 local H = dofile('tests/helper.lua')
 local Window = require('window')
-Window.install({ w = 1600, h = 20000 }) -- tall enough to show every row at once
+Window.install({ w = 1600, h = 60000 }) -- tall enough to show every row at once
 local QuestLog = require('scripts.wayfinder.ui.questlog')
 local Categories = require('scripts.wayfinder.logic.categories')
 local Discover = require('scripts.wayfinder.logic.discover')
@@ -29,7 +29,7 @@ local deps = {
   loadPrefs = nothing,
   savePrefs = nothing,
   loadGeometry = function()
-    return { x = 0, y = 0, w = 1600, h = 19000 }
+    return { x = 0, y = 0, w = 1600, h = 60000 }
   end,
   saveGeometry = nothing,
   objectivesFor = function(group)

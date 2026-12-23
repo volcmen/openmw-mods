@@ -95,7 +95,8 @@ if data:groupOf('tr05_people') then
   H.ok(not after[1].waiting, 'the report needs no broadside')
 end
 
-if data:groupOf('hh_wincamonna') then
+-- Tamriel Rebuilt has its own lines for this quest: they wait for the Grandmaster's errand, not for Saryoni
+if data:groupOf('hh_wincamonna') and not data:groupOf('tr_m7_hh_gm_2z') then
   local blocked = resolve('hh_wincamonna', 5)
   H.eq(#blocked, 1, 'no independent prerequisites for a locked objective')
   H.ok(blocked[1].locked, 'waiting for the Saryoni quest')

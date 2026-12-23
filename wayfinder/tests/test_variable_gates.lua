@@ -59,10 +59,11 @@ if H.locale == nil or H.locale == 'en' then
   H.ok(hintOf('hh_crassius', 10, 'Take off all your clothes'), 'Crassius Curio: undress first')
   H.ok(hintOf('a2_6_incarnate', 3, 'Come back another day'), 'Nibani Maesa: come back another day')
 
-  -- every new English hint has its Italian text
+  -- every new English hint has its Italian text (the editions for Tamriel Rebuilt have no Italian data)
   local fixes = require('scripts.wayfinder.data.objective_fixes')
-  local it = require('scripts.wayfinder.data.it.extra').hints
-  for id, fix in pairs(fixes) do
+  local italian, extra = pcall(require, 'scripts.wayfinder.data.it.extra')
+  local it = italian and extra.hints
+  for id, fix in pairs(it and fixes or {}) do
     for _, text in pairs(#id == 16 and fix.hintIf or {}) do
       H.ok(it[text] ~= nil, 'Italian text for: ' .. text)
     end

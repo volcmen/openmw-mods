@@ -356,7 +356,7 @@ end
 
 -- Guard for regenerated data: an "activate" row with no condition next to the same activation gated on another
 -- quest's step (the Skaal stone pattern) must carry a fix. Talk rows are left out on purpose: the same speaker
--- often has a gated topic and an unrelated one, and hiding the second would be wrong.
+-- often has a gated topic and an unrelated one, and hiding the second would be wrong. An override is reviewed by hand.
 local function key(o)
   return (o.action or '') .. '|' .. table.concat(o.targets or {}, ',')
 end
@@ -386,7 +386,7 @@ for _, info in pairs(data:index().groups) do
       end
       for _, st in ipairs(stages) do
         for _, o in ipairs(st.objectives or {}) do
-          if gated[key(o)] and #(o.requires or {}) == 0 then
+          if gated[key(o)] and #(o.requires or {}) == 0 and o.src ~= 'override' then
             uncovered[#uncovered + 1] = qid .. ' ' .. key(o)
           end
         end

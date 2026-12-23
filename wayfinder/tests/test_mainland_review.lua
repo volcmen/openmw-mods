@@ -93,7 +93,7 @@ if data:groupOf(party) then
     local actor, present = check('tr_m3_tt_facestealer', n, face, {
       live = function(id)
         if id == face then
-          return { { space = '@ext', x = 123, y = 456, z = 0 } }
+          return { { ref = 'face', space = '@ext', x = 123, y = 456, z = 0 } }
         end
       end,
     })
