@@ -37,7 +37,7 @@ build archives, download dependencies or rewrite staged files.
 
 - **Pre-commit and pre-push** check branch names, file integrity, dependency lock,
   Python with Ruff and ty, Lua with StyLua and Selene, shell scripts with ShellCheck
-  and workflows with jactionlint. The hooks check changed Lua and shell files.
+  and workflows with arbitre. The hooks check changed Lua and shell files.
   Python checks scan the project so changes across modules are caught.
 - **Commit-msg** uses committed to enforce [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
   Use an imperative subject of at most 72 characters without a trailing period.
