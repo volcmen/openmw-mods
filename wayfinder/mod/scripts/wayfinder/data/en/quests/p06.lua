@@ -93,7 +93,7 @@ return require('scripts.wayfinder.logic.questpack')('p06', {
   {"11879b36cfe96f90","Talk to someone in Sadrith Mora (nearest) about \"latest rumors\".","latest rumors",false,false},
   {"1b6150038c91599b","Talk to Angaredhel about \"work\".","work",false,false},
   {"5830ea88822491f0","Talk to Angaredhel about \"work\".","work",false,false},
-  {"c271bf33359bc766","Talk to a Enchanter Service about \"Conjuration expert\".","Conjuration expert",false,false},
+  {"c271bf33359bc766","Talk to an Enchanter about \"Conjuration expert\".","Conjuration expert",false,false},
 }, {
   ["eb_deadmen"]={stages={
     [10]={finished=false,objectives={1,2,3}},

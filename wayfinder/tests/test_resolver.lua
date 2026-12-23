@@ -168,4 +168,32 @@ end
 H.ok(lockedAt(0), 'exact stage still ahead')
 H.eq(lockedAt(10), false, 'gate satisfied')
 H.eq(lockedAt(50), false, 'exact stage already passed')
+
+-- The quest in the way is named by its title; one without a title is listed under its record id, which says nothing.
+local function lockedHint(title)
+  local steps = Resolver.new({
+    groupOf = function(_, id)
+      return id
+    end,
+    groupInfo = function(_, gid)
+      return { name = gid == 'tr_m1_errand_2' and title or 'Errand' }
+    end,
+    quest = function()
+      local gate = { type = 'journal', id = 'tr_m1_errand_2', op = '>=', value = 10 }
+      local talk =
+        { action = 'talk', targets = { 'fargoth' }, hint = 'Talk to Fargoth.', requires = { gate } }
+      return { stages = { [10] = { objectives = { talk } } } }
+    end,
+  }):resolve({ id = 'errand', started = { 'errand' } }, {
+    stageOf = function(id)
+      return id == 'errand' and 10 or 0, id == 'errand', false
+    end,
+    tr = function(key, args)
+      return key .. '|' .. (args.quest or '') .. '|' .. args.step
+    end,
+  })
+  return steps[1] and steps[1].hint
+end
+H.eq(lockedHint('The Second Errand'), 'hint_locked_after|The Second Errand|Talk to Fargoth')
+H.eq(lockedHint('TR_m1_Errand_2'), 'hint_locked_other||Talk to Fargoth')
 H.done('test_resolver')

@@ -38,7 +38,7 @@ return require('scripts.wayfinder.logic.questpack')('p04', {
   {"ea0cbe3074e66a93","Go to Khuul and ask S'virr on the docks about Solstheim.",false,false,false},
   {"037a18c1026eea57","Talk to Basks-In-The-Sun.",false,false,false},
   {"9e2512cf76408331","Talk to a Guard (nearest).",false,false,false},
-  {"70b08fe2a2aa79c0","Talk to a Imperial (nearest) about \"latest rumors\".","latest rumors",false,false},
+  {"70b08fe2a2aa79c0","Talk to an Imperial (nearest) about \"latest rumors\".","latest rumors",false,false},
   {"963f7e49cd74d2a6","Talk to a Guard (nearest).",false,false,false},
   {"539f013266166fcc","Talk to an NPC about \"latest rumors\".","latest rumors",false,false},
   {"ee799361ac5ac6b8","Activate the Chest.",false,false,false},

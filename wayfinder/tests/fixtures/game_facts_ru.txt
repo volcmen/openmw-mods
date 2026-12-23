@@ -23,7 +23,6 @@
 -L	2117	info:19449303251641231983	eno hlaalu	i:sanguinebeltmartialcraft>=1|f:morag tong>=0		2419
 -L	2135	info:1953121723209921247	vivec_god		J:b8_meetvivec=55|+:bk_vivecs_plan=1	
 -L	2169	info:19687285231110129998	brynjolfr		J:bm_furarmor=10|+:sc_fur_armor=1	5302
--L	2318	info:203103026611831927	tienius delitian	j:tr07_guard==15		
 -L	2337	info:20411115782606626116	aryon		J:b7_aryonhort=50	
 -L	2339	info:204186042278416672	savile imayn	j:b3_zainabbride>=35|i:potion_t_bug_musk_01>=1|i:gold_001>=600	J:b3_zainabbride=40|+:key_savilecagekey=1|-:gold_001=600	
 -L	2419	info:206802147221039148	eno hlaalu	j:mt_s_martialcraft>=100|f:morag tong>=0		
@@ -229,7 +228,6 @@ L	1909	info:1849614430326495910	dagoth gares
 L	2117	info:19449303251641231983	eno hlaalu	i:sanguineringsilverw>=1|f:morag tong>=0		2419
 L	2135	info:1953121723209921247	vivec_god			
 L	2169	info:19687285231110129998	brynjolfr			5302
-L	2318	info:203103026611831927	tienius delitian	j:tr07_guard==15		1885|4274|2258|5586
 L	2337	info:20411115782606626116	aryon			
 L	2339	info:204186042278416672	savile imayn	j:b3_zainabbride>=35|i:potion_t_bug_musk_01>=1|i:gold_001>=600		
 L	2419	info:206802147221039148	eno hlaalu	j:mt_s_silver>=100|f:morag tong>=0		
@@ -389,7 +387,6 @@ T	a1_4_muzgobinformant	20	7100	3191
 T	a2_1_supplies2	5	7087	3674	
 T	a2_2_6thhouse	44	7088	1909	
 T	a2_3_corpruscure	1	7083	3610|663|1743	
-T	a2_3_corpruscure	5	7081	5855	
 T	a2_3_corpruscure	5	7081	2555	
 T	a2_4_milogone	25	7091	2013|1190	
 T	a2_6_incarnate	62	7079	963	
@@ -408,7 +405,6 @@ T	bm_airship	40	1243	601|7128
 T	bm_cariusgone	25	7129	4861	
 T	bm_cursedcaptain	10	7131	4259	
 T	bm_cursedcaptain	30	7149	2838	
-T	bm_cursedcaptain	40	7127	2367	
 T	bm_cursedcaptain	40	7127	2884	
 T	bm_furarmor	10	7145	2169	
 T	bm_furarmor	10	7147	3805	
@@ -433,7 +429,6 @@ T	bm_tymvaul	50	7138	6104|3895
 T	bm_tymvaul	100	7132	185|2637	
 T	bm_wildhunt	10	7140	3594	
 T	bm_wildhunt	10	7140	923	
-T	bm_wildhunt	10	7141	3594	
 T	bm_wildhunt	10	7141	923	
 T	co_8a	10	7143	281	
 T	co_9a	10	7142	117	
@@ -503,14 +498,10 @@ T	town_sadrith	35	7095	3764
 T	town_sadrith	35	7096	5362	
 T	town_tel_vos	35	7085	5745	
 T	town_tel_vos	35	7085	3447	
-T	town_tel_vos	35	7086	5745	
 T	town_tel_vos	35	7086	3447	
 T	tr05_people	110	7118	839	
-T	tr07_guard	1	219	2318|7104	
 T	tr07_guard	1	219	1987|7104	
-T	tr07_guard	1	219	2318|7104|5452	
 T	tr07_guard	1	219	1987|7104|5452	
-T	tr07_guard	1	219	2318|7104|2734	
 T	tr07_guard	1	219	1987|7104|2734	
 T	tr09_journalist	110	7107	5611|2754	
 T	tr09_journalist	110	7108	5611|6376	

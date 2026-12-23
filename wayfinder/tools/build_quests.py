@@ -200,10 +200,11 @@ def cell_name(ctx: Ctx, space: str) -> str:
 
 
 def list_names(ctx: Ctx, ids: Sequence[str], limit: int = 3) -> str:
-    """Format a localized list of target names."""
+    """Format a localized list of target names; what has no name is left out beside something that has one."""
     cnt = Counter()
     order = []
-    for i in ids:
+    named = [i for i in ids if (ctx.objs.get(lc(i)) or {}).get("name")]
+    for i in named or ids:
         n = nm(ctx, i)
         if n not in cnt:
             order.append(n)
@@ -936,7 +937,7 @@ def script_objective(ctx: Ctx, t: Record, qid: str, setters: list[Record]) -> Re
     elif act == "wait":
         hint = _wait_hint(ctx, t, cl)
     else:
-        hint = ctx.language.unknown(t["script"])
+        hint = ctx.language.note()
     o = mk_obj(
         action=act, targets=targets, requires=req, hint=hint, src="script:" + t["script"], unk=unk, any=False
     )
@@ -1825,10 +1826,11 @@ def giver_chains(ctx: Ctx, by_topic: dict[str, list[Info]]) -> Record:
             if len({n_ for vs_, _ in chain for g in vs_ for n_, _, _ in g}) < MIN_CHAIN_LENGTH:
                 continue  # not an ordered chain
             who = key[0] or key[1]
+            asked = [{n_ for v in variants for n_, _, _ in v} for variants, _ in chain]
             for k in range(1, len(chain)):
-                prev_quests = {
-                    n_ for n_, _, _ in chain[k - 1][0][0]
-                }  # primary variant only (the others are alternatives)
+                # Primary variant only (the others are alternatives). A quest that an older line asks for too
+                # was behind the player there already, so the offer below this line does not come before it.
+                prev_quests = {n_ for n_, _, _ in chain[k - 1][0][0]}.difference(*asked[k:])
                 nxt = _shared_gates(chain[k][0])
                 reqs = [{"type": "journal", "id": n_, "op": op, "value": v} for n_, op, v in nxt]
                 for n_ in sorted(prev_quests):
@@ -2344,7 +2346,7 @@ def add_dialogue_limits(ctx: Ctx, qid: str, objs: list[Record]) -> None:
 def drop_idle_steps(objs: list[Record], dropped_edges: list[list[Any]]) -> list[Record]:
     """Drop steps that tell the player nothing the others do not, and those that only spoil the quest.
 
-    "Nothing can be located for this step" is worth showing only on its own, and a line that asks for more
+    "No target for this step" is worth showing only on its own, and a line that asks for more
     than its twin leads nowhere the twin does not. The edges stay known to the simulation.
     """
 

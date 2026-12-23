@@ -49,6 +49,11 @@ def cond(kind: str, name: str, op: str, val: int, **more: object) -> Record:
     return {"k": kind, "name": name, "op": op, "val": val, **more}
 
 
+def choice(number: int) -> Record:
+    """Write the condition of a line that answers a choice."""
+    return cond("function", "", "==", number, fn="Choice")
+
+
 def journal(quest: str, value: int, op: str = ">=") -> Record:
     """Write a journal requirement."""
     return {"type": "journal", "id": quest, "op": op, "value": value}
@@ -61,7 +66,9 @@ def owned(kind: str, record: str, count: int = 1) -> Record:
 
 def line(order: int, *conds: Record, actor: str | None = "giver", **more: object) -> Any:  # noqa: ANN401
     """Write a dialogue line of one topic; the engine tries them by `order`."""
-    base = {"id": f"line{order}", "gkey": "topic", "type": "topic", "topic": "topic", "text": f"text {order}"}
+    base: Record = dict.fromkeys(("gkey", "type", "topic"), "topic")
+    base |= {"id": f"line{order}", "text": f"text {order}"}
+    base |= {"choices": [], "sc": None, "d": {"source": "Morrowind.esm"}}
     spec = dict(ANYBODY, actor=actor)
     return Line(**(base | {"order": order, "conds": list(conds), "spec": spec} | more))
 
@@ -308,6 +315,84 @@ class Ways(unittest.TestCase):
         start: list[Record] = [{"src": "info:1"}, {"src": "info:2"}, {"src": "script:x"}]
         bq.mark_ways(start, {"info:2"})
         assert_that([o["src"] for o in start if o.get("way")], contains_exactly("info:2"))
+
+
+class Choices(unittest.TestCase):
+    """Which line offers the choice that another line answers."""
+
+    @staticmethod
+    def parents(late_answer: Any, late_offer: Any) -> list[str]:  # noqa: ANN401
+        """List the lines that may lead to the opening of the first errand."""
+        opening = line(4, choice(1))
+        offer = line(5, choices=[("I accept.", 1)])
+        lines = [late_answer, late_offer, opening, offer]
+        return [p.id for p, _ in qtriggers.find_choice_parents(opening, {"topic": lines}) or []]
+
+    def test_a_later_stage_answers_its_own_choice(self) -> None:
+        """Both stages number their choices from 1; the line of the late stage takes the late one."""
+        late = cond("journal", "quest", ">=", 35)
+        offer = line(2, late, choices=[("It is done.", 1)])
+        assert_that(self.parents(line(1, late, choice(1)), offer), equal_to(["line5"]))
+
+    def test_an_answer_that_may_fail_does_not_count(self) -> None:
+        """The earlier line asks for something the offer does not: the choice can still come to this one."""
+        late = cond("journal", "quest", ">=", 35)
+        offer = line(2, late, choices=[("It is done.", 1)])
+        for unsure in (cond("item", "ring", ">=", 1), cond("journal", "other", ">=", 1)):
+            assert_that(self.parents(line(1, late, unsure, choice(1)), offer), equal_to(["line2", "line5"]))
+        assert_that(self.parents(line(1, late, choice(2)), offer), equal_to(["line2", "line5"]))
+
+
+class Chains(unittest.TestCase):
+    """The order of a giver's quests, read from the topic that hands them out, the newest quest first."""
+
+    @staticmethod
+    def order(*lines: Any) -> Record:  # noqa: ANN401
+        """List what each quest waits for."""
+        ctx: Any = SimpleNamespace(en_topics_of={}, quests={q: {} for q in ("a", "b", "c", "d")})
+        chains = bq.giver_chains(ctx, {"business": list(lines)})
+        return {q: [[r["id"] for r in reqs] for _, reqs, _ in found] for q, found in chains.items()}
+
+    def test_the_next_line_offers_the_quest(self) -> None:
+        """What the line below asks for comes before the quest that this line asks for."""
+        found = self.order(
+            line(1, cond("journal", "d", ">=", 100)),
+            line(2, cond("journal", "c", ">=", 100)),
+            line(3, cond("journal", "b", ">=", 100)),
+            line(4, cond("journal", "a", ">=", 100)),
+            line(5),
+        )
+        assert_that(found, equal_to({"d": [["c"]], "c": [["b"]], "b": [["a"]], "a": [[]]}))
+
+    def test_a_closing_line_does_not_turn_the_order_round(self) -> None:
+        """A letter for whoever finished the first and the last quest: the first waits for nothing."""
+        found = self.order(
+            line(1, cond("journal", "d", ">=", 100), cond("journal", "a", ">=", 100)),
+            line(2, cond("journal", "c", ">=", 100), cond("journal", "d", ">=", 100)),
+            line(3, cond("journal", "c", ">=", 100)),
+            line(4, cond("journal", "b", ">=", 100)),
+            line(5, cond("journal", "a", ">=", 100)),
+            line(6),
+        )
+        assert_that(found, equal_to({"d": [["c"]], "c": [["b"]], "b": [["a"]], "a": [[]]}))
+
+
+class Names(unittest.TestCase):
+    """What a hint calls its targets."""
+
+    def test_nameless_beside_a_name(self) -> None:
+        """An invisible helper is not listed next to what the player sees; alone it keeps its id."""
+        ctx: Any = SimpleNamespace(
+            objs={"guar": {"name": "Pack Guar"}, "helper_1": {"name": ""}}, language=hints.get("en")
+        )
+        assert_that(bq.list_names(ctx, ["guar", "helper_1", "helper_2"]), equal_to("Pack Guar"))
+        assert_that(bq.list_names(ctx, ["helper_1"]), equal_to("helper_1"))
+
+    def test_class_by_its_name(self) -> None:
+        """A class of another mod has a prefix in its id that nobody should read."""
+        assert_that(hints.get("en").spec_class("t_glb_barrister", "Barrister"), equal_to("a Barrister"))
+        assert_that(hints.get("en").spec_class("enchanter service", "Enchanter"), equal_to("an Enchanter"))
+        assert_that(hints.get("en").spec_race("t_sky_reachman", "Reachman"), equal_to("a Reachman"))
 
 
 class Steps(unittest.TestCase):

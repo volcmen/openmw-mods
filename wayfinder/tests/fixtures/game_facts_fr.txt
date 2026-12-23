@@ -133,7 +133,6 @@
 -T	hr_madmilk	10	262	4117	
 -T	ht_slaverebellion	15	1582	3916|677|400	
 -T	ic13_rich	15	4821	2962	
--T	ic13_rich	42	5353	2962	
 -T	ic2_muck	15	339	4395	
 -T	il_knightshield	50	5783	4986|4312	
 -T	il_knightshield	100	1915	1090	
@@ -271,15 +270,12 @@ L	7089	info:7087274202611725525	berwen	j:fg_corprusstalker==90
 L	7090	info:716820840227016859	berwen	j:fg_corprusstalker==0		7084|7089|7088|7068|7092|7069|7081
 L	7091	info:722623790283739911	meryn othralas	j:ms_performers==20|d:gureryne selvilo<1|d:dravil indrano<1|i:bk_playscript==1	J:ms_performers=30|-:bk_playscript=1	2358
 L	7092	info:818227195107921470	berwen	j:fg_corprusstalker==30|d:corprus_stalker_fgcs==1	J:fg_corprusstalker=90	7084|7089|7088|7068
-T	a2_2_6thhouse	1	4990	3610|663	
 T	a2_2_6thhouse	1	4990	5044|2313	
 T	a2_2_6thhouse	2	1102	5383	
 T	a2_2_6thhouse	5	1036	5383|5320	
 T	a2_2_6thhouse	5	1036	5383|1526	
-T	a2_2_6thhouse	5	1036	3610|5507	
 T	a2_2_6thhouse	5	1036	5044|5507	
 T	a2_2_6thhouse	5	1036	1488|5507	
-T	a2_2_6thhouse	5	1036	3610|663|2842	
 T	a2_2_6thhouse	5	1036	5044|2313|2842	
 T	b3_zainabbride	40	3664	4047	
 T	co_11	60	3106	4791	

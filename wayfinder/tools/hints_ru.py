@@ -161,10 +161,6 @@ class Ru:
         """Prompt the player to rest."""
         return "Спать: это произойдёт во сне (отдохните в кровати)"
 
-    def unknown(self, script: str) -> str:
-        """Identify a script whose trigger could not be inferred."""
-        return f"Примечание: продолжайте квест (неизвестный триггер: скрипт {script})"
-
     def pcspawn(self, names: str, *, plural: bool) -> str:
         """Describe targets that appear next to the player."""
         return "Примечание: {} {} рядом \u0441 вами (создаётся скриптом) после срабатывания триггера".format(
@@ -178,10 +174,7 @@ class Ru:
 
     def nothing(self) -> str:
         """Explain why the current step has no location."""
-        return (
-            "Примечание: для этого шага нечего указать (скрипт, продвигающий "
-            "\u0435\u0433\u043e, ни к чему не привязан); продолжайте игру"
-        )
+        return "Примечание: для этого шага нет цели, продолжайте игру"
 
     # ---- requires texts
     def stat(self, label: str, op: str, val: float) -> str:

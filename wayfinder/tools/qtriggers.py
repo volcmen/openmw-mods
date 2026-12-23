@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 import locale_map
 import mwscript
-from qmodel import MAINLAND_PLUGINS, RAW, ckey, eval_journal, has_ref, lc, norm_dlg_cond, num
+from qmodel import MAINLAND_PLUGINS, RAW, bounds, ckey, eval_journal, has_ref, lc, norm_dlg_cond, num
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -301,6 +301,37 @@ def _scope_choices(
     return picks
 
 
+def _asks_choice(line: Info, k: int) -> bool:
+    return any(
+        c["k"] == "function" and c["fn"] == "Choice" and c["op"] == "==" and c["val"] == k for c in line.conds
+    )
+
+
+def _answered_before(info: Info, parent: Info, rivals: list[Info]) -> bool:
+    """Tell whether an earlier line always takes the choice that the parent offers.
+
+    A topic counts its choices from 1 at every stage. "I found Selvilo" (1) at the end of the fourth errand is
+    answered by a line of that stage, not by the one that began the first errand with its own 1.
+    """
+    speaker = dict(info.spec, actor=info.spec["actor"] or parent.spec["actor"])
+    written = {q for q, _n, _v, _e in mwscript.journal_calls(parent.sc)} if parent.sc else set()
+    limits = {
+        c["name"]: bounds(parent.conds, c["name"])
+        for c in parent.conds
+        if c["k"] == "journal" and c["name"] not in written
+    }
+    return any(
+        e is not parent
+        and spec_covers(e.spec, speaker)
+        and all(
+            (c["k"] == "function" and c["fn"] == "Choice")
+            or (c["k"] in ("journal", "dead") and implied(c, parent.conds, limits))
+            for c in e.conds
+        )
+        for e in rivals
+    )
+
+
 def find_choice_parents(
     info: Info, by_topic: dict[str, list[Info]], places: Record | None = None
 ) -> list[tuple[Info, str]] | None:
@@ -320,6 +351,8 @@ def find_choice_parents(
         return []
     best = max(x[0] for x in scored)
     picks = [(p, t) for c, p, t in scored if c == best]
+    rivals = [e for e in by_topic[info.gkey] if e.order < info.order and _asks_choice(e, k)]
+    picks = [(p, t) for p, t in picks if not _answered_before(info, p, rivals)] or picks
     # A shared choice number can occur in hundreds of unrelated cells.
     return _scope_choices(info, places, a, picks)
 

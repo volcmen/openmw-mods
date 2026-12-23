@@ -16,7 +16,7 @@ local resolver = Resolver.new(data)
 local function raw(hint)
   return hint:find('%w_%w')
     or hint:find('unknown trigger')
-    or hint:find('Nothing can be located')
+    or hint:find('No target for this step')
     or hint == ''
 end
 

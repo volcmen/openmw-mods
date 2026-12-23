@@ -6079,7 +6079,7 @@ L	5320	info:44223006522931235	caius cosades	j:a2_1_meetsulmatuul>=60|s:PCLevel>=
 L	5321	info:44226998183023387	svenja snow-song	j:bm_meadhall==30		
 L	5322	info:442362397403602	geilir the mumbling	j:bm_sadseer>=0|j:bm_sadseer<40		
 L	5323	info:442617686294542473		j:a2_6_incarnate>=15|j:a2_6_incarnate<50|i:malipu_ataman's_belt>=1|p:disposition>=50	J:a2_6_incarnate=22	
-L	5324	info:442725540210426598	cunius pelelius	j:ic14_ponius<1|j:ic13_rich>=10		499|4301|4955|2647|2962
+L	5324	info:442725540210426598	cunius pelelius	j:ic14_ponius<1|j:ic13_rich>=10		
 L	5325	info:443723601239526003	geon auline	j:ms_estatesale>=20		
 L	5326	info:443826593117014513	caius cosades	?:local|j:a1_v_vivecinformants>=50	J:a1_11_zainsubaniinformant=1|+:gold_001=100	6207|6143|3465|6093|756|3610|348|4842|2488|5383|6352|3052|4522|5044|5335|938
 L	5327	info:4445103832368417351	raven omayn	j:ht_muck>=10|f:telvanni>=0		5148
@@ -8070,9 +8070,6 @@ T	a2_6_idrenie	100	1642
 T	a2_6_incarnate	1	1705		
 T	a2_6_incarnate	3	6823		
 T	a2_6_incarnate	5	2825	2927|3392	
-T	a2_6_incarnate	10	4937	4855|1045	
-T	a2_6_incarnate	10	4937	5665|1045	
-T	a2_6_incarnate	10	4937	4855|3237	
 T	a2_6_incarnate	10	4937	5665|3237	
 T	a2_6_incarnate	15	4604	4855|1045	
 T	a2_6_incarnate	15	4604	5665|1045	
@@ -10254,10 +10251,6 @@ T	ic13_rich	15	5285	2029
 T	ic13_rich	40	884	4955	
 T	ic13_rich	40	4462	4523	
 T	ic13_rich	42	5205	2647	
-T	ic13_rich	42	5353	4955	
-T	ic13_rich	42	5353	2647	
-T	ic13_rich	42	5353	2962	
-T	ic13_rich	42	5353	5324	
 T	ic13_rich	42	5353	4840	
 T	ic13_rich	50	1830	4083	
 T	ic13_rich_not	1	2667	4083	
@@ -10377,7 +10370,6 @@ T	ic19_restless_spirit	10	3479
 T	ic19_restless_spirit	15	2681		
 T	ic19_restless_spirit	40	2317		
 T	ic19_restless_spirit	50	4063	5222	
-T	ic1_marshmerrow	1	6325	385	
 T	ic1_marshmerrow	1	6325	2121	
 T	ic1_marshmerrow	10	6205		
 T	ic1_marshmerrow	15	631	2497	
@@ -10484,9 +10476,6 @@ T	ic9_argonian_not	1	2805	5954
 T	ic9_argonian_not	1	2805	1945	
 T	ic9_slave_hiding	5	1568		
 T	ic9_slave_hiding	5	4732		
-T	ic_8_nord_alms	1	5141	2655	
-T	ic_8_nord_alms	1	5141	571	
-T	ic_8_nord_alms	1	5141	6358	
 T	ic_8_nord_alms	1	5141	6367	
 T	ic_8_nord_alms	50	6386	2655	
 T	ic_8_nord_alms	50	6386	571	
@@ -10588,7 +10577,6 @@ T	il_rescuepilgrim	10	4045
 T	il_rescuepilgrim	40	5240	1274	
 T	il_rescuepilgrim	50	5385	6179	
 T	il_rescuepilgrim	50	5385	2007	
-T	il_rescuepilgrim	50	5385	5467	
 T	il_rescuepilgrim	50	5385	1956	
 T	il_rescuepilgrim	50	6349	5467	
 T	il_rescuepilgrim	70	6798		
@@ -11554,7 +11542,6 @@ T	mv_paralyzedbarbarian	110	40
 T	mv_paralyzedbarbarian	110	4177		
 T	mv_paralyzedbarbarian	110	5341		
 T	mv_poorpilgrim	10	3725		
-T	mv_poorpilgrim	20	4634	1796	
 T	mv_poorpilgrim	20	4634	3725	
 T	mv_poorpilgrim	23	4100	1796	
 T	mv_poorpilgrim	23	4100	3725	
@@ -11576,7 +11563,6 @@ T	mv_recoverwidowmaker	40	1961	6262
 T	mv_recoverwidowmaker	50	5673		
 T	mv_recoverwidowmaker	60	6357	1900	
 T	mv_recoverwidowmaker	60	6357	4150	
-T	mv_recoverwidowmaker	80	3839	1900	
 T	mv_recoverwidowmaker	80	3839	4150	
 T	mv_recoverwidowmaker	90	6607		
 T	mv_richpilgrim	10	3968		
@@ -11730,17 +11716,13 @@ T	mv_wanderingpilgrim	110	6820
 T	romance_ahnassi	1	804		
 T	romance_ahnassi	30	2956	4171|2268	
 T	romance_ahnassi	32	2956	4171|2268	
-T	romance_ahnassi	33	5819	2392	
 T	romance_ahnassi	33	5819	5114	
 T	romance_ahnassi	37	399		
-T	romance_ahnassi	40	1381	3166	
-T	romance_ahnassi	40	1381	2392	
 T	romance_ahnassi	40	1381	5114	
 T	romance_ahnassi	42	4185		
 T	romance_ahnassi	45	3946		
 T	romance_ahnassi	50	4593	568	
 T	romance_ahnassi	60	4593	568	
-T	romance_ahnassi	65	1390	3166	
 T	romance_ahnassi	65	1390	2392	
 T	romance_ahnassi	65	1390	5114	
 T	romance_ahnassi	70	3668		

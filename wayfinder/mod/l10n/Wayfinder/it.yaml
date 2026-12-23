@@ -289,6 +289,7 @@ tr_tribe_check: "Ci sono troppe poche opzioni note per quattro riconoscimenti. C
 tr_danso: "Parla con Danso Indules nel cantone del Tempio per incontrare l'Arcicanonico."
 tr_beacon_hall: "Parla con Senillos nella Grande Sala della Fanciulla di Bronzo. Lascia passare un'ora per l'incontro e cambia cella per raggiungere il faro."
 hint_locked_after: "Dopo «{quest}»: {step}."
+hint_locked_other: "Quando un'altra missione sarà andata avanti: {step}."
 hint_topic_undiscussed: "(nessuna conversazione nel diario su questo argomento, controlla le opzioni di dialogo)"
 hint_disposition: "(serve una disposizione di almeno {need}: prima persuadi o corrompi)"
 hint_gossip: "(finché non chiedi di \"Solstheim\", tutti parlano solo di Fort Frostmoth)"

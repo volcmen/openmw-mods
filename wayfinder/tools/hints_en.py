@@ -7,6 +7,11 @@ from types import MappingProxyType
 from typing import Literal
 
 
+def with_article(name: str) -> str:
+    """Put "a" or "an" before a name."""
+    return f"{'an' if name[:1].lower() in 'aeiou' else 'a'} {name}"
+
+
 class En:
     """English quest and navigation wording."""
 
@@ -35,17 +40,17 @@ class En:
         """Describe a speaker by faction membership."""
         return f"a member of {fname}"
 
-    def spec_class(self, cid: str, _name: str, /) -> str:
+    def spec_class(self, _cid: str, name: str, /) -> str:
         """Describe a speaker by class."""
-        return "a " + cid.title()
+        return with_article(name)
 
     def spec_cell(self, cid: str, _name: str, /) -> str:
         """Describe a speaker by location."""
         return "someone in " + cid.title()
 
-    def spec_race(self, rid: str, _name: str, /) -> str:
+    def spec_race(self, _rid: str, name: str, /) -> str:
         """Describe a speaker by race."""
-        return "a " + rid.title()
+        return with_article(name)
 
     def spec_npc(self) -> str:
         """Describe a speaker without identifying details."""
@@ -121,10 +126,6 @@ class En:
         """Prompt the player to rest."""
         return "Sleep (rest) in a bed; this happens while you sleep."
 
-    def unknown(self, script: str) -> str:
-        """Identify a script whose trigger could not be inferred."""
-        return f"Continue the quest (unknown trigger: script {script})."
-
     def pcspawn(self, names: str, *, plural: bool) -> str:
         """Describe targets that appear next to the player."""
         return (
@@ -138,10 +139,7 @@ class En:
 
     def nothing(self) -> str:
         """Explain why the current step has no location."""
-        return (
-            "Nothing can be located for this step (the script that advances it is not "
-            "attached to anything); keep playing the quest."
-        )
+        return "No target for this step. Keep playing the quest."
 
     # ---- requires texts
     def stat(self, label: str, op: str, val: float) -> str:

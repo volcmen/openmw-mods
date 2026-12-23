@@ -289,6 +289,7 @@ tr_tribe_check: "Trop peu de possibilités connues pour obtenir quatre reconnais
 tr_danso: "Parler à Danso Indulès dans le quartier du Temple pour rencontrer l’archichanoine."
 tr_beacon_hall: "Parler à Senillos dans la Grande Salle de la Vierge d’airain. Prévoir une heure pour la rencontre et changer de zone pour atteindre la balise."
 hint_locked_after: "Après « {quest} » – {step}."
+hint_locked_other: "Une fois une autre quête avancée : {step}."
 hint_topic_undiscussed: "(sujet absent du journal, vérifier les options de dialogue)"
 hint_disposition: "(demande une disposition d'au moins {need} : persuadez ou soudoyez d'abord)"
 hint_gossip: "(tant que vous n'avez pas demandé « Solstheim », tout le monde ne parle que du fort Frostmoth)"

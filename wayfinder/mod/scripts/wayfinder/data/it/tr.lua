@@ -350,24 +350,7 @@ do
     'Affronta Cunius Pelelius nella Sala del Governatore di Caldera con la testimonianza dello schiavo.'
   T['Consult Nerile Andaren about curing Shunari, then use the cure on Shunari Eye-Fly.'] =
     'Consulta Nerile Andaren su come curare Shunari, poi usa la cura su Shunari Eye-Fly.'
-  T['Continue the quest (unknown trigger: script bill_tt_bjadmund).'] =
-    'Continua la missione (attivazione sconosciuta: script bill_tt_bjadmund).'
-  T['Continue the quest (unknown trigger: script bill_tt_ministryheathen).'] =
-    'Continua la missione (attivazione sconosciuta: script bill_tt_ministryheathen).'
-  T['Continue the quest (unknown trigger: script bill_tt_mountkand03).'] =
-    'Continua la missione (attivazione sconosciuta: script bill_tt_mountkand03).'
-  T['Continue the quest (unknown trigger: script bill_tt_mountkand04).'] =
-    'Continua la missione (attivazione sconosciuta: script bill_tt_mountkand04).'
-  T['Continue the quest (unknown trigger: script bonescript).'] =
-    'Continua la missione (attivazione sconosciuta: script bonescript).'
-  T['Continue the quest (unknown trigger: script shrinebalur).'] =
-    'Continua la missione (attivazione sconosciuta: script shrinebalur).'
-  T['Continue the quest (unknown trigger: script smugdeadscript).'] =
-    'Continua la missione (attivazione sconosciuta: script smugdeadscript).'
-  T['Continue the quest (unknown trigger: script werechange2script).'] =
-    'Continua la missione (attivazione sconosciuta: script werechange2script).'
-  T['Continue the quest (unknown trigger: script weretracker2script).'] =
-    'Continua la missione (attivazione sconosciuta: script weretracker2script).'
+  T['Continue the quest.'] = 'Continua la missione.'
   T['Convince Canctunian Ponius at the East Empire Company in Ebonheart to buy ebony only from Hlaalu.'] =
     "Convinci Canctunian Ponius alla Compagnia dell'Impero Orientale di Ebonheart a comprare ebano solo dagli Hlaalu."
   T["Cure Assantus Hansar's common disease in the outcast Ashlander camp south of Ghostgate (Cure Common Disease potion or spell)."] =
@@ -1823,8 +1806,8 @@ do
     "Mossanon è al piano di sopra nella casa di Volmyni Dral vicino a Wolverine Hall, Sadrith Mora (indizi: Shazgob, Okan-Shei, Flacassia, Iniel, qualsiasi donna Dunmer lì). Prometti il silenzio per avere 2500 d'oro."
   T['Nine-Toes (Balmora) gives moon sugar to low-level Blades members.'] =
     'Nine-Toes (Balmora) dà dello zucchero lunare ai membri delle Lame di basso livello.'
-  T['Nothing can be located for this step (the script that advances it is not attached to anything); keep playing the quest.'] =
-    'Non si può localizzare niente per questo passo (lo script che lo fa avanzare non è collegato a nulla); continua a giocare la missione.'
+  T['No target for this step. Keep playing the quest.'] =
+    'Nessun obiettivo per questo passo. Continua a giocare la missione.'
   T['Nothing to do here; carry on with the main quest. This entry closes when Dagoth Ur falls.'] =
     'Niente da fare qui; prosegui con la missione principale. Questa voce si chiude quando cade Dagoth Ur.'
   T["Offer four Daedra's Hearts at the Statue of Malacath in the Dagon Fel shrine."] =
@@ -4607,8 +4590,7 @@ do
     'Parla con un libraio (il più vicino) di "Fire and Faith".'
   T['Talk to a Buoyant Armiger about "armor repair debts".'] =
     'Parla con un Armigero Galleggiante di "armor repair debts".'
-  T['Talk to a Enchanter Service about "Conjuration expert".'] =
-    'Parla con un incantatore di "Conjuration expert".'
+  T['Talk to an Enchanter about "Conjuration expert".'] = 'Parla con un incantatore di "Conjuration expert".'
   T['Talk to a Guard (nearest) about "Antonius Nuncius".'] =
     'Parla con un Guard (il più vicino) di "Antonius Nuncius".'
   T['Talk to a Guard (nearest) about "booze".'] = 'Parla con un Guard (il più vicino) di "booze".'
@@ -4618,7 +4600,7 @@ do
   T['Talk to a Guard.'] = 'Parla con una guardia.'
   T['Talk to a High Elf (nearest) about "Caryarel".'] =
     'Parla con un Alto Elfo (il più vicino) di "Caryarel".'
-  T['Talk to a Imperial (nearest) about "latest rumors".'] =
+  T['Talk to an Imperial (nearest) about "latest rumors".'] =
     'Parla con un Imperiale (il più vicino) di "latest rumors".'
   T['Talk to a Savant (nearest) about "Boots of the Apostle".'] =
     'Parla con un Sapiente (il più vicino) di "Boots of the Apostle".'
@@ -4626,10 +4608,8 @@ do
     'Parla con un Sapiente (il più vicino) di "Morrowind history".'
   T['Talk to a Savant (nearest) about "Nalvilie Saren".'] =
     'Parla con un Sapiente (il più vicino) di "Nalvilie Saren".'
-  T['Talk to a Savant Service (nearest) about "Boots of the Apostle".'] =
-    'Parla con un Sapiente di servizio (il più vicino) di "Boots of the Apostle".'
-  T['Talk to a Savant Service (nearest) about "Ring of the Wind".'] =
-    'Parla con un Sapiente di servizio (il più vicino) di "Ring of the Wind".'
+  T['Talk to a Savant (nearest) about "Ring of the Wind".'] =
+    'Parla con un Sapiente (il più vicino) di "Ring of the Wind".'
   T['Talk to a Scout (nearest) about "Boots of the Apostle".'] =
     'Parla con un esploratore (il più vicino) di "Boots of the Apostle".'
   T['Talk to a Scout (nearest) about "Ring of the Wind".'] =

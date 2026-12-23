@@ -28,7 +28,7 @@ return require('scripts.wayfinder.logic.questpack')('p03', {
   {"d373daad0d6754b2","Talk to Lalatia Varian about \"Ring in Darkness\" (choose: \"Say nothing about Jon Hawker.\").","Ring in Darkness","Say nothing about Jon Hawker.",false},
   {"f6f6f4ccbb04aef3","Talk to Lalatia Varian about \"Ring in Darkness\" (choose: \"Mention your rescue of Jon Hawker and your reward.\").","Ring in Darkness","Mention your rescue of Jon Hawker and your reward.",false},
   {"9af92f3a462ea2dc","Talk to Lalatia Varian about \"Ring in Darkness\" (choose: \"Continue\").","Ring in Darkness","Continue",false},
-  {"f37c0e08383f4b43","Talk to a Savant Service (nearest) about \"Ring of the Wind\".","Ring of the Wind",false,false},
+  {"f37c0e08383f4b43","Talk to a Savant (nearest) about \"Ring of the Wind\".","Ring of the Wind",false,false},
   {"081fbaaa49531d96","Talk to Llaalam Dredil about \"Ring of the Wind\".","Ring of the Wind",false,false},
   {"3a1dc2f08e9b99d5","Once you know it is Nammu, take the Ring of the Wind from Galmis Dren and bring it to Lalatia Varian.","Ring in Darkness",false,false},
   {"52d655cbdc1e3114","Take the Ring of the Wind from Galmis Dren in the cavern Nammu (west of Tel Aruhn, Sunna Guradan) and bring it to Lalatia Varian.","Ring in Darkness",false,false},

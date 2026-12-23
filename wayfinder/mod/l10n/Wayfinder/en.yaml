@@ -295,6 +295,7 @@ tr_tribe_check: "There are too few known options for four recognitions. Check yo
 tr_danso: "Speak with Danso Indules in the Temple canton about meeting the Archcanon."
 tr_beacon_hall: "Speak to Senillos in the Great Hall about the Brazen Maiden. Allow an hour for the meeting and change cells to reach the beacon."
 hint_locked_after: "After \"{quest}\": {step}."
+hint_locked_other: "Once another quest has moved on: {step}."
 hint_topic_undiscussed: "(no previous discussion in your journal, check the dialogue options)"
 hint_disposition: "(needs disposition {need} or more: persuade or bribe first)"
 hint_gossip: "(until you ask about \"Solstheim\", everybody only speaks of Fort Frostmoth)"

@@ -896,7 +896,7 @@ local function appendLocked(self, group, list, shownHints, lockedSteps, tr)
   for _, l in ipairs(lockedSteps) do
     if not shownHints[l.hint] and not seenLocked[l.hint] then
       seenLocked[l.hint] = true
-      local titles, listed = {}, {}
+      local titles, listed, nameless = {}, {}, false
       for _, r in ipairs(l.req.any or { l.req }) do
         local gid = self.data and self.data:groupOf(r.id)
         local info = gid and self.data:groupInfo(gid)
@@ -904,11 +904,19 @@ local function appendLocked(self, group, list, shownHints, lockedSteps, tr)
         -- the blocking quest is part of this group: its own steps are in the list, the note would repeat them
         if title and title ~= '' and gid ~= group.id and not listed[title] then
           listed[title] = true
-          titles[#titles + 1] = title
+          -- without a title of its own a quest is listed under its record id, which tells the player nothing
+          if title:lower() == gid then
+            nameless = true
+          else
+            titles[#titles + 1] = title
+          end
         end
       end
-      if #titles > 0 then
+      if #titles > 0 or nameless then
         local step = l.hint:gsub('%.$', '')
+        local hint = #titles > 0
+            and tr('hint_locked_after', { quest = table.concat(titles, ' / '), step = step })
+          or tr('hint_locked_other', { step = step })
         list[#list + 1] = {
           quest = l.quest,
           stage = l.stage,
@@ -916,7 +924,7 @@ local function appendLocked(self, group, list, shownHints, lockedSteps, tr)
           rank = 1000 + l.idx,
           idx = l.idx,
           action = 'note',
-          hint = tr('hint_locked_after', { quest = table.concat(titles, ' / '), step = step }),
+          hint = hint,
           confidence = 0,
           requires = {},
           any = false,

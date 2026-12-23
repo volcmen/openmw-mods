@@ -168,7 +168,7 @@ journal.
   ranks these objectives last. For mainland groups the resolver excludes marked failure branches and their
   explicit prerequisites, keeping original indices for manual progress. For the base game the generator leaves out those that no
   player wants as a step (`_to_avoid`: the death of an ally, a refusal, a missed day); the report on a death stays.
-- A step without a place ("Nothing can be located for this step"), a twin that asks for more than the same words before it, and a
+- A step without a place ("No target for this step"), a twin that asks for more than the same words before it, and a
   kill whose report is gone are left out as well (`drop_idle_steps`). Their journal edges stay in the validator's simulation.
 - Optional `if_item` and `unless_item` are mutually exclusive inventory gates keyed by a lowercase record ID.
   They control visibility without generating a fetch objective. Both register the item for inventory refresh.

@@ -296,14 +296,15 @@ function State:startOf(gid)
   return self._unstWay[gid] or s
 end
 
+--- Name of the quest behind a gate; the second value is false when it has no title and goes by its record id.
 local function gateName(self, id)
   local gid = self.data and self.data:groupOf(id)
   local info = gid and self:_groupInfo(gid)
   local n = indexedName(self, info)
   if not n or n == '' then
-    n = Text.humanize(id)
+    return Text.humanize(id), false
   end
-  return n
+  return n, n:lower() ~= gid
 end
 
 --- What opens a gate whose quest has no title of its own ("MT_S_Sublime", a ring for Eno Hlaalu): the step itself.
@@ -571,15 +572,21 @@ local function startLocks(self, s, showBlocked)
   end
   -- gatesAny: one of these journal conditions is enough (the starting scripts accept either predecessor)
   if s.gatesAny and #s.gatesAny > 0 then
-    local names, met = {}, false
+    local names, titles, listed, met = {}, {}, {}, false
     for _, gate in ipairs(s.gatesAny) do
       if compare(gate.op or '>=', self:stageOf(gate.id) or 0, gate.value or 0) then
         met = true
         break
       end
-      names[#names + 1] = gateName(self, gate.id)
+      local name, titled = gateName(self, gate.id)
+      if not listed[name] then
+        listed[name] = true
+        names[#names + 1] = name
+        titles[#titles + 1] = titled and name or nil
+      end
     end
-    local n = table.concat(names, ' / ')
+    -- a journal entry without a title tells the player nothing beside a quest that has one
+    local n = table.concat(#titles > 0 and titles or names, ' / ')
     if not met and not seen[n] then
       seen[n] = true
       locked[#locked + 1] = { id = s.gatesAny[1].id, kind = 'oneOf', name = n }

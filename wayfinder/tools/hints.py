@@ -127,10 +127,6 @@ class Patterns(En):
         return self.p["sleep"]
 
     @override
-    def unknown(self, script: str) -> str:
-        return self.p["script"].format(script)
-
-    @override
     def pcspawn(self, names: str, *, plural: bool) -> str:
         return self.p["spawn"].format(names)
 
@@ -229,7 +225,6 @@ PATTERNS = {
         day="Einen Tag warten",
         days="Etwa {} Tage warten, rasten oder reisen",
         sleep="In einem Bett schlafen",
-        script="Aufgabe fortsetzen. Auslöser im Skript „{}“ unbekannt.",
         spawn="Nach Auslösen des Skripts in der Nähe nach folgender Begegnung suchen — {}.",
         note="Aufgabe fortsetzen.",
         nothing="Kein Ziel für diesen Schritt. Die Aufgabe weiterverfolgen.",
@@ -289,7 +284,6 @@ PATTERNS = {
         day="Attendre un jour",
         days="Attendre environ {} jours en se reposant ou en voyageant",
         sleep="Dormir dans un lit",
-        script="Poursuivre la quête. Déclencheur inconnu dans le script « {} ».",
         spawn="Au déclenchement du script, chercher à proximité la cible suivante — {}.",
         note="Poursuivre la quête.",
         nothing="Aucune cible pour cette étape. Poursuivre la quête.",

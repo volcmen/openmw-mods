@@ -132,4 +132,31 @@ do
   H.eq(s2:viewRev(), view, 'nothing new')
 end
 
+-- One of several quests opens this one. A journal entry without a title is listed under its record id: that id says
+-- nothing next to a quest with a title, and alone it is all there is.
+do
+  local titles =
+    { errand = 'The Errand', tr_m1_errand_2 = 'TR_m1_Errand_2', tr_m1_errand_3 = 'TR_m1_Errand_3' }
+  local function missing(...)
+    local gates = {}
+    for i, id in ipairs({ ... }) do
+      gates[i] = { id = id, op = '>=', value = 10 }
+    end
+    local stub = setmetatable({
+      starts = function()
+        return { reward = { gates = {}, gatesAny = gates } }
+      end,
+      groupOf = function(_, id)
+        return id
+      end,
+      groupInfo = function(_, gid)
+        return { ids = { gid }, start = gid, name = titles[gid] or 'Reward' }
+      end,
+    }, { __index = data })
+    return State.new({ data = stub }):unstartedGroup('reward').locked[1].name
+  end
+  H.eq(missing('tr_m1_errand_2', 'errand', 'errand'), 'The Errand', 'only what has a title, and only once')
+  H.eq(missing('tr_m1_errand_2', 'tr_m1_errand_3'), 'TR_m1_Errand_2 / TR_m1_Errand_3', 'nothing has a title')
+end
+
 H.done('test_state')

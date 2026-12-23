@@ -289,6 +289,7 @@ tr_tribe_check: "Für vier Anerkennungen fehlen bekannte Möglichkeiten. Im Tage
 tr_danso: "Mit Danso Indules im Tempelbezirk über ein Treffen mit dem Erzkanoniker sprechen."
 tr_beacon_hall: "In der Großen Halle mit Senillos über die Eherne Jungfrau sprechen. Eine Stunde für das Treffen einplanen und den Bereich wechseln, um das Leuchtfeuer zu erreichen."
 hint_locked_after: "Nach \"{quest}\" – {step}."
+hint_locked_other: "Erst muss eine andere Aufgabe weitergehen: {step}."
 hint_topic_undiscussed: "(noch nicht im Tagebuch besprochen, Gesprächsoptionen prüfen)"
 hint_disposition: "(braucht Gesinnung {need} oder mehr: vorher überreden oder bestechen)"
 hint_gossip: "(solange Ihr nicht nach „Solstheim“ gefragt habt, sprechen alle nur von Fort Frostmoth)"
