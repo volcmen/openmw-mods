@@ -110,3 +110,27 @@ tr_m3_oth_tt_3:
     replace:
       - {"next": false, "action": "activate", "targets": ["tr_m4_tt_shrineolmsreflct"], "hint": "Activate the shrine above the Olms Ancestral Tomb. Stay beside it for 24 hours, then activate it again.", "requires": [{"type": "journal", "id": "tr_m4_tt_shrineolmsrest", "op": "<", "value": 10}], "space": "@ext", "pos": [20387, -127181, 2350]}
       - {"next": 100, "action": "talk", "targets": ["tr_m3_maryl sevenas"], "hint": "Return to Maryl Sevenas in Othrenis after receiving the blessing.", "requires": [{"type": "journal", "id": "tr_m4_tt_shrineolmsrest", "op": ">=", "value": 10}]}
+
+tr_m4_hh_and_crates:
+  10:
+    why: "Script TR_m4_AndoHH_EggControl sets 50 once both rooms and the player's pack hold no TR_m4_AndoHH_RottenEgg."
+    replace:
+      - {"next": 50, "action": "goto", "space": "bal foyen, docks: warehouse", "hint": "Clear the warehouse and the Port Authority in the docks of Bal Foyen of rotten kwama eggs. Drop them somewhere outside both."}
+
+tr_m1_tt_6:
+  start:
+    why: "INFO 1927967922193022180 offers the errand from TR_m1_TT_5 30 on. The line with the amulet in store belongs to the time after TR_m1_TT_7."
+    replace:
+      - {"next": 10, "action": "talk", "targets": ["tr_m1_ratagos"], "topic": "Amulet of Seht's Warding", "requires": [{"type": "journal", "id": "tr_m1_tt_5", "op": ">=", "value": 30}], "hint": "Ask Ratagos about the \"Amulet of Seht's Warding\"."}
+
+tr_m7_hr_aldiuval_q1:
+  20:
+    why: "TR_m7_HR_AldIuval_q1Timer moves everybody the next day after 6:00. Dendras Relvi then waits at the meeting place (30)."
+    replace:
+      - {"next": 30, "action": "talk", "targets": ["tr_m7_dendras relvi"], "space": "@ext", "pos": [14381, -354509, 2401], "hint": "Be at the bridge in Hlerynhul the next morning after 6 for the duel with Bolnor Selvilo."}
+
+tr_m4_and_credibility:
+  30:
+    why: "Script TR_m4_q_CredibilityRun sets 50 away from the club. Nobody carries TR_m4_q_CredibilityGoon, so killing them never sets 40."
+    replace:
+      - {"next": 50, "action": "note", "targets": [], "hint": "Leave the Council Club in Bal Foyen and walk well away from it."}
