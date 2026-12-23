@@ -1,0 +1,331 @@
+"""Rules of the quest generator that once lost a condition of the game, each on the smallest case."""
+
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
+from unittest import mock
+
+from hamcrest import assert_that, contains_exactly, empty, equal_to, has_entries, has_length, is_, none
+
+# the tools import each other by bare name, as when they are run as scripts
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import build_quests as bq
+import game_facts
+import mwscript
+import qtriggers
+
+Record = dict[str, Any]
+ANYBODY = qtriggers.speaker_spec(
+    dict.fromkeys(("actor", "race", "class", "faction", "cell", "pc_faction")) | {"conditions": []}
+)
+
+
+class Line(SimpleNamespace):
+    """A dialogue line; the generator caches by line, so it needs a hash."""
+
+    __hash__ = object.__hash__
+
+
+def cond(kind: str, name: str, op: str, val: int, **more: object) -> Record:
+    """Write a parsed condition."""
+    return {"k": kind, "name": name, "op": op, "val": val, **more}
+
+
+def journal(quest: str, value: int, op: str = ">=") -> Record:
+    """Write a journal requirement."""
+    return {"type": "journal", "id": quest, "op": op, "value": value}
+
+
+def owned(kind: str, record: str, count: int = 1) -> Record:
+    """Write an item or death requirement."""
+    return {"type": kind, "id": record, "count": count}
+
+
+def line(order: int, *conds: Record, actor: str | None = "giver", **more: object) -> Any:  # noqa: ANN401
+    """Write a dialogue line of one topic; the engine tries them by `order`."""
+    base = {"id": f"line{order}", "gkey": "topic", "type": "topic", "topic": "topic", "text": f"text {order}"}
+    spec = dict(ANYBODY, actor=actor)
+    return Line(**(base | {"order": order, "conds": list(conds), "spec": spec} | more))
+
+
+def context(*lines: Any, **more: object) -> Any:  # noqa: ANN401
+    """Offer the parts of the generator's context that the rules read."""
+    base: Record = {"by_topic": {"topic": list(lines)}, "leads": {}, "qgroup": {"quest": "quest"}}
+    return SimpleNamespace(**(base | more))
+
+
+class Scripts(unittest.TestCase):
+    """What a script asks for before it writes the journal."""
+
+    @staticmethod
+    def guards(text: str) -> list[tuple[str, str, bool]]:
+        """List the conditions of the only journal write."""
+        (event,) = mwscript.parse_script(text).journal_events()
+        return [(g["k"], g["op"], bool(g.get("left"))) for g in event.guards]
+
+    def test_early_return_is_a_condition(self) -> None:
+        """`if ( GetJournalIndex X < 80 ) return endif` guards everything after it."""
+        text = """begin s
+if ( GetJournalIndex bm_first < 80 )
+  return
+endif
+if ( OnDeath == 1 )
+  Journal bm_second 10
+endif
+end"""
+        assert_that(self.guards(text), equal_to([("journal", ">=", True), ("ondeath", "==", False)]))
+
+    def test_early_return_ends_with_its_block(self) -> None:
+        """A return inside one branch says nothing about the code after that branch."""
+        text = """begin s
+if ( OnActivate == 1 )
+  if ( GetJournalIndex a < 5 )
+    return
+  endif
+  set done to 1
+endif
+Journal b 10
+end"""
+        assert_that(self.guards(text), empty())
+
+    def test_own_variables_are_no_condition(self) -> None:
+        """A script's own flag or an open menu is not something the player can bring about."""
+        text = """begin s
+if ( MenuMode == 1 )
+  return
+endif
+if ( doOnce == 1 )
+  return
+endif
+Journal b 10
+end"""
+        assert_that(self.guards(text), empty())
+
+    def test_what_a_return_leaves_is_not_the_task(self) -> None:
+        """An item asked for by an early return is a requirement, not "get the item"."""
+        gone = cond("item", "key", ">=", 1, left=True)
+        event = cond("ondeath", "", ">=", 1)
+        kept = [c for c in (gone, event) if not c.get("left") or c["k"] in mwscript.EVENTS]
+        assert_that([a for _, a, _ in bq._guard_actions(kept, ["host"])], equal_to(["kill"]))  # noqa: SLF001
+
+
+class Counts(unittest.TestCase):
+    """Reading `Item X < 1` and `Dead X > 0`."""
+
+    def test_limits(self) -> None:
+        """A comparison asks for at least, or for fewer than, a number."""
+        cases = {
+            (">=", 1): (1, None),
+            (">", 0): (1, None),
+            ("==", 0): (None, 1),
+            ("<", 1): (None, 1),
+            ("<=", 2): (None, 3),
+            (">=", 0): (None, None),
+        }
+        for (op, val), (least, below) in cases.items():
+            c = cond("item", "x", op, val)
+            assert_that(
+                (qtriggers.min_count(c), qtriggers.max_count(c)), equal_to((least, below)), f"{op} {val}"
+            )
+
+
+class Silence(unittest.TestCase):
+    """Lines that are over once the player has an item or somebody is dead."""
+
+    def test_no_such_item_yet(self) -> None:
+        """`Item X < 1` ends the step as soon as X is in the pack; gold and the speaker's death do not."""
+        conds = [
+            cond("item", "ring", "<", 1),
+            cond("dead", "giver", "==", 0),
+            cond("item", "gold_001", "<", 100),
+        ]
+        assert_that(bq.absences(conds, [], ["giver"]), equal_to([owned("item", "ring")]))
+
+    def test_another_line_answers_first(self) -> None:
+        """The line above wins when one more item is all it asks for."""
+        above, target = line(1, cond("item", "ring", ">=", 1)), line(2)
+        held, missing = bq.interruptions(context(above, target), target, "quest")
+        assert_that(held, equal_to([owned("item", "ring")]))
+        assert_that(missing, empty())
+
+    def test_the_line_below_waits(self) -> None:
+        """The reply "you don't have it yet" above a line means that the item is needed for it."""
+        above, target = line(1, cond("item", "ring", "<", 1)), line(2)
+        held, missing = bq.interruptions(context(above, target), target, "quest")
+        assert_that(held, empty())
+        assert_that(missing, contains_exactly(has_entries(k="item", name="ring", op=">=", val=1)))
+
+    def test_a_line_of_the_same_quest_is_no_interruption(self) -> None:
+        """The other line carries the quest on as well."""
+        above, target = line(1, cond("item", "ring", ">=", 1)), line(2)
+        ctx = context(above, target, leads={"line1": {"quest"}})
+        assert_that(bq.interruptions(ctx, target, "quest"), equal_to(([], [])))
+
+    def test_every_variant_has_to_be_silent(self) -> None:
+        """Two variants of a line: only what silences both ends the step, at the higher count."""
+        a = [owned("item", "ring", 1), owned("dead", "thief", 1)]
+        b = [owned("item", "ring", 3)]
+        assert_that(bq.merge_absences(a, b), equal_to([owned("item", "ring", 3)]))
+
+    def test_gossip_comes_first(self) -> None:
+        """Everybody on Solstheim talks about one thing until its quest has begun."""
+        rumour = line(1, cond("journal", "bm_rumors", "<", 10), actor=None)
+        target = line(2)
+        told = bq.gossip(context(rumour, target), target)
+        assert_that(told, equal_to({"id": "bm_rumors", "value": 10}))
+        greeting = line(2, type="greeting")
+        assert_that(bq.gossip(context(rumour, greeting), greeting), none())
+        assert_that(bq.gossip(context(line(0), rumour), line(0)), none())
+
+
+class Alternatives(unittest.TestCase):
+    """Several lines lead to the same index."""
+
+    def test_one_of_two_quests(self) -> None:
+        """Different quests in two variants: one of them is enough, neither may be lost."""
+        (gate,) = bq.merge_requires([journal("a", 100)], [journal("b", 50)])
+        assert_that(gate, has_entries(type="journal", id="a", value=100))
+        assert_that([g["id"] for g in gate["any"]], equal_to(["a", "b"]))
+
+    def test_one_of_two_deaths(self) -> None:
+        """The report on either death."""
+        (gate,) = bq.merge_requires([owned("dead", "x")], [owned("dead", "y")])
+        assert_that(gate, has_entries(type="dead", ids=["x", "y"], count=1))
+
+    def test_weaker_of_the_same(self) -> None:
+        """The same quest twice: the lower index opens the step."""
+        assert_that(bq.merge_requires([journal("a", 50)], [journal("a", 20)]), equal_to([journal("a", 20)]))
+
+    def test_unlike_wishes_stay_apart(self) -> None:
+        """A quest in one variant and a death in the other cannot be one step."""
+        assert_that(bq.incomparable([journal("a", 10)], [owned("dead", "x")]), is_(True))
+        assert_that(bq.incomparable([journal("a", 10)], [journal("b", 10)]), is_(False))
+        assert_that(bq.incomparable([], [owned("dead", "x")]), is_(False))
+
+    def test_gate_of_a_sibling_quest_stays(self) -> None:
+        """Only what every way into the stage has already asked for may go."""
+        behind = [{"conds": [cond("journal", "part_a", ">=", 50)]}]
+        assert_that(bq.journal_gate_redundant(journal("part_a", 50), behind), is_(True))
+        assert_that(bq.journal_gate_redundant(journal("part_a", 60), behind), is_(False))
+        assert_that(bq.journal_gate_redundant(journal("part_b", 10), behind), is_(False))
+
+
+class Openings(unittest.TestCase):
+    """Which of several journal ids begins a shared quest."""
+
+    @staticmethod
+    def quests(**starts: list[Record]) -> Record:
+        """Map ids to a start with the given steps."""
+        return {i: {"start": {"objectives": steps}} for i, steps in starts.items()}
+
+    def test_not_the_alphabet(self) -> None:
+        """The first id counts dead bandits; the quest is given under the second."""
+        talk = bq.mk_obj(action="talk", next=10)
+        count = bq.mk_obj(action="kill", next=1)
+        quests = self.quests(a_count=[count], b_given=[talk])
+        assert_that(bq.opening_quest(["a_count", "b_given"], quests, set()), equal_to("b_given"))
+
+    def test_not_its_own_progress(self) -> None:
+        """A start that waits for the quest itself is locked for ever."""
+        waits = bq.mk_obj(action="talk", next=1, requires=[journal("b_given", 10)])
+        quests = self.quests(a_vote=[waits], b_given=[bq.mk_obj(action="talk", next=10)])
+        assert_that(bq.opening_quest(["a_vote", "b_given"], quests, set()), equal_to("b_given"))
+
+    def test_reviewed_by_hand(self) -> None:
+        """`_openings` in overrides/quests.yaml has the last word."""
+        quests = self.quests(a=[bq.mk_obj(action="talk")], b=[])
+        assert_that(bq.opening_quest(["a", "b"], quests, {"b"}), equal_to("b"))
+
+    def test_report_is_not_an_offer(self) -> None:
+        """Caius takes the reports of quests that he has given himself."""
+        ways = [{"n": 1, "own_conds": [cond("journal", "a1", ">=", 5)]}]
+        ctx: Any = SimpleNamespace(trig_by_quest={"informant": ways}, stage_list={"informant": [1, 50]})
+        assert_that(bq.opened_by(ctx, "informant", "a1"), is_(True))
+        assert_that(bq.opened_by(ctx, "informant", "a2"), is_(False))
+
+
+class Steps(unittest.TestCase):
+    """Which steps of a stage are shown."""
+
+    def test_nothing_known_only_alone(self) -> None:
+        """The note "nothing can be located" gives way to any real step, and the edge is remembered."""
+        blank = bq.mk_obj(next=30, _blank=True)
+        talk = bq.mk_obj(action="talk", next=20, hint="Talk")
+        edges: list[list[Any]] = []
+        assert_that(bq.drop_idle_steps([blank, talk], edges), equal_to([talk]))
+        assert_that(edges, equal_to([[30, 1, []]]))
+        assert_that(bq.drop_idle_steps([blank], []), equal_to([blank]))
+
+    def test_stricter_twin(self) -> None:
+        """The same words twice: the variant that asks for more leads nowhere else."""
+        plain = bq.mk_obj(action="talk", next=20, hint="Talk")
+        strict = dict(plain, requires=[journal("a", 10)])
+        assert_that(bq.drop_idle_steps([strict, plain], []), equal_to([plain]))
+        other = dict(plain, unless=[owned("item", "ring")])
+        assert_that(bq.drop_idle_steps([plain, other], []), has_length(2))
+
+    def test_kill_goes_with_its_report(self) -> None:
+        """A kill that belongs to a dropped step goes too; the others keep pointing at their parent."""
+        report = bq.mk_obj(action="talk", next=40, hint="Report", _avoid=True)
+        kill = bq.mk_obj(action="kill", targets=["ally"], hint="Kill", prereq_of=1)
+        talk = bq.mk_obj(action="talk", next=20, hint="Talk")
+        need = bq.mk_obj(action="kill", targets=["foe"], hint="Kill foe", prereq_of=3)
+        left = bq.drop_idle_steps([report, kill, talk, need], [])
+        assert_that([o["hint"] for o in left], equal_to(["Talk", "Kill foe"]))
+        assert_that(left[1]["prereq_of"], equal_to(1))
+
+    def test_failures_to_avoid(self) -> None:
+        """An ally's death, a refusal and a missed day are no errands; the report on a death is."""
+
+        def avoid(why: str, **step: object) -> bool:
+            return bq.StageRanker._to_avoid(bq.mk_obj(**step), why, {"ally"})  # noqa: SLF001
+
+        assert_that(avoid("dead-text", action="kill", targets=["ally"]), is_(True))
+        assert_that(avoid("text", action="wait"), is_(True))
+        assert_that(avoid("text-terminal", action="talk", choice="No."), is_(True))
+        dead = [owned("dead", "ally")]
+        assert_that(avoid("text-terminal", action="talk", choice="Yes.", requires=dead), is_(False))
+        assert_that(avoid("dead-text", action="kill", targets=["foe"]), is_(False))
+
+    def test_place_instead_of_a_record_id(self) -> None:
+        """A trigger without a name is called after the place where it stands."""
+        spot = [("the cave", 0.0, 0.0, 0.0, None)]
+        ctx: Any = SimpleNamespace(
+            objs={"trigger": {}, "door": {"name": "Gate"}}, place={"trigger": spot, "door": spot}
+        )
+        with mock.patch.object(bq, "cell_name", lambda _ctx, space: space.title()):
+            assert_that(bq.nameless_place(ctx, ["trigger"]), equal_to("The Cave"))
+        assert_that(bq.nameless_place(ctx, ["door"]), none())
+        assert_that(bq.nameless_place(ctx, ["nowhere"]), none())
+
+
+class Facts(unittest.TestCase):
+    """The short form of the referee's fixture."""
+
+    def test_conditions(self) -> None:
+        """What a test can judge is written out, the rest is a question mark without its text."""
+        conds = [
+            cond("journal", "Quest", ">=", 10),
+            cond("dead", "thief", ">", 0),
+            cond("item", "ring", "==", 0),
+            cond("local", "flag", "==", 1),
+            cond("function", "", "==", 1, fn="Choice"),
+        ]
+        spec = {"pc_faction": "redoran", "pc_rank": 8, "disp": 60}
+        assert_that(
+            game_facts.conditions(conds, spec),
+            equal_to("j:quest>=10|d:thief>0|i:ring==0|?:local|f:redoran>=8|p:disposition>=60"),
+        )
+
+    def test_politeness_is_no_condition(self) -> None:
+        """A low disposition is met by everybody."""
+        spec = {"pc_faction": None, "pc_rank": -1, "disp": 30}
+        assert_that(game_facts.conditions([], spec), equal_to(""))
+
+
+if __name__ == "__main__":
+    unittest.main()

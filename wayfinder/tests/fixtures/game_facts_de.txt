@@ -1,0 +1,251 @@
+-Q	a2_4_miloprisonsafe	
+-Q	eb_bone	60|70|110
+-Q	hr_guardmanor	
+-Q	ic12_dinner_not	0
+-Q	ms_apologies	100|110
+-Q	ms_barbarianbooks	
+-Q	ms_liar	
+-Q	mv_abusedhealer	35|80|85
+-Q	mv_richpilgrim	100|120|130
+-Q	mv_richtrader	25|100|105|110
+-L	34	info:1014019669241521440	eno hlaalu	f:morag tong>=0	J:mt_s_fluidevasion=100|-:sanguineringfluidevasion=1	
+-L	41	info:1017267082363630895	ulyne henim	j:fg_vas<80|d:daris adram>=1	J:fg_vas=80	2358|3163
+-L	91	info:1040515641492015484	volrina quarra	j:va_vampamulet<10	J:va_vampamulet=10	6224|3204|2390|2307
+-L	115	info:1048721385605921375	nileno dorvayn	d:nine_toes>0	J:hh_retaliation=150|+:gold_001=1000	2271|1301
+-L	123	info:1053123401240582096	taros dral	j:da_mephala<10	J:da_mephala=10	5688|6337|2316|1541|3893
+-L	124	info:10531282653014606	eno hlaalu	i:sanguineringtranscendw>=1|f:morag tong>=0		6162
+-L	215	info:10939171632338118795	eno hlaalu	s:PCExpelled==1|i:sanguineringfluidevasion>=1|f:morag tong>=0		5510
+-L	262	info:111953247520498920	athyn sarethi	j:hr_shurinbaal>=100	J:hr_madmilk=10	
+-L	336	info:11525128962787611452	satyana	i:amulet_agustas_unique>0		2358|3831|4615
+-L	465	info:1214524870542222003	nileno dorvayn	d:thanelen velas>0|f:redoran>=0	J:hh_retaliation=150|+:gold_001=1000	2271
+-L	469	info:1216548943246229535	nileno dorvayn		J:hh_retaliation=15	2271|1301|115
+-L	581	info:12699311651998919274	divayth fyr	i:misc_dwrv_artifact50==1|j:a2_3_corpruscure>=1		5015
+-L	605	info:128111350625721310	dondos driler	f:hlaalu>=4	J:hh_stronghold=10	4400|5408|4208|6229|4609|3116|4332|2427|5678|2693|5544|685|2701|2046
+-L	685	info:1310310632278216330	dondos driler	j:hh_stronghold>=55|f:hlaalu>=4	J:hh_stronghold=60	4400|5408|4208|6229|4609|3116|4332|2427|5678|2693|5544
+-L	803	info:1360256622796624619	dwarven ghost_radac	j:tr_blade==75		
+-L	828	info:1371319345227026507	lalatia varian	j:ic27_oracle<1|j:ic27_oracle_a>=40|j:ic25_jonhawker>=50|j:ic26_amanin>=50|f:imperial cult>=3	J:ic28_urjorad=1	2358|3112|4626|3316|308|2043|5392|3950|1925
+-L	961	info:1427024818124768213	gaenor		J:ms_natural=10	
+-L	987	info:1436670373263130998	eno hlaalu	f:morag tong>=0	J:mt_s_balancedarmor=100|-:sanguinebeltbalancedarmor=1	
+-L	1093	info:14807917288444646	vedam dren	j:hh_wincamonna>=50	J:hh_wincamonna=100|F:hlaalu=0	5922
+-L	1301	info:15653252428859108	nileno dorvayn	d:thanelen velas>0	J:hh_retaliation=150|+:gold_001=1000	2271
+-L	1371	info:16030276502417825843	gavas drin	j:tr_shrinedead<40|d:urvel dulni==0	J:tr_shrinedead=40	
+-L	1671	info:17464242211199125163	eno hlaalu	i:sanguinebeltimpaling>=1|f:morag tong>=0		5797
+-L	1721	info:1764329076152436329	torasa aram	j:tr_mazedband<55	J:tr_mazedband=55	2082
+-L	1831	info:1815207811721223488	anarenen|edwinna elbert|erranil|heem_la|manis virmaulese|movis darys|orrent geontene|tanar llervi|tremona maren|vala catraso	d:ano vando==0|?:not_local	J:va_vamphunter=50	
+-L	1976	info:18857239281542421776	eno hlaalu	i:sanguinebeltbalancedarmor>=1|s:PCExpelled==1|f:morag tong>=0		5278
+-L	2046	info:1915214883106281056	dondos driler	j:hh_stronghold>=10|f:hlaalu>=4		4400|5408|4208|6229|4609|3116|4332|2427|5678|2693|5544|685|2701
+-L	2117	info:19449303251641231983	eno hlaalu	i:sanguinebeltmartialcraft>=1|f:morag tong>=0		2419
+-L	2271	info:20091141873226020884	nileno dorvayn	j:hh_retaliation>=100		
+-L	2349	info:20441198903816337	falco galenus	j:co_5>=10	J:co_5=55	4268|1101
+-L	2390	info:20583187613273223117	volrina quarra	i:extravagant_amulet_01>=5|i:ingred_void_salts_01>=2|i:ingred_daedras_heart_01>=1|i:ingred_vampire_dust_01>=1|i:misc_skull00>=1|j:va_vampamulet==20	J:va_vampamulet=30|-:extravagant_amulet_01=5|-:ingred_void_salts_01=2|-:ingred_daedras_heart_01=1|-:ingred_vampire_dust_01=1|-:misc_skull00=1|+:amulet_quarra=1	6224|3204
+-L	2413	info:2067022270107619326	ignatius_flaccus	i:gold_001>=50	-:gold_001=50	
+-L	2419	info:206802147221039148	eno hlaalu	j:mt_s_martialcraft>=100|f:morag tong>=0		
+-L	2427	info:2072831565365012730	dondos driler	j:hh_stronghold>=150|f:hlaalu>=4	J:hh_stronghold=170	4400|5408|4208|6229|4609|3116|4332
+-L	2495	info:21018141342393628585	gratian caerellius		J:co_11=40	
+-L	2542	info:21255162601950220166	nileno dorvayn	d:nine_toes>0|f:telvanni>=0	J:hh_retaliation=150|+:gold_001=1000	2271|3155
+-L	2613	info:216054691140254606	nerile andaren	j:ms_crimsonplague>=70		
+-L	2644	info:217524727150644157	lalatia varian	j:ic27_oracle_a>=40|i:claymore_iceblade_unique>=1|j:ic25_jonhawker>=50|j:ic26_amanin>=50|f:imperial cult>=3	J:ic27_oracle=55|+:adusamsi's_ring=1	2358|3112|4626|3316|308|2043|5392|3950|1925|828|6142|5159
+-L	2693	info:21958180201981124098	dondos driler	j:hh_stronghold>=70|f:hlaalu>=4	J:hh_stronghold=90	4400|5408|4208|6229|4609|3116|4332|2427|5678
+-L	2843	info:2259726112620727700	eno hlaalu	i:sanguineringfluidevasion>=1|f:morag tong>=0		5510
+-L	2876	info:22762932038421227	ulyne henim	j:fg_vas<80|d:daris adram>=1|p:disposition>=70	J:fg_vas=85	2358|3163
+-L	2923	info:229924319105306354	eno hlaalu	f:morag tong>=0	J:mt_s_martialcraft=100|-:sanguinebeltmartialcraft=1	
+-L	2964	info:231671119666316135	glenmoril_witch_cave_3	j:bm_wolfgiver>=50|j:bm_wolfgiver<60	J:bm_wolfgiver=60	2358|978|4480|1212|3790
+-L	3116	info:23971187499022033	dondos driler	d:ilasour tansumiran>=1|d:llaals ores>=1|j:hh_stronghold>=100|f:hlaalu>=4		
+-L	3146	info:24131101771206420422	tienius delitian			4826|3286|1049|3274|263|1560|5388|43|5378|712
+-L	3155	info:2417726299210187913	nileno dorvayn	d:thanelen velas>0|f:telvanni>=0	J:hh_retaliation=150|+:gold_001=1000	2271
+-L	3163	info:2422885101943779	ulyne henim	j:fg_vas==10|d:daris adram==0		
+-L	3204	info:244242601612171461	volrina quarra	i:extravagant_amulet_01>=5|i:ingred_void_salts_01>=2|i:ingred_daedras_heart_01>=1|i:ingred_vampire_dust_01>=1|i:misc_skull10>=1|j:va_vampamulet==20	J:va_vampamulet=30|-:extravagant_amulet_01=5|-:ingred_void_salts_01=2|-:ingred_daedras_heart_01=1|-:ingred_vampire_dust_01=1|-:misc_skull10=1|+:amulet_quarra=1	6224
+-L	3223	info:244782590612424749	eno hlaalu	s:PCExpelled==1|i:sanguinebeltimpaling>=1|f:morag tong>=0		5797
+-L	3233	info:2452743022597673	vedam dren	j:hh_winsaryoni>=100	J:hh_wincamonna=10	5922|1093|2839
+-L	3554	info:25977201352954931710	eno hlaalu	f:morag tong>=0	J:mt_s_impaling=100|-:sanguinebeltimpaling=1	
+-L	3614	info:26207289852195416322	ranis athrys		J:mg_paydues=100|-:gold_001=1000	5554
+-L	3649	info:2637812803295831604	dondos driler	j:hh_stronghold>=100|f:hlaalu>=4	J:hh_stronghold=110	6253|5590|4252
+-L	3906	info:275917676943623769	movis darys	j:mt_db_darys==10		844
+-L	4024	info:28132165522812625	eno hlaalu	s:PCExpelled==1|i:sanguinebeltmartialcraft>=1|f:morag tong>=0		2419
+-L	4078	info:2834725969996532271	garnas uvalen		J:co_11=50	
+-L	4117	info:2852529902886128917	athyn sarethi	j:hr_shurinbaal>=100		1898|764|5626|1016
+-L	4173	info:28758149961788717676	nibani maesa	j:a2_6_incarnate>=50	J:a2_6_incarnate=60	5716
+-L	4194	info:28844596239803643	afer flaccus	j:co_10>=10	J:co_11=30	
+-L	4243	info:290953272132517159	eno hlaalu	f:morag tong>=0	J:mt_s_transcendent=100|-:sanguineringtranscendw=1	
+-L	4252	info:291161383129102767	dondos driler	d:ilasour tansumiran>=1|d:llaals ores>=1|j:hh_stronghold>=100|f:hlaalu>=4		
+-L	4298	info:29324731118607449	miun_gei	j:eb_actor>=30|d:marcel maurard==1|j:eb_actor<90	J:eb_actor=90|+:gold_001=250	4270|747
+-L	4332	info:2949715060269753685	dondos driler	d:kwama queen_shurdan>=1|j:hh_stronghold>=100|f:hlaalu>=4		
+-L	4364	info:29678150921094025770		j:bm_rumors<50|?:not_local	J:bm_rumors=10	
+-L	4400	info:29857137631558429451	dondos driler	d:durbul gro-rush>=1|j:hh_stronghold>=70|f:hlaalu>=4		
+-L	4469	info:30194956196301748	eno hlaalu	g:threadswebspinner>=25|f:morag tong>=0	J:mt_s_fluidevasion=100|-:sanguineringfluidevasion=1	
+-L	4475	info:3020531837167412839	eno hlaalu	g:threadswebspinner>=25|f:morag tong>=0	J:mt_s_balancedarmor=100|-:sanguinebeltbalancedarmor=1	
+-L	4574	info:30678111231429010357	llaalam dredil		J:ic26_amanin=10	2959
+-L	4583	info:307116005277014479	eno romari	j:tr_showpower<55	J:tr_showpower=55	2295
+-L	4599	info:30762243651249824115	hlormar wine-sot	i:cloudcleaver_unique>0		2524|560|6465|1725
+-L	4619	info:30841014740584945	trels varis	j:tr09_journalist>=1|i:gold_001>=3000	J:tr09_journalist=60|-:gold_001=3000	
+-L	4632	info:309174525291904929	nibani maesa	j:a2_1_meetsulmatuul>=45	J:a2_1_meetsulmatuul=60|+:bk_a2_1_sevenvisions=1|+:bk_a2_1_thestranger=1	1203
+-L	4974	info:32420167051000822422	skjoldr wolf-runner	d:erich the unworthy>=1	J:bm_missionary=30	4245
+-L	5030	info:327162818482521907	eno hlaalu	g:threadswebspinner>=25|f:morag tong>=0	J:mt_s_impaling=100|-:sanguinebeltimpaling=1	
+-L	5159	info:377729379119625775	lalatia varian	j:ic27_oracle_a>=50|j:ic25_jonhawker>=50|j:ic26_amanin>=50|f:imperial cult>=3	J:ic28_urjorad=1	2358|3112|4626|3316|308|2043|5392|3950|1925|828|6142
+-L	5162	info:378148362883618147	eno hlaalu	g:threadswebspinner>=25|f:morag tong>=0	J:mt_s_transcendent=100|-:sanguineringtranscendw=1	
+-L	5278	info:42698712920931994	eno hlaalu	j:mt_s_balancedarmor>=100|f:morag tong>=0		
+-L	5510	info:5312097494883889	eno hlaalu	j:mt_s_fluidevasion>=100|f:morag tong>=0		
+-L	5554	info:5554327322441623692	ranis athrys	j:mg_joinus>=100	J:mg_paydues=100|-:gold_001=1000	
+-L	5563	info:55971413168782832	lalatia varian	j:ic27_oracle_a>=40|j:ic25_jonhawker>=50|j:ic26_amanin>=50|f:imperial cult>=3	J:ic27_oracle=50|+:adusamsi's_ring=1	2358|3112|4626|3316|308|2043|5392|3950|1925|828|6142|5159|2644
+-L	5590	info:573420310247113969	dondos driler	d:kwama queen_shurdan>=1|j:hh_stronghold>=100|f:hlaalu>=4		
+-L	5716	info:6287125583265526398	nibani maesa	j:b5_redoranhort>=50|j:b6_hlaaluhort>=50|j:b7_telvannihort>=50	J:b8_all_hortator=50	
+-L	5797	info:668823785139426766	eno hlaalu	j:mt_s_impaling>=100|f:morag tong>=0		
+-L	5815	info:674154801802524559	eno hlaalu	g:threadswebspinner>=25|f:morag tong>=0	J:mt_s_martialcraft=100|-:sanguinebeltmartialcraft=1	
+-L	5922	info:7188160771830629224	vedam dren	j:b6_hlaaluhort>=50	J:hh_wincamonna=100|F:hlaalu=0	
+-L	6025	info:760532696120096908	eno hlaalu	i:sanguinebeltbalancedarmor>=1|f:morag tong>=0		5278
+-L	6132	info:8189320552006926953	caius cosades	j:a1_1_findspymaster>=14|j:blades_elone2<1	J:blades_elone2=1	
+-L	6162	info:828715951384012138	eno hlaalu	j:mt_s_transcendent>=100|f:morag tong>=0		
+-L	6176	info:834312189174612450	vedam dren	d:orvas dren druglord>0|j:hh_winsaryoni>=100|f:hlaalu>=0	J:hh_wincamonna=110|F:hlaalu=0	
+-L	6224	info:85572479156276788	volrina quarra	j:va_vampamulet>=30		
+-L	6337	info:910887013066421075	taros dral	j:da_mephala>0|d:balyn omavel>0|j:da_mephala<57	J:da_mephala=57	5688
+-L	6517	info:995171743056632606	nileno dorvayn	d:nine_toes>0|f:redoran>=0	J:hh_retaliation=150|+:gold_001=1000	2271|465
+-L	6643	script:colonyseler	seler favelnim	j:co_7>=10|j:co_7<80|?:ondeath		
+-L	6644	script:colonyseler#2	seler favelnim	?:var		
+-L	6796	script:lycanthropycure	sc_lycanthropycure	j:bm_lycanthropycure<20|?:onactivate|?:var		
+-L	6797	script:lycanthropycure#2	sc_lycanthropycure	j:bm_lycanthropycure<20|?:onpcequip|?:var		
+-L	7051	script:wildhuntstartscript		j:bm_wildhunt>=15|?:var		
+-T	a2_6_incarnate	60	4173		
+-T	b8_all_hortator	50	5716		
+-T	hr_madmilk	10	262	4117	
+-T	ms_natural	10	961		
+-T	tg_ss_generosity2	30	5061		
+-T	town_sadrith	50	1379	2558|5775	
+-T	town_sadrith	50	1379	6387|5775	
+-T	town_sadrith	55	148	2558|5775	
+-T	town_sadrith	55	148	6387|5775	
+-T	town_sadrith	60	5680	2558|5775	
+-T	town_sadrith	60	5680	6387|5775	
+-T	tr09_journalist	60	4619	2916|973	
+Q	a2_4_miloprisonsafe	100
+Q	eb_bone	30|60|70|110
+Q	ic12_dinner_not	1
+Q	ms_apologies	7|100|110
+Q	mv_abusedhealer	35|75|80|85
+Q	mv_richpilgrim	30|100|120|130
+Q	mv_richtrader	25|100|105|110|120
+L	34	info:1014019669241521440	eno hlaalu	f:morag tong>=0	J:mt_s_smiting=100|-:sanguinebeltsmiting=1	
+L	41	info:1017267082363630895	ulyne henim	j:fg_vas<80|d:daris adram>=1	J:fg_vas=80	2358
+L	91	info:1040515641492015484	volrina quarra		J:va_vampamulet=10	3204|2390|2307
+L	115	info:1048721385605921375	nileno dorvayn	d:nine_toes>0	J:hh_retaliation=150|+:gold_001=1000	1301
+L	123	info:1053123401240582096	taros dral	j:da_mephala<10	J:da_mephala=10	2316|1541|3893
+L	124	info:10531282653014606	eno hlaalu	i:sanguinergloveswiftblade>=1|f:morag tong>=0		6162
+L	215	info:10939171632338118795	eno hlaalu	s:PCExpelled==1|i:sanguinebeltsmiting>=1|f:morag tong>=0		5510
+L	336	info:11525128962787611452	satyana	i:amulet_agustas_unique>0|j:ms_arenimtomb>=50		2358|3831|4615
+L	465	info:1214524870542222003	nileno dorvayn	d:thanelen velas>0|f:redoran>=0	J:hh_retaliation=150|+:gold_001=1000	
+L	469	info:1216548943246229535	nileno dorvayn		J:hh_retaliation=15	1301|115
+L	581	info:12699311651998919274	divayth fyr	i:misc_dwrv_artifact50==1		5015
+L	605	info:128111350625721310	dondos driler	f:hlaalu>=4	J:hh_stronghold=10	5408|4208|6229|4609|2427|5678|2693|5544|685|2701|2046
+L	685	info:1310310632278216330	dondos driler	j:hh_stronghold>=55|f:hlaalu>=4	J:hh_stronghold=60	5408|4208|6229|4609|2427|5678|2693|5544
+L	803	info:1360256622796624619	dwarven ghost_radac	j:tr_blade>=75		
+L	828	info:1371319345227026507	lalatia varian	j:ic27_oracle<1|j:ic27_oracle_a>=40|f:imperial cult>=3	J:ic28_urjorad=1	2358|3112|4626|3316|308|2043|5392|3950|1925
+L	987	info:1436670373263130998	eno hlaalu	f:morag tong>=0	J:mt_s_nimblearmor=100|-:sanguineamuletnimblearmor=1	
+L	1093	info:14807917288444646	vedam dren	j:hh_wincamonna>=50	J:hh_wincamonna=100|F:hlaalu=0	6176|5922
+L	1301	info:15653252428859108	nileno dorvayn	d:thanelen velas>0	J:hh_retaliation=150|+:gold_001=1000	
+L	1371	info:16030276502417825843	gavas drin	j:tr_shrinedead<=40|d:urvel dulni==0	J:tr_shrinedead=40	
+L	1671	info:17464242211199125163	eno hlaalu	i:sanguineshoesstalking>=1|f:morag tong>=0		5797
+L	1721	info:1764329076152436329	torasa aram	j:tr_mazedband<=55	J:tr_mazedband=55	2082
+L	1831	info:1815207811721223488		d:ano vando==0|?:not_local	J:va_vamphunter=50	
+L	1976	info:18857239281542421776	eno hlaalu	i:sanguineamuletnimblearmor>=1|s:PCExpelled==1|f:morag tong>=0		5278
+L	2046	info:1915214883106281056	dondos driler	j:hh_stronghold>=10|f:hlaalu>=4		5408|4208|6229|4609|2427|5678|2693|5544|685|2701
+L	2117	info:19449303251641231983	eno hlaalu	i:sanguinelglovesafekeeping>=1|f:morag tong>=0		2419
+L	2271	info:20091141873226020884	nileno dorvayn	j:hh_retaliation>=100|f:hlaalu>=0		
+L	2349	info:20441198903816337	falco galenus	j:co_5>=10|i:steel saber_elberoth==1	J:co_5=55	4268|1101
+L	2390	info:20583187613273223117	volrina quarra	i:extravagant_amulet_01>=5|i:ingred_void_salts_01>=2|i:ingred_daedras_heart_01>=1|i:ingred_vampire_dust_01>=1|i:misc_skull00>=1|j:va_vampamulet==20	J:va_vampamulet=30|-:extravagant_amulet_01=5|-:ingred_void_salts_01=2|-:ingred_daedras_heart_01=1|-:ingred_vampire_dust_01=1|-:misc_skull00=1|+:amulet_quarra=1	3204
+L	2413	info:2067022270107619326	ignatius_flaccus	i:gold_001>=50	-:gold_001=1	
+L	2419	info:206802147221039148	eno hlaalu	j:mt_s_safekeeping>=100|f:morag tong>=0		
+L	2427	info:2072831565365012730	dondos driler	j:hh_stronghold>=150|f:hlaalu>=4	J:hh_stronghold=170	5408|4208|6229|4609
+L	2495	info:21018141342393628585	gratian caerellius	j:co_11>=10	J:co_11=40	
+L	2542	info:21255162601950220166	nileno dorvayn	d:nine_toes>0|f:telvanni>=0	J:hh_retaliation=150|+:gold_001=1000	3155
+L	2613	info:216054691140254606	nerile andaren	j:ms_crimsonplague>=60	J:ms_crimsonplague=70	
+L	2644	info:217524727150644157	lalatia varian	j:ic27_oracle_a>=40|i:claymore_iceblade_unique>=1|f:imperial cult>=3	J:ic27_oracle=55|+:adusamsi's_ring=1	2358|3112|4626|3316|308|2043|5392|3950|1925|828|6142|5159
+L	2693	info:21958180201981124098	dondos driler	j:hh_stronghold>=70|f:hlaalu>=4	J:hh_stronghold=90	5408|4208|6229|4609|2427|5678
+L	2843	info:2259726112620727700	eno hlaalu	i:sanguinebeltsmiting>=1|f:morag tong>=0		5510
+L	2876	info:22762932038421227	ulyne henim	j:fg_vas<80|d:daris adram>=1|p:disposition>=70	J:fg_vas=85	2358
+L	2923	info:229924319105306354	eno hlaalu	f:morag tong>=0	J:mt_s_safekeeping=100|-:sanguinelglovesafekeeping=1	
+L	2964	info:231671119666316135	glenmoril_witch_cave_3	j:bm_wolfgiver==50|j:bm_wolfgiver<60	J:bm_wolfgiver=60	2358|978|4480|1212|3790
+L	3146	info:24131101771206420422	tienius delitian	j:tr05_people==0		4826|3286|1049|3274|263|1560|5388|43|5378|712
+L	3155	info:2417726299210187913	nileno dorvayn	d:thanelen velas>0|f:telvanni>=0	J:hh_retaliation=150|+:gold_001=1000	
+L	3204	info:244242601612171461	volrina quarra	i:extravagant_amulet_01>=5|i:ingred_void_salts_01>=2|i:ingred_daedras_heart_01>=1|i:ingred_vampire_dust_01>=1|i:misc_skull10>=1|j:va_vampamulet==20	J:va_vampamulet=30|-:extravagant_amulet_01=5|-:ingred_void_salts_01=2|-:ingred_daedras_heart_01=1|-:ingred_vampire_dust_01=1|-:misc_skull10=1|+:amulet_quarra=1	
+L	3223	info:244782590612424749	eno hlaalu	s:PCExpelled==1|i:sanguineshoesstalking>=1|f:morag tong>=0		5797
+L	3233	info:2452743022597673	vedam dren	j:hh_winsaryoni>=100	J:hh_wincamonna=10	6176|5922|1093|2839
+L	3554	info:25977201352954931710	eno hlaalu	f:morag tong>=0	J:mt_s_stalking=100|-:sanguineshoesstalking=1	
+L	3614	info:26207289852195416322	ranis athrys		J:mg_paydues=100|-:gold_001=2000	5554
+L	3649	info:2637812803295831604	dondos driler	j:hh_stronghold>=100|f:hlaalu>=4	J:hh_stronghold=110	6253
+L	3906	info:275917676943623769	movis darys			844
+L	4024	info:28132165522812625	eno hlaalu	s:PCExpelled==1|i:sanguinelglovesafekeeping>=1|f:morag tong>=0		2419
+L	4078	info:2834725969996532271	garnas uvalen	j:co_11>=10	J:co_11=50	
+L	4117	info:2852529902886128917	athyn sarethi	j:hr_shurinbaal>=100	J:hr_madmilk=10	1898|764|5626|1016
+L	4194	info:28844596239803643	afer flaccus	j:co_11>=10	J:co_11=30	
+L	4243	info:290953272132517159	eno hlaalu	f:morag tong>=0	J:mt_s_swiftblade=100|-:sanguinergloveswiftblade=1	
+L	4298	info:29324731118607449	miun_gei	j:eb_actor>=30|d:marcel maurard==1	J:eb_actor=90|+:gold_001=250	4270|747
+L	4364	info:29678150921094025770		j:bm_rumors<10|?:not_local	J:bm_rumors=10	
+L	4469	info:30194956196301748	eno hlaalu	g:threadswebspinner>=25|f:morag tong>=0	J:mt_s_smiting=100|-:sanguinebeltsmiting=1	
+L	4475	info:3020531837167412839	eno hlaalu	g:threadswebspinner>=25|f:morag tong>=0	J:mt_s_nimblearmor=100|-:sanguineamuletnimblearmor=1	
+L	4574	info:30678111231429010357	llaalam dredil		J:ic26_amanin=10	7068|7073|2959
+L	4583	info:307116005277014479	eno romari	j:tr_showpower<=55	J:tr_showpower=55	2295
+L	4599	info:30762243651249824115	hlormar wine-sot	d:sosia caristiana>0|i:cloudcleaver_unique>0		2524|560|6465|1725
+L	4619	info:30841014740584945	trels varis	j:tr09_journalist>=1|i:gold_001>=3000	-:gold_001=3000	
+L	4632	info:309174525291904929	nibani maesa	j:a2_1_meetsulmatuul>=45|j:a2_6_incarnate<1	J:a2_1_meetsulmatuul=60|+:bk_a2_1_sevenvisions=1|+:bk_a2_1_thestranger=1	1203
+L	4974	info:32420167051000822422	skjoldr wolf-runner	d:erich the unworthy>=1|j:bm_missionary<30	J:bm_missionary=30	4245
+L	5030	info:327162818482521907	eno hlaalu	g:threadswebspinner>=25|f:morag tong>=0	J:mt_s_stalking=100|-:sanguineshoesstalking=1	
+L	5159	info:377729379119625775	lalatia varian	j:ic27_oracle_a>=50|f:imperial cult>=3	J:ic28_urjorad=1	2358|3112|4626|3316|308|2043|5392|3950|1925|828|6142
+L	5162	info:378148362883618147	eno hlaalu	g:threadswebspinner>=25|f:morag tong>=0	J:mt_s_swiftblade=100|-:sanguinergloveswiftblade=1	
+L	5278	info:42698712920931994	eno hlaalu	j:mt_s_nimblearmor>=100|f:morag tong>=0		
+L	5510	info:5312097494883889	eno hlaalu	j:mt_s_smiting>=100|f:morag tong>=0		
+L	5554	info:5554327322441623692	ranis athrys	j:mg_joinus>=100	J:mg_paydues=100|-:gold_001=2000	
+L	5563	info:55971413168782832	lalatia varian	j:ic27_oracle_a>=40|f:imperial cult>=3	J:ic27_oracle=50|+:adusamsi's_ring=1	2358|3112|4626|3316|308|2043|5392|3950|1925|828|6142|5159|2644
+L	5797	info:668823785139426766	eno hlaalu	j:mt_s_stalking>=100|f:morag tong>=0		
+L	5815	info:674154801802524559	eno hlaalu	g:threadswebspinner>=25|f:morag tong>=0	J:mt_s_safekeeping=100|-:sanguinelglovesafekeeping=1	
+L	5922	info:7188160771830629224	vedam dren	j:b6_hlaaluhort>=50	J:hh_wincamonna=100|F:hlaalu=0	6176
+L	6025	info:760532696120096908	eno hlaalu	i:sanguineamuletnimblearmor>=1|f:morag tong>=0		5278
+L	6132	info:8189320552006926953	caius cosades|elone|gildan|nine_toes|rithleen|sjorvar horse-mouth|surane leoriane|todd|tyermaillin	j:a1_1_findspymaster>=14|j:blades_elone2<1	J:blades_elone2=1	
+L	6162	info:828715951384012138	eno hlaalu	j:mt_s_swiftblade>=100|f:morag tong>=0		
+L	6176	info:834312189174612450	vedam dren	d:orvas dren druglord>0	J:hh_wincamonna=110|F:hlaalu=0	
+L	6337	info:910887013066421075	taros dral	j:da_mephala>0|d:balyn omavel>0|j:da_mephala<57	J:da_mephala=57	2316|1541|3893|123|5688
+L	6517	info:995171743056632606	nileno dorvayn	d:nine_toes>0|f:redoran>=0	J:hh_retaliation=150|+:gold_001=1000	465
+L	6643	script:colonyseler	seler favelnim	j:co_7<60|j:co_7>=10|j:co_7<80|?:ondeath		
+L	6644	script:colonyseler#2	seler favelnim	j:co_7<60|?:var		
+L	6796	script:lycanthropycure	sc_lycanthropycure	j:bm_lycanthropycure<20|?:onactivate		
+L	6797	script:lycanthropycure#2	sc_lycanthropycure	j:bm_lycanthropycure<20|?:onpcequip		
+L	7051	script:wildhuntstartscript		j:bm_wildhunt>=10|?:var		
+L	7065	info:10622994875827021	velanda omani	i:bk_indreledeed>=1|j:tg_ss_generosity2==30		
+L	7066	info:14503148951412527461	korst wind-eye	j:bm_wildhunt>=15|j:bm_wildhunt<100		
+L	7067	info:1634174692432825127	falco galenus	j:co_8>=50|d:graring==0		
+L	7068	info:17707247132653118946	llaalam dredil	j:ic26_amanin>=50		
+L	7069	info:2037310632894118071	adusamsi assurnarairan|crito olcinius|frik|jeleen|kaye|lalatia varian|lassinia mussillius|ruccia conician|somutis vunnis|syloria siruliulus|ygfa	s:PCExpelled==1		
+L	7070	info:2429429537344521368	mirisa	j:bm_missionary>=0|j:bm_missionary<60	J:bm_missionary=50	
+L	7071	info:2451124916197662	velanda omani	j:tg_ss_generosity2>=100		
+L	7072	info:2535878202473527910	velanda omani	i:bk_indreledeed>=1		7071|7065
+L	7073	info:274865023279547946	llaalam dredil		J:ic26_amanin=10	7068
+L	7074	info:31176214381428924498	korst wind-eye	j:bm_wildhunt<15	J:bm_wildhunt=15	7066
+L	7075	info:3129575883245728540	nibani maesa	j:b5_redoranhort>=50|j:b6_hlaaluhort>=50|j:b7_telvannihort>=50	J:b8_all_hortator=50	
+L	7076	info:39813040109528715	athyn sarethi	f:redoran>=9	J:hr_archmaster=100	
+L	7077	info:502629088128006808	nibani maesa	j:a2_6_incarnate>=50	J:a2_6_incarnate=60	7075
+L	7078	info:5052129481661924752	falco galenus	j:co_8>=10|g:colonyside==1|d:graring>=1	J:co_8=100	7067
+L	7079	script:umbrascript	umbra	?:ondeath|j:ms_umbra==40		
+T	a2_6_incarnate	60	7077		
+T	b8_all_hortator	50	7075		
+T	bm_missionary	50	7070		
+T	bm_wildhunt	15	7074		
+T	co_8	100	7078		
+T	hr_archmaster	100	7076		
+T	hr_madmilk	10	4117		
+T	ic0_imperialcult	1	2618	7069	
+T	ic0_imperialcult	1	2618	7069|781|381|6394	
+T	ic0_imperialcult	1	5929	7069	
+T	ic0_imperialcult	1	5929	7069|781|381|6394	
+T	ic26_amanin	10	7073		
+T	ic_guide	2	5929	7069	
+T	ic_guide	2	5929	7069|781|381|6394	
+T	ms_crimsonplague	70	2613		
+T	ms_umbra	60	7079		
+T	tg_ss_generosity2	30	5061	7072	
+T	town_sadrith	50	1379		
+T	town_sadrith	55	148		
+T	town_sadrith	60	5680		
+T	town_sadrith	65	240	2558|5775	
+T	town_sadrith	65	240	6387|5775	
+T	town_sadrith	70	2645	2558|5775	
+T	town_sadrith	70	2645	6387|5775	
+T	town_sadrith	75	794	2558|5775	
+T	town_sadrith	75	794	6387|5775	
