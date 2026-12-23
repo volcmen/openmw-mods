@@ -412,6 +412,11 @@ function State:globalNames()
   return out
 end
 
+--- Faction name as the installed game shows it, else a readable form of its id.
+function State:factionLabel(id)
+  return self.factionName and self.factionName(id) or Text.humanize(id)
+end
+
 -- Keep every indexed start in the journal. Distinguish an unmet condition
 -- from choices that exclude a branch in the current playthrough.
 local function branchLocks(self, s, locked, showBlocked)
@@ -419,7 +424,7 @@ local function branchLocks(self, s, locked, showBlocked)
   if not (s.unlessFaction and self.factions and self.factions[s.unlessFaction]) then
     for _, f in ipairs(s.excludeIfFaction or {}) do
       if self.factions and self.factions[f] then
-        local name = (self.factionName and self.factionName(f)) or Text.humanize(f)
+        local name = self:factionLabel(f)
         locked[#locked + 1] = { id = 'rival:' .. f, kind = 'rival', name = name }
         conflict.faction = true
       end
@@ -462,7 +467,7 @@ local function factionLocks(self, s, locked, seen)
   -- the starting dialogue needs a faction the player is not in (only once factions were read)
   local fac = s.requireFaction
   if fac and self.factions and not self.factions[fac] then
-    local n = (self.factionName and self.factionName(fac)) or Text.humanize(fac)
+    local n = self:factionLabel(fac)
     seen[n] = true
     locked[#locked + 1] = { id = 'faction:' .. fac, kind = 'faction', name = n }
   elseif
@@ -473,7 +478,7 @@ local function factionLocks(self, s, locked, seen)
     and self.factionExpelled[fac]
   then
     -- still listed among the player's factions, but expelled: the starting dialogue refuses them
-    local base = (self.factionName and self.factionName(fac)) or Text.humanize(fac)
+    local base = self:factionLabel(fac)
     local n = (self.expelledName and self.expelledName(fac, base)) or (base .. ' (expelled)')
     seen[n] = true
     locked[#locked + 1] = { id = 'expelled:' .. fac, kind = 'expelled', name = n }
@@ -488,7 +493,7 @@ local function factionLocks(self, s, locked, seen)
     and self.factionRanks[fac]
   if have and have < need then
     local n = (self.factionRankName and self.factionRankName(fac, need))
-      or ((self.factionName and self.factionName(fac)) or Text.humanize(fac)) .. ' ' .. (need + 1)
+      or self:factionLabel(fac) .. ' ' .. (need + 1)
     seen[n] = true
     locked[#locked + 1] =
       { id = 'rank:' .. fac .. ':' .. need, kind = 'rank', name = n, current = have + 1, need = need + 1 }

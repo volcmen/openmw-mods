@@ -156,7 +156,8 @@ local function fixCombat(id, n, o, t)
     o.action, o.hintKey = 'goto', 'wf_giras'
   elseif id == 'co_7' and o.src == 'script:colonyseler' and o.next == 70 then
     o.inactive = n == 60
-    o.hintKey = 'wf_seler_alt'
+    -- Stage 20 is Carnius' own errand: he pays the same whether Seler lives or dies.
+    o.hintKey = n ~= 20 and 'wf_seler_alt' or nil
   elseif id == 'co_7' and o.src == 'script:colonyseler' and o.next == 50 then
     o.action, o.hintKey = 'goto', 'wf_seler'
   elseif id == 'co_9a' and o.src == 'script:colonyhroldar_b' and o.next == 30 then

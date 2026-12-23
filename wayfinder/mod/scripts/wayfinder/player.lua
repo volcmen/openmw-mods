@@ -27,6 +27,7 @@ local JournalBar = require('scripts.wayfinder.ui.journalbar')
 local L10N = 'Wayfinder'
 local I18n = require('scripts.wayfinder.logic.i18n')
 local U8 = require('scripts.wayfinder.logic.utf8x')
+local Text = require('scripts.wayfinder.logic.text')
 local JournalTitle = require('scripts.wayfinder.logic.journaltitle')
 local Locale = require('scripts.wayfinder.logic.locale')
 local Translation = require('scripts.wayfinder.logic.translation')
@@ -445,7 +446,7 @@ state.factionName = function(id)
     local r = core.factions and core.factions.records and core.factions.records[id]
     return r and r.name
   end)
-  return ok and type(n) == 'string' and n ~= '' and n or nil
+  return ok and type(n) == 'string' and n ~= '' and Text.factionName(n) or nil
 end
 -- "Faction: rank title" for a rank counted from 0 (the record's rank list starts at 1)
 state.factionRankName = function(id, rank)
